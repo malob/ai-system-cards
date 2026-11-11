@@ -3,14 +3,17 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-11-10. **Seven cards LIVE; an eighth converged locally,
-NOT pushed.** The owner handed over Google DeepMind's **Gemini 4 Carbon Safety &
-Security Report** (`google-deepmind/gemini-4-carbon`, 94pp, published with the
-2026-11-10 general-availability post; storage generation in `meta.yaml`) as
-first priority, then asked to look into D75's in-box line-break knob on the
-older cards. Both done in one session (D76 + addendum, D77, experiment 22).
-Four certified one-hunk canon moves await the owner (below). Fable 5.2 went
-live 2026-11-09 (`8e69334`, D75).
+**Last updated:** 2026-11-11. **Eight cards LIVE.** The owner handed over
+Google DeepMind's **Gemini 4 Carbon Safety & Security Report**
+(`google-deepmind/gemini-4-carbon`, 94pp, published with the 2026-11-10
+general-availability post; storage generation in `meta.yaml`) as first
+priority, then asked to look into D75's in-box line-break knob on the older
+cards. Both done in one session (D76 + addenda, D77, experiment 22); the owner
+approved the four certified hunks and asked to ship. Pushed 2026-11-11:
+`88eac6d`, Pages run 43056170990 green (eight card gates, clean build,
+deploy), live pages verified. The hosted mutation run for that push
+(43056170985) was still running at the time of writing; the eight local runs
+had held their floors.
 
 ## Gemini 4 Carbon onboarding (D76, experiment 22)
 
