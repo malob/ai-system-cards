@@ -1561,7 +1561,7 @@
       "text": "Section 7.4"
     }
   ],
-  "canonical_sections_sha256": "c43899f2e2bc334706e599548f4cbb7896e9a3329c671675fa318e155fd83411",
+  "canonical_sections_sha256": "3482fc42ed1ca8a81a2d068cc2176184a304306609481194f54d1370f2a5423a",
   "card_id": "anthropic/claude-opus-5-6",
   "exclusions": [
     {
@@ -4666,7 +4666,7 @@
     "03-cyber.md": "fa0c20dc1b5bc2cb5a4f00c3157dec972ace95b87329a33bf8e0eb1d858b77bf",
     "04-safeguards-harmlessness.md": "b16fd2c2d10cbd5b28f2d339e471f8224e11419fed4d67507de79b87a483e3c7",
     "05-agentic-safety.md": "a13f5e4e9bfd9f45f7f8648dc1cb07153b3f7476697e23919c9c2bc6d878b019",
-    "06a-alignment-1.md": "a2a21ab3ae31cc8209d29b5c99676628550eeb1a971f7866e42964a5a56f9b7c",
+    "06a-alignment-1.md": "4fe4b503129e496c9a3773b675caf548fa60aca8f6166f27a44f6e172868f465",
     "06b-alignment-2.md": "1e6c4f4d48d2b17c8ff9b552dd3dd2c2ccc706c4279060927323abbaad804f6e",
     "06c-alignment-3.md": "fed23ad64f6287fd1463587040e261c17bf11283b2b95d48ad5ce3ca327f1f69",
     "07-model-welfare.md": "a5d5b441000a4b4518e9c5c0b296f83dd08588cea8c472b738d8e49b861c53df",

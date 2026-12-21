@@ -301,6 +301,18 @@ def _label_lead(line) -> bool:
     return 0 <= colon <= 40 and cap <= off + colon + 2
 
 
+CODE_TEXT = _hexes(_TEXT_ROLES, "code-text")
+
+
+def _code_text_line(line) -> bool:
+    """Every visible span of the line is monospace in a manifest code-text
+    colour — a whole code line, not a mono placeholder pill ('[…]', fable-5
+    p.117, opus-5 p.98) or a mono run inside prose."""
+    vis = [s for _, _, s in line["segs"] if norm.INVISIBLES.sub("", s["text"]).strip()]
+    return bool(vis) and all(_mono_font(s["font"]) and s.get("color") in CODE_TEXT
+                             for s in vis)
+
+
 def _mono_panel(box, page) -> bool:
     """Every text span inside the panel is monospace — a white panel holding
     any serif text (fable-5 p.117's 'error: gh …' line beside a mono pill)
@@ -346,6 +358,12 @@ def _box_role(line, page):
                         and _rect_contains(o["bbox"], b["bbox"], slack=1.0)
                         for o in containing)
                 and _mono_panel(b, page)):
+            return ("code", None, in_transcript)
+        # a line set ENTIRELY in monospace directly inside a turn/transcript
+        # box (no panel of its own) is a code line too: opus-5-6 p.114's two
+        # green lines under 'Write it:' ran into the prose as one inline
+        # code span, losing both line breaks
+        if c in _TURN_OR_TRANSCRIPT and _code_text_line(line):
             return ("code", None, in_transcript)
         if c in TURN_FILLS:
             return ("turn", TURN_FILLS[c], in_transcript)
@@ -914,7 +932,13 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
     merged = []
     for blk in blocks:
         if (merged and merged[-1]["type"] == "turn" and blk["type"] in ("code", "example")
-                and (_turn_is_label_only(merged[-1]) or "code_lines" in merged[-1])):
+                and (_turn_is_label_only(merged[-1]) or "code_lines" in merged[-1]
+                     # code lines set directly in the turn's own box (no
+                     # panel of their own) close that turn's content
+                     # (opus-5-6 p.114 'Write it:' + two green lines)
+                     or (blk["type"] == "code" and blk.get("code_box") is None
+                         and blk.get("container") is not None
+                         and blk.get("container") == merged[-1].get("container")))):
             # APPEND: a box can split into several code/example blocks (the
             # '<thinking>' opener/closer rows) — overwrite lost all but the last.
             # A block from a DIFFERENT physical box flags its first line so the
