@@ -84,7 +84,30 @@ page label inline; verified in the rebuilt HTML.
   nothing wider than the column; 1680px — 12 sidenotes, 0 sidenote/sidenote,
   sidenote/label or sidenote/body overlaps; 375px — no horizontal scroll,
   nothing outside its scroll wrapper (gutter labels hidden by design).
-- **Construct screenshots** (`shoot.py`) reviewed against the PDF: see
-  `visual-findings.jsonl`.
+- **Construct screenshots** (`shoot.py`): 26 constructs (19 tables, 5
+  transcript boxes, 2 code boxes incl. the 275-line blocklist), three
+  reviewer agents vs the PDF (`visual-findings.jsonl`): **0 major, 5
+  minor** — p.65's caption underline took in 'is' (fixed: a short word
+  ending inside the rule's first character cell is the word before it);
+  Table 2.3.7.A's paragraphs sat flush under its lists (fixed in CSS: the
+  paragraph gap after an in-cell list); narrow 'Model' columns wrap labels
+  the PDF sets on one line and Table 8.1.A's ninth column sits behind the
+  table's horizontal scroll (the site's table layout, by design).
 - **Certified hunks** (`hunks.py`): one PDF | live | new composite each in
   `hunks/`.
+
+## Mutation evidence
+
+Every certified replay (seed 5, 8 per class) on the D78 verifier is
+byte-identical to its committed baseline — fable-5-1 and gemini-4-argon on
+their moved canon too — except fable-5, whose counts all held (191 / 184 /
+185) while hide-prose re-sampled its sites (one paragraph fewer); its
+baseline is updated. The new card's baseline, on its final canon: 24
+classes / 192 trials, 182 detected / 174 intended-major / 175 major-blocked;
+misses in ST1 (3/8) and ST2 (4/8) — bullets on table pages, which the ST
+checks skip by design — ST3 7/8 detected, and advisory swap-words.
+
+**Conclusion:** converged — round 1's five major classes fixed at the class
+level, round 2 confirmed them and its one new major is fixed, the visual
+pass is clean of majors. Owner items: the four certified hunks (composites
+in `hunks/`) and the deploy decision.
