@@ -1561,7 +1561,7 @@
       "text": "Section 7.4"
     }
   ],
-  "canonical_sections_sha256": "61887f4a89b647c258e3e7485d712d5e72c8f766833a9ac897a4fab85451e4cf",
+  "canonical_sections_sha256": "572e61684fd5e59fa1ee922e756f16a3b7142f7eb1879d96062a51fa11a2a046",
   "card_id": "anthropic/claude-opus-5-6",
   "exclusions": [
     {
@@ -4668,7 +4668,7 @@
     "05-agentic-safety.md": "a13f5e4e9bfd9f45f7f8648dc1cb07153b3f7476697e23919c9c2bc6d878b019",
     "06a-alignment-1.md": "8d30390e302ebae4f729306918060af0941b3e109c29e280eff34d09442e5c30",
     "06b-alignment-2.md": "1e6c4f4d48d2b17c8ff9b552dd3dd2c2ccc706c4279060927323abbaad804f6e",
-    "06c-alignment-3.md": "1413ce4290afbeb68b5418244dfef4d570d3987a98bedae3ae438f8eb0af3453",
+    "06c-alignment-3.md": "b700f3711c1578393b048b722bcef757cdb28bb040580715dda0b0c493cdf169",
     "07-model-welfare.md": "a5d5b441000a4b4518e9c5c0b296f83dd08588cea8c472b738d8e49b861c53df",
     "08a-capabilities-1.md": "a470ad0ba501374c964b60f834489b59508ef8703c50af9d40cb46f89a3043eb",
     "08b-capabilities-2.md": "8fb970abb6f85082d9bef7f140dd22a1b973b8f2708c444e11e33dddc991653a",

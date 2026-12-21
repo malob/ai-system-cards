@@ -398,7 +398,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             marker_if_new(pno)
             inline_marker = emit_marker(inline_into_item=(t == "item" and last_type == "item"))
 
-        q = "> " if blk.get("quote") else ""
+        # quote depth: True = 1; a quote nested in a quoted report = 2
+        q = "> " * (2 if blk.get("quote") == 2 else 1) if blk.get("quote") else ""
         if t == "heading":
             text, _ = block_text_and_marks(blk, page, chips)
             # invisibles poison the renderer's anchor slugs (p.146 class)

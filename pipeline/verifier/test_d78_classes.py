@@ -283,5 +283,12 @@ class CaptionReturnTests(unittest.TestCase):
                                                      lines[0], lines[1]))
 
 
+class NestedQuoteProjectionTests(unittest.TestCase):
+    def test_nested_quote_projects_its_text_without_markers(self):
+        toks = _tokens("> Its chain of thought said:\n>\n> > “*The combination*”\n>\n> We believe.\n")
+        self.assertNotIn(">", toks)
+        self.assertIn("combination”", toks)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -326,7 +326,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
         # masked a dropped one (ST1 mutation recall 2/8 on gemini-4-carbon)
         return "‌" + m.group(1)
     seg = re.sub(r"^#{1,6}\s+(.*)$", heading, seg, flags=re.M)
-    seg = re.sub(r"^>\s?", "", seg, flags=re.M)               # blockquotes
+    seg = re.sub(r"^(?:>[ \t]?)+", "", seg, flags=re.M)      # blockquotes, nested too
     # unordered bullets: require same-line whitespace so a LONE "-" line (the
     # CA-01 artifact class!) is NOT consumed — it must surface as an extra token.
     # Records list items (ST1) and ordered items by line shape.

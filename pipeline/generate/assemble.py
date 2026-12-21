@@ -945,6 +945,19 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                 and blocks[i].get("x0", 0) >= QUOTE_X0 - 6
                 and prev_q and blocks[i + 1].get("quote")):
             blocks[i]["quote"] = True
+    # a quote INSIDE a quoted report: a whole quoted paragraph one indent step
+    # (>=12pt) deeper than the page's shallowest quoted paragraph, at no list
+    # tier, is set off with its own rule in the PDF (opus-5-6 p.189, the
+    # chain-of-thought excerpt METR quotes at x0 135 inside its 117 report)
+    qx = [b["lines"][0]["bbox"][0] for b in blocks
+          if b["type"] == "paragraph" and b.get("quote") and b.get("lines")]
+    if qx:
+        base = min(qx)
+        for b in blocks:
+            if (b["type"] == "paragraph" and b.get("quote") is True and b.get("lines")
+                    and min(l["bbox"][0] for l in b["lines"]) >= base + 12
+                    and not any(abs(b["lines"][0]["bbox"][0] - t) <= 3 for t in list_tiers)):
+                b["quote"] = 2
 
     assign_list_levels(blocks)
 
