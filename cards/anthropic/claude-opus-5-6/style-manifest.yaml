@@ -1,0 +1,60 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-21 signal census (pymupdf span/fill/
+# stroke probe over all 276 pages) + page-render inspection of every
+# ambiguous signal (pp.18, 38, 104, 114, 164, 193, 218, 249).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the earlier cards: the vocabulary is Fable 5.2's / Opus 5.5's (dark
+# #141413 headers, #dedcd1 row-label tints, #4d4c48 sub-header rows, #e2decf
+# Table 8.1 row-label tint, #f1f3f4 blocklist boxes, #faf9f5 prompt/output
+# boxes, #e2decf left quote bars). There are NO placeholder pills and NO
+# turn bubbles: the '[Assistant]' boxes on p.164 are #faf9f5 boxes stroked
+# black with an inline bold '[Assistant]' lead, and p.114's #faf9f5 box holds
+# green RobotoMono code lines under prose. #e2decf is therefore only a table
+# tint here (pp.218-219; table cells are owned by the table code).
+
+card: anthropic/claude-opus-5-6
+status: >-
+  roles seeded mechanically 2026-12-21; verified against page renders
+  (pp.18, 38, 104, 114, 164, 193, 218, 249); closure rule applies
+  to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 325 spans / 115 pages
+  "#666666": {role: heading}   # 106 spans / 90 pages — gray section headings
+  "#188038": {role: code-text}                 # green RobotoMono spans, pp.114-116,
+                                               # 148, 270-276 (code lines, blocklist)
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#0b0b0b": {role: body, note: paste-artifact}   # pp.21, 29-30
+  "#121212": {role: body, note: paste-artifact}   # executive summary pp.3-4
+  "#1f1f1f": {role: body, note: paste-artifact}   # one phrase p.214
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 16 pages
+  "#faf9f5": {role: table-header-text}         # header text on #141413, pp.18, 36
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # dark header rows, 18 pages
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint, 14 pages
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # model / surface sub-header rows
+  "#e2decf": {role: table-cell-bg, exclude: true}       # row-label tint, Table 8.1.A pp.218-219
+  "#faf9f5": {role: transcript-container}   # prompt / output / '[Assistant]' boxes
+                                            # pp.104-107, 114-115, 164
+  "#f1f3f4": {role: code-block-bg}    # appendix 9.2 blocklist boxes pp.270-276
+  "#e8e8e8": {role: page-furniture, exclude: true}   # faint highlight behind the
+                                                     # p.193 footnote references 5, 6
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# No smart-chip vocabulary in this document: the census found no chip-pill
+# fills. meta.yaml chips: {}
+
+document:
+  toc_pages: [5, 6, 7, 8, 9, 10]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63/D65): one drawn fill under a non-empty cell
+  # that also covers an empty neighbour proves colspan/rowspan (Table 8.1's
+  # corner and multi-row row labels, p.218)
+  merge_cells_by_fill: true

@@ -1,0 +1,26 @@
+title: "Claude Opus 5.6 & Claude Sonnet 5.6"
+slug: claude-opus-5-6
+vendor: Anthropic
+models:
+  - Claude Opus 5.6
+  - Claude Sonnet 5.6
+release_date: 2026-12-21
+source_url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf
+# The canonical pointer https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+# redirects to this December 21, 2026 print (276 pages, Skia/PDF m162 Google
+# Docs Renderer, SHA-256 50da45ba…38ec49), fetched 2026-12-21.
+source_pages: 276
+# docling pin: the table cache (gitignored) was built 2026-12-21 with docling
+# 2.124.0 on the reviewed table-page set (pp.18, 36-37, 64-65, 68-69, 71-72,
+# 74, 79-82, 84-85, 88, 218-219, 249 — every page drawing black non-separator
+# rules except p.164, whose black rules are the borders of two §6.6.5.1
+# transcript boxes); rebuild with `--with docling==2.124.0` on that set (D66).
+description: >-
+  System card for Claude Opus 5.6 and Claude Sonnet 5.6, upgrades to Claude
+  Opus 5.5 and Claude Sonnet 5.5 from Anthropic. Covers RSP evaluations, cyber
+  capabilities, safeguards and harmlessness, agentic safety, alignment
+  assessment, model welfare, and capabilities.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+# (Empty — the 2026-12-21 signal census found no chip-pill fills.)
+chips: {}
