@@ -2178,3 +2178,29 @@ minors; L2 130/130; P2/F3 269/175 (444 DOM events); RF1 12/12. Sweeps, visual
 pass and mutation baselines follow. Deferred: Table 8.1.A's 'Terminal-Bench-
 Science 0.1' header keeps a space after its wrap hyphen (a capitalised
 continuation; the shared A1 rule joins only lowercase).
+
+**D78 addendum — sweep rounds (same day).** Experiment 23's first round (8
+comparators + 3 linters, 282 units, 262 clean) found five major classes,
+each fixed as a class: a nearly all-bold table keeps its bold when any cell
+is regular weight (Table 4.4.3.A p.81, every score tied at best); figures
+and captions inside a quoted report stay in the blockquote (METR pp.41–42,
+188); **a page-split paragraph whose outgoing line ends a sentence is joined
+when the PDF's tags say so** — the same P on both pages, or untagged
+page-top text followed by the very next paragraph index, an empty spacing
+paragraph included (pp.101, 103, 177); two short bold label lines break at
+their indent's column edge (pp.190–191); multi-line captions keep deliberate
+returns (Table 8.1.A's symbol key, p.219). Minors: this card sets
+`bubble_page_continuation` (its review boxes are one box over many
+paragraphs), and a typed return after a hyphen in a cell is a line break.
+Honouring every typed return in cells was tried and reverted: it made rows
+ragged (one '±' cell broken, its siblings flowing). Round 2 (28 fix pages +
+15 seeded) was 42/43 clean; its one major — a flowing sentence split at a
+merged bubble's page seam (p.106→107) — is fixed (the seam joins with a
+space, page label inline).
+
+The tag rule moves four certified hunks, PDF-verified as one paragraph each:
+fable-5 pp.153–154 and pp.281–282, fable-5-1 pp.188–189, gemini-4-argon
+pp.117–118. **Certified canon moves awaiting owner adjudication:** those
+four (composites in experiment 23 `hunks/`); every other certified card and
+line is byte-identical. Deferred minors: p.65's caption underline takes in
+'is'; p.189's further-indented excerpt renders at the quote's own level.

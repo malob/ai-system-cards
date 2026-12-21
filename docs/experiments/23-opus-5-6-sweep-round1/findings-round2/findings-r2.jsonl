@@ -1,0 +1,14 @@
+{"page": 104, "status": "clean"}
+{"page": 105, "status": "clean"}
+{"page": 106, "status": "flagged", "findings": [{"severity": "major", "construct": "seam", "desc": "Claude Mythos 5.2 review box (Transcript 6.1.3.A): the paragraph cut mid-sentence by the p.106/107 turn ('\u2026whose results are mixed and include one measure' / 'on which [Opus 5.6] did worse than an earlier model.') is split into TWO paragraphs; the p.107 label opens a new <p>. Bubble itself is correctly one bubble across both turns.", "evidence": "p-106.png last box line ends 'include one measure' (full-width line, no punctuation), p-107.png box opens 'on which [Opus 5.6] did worse\u2026'. sections/06a-alignment-1.md l.133\u2013135 has a blank line before '<!-- p.107 -->on which'; served.html l.881: '\u2026include one measure</p><p><a class=\"pagemark\" id=\"p-107\"\u2026></a>on which [Opus 5.6] did worse than an earlier model.</p>'. Same seam-paragraph class the rulebook lists as fixed for pp.100\u2013101/102\u2013103/176\u2013177, but inside a turn bubble.", "verdict": "confirmed"}]}
+{"page": 107, "status": "clean", "note": "the p.106/107 in-box seam split is filed under page 106; caption, links (6.1.2.2, 6.1.2.1, 6.5.3, 6.6.5.5) and paragraphs otherwise faithful"}
+{"page": 114, "status": "clean"}
+{"page": 116, "status": "clean"}
+{"page": 164, "status": "clean"}
+{"page": 175, "status": "clean"}
+{"page": 176, "status": "clean"}
+{"page": 177, "status": "clean"}
+{"page": 45, "status": "clean"}
+{"page": 88, "status": "clean"}
+{"page": 92, "status": "clean"}
+{"page": 113, "status": "clean"}

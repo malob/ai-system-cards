@@ -1,0 +1,34 @@
+{"page": 178, "status": "clean"}
+{"page": 179, "status": "clean"}
+{"page": 180, "status": "clean"}
+{"page": 181, "status": "clean"}
+{"page": 182, "status": "clean"}
+{"page": 183, "status": "clean"}
+{"page": 184, "status": "clean"}
+{"page": 185, "status": "clean"}
+{"page": 186, "status": "clean"}
+{"page": 187, "status": "clean"}
+{"page": 188, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "METR figure (no caption) sits inside the quoted METR report in the PDF (continuous left rule from the figure through the text below), but the served page closes the blockquote before the figure and opens a new one after it, so the figure renders outside the quote and the quote is split in two", "evidence": "p-188.png: left rule spans y≈150–1490 enclosing the chart; served.html: </blockquote> (end p.187) → <figure>p188-1.png</figure> → <blockquote><p>In METR’s figure… . Same pattern on METR pp.41–42 (all figures are outside blockquotes corpus-wide), so likely a renderer convention — rulebook item 18 does not cover figures", "verdict": "uncertain"}]}
+{"page": 189, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "the quoted chain-of-thought excerpt (“The combination: teacher pass produces row bank…arguing science”) is set in the PDF as a further-indented paragraph inside the METR quote (x=135 vs the quote body’s x=117, same single left rule at x=108); the served page renders it as an ordinary blockquote paragraph flush with its neighbours, so the extra indent that sets the excerpt apart is lost. Text, italics and bold-italic emphasis are all correct", "evidence": "crop p189-90x480.png; pymupdf spans y=505–636 start x=135; served.html <blockquote>…<p>“<em>The combination…</em>”</p> at the same level as the surrounding <p>", "verdict": "uncertain"}]}
+{"page": 190, "status": "flagged", "findings": [{"severity": "major", "construct": "heading", "desc": "two separate bold heading lines inside the METR quote — the report-section heading “3) Sources of evidence” and its subheading “Capabilities tasks” (parallel to “Alignment and monitorability tasks” lower on the page) — are merged into ONE bold paragraph “3) Sources of evidence Capabilities tasks”", "evidence": "p-190.png shows them on separate lines (y≈300 and y≈342 px); pymupdf: two Lora-Bold lines at y=137 and y=157, the first ending after “evidence”; md slice and served.html: <p><strong>3) Sources of evidence Capabilities tasks</strong></p>", "verdict": "confirmed"}]}
+{"page": 191, "status": "flagged", "findings": [{"severity": "major", "construct": "heading", "desc": "same class as p.190: the METR report-section heading “4) Scope, purpose, and limitations” and its separate subheading “Disclaimer” are merged into ONE bold paragraph “4) Scope, purpose, and limitations Disclaimer”", "evidence": "p-191.png: two separate bold lines (y≈776 and y≈818 px); pymupdf Lora-Bold lines at y=366 and y=386; served.html: <p><strong>4) Scope, purpose, and limitations Disclaimer</strong></p>. NOTE the identical METR boilerplate on pp.43–44 renders correctly as two <p><strong> paragraphs (“3) Sources of evidence” / “Capabilities tasks”, “4) Scope, purpose, and limitations” / “Disclaimer”), so the class fires only on the pp.190–191 copy", "verdict": "confirmed"}]}
+{"page": 192, "status": "clean"}
+{"page": 193, "status": "clean"}
+{"page": 194, "status": "clean"}
+{"page": 195, "status": "clean"}
+{"page": 196, "status": "clean"}
+{"page": 197, "status": "clean"}
+{"page": 198, "status": "clean"}
+{"page": 199, "status": "clean"}
+{"page": 200, "status": "clean"}
+{"page": 201, "status": "clean"}
+{"page": 202, "status": "clean"}
+{"page": 203, "status": "clean"}
+{"page": 204, "status": "clean"}
+{"page": 205, "status": "clean"}
+{"page": 206, "status": "clean"}
+{"page": 207, "status": "clean"}
+{"page": 208, "status": "clean"}
+{"page": 209, "status": "clean"}
+{"page": 210, "status": "clean"}
+{"page": 211, "status": "clean"}

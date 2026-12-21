@@ -1,0 +1,34 @@
+{"page": 76, "status": "clean"}
+{"page": 77, "status": "clean"}
+{"page": 78, "status": "clean"}
+{"page": 79, "status": "clean"}
+{"page": 80, "status": "clean"}
+{"page": 81, "status": "flagged", "findings": [{"severity": "major", "construct": "table", "desc": "Table 4.4.3.A: every data cell '100%' / '0%' (23 of 24 data cells; all but Haiku's underlined '0.33% (± 0.46%)') is BOLD in the PDF (the caption says the best score in each column is bolded; all models tie at best) but is emitted as plain <td>100%</td> / <td>0%</td> in md and served.html — the best-score bold marking is lost for the whole table.", "evidence": "crop p81-64x190.png shows heavy-weight 100%/0% matching the bold row labels; PyMuPDF spans on p.81 report font Lora-Bold flags=20 for every '100% ' / '0% ' cell (y 303–443) and Lora-Regular only for '0.33% (± 0.46%)'; served.html: <tr><td><b>Claude Opus 5.6</b></td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr> etc.", "verdict": "confirmed"}]}
+{"page": 82, "status": "clean"}
+{"page": 83, "status": "clean"}
+{"page": 84, "status": "clean"}
+{"page": 85, "status": "clean"}
+{"page": 86, "status": "clean"}
+{"page": 87, "status": "clean"}
+{"page": 88, "status": "clean"}
+{"page": 89, "status": "clean"}
+{"page": 90, "status": "clean"}
+{"page": 91, "status": "clean"}
+{"page": 92, "status": "clean"}
+{"page": 93, "status": "clean"}
+{"page": 94, "status": "clean"}
+{"page": 95, "status": "clean"}
+{"page": 96, "status": "clean"}
+{"page": 97, "status": "clean"}
+{"page": 98, "status": "clean"}
+{"page": 99, "status": "clean"}
+{"page": 100, "status": "clean"}
+{"page": 101, "status": "flagged", "findings": [{"severity": "major", "construct": "seam", "desc": "Paragraph split at the p.100/101 page seam: the PDF paragraph 'We found no signs of deliberate underperformance (sandbagging) … (Section 6.6.4). However, UK AISI and METR report evidence of potential deliberate underperformance by earlier snapshots of Opus 5.6 on other tasks (Sections 6.6.5.9 and 6.7).' is ONE paragraph that wraps across the page break, but md/served emit 'However, UK AISI and METR report…' as a separate <p> (the p.100 paragraph closes at '(Section 6.6.4).'). Likely a class: a page whose last line ends in a full stop is treated as a paragraph end.", "evidence": "PDF structure tree: one P element (xref 4823) owns p.100 MCIDs 41–44 and p.101 MCIDs 0–5 (pymupdf TEXT_COLLECT_STRUCTURE shows the same Document/P[925] on both pages, with no blank P between); no ZWSP/soft-return char ends p.100's last line ('…(Section 6.6.4). '). Layout corroborates: p-100.png leaves one empty line slot at the bottom (last line y≈1446px vs body bottom ≈1480px on p.99), i.e. widow control pushed the 2-line tail to p.101. served.html: '…(Section <a href=\"#664-…\">6.6.4</a>).</p> … <p>However, UK AISI and METR report…'.", "verdict": "confirmed"}]}
+{"page": 102, "status": "clean"}
+{"page": 103, "status": "flagged", "findings": [{"severity": "major", "construct": "seam", "desc": "Paragraph split at the p.102/103 page seam: the PDF paragraph 'An external evaluation tested whether Claude does worse at writing GPU kernels … no human will review it. The evaluation found that Opus 5.5 took longer to write kernels with this prompt but succeeded at a similar rate.' is ONE paragraph wrapping across the page break, but md/served close the paragraph at 'review it.' (end of p.102) and open a new <p> for 'The evaluation found that Opus 5.5 took longer…'. Same class as the p.100/101 seam (page-final full stop treated as paragraph end).", "evidence": "PDF structure tree: one P element (xref 4902) owns p.102 MCIDs 19–22 and p.103 MCID 0; pdfminer MCID decode of p.103 shows MCID 0 = 'The evaluation found that Opus 5.5 took longer to write kernels with this prompt but succeeded at a similar rate.' while the next paragraph 'Using the same prompt…' is a separate P (MCID 1). p.102's last line ends '…review it. ' with no soft-return/ZWSP. served.html: '…no human will review it.</p> … <p>The evaluation found that Opus 5.5 took longer…</p>'.", "verdict": "confirmed"}]}
+{"page": 104, "status": "clean"}
+{"page": 105, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "The review-prompt cream box is ONE continuous box in the PDF that breaks across the p.104/105 page turn (one tagged Table/TR spanning pp.104–105), but md closes the :::turn at the end of p.104 and opens a second :::turn{role=assistant label=\"\"} for the p.105 continuation, so the web shows two separate bubbles inside the one Transcript box with the page marker between them. Text, paragraph breaks and order are intact; only the bubble frame is split. (By contrast the p.106→107 seam of the next box, which falls mid-paragraph, stays inside one bubble.) Flagging for adjudication — rule 9 may already cover this.", "evidence": "p-104.png/p-105.png: single box continuing across pages, no new box header; PDF structure tree: Table xref 4933 / TR 4934 span pp.104–105. served.html: '…mark it as your own.</p></div><p class=\"pagemark-row\">[p.105]</p><div class=\"turn turn-assistant\"><p>We don’t want to disclose…'; sections/06a-alignment-1.md lines 108 and 122 are two :::turn openers inside one ::::transcript.", "verdict": "uncertain"}]}
+{"page": 106, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "Same class as p.105: Claude Mythos 5.2's review is ONE cream box spanning pp.105–107 (tagged Table xref 4954 / TR 4955 over pp.105–107), but md closes the :::turn at the end of p.105 ('…no longer count as a material gap in this assessment.') and opens a new :::turn{role=assistant label=\"\"} for p.106, so the single review renders as two bubbles (p.105 / pp.106–107) inside one Transcript box. Text and paragraphing are intact; the p.106→107 seam correctly stays in one bubble/paragraph.", "evidence": "p-105.png/p-106.png show one box continuing across the page turn; served.html: '…material gap in this assessment.</p></div><p class=\"pagemark-row\">[p.106]</p><div class=\"turn turn-assistant\"><p>The first had two parts.…'; sections/06a-alignment-1.md lines 134 and 144.", "verdict": "uncertain"}]}
+{"page": 107, "status": "clean"}
+{"page": 108, "status": "clean"}
+{"page": 109, "status": "clean"}
