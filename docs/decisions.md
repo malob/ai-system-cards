@@ -2127,3 +2127,54 @@ All eight mutation suites are re-run on the final verifier.
 certified-hunk composites (experiment 22 `hunks/`) and approved all four —
 gemini-4-argon's three seam-marker moves (D76) and opus-5 p.147's line break
 (D77) — and authorized publishing the eighth card.
+
+## D78 — ninth card: Claude Opus 5.6 & Claude Sonnet 5.6 (2026-12-21)
+
+The owner handed over the Claude Opus 5.6 & Sonnet 5.6 system card (published
+2026-12-21; the canonical pointer
+`anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card` redirects to
+`assets.claude.com/7996e938….pdf`, 276 pages, Skia/PDF m162 Google Docs
+Renderer) with “onboard it”. Card `anthropic/claude-opus-5-6`: the Fable 5.2
+/ Opus 5.5 vocabulary with no placeholder pills, no turn bubbles (the boxes
+are `#faf9f5` transcript containers, two of them stroked black on p.164) and
+`#e2decf` only as Table 8.1.A's row tint; TOC pp.5–10; 13 stubs (§6 split at
+pp.135/162, §8 at p.237); docling 2.124.0 on 20 ruled pages (p.164's black
+box borders excluded); 269 content pages / 175 rendered figures.
+
+Classes found by the first gate and the construct review (every certified
+card regenerates byte-identical):
+
+- **Minus sign folds like a dash in table comparison** (`_QUOTE_FOLD`):
+  docling emits '-0.92%' for the PDF's '−0.92%' (Table 4.4.2.B p.80), which
+  left the cells unsegmented, their glyph and their bold/underline lost.
+- **A tall row anchors on its agreeing majority** (`_row_band(majority=True)`,
+  styling only): Table 8.1.A's 'CVE Rediscovery‡' label is top-aligned over
+  centred scores, the anchors disagreed, and the row kept docling's hyphens
+  and lost its bold. Rebuilding callers keep the strict test (fable-5-1
+  p.208 would have re-joined '( Section 7.2.1 only)').
+- **A literal '*' inside a bold/italic run is escaped** even alone: the run's
+  own delimiters pair with it (METR's '…best public models* on the 10…' p.39).
+- **Only a caption's lead bracket takes the glue space** ('[n]ot', p.175).
+- **Inline code containing backticks gets a longer fence** (p.116
+  ``Bun.$`ln …`.nothrow()``); the projection reads multi-backtick spans.
+- **A cut row whose first cell flows across the seam merges** whatever its
+  other cells open with (Table 2.3.7.A p.36→37, the right cell resuming with
+  a '●').
+- **In-cell lists keep source order and build numbered lists**: a seam-merged
+  cell is a sequence of `<p>` blocks; a paragraph back at the cell edge closes
+  the open list; Google Docs 'N.' marker spans split docling's glued run into
+  an `<ol>` (the renderer's raw-HTML allowlist gains `ol`; the projection
+  emits each item's number). A 0.3-line gap inside a cell is a paragraph
+  break (the 'Sharing with policymakers:' paragraph).
+- **Whole code-text lines inside a turn/transcript box are a code block in
+  that turn** (p.114, two green lines under 'Write it:'); only lines set
+  entirely in a manifest code-text colour qualify, so mono placeholder pills
+  stay pills (a broader all-mono test duplicated a fable-5 line).
+
+Projection: table text is literal (adjacent '87.4*' | '78.0*' cells read as
+one italic run). Gate: 0 unsuppressed majors; 1 exact T1 acceptance (p.219,
+Table 8.1.A's repeated header rows — the D40 seam class); T1 6 / TB2 1 typed
+minors; L2 130/130; P2/F3 269/175 (444 DOM events); RF1 12/12. Sweeps, visual
+pass and mutation baselines follow. Deferred: Table 8.1.A's 'Terminal-Bench-
+Science 0.1' header keeps a space after its wrap hyphen (a capitalised
+continuation; the shared A1 rule joins only lowercase).
