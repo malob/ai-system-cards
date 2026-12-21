@@ -2204,3 +2204,12 @@ pp.117–118. **Certified canon moves awaiting owner adjudication:** those
 four (composites in experiment 23 `hunks/`); every other certified card and
 line is byte-identical. Deferred minors: p.65's caption underline takes in
 'is'; p.189's further-indented excerpt renders at the quote's own level.
+
+**D78 addendum 2 — owner follow-up (2026-12-21).** Asked whether the nested
+quote was worth fixing and what the wide-table note meant: p.189's excerpt is
+now a nested blockquote (a whole quoted paragraph one indent step deeper than
+the page's shallowest quoted paragraph, at no list tier; the projection
+strips nested `>` markers), and Table 8.1.A — measured as the only table in
+the corpus wider than the desktop text column, and the only one with more
+than 8 cells in a row — fits once tables with 10+ cells in a row tighten
+their horizontal cell padding (CSS). Certified cards byte-identical.

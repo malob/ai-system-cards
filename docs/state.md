@@ -40,7 +40,8 @@ release gate green with nine cards. Nothing pushed; the last deploy is
   and captions inside quoted reports; **tag-proven page seams**; short bold
   label pairs at the indent's column edge; caption returns; hyphen-ended cell
   soft returns; flowing sentences across a merged bubble's seam; caption
-  underline left-edge drift.
+  underline left-edge drift; nested quotes inside quoted reports (p.189); 10+
+  cell tables tighten their cell padding (CSS, Table 8.1.A fits).
 - **Projection:** table text literal; multi-backtick code spans; `<ol>` item
   numbers; directives inside blockquotes.
 - **Sweeps:** round 1 (8 comparators + 3 linters, 282 units, 262 clean) → five
@@ -98,9 +99,8 @@ smaller type ('(Helpful-only)'); footnote-internal line breaks (fable-5-2 fn
 1); a mid-word wrap printed with a space in a narrow docling cell
 (gemini-4-carbon p.32); one dropped in-cell italic (gemini-4-carbon p.16);
 Gemini: link anchors that include a period the PDF draws in link style,
-decorative section-end and heavier group rules. Opus 5.6: p.189's
-further-indented excerpt inside METR's quote renders at the quote's level;
-'o' sub-bullet glyphs count as T1 minors (pp.185–186).
+decorative section-end and heavier group rules. Opus 5.6: 'o' sub-bullet
+glyphs count as T1 minors (pp.185–186).
 
 ## Durable process invariants
 

@@ -42,10 +42,12 @@ each one tagged table cell across the pages, the risk report's convention);
 'Terminal-Bench- Science 0.1' (a typed return after a hyphen in a cell is a
 line break, not a join space).
 
-**Not fixed, recorded:** p.65's caption underline takes in 'is' (the
-proportional glyph estimate puts it 51% under the rule; needs real glyph
-positions); p.189's further-indented excerpt renders at the quote's own
-level; p.171's link styling includes ')' (the PDF's styled run does too).
+**Not fixed, recorded:** p.171's link styling includes ')' (the PDF's
+styled run does too). Fixed later (owner follow-up): p.65's caption
+underline (see the visual pass) and p.189's further-indented excerpt — a
+whole quoted paragraph one indent step deeper than the page's shallowest
+quoted paragraph, at no list tier, is a nested `> >` quote (the projection
+strips nested markers; certified cards byte-identical).
 
 **Tried and reverted:** honouring every typed return (U+200B) in table cells.
 It is faithful text, but it forced single cells onto two lines while their
@@ -91,8 +93,11 @@ page label inline; verified in the rebuilt HTML.
   ending inside the rule's first character cell is the word before it);
   Table 2.3.7.A's paragraphs sat flush under its lists (fixed in CSS: the
   paragraph gap after an in-cell list); narrow 'Model' columns wrap labels
-  the PDF sets on one line and Table 8.1.A's ninth column sits behind the
-  table's horizontal scroll (the site's table layout, by design).
+  the PDF sets on one line (the site's table layout). Table 8.1.A's ninth
+  column sat behind horizontal scroll at desktop widths — measured, the only
+  table in the corpus wider than the text column (57px at 1338 and 1680px),
+  and the only one with more than 8 cells in a row: a table with 10+ cells
+  in a row now tightens its horizontal cell padding, and it fits.
 - **Certified hunks** (`hunks.py`): one PDF | live | new composite each in
   `hunks/`.
 

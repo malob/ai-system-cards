@@ -708,6 +708,11 @@ dialog.lightbox img { display: block; max-width: 100%; max-height: 94vh; cursor:
   padding: 0.55em 0.9em;
   border-bottom: 1px solid var(--line);
 }
+/* a very wide table (10+ cells in a row; opus-5-6 Table 8.1.A has 11, no
+   other table in the corpus more than 8) tightens its horizontal cell
+   padding so it fits the text column instead of hiding a column behind
+   horizontal scroll on desktop */
+.article table:has(tr > :nth-child(10)) :is(th, td) { padding-left: 0.45em; padding-right: 0.45em; }
 
 /* Header rows get the full "band" treatment, not just the first row: the top
    run of rows that are all-<th> (an empty <td> lead from a spanned first column
