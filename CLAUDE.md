@@ -26,14 +26,15 @@ process rules. `docs/` holds the design notes and decision log.
 ## Where this is headed
 
 The D35 question — one shared pipeline vs per-document pipelines — now has a
-eight-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+nine-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
-**Claude Fable 5.2 & Claude Mythos 5.2** (264pp, D75), and Google DeepMind's **Gemini 4
-Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76) all convert through the shared pipeline. Per-document config supplies manifest roles, section stubs, and narrowly
+**Claude Fable 5.2 & Claude Mythos 5.2** (264pp, D75), Google DeepMind's **Gemini 4
+Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76), and
+**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) all convert through the shared pipeline. Per-document config supplies manifest roles, section stubs, and narrowly
 scoped grammar knobs; generalization fixes live as classes in `pipeline/`, never as
-document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D77). The Gemini card is the first
+document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D78). The Gemini card is the first
 DIFFERENT VENDOR and visual grammar (Google Sans, unnumbered style-tier headings,
 light header bands, bold `Figure N:` captions, fully ruled tables) — but the SAME
 producer (Skia/PDF Google Docs Renderer), so a different producer remains
@@ -131,6 +132,9 @@ env CARD=anthropic/claude-fable-5-2 uv run --with pymupdf python pipeline/verifi
 
 env CARD=google-deepmind/gemini-4-carbon uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=google-deepmind/gemini-4-carbon uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
+env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/generate/run.py --all
+env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 ```
 
 Full generation now prints the pinned, corpus-wide handoff below. After the site
@@ -142,7 +146,7 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All eight gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All nine gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 Fable has 20 exact accepted T1 majors: 3 historical owner-adjudicated visual-order
 findings and 17 maintainer/source-adjudicated table-order findings under broad owner
 authorization. Opus has 4 maintainer/source-adjudicated exact T1 findings; Risk has 1; Fable 5.1 has 5
@@ -153,7 +157,8 @@ Argon has 3 (the pp.184–185 seam attribution of Table 5.3's cut first row, D71
 p.147 column-order entries went stale when D72 rebuilt Figure 3.38 from the PDF's tags);
 Fable 5.2 has 2 (the p.259 code-box label class merged with its appendix table's dropped
 repeated header, D75); Gemini 4 Carbon has 3 (the pp.33–34 seam attribution of Table 3.2's
-cut row, the Argon pp.184–185 class, D76).
+cut row, the Argon pp.184–185 class, D76); Opus 5.6 has 1 (p.219, Table 8.1.A's repeated
+two-row header, the D40 seam class, D78).
 The 22 new findings were exposed by removing blanket table demotion, not by changing
 card content. A new finding on the same page is not covered, and a stale acceptance
 makes a full `WORKTREE` gate fail. Typed minor baselines are fable-5 `L1 34` / `T1 21`;
@@ -162,26 +167,29 @@ D45) / `T1 5` / `TB2 1` (seam-cell advisor); claude-fable-5-1 `T1 3` (three repe
 claude-opus-5-5 `T1 3` (the same class, pp.223–225); gemini-4-argon `T1 7` (page-seam
 displacements) / `TB2 7` (seam-cell advisors; D76 put three tagged seam markers inside
 cut cells); claude-fable-5-2 `T1 3` (the repeated-header class, pp.256–258); and
-gemini-4-carbon `T1 1` (a stitched cut row's seam attribution) / `TB2 3`. The opus/risk T1 counts fell from 9/21
+gemini-4-carbon `T1 1` (a stitched cut row's seam attribution) / `TB2 3`; and
+claude-opus-5-6 `T1 6` (four 'o' sub-bullet glyphs, a stitched cut row's seam
+attribution, a blocklist URL wrapped at its hyphen) / `TB2 1`. The opus/risk T1 counts fell from 9/21
 when D62's projection classes removed phantom-space and bullet-glyph false minors;
 fable/opus fell again (27/8 → 24/7) when D67's projection restored escaped backticks,
 and again (24/7 → 21/4) when D71's projection kept literal '<' in code spans and
 escapes and literal '|' outside pipe tables.
 L2 is clean at 109 Fable, 54 Opus, 66 Fable 5.1 (67 authored occurrences), 84
-Opus 5.5, 23 Gemini 4 Argon, 96 Fable 5.2 and 36 Gemini 4 Carbon authored destinations, plus
+Opus 5.5, 23 Gemini 4 Argon, 96 Fable 5.2, 36 Gemini 4 Carbon and 130 Opus 5.6 authored destinations, plus
 121 Risk Report logical destinations over 123 authored occurrences; source expectations cover all
-589 authored occurrences (Fable's June 25 revision
+719 authored occurrences (Fable's June 25 revision
 repaired the §7.2.1 'Appendix 9.1' link, D66). Fable's three additional L1 minors are publisher-broken
 named destinations, reported even when one uniquely printed heading can be recovered
 under R2.
 P2/F3 source authority requires 309 pages/151 rendered figures for Fable, 192/100 for
 Opus (August 19 revision, D66), 180/14 for Risk, 206/103 for Fable 5.1, 223/109
-for Opus 5.5, 212/85 for Gemini 4 Argon, 257/132 for Fable 5.2, and 90/48 for Gemini 4
-Carbon. The built audit totals 1,669 page markers, 742 rendered figures, and 751 exact copied
-raster assets (3,875 ids, 3,177 fragment links), with 0 findings. RF1 is clean at raw reference/definition counts 76/76, 36/36,
+for Opus 5.5, 212/85 for Gemini 4 Argon, 257/132 for Fable 5.2, 90/48 for Gemini 4
+Carbon, and 269/175 for Opus 5.6. The built audit totals 1,938 page markers, 917 rendered
+figures, and 927 exact copied raster assets (4,382 ids, 3,601 fragment links), with 0 findings. RF1 is clean at raw reference/definition counts 76/76, 36/36,
 93/92, 30/30 (Fable 5.1), 32/32 (Opus 5.5, whose notes 11/12 are set at body size — the
 144pt separator opens the region, D67), and 28/28 (Gemini 4 Argon, whose fn 11 tail sits
-alone under the separator on p.36, D71), 25/25 (Fable 5.2), and 4/4 (Gemini 4 Carbon);
+alone under the separator on p.36, D71), 25/25 (Fable 5.2), 4/4 (Gemini 4 Carbon), and
+12/12 (Opus 5.6);
 Risk's difference is the exact,
 source-hash-bound disposition for the publisher's stray p.126 superscript 18.
 These are measured residuals, not permission to ignore drift; re-baseline here only
@@ -212,7 +220,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all eight documents. Each non-target's `sections/` must remain byte-identical (`git
+all nine documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless an owner-approved, PDF-verified fidelity improvement intentionally moves
 its canon. This regression net has repeatedly caught real cross-document damage.
 
@@ -226,9 +234,13 @@ blocking. Fable's 25 classes / 200 trials are 191 / 184 / 185; Opus's 24 / 192 a
 176 / 168 / 171 (re-sampled on the August 19 revision, D66); Risk's 24 / 192 are 173 / 166 / 171;
 Fable 5.1's 24 / 192 are 180 / 172 / 172; Opus 5.5's 24 / 192 are 177 / 169 / 169; Gemini 4
 Argon's 24 / 192 are 187 / 179 / 179; Fable 5.2's 24 / 192 are 177 / 169 / 171; Gemini 4
-Carbon's 24 / 192 are 179 / 171 / 173 (`flatten-chip` is inapplicable on all but Fable: no
-chips). Across 1,544 trials the totals are 1,440 detected, 1,378 intended-major, and 1,391
-major-blocked. D76's two verifier fixes (S1 checks every manifest body colour; a numbered
+Carbon's 24 / 192 are 179 / 171 / 173; Opus 5.6's 24 / 192 are 182 / 174 / 175 (its ST1/ST2
+misses are bullets on table pages, which ST skips by design; `flatten-chip` is inapplicable
+on all but Fable: no chips). Across 1,736 trials the totals are 1,622 detected, 1,552
+intended-major, and 1,566 major-blocked. D78's projection classes (table text literal,
+multi-backtick code spans, numbered cell lists, quoted directives) left every certified replay
+byte-identical, fable-5-1 and Argon on their moved canon too; fable-5's held every count and
+re-sampled only its hide-prose sites (one paragraph fewer). D76's two verifier fixes (S1 checks every manifest body colour; a numbered
 heading is not an ordered item) raised Opus drop-bold 6→7, Fable 5.1 drop-bold 5→7 and Argon
 item-to-paragraph 6→7; every other certified replay held byte-identically. V1/P2/F3/L2 and
 every critical T1/FN1 class are 8/8 wherever
@@ -316,7 +328,10 @@ table task and not a mandate to automate editorial decisions.
    settle tables docling misses, in-cell paragraphs and soft returns (U+200B line
    ends), and rows cut by a page break (same TR index; an untagged continuation is
    recognised by shape, D76). Deliberate returns inside transcript/turn boxes (a line
-   whose successor's first word would have fit) are default behaviour (D77).
+   whose successor's first word would have fit) are default behaviour (D77). A
+   paragraph cut by a page break where the outgoing line ends a sentence is joined when
+   the PDF's own tags say it is one paragraph (D78); a box holding many paragraphs across
+   a page cut needs `bubble_page_continuation: true` (the risk report, opus-5-6).
 3. Extract candidate observations: oracle (auto-cached per-document on first run), page renders
    (`pdftoppm -png -r 150 source.pdf extracted/pages/p`), figures (`pdfimages -p -png`
    + `extract_figures.py` — note the `-p`), docling tables (`tables.py <pages>` with
@@ -355,7 +370,7 @@ table task and not a mandate to automate editorial decisions.
    (`docs/experiments/05-mutation-testing/results-<vendor>-<slug>.json`) is generated on
    its final canon and needs its own row in `.github/workflows/mutations.yml` (the one
    per-card workflow literal). Then run the two agent sweeps (latest rulebooks: Anthropic cards
-   `docs/experiments/21-fable-5-2-sweep-round1/rulebook.md`; Google DeepMind cards
+   `docs/experiments/23-opus-5-6-sweep-round1/rulebook.md`; Google DeepMind cards
    `docs/experiments/22-gemini-4-carbon-sweep-round1/rulebook.md`) to convergence.
 8. Verify the production preview: the hash-bound article-DOM lane must preserve every
    authored link/target and source-bound page/figure event; copied source PDF/PNG bytes
