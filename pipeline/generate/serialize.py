@@ -645,7 +645,10 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 else:
                     # a MID-SENTENCE seam continues its paragraph: join with
                     # a space, marker inline, exactly as prose page breaks do
-                    sep = " " if idxs[k] == pb_off else "\n\n"
+                    # (a geometry-merged bubble's flowing seam likewise,
+                    # stitch's flow_seams — opus-5-6 p.106→107)
+                    sep = (" " if idxs[k] == pb_off or idxs[k] in blk.get("flow_seams", ())
+                           else "\n\n")
                     body += sep + seam_marker + txt
                     in_ordered = last_item = False
             if blk.get("code_lines"):  # displaced code box merged into this turn

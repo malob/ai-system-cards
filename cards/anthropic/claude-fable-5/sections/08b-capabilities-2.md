@@ -90,8 +90,8 @@ Claude models were run with web search, web fetch, programmatic tool calling, ma
 
 <table><tbody>
 <tr><th>Model</th><th>F1</th><th>Fully Correct</th><th>Fully Incorrect</th><th>Correct w/ Excessive Answers</th></tr>
-<tr><td><b>Claude Mythos 5</b></td><td>94.2%<br>±1.3%</td><td>87.0% ±2.2%</td><td>3.2% ±1.2%</td><td>3.8% ±1.3%</td></tr>
-<tr><td><b>Claude Mythos Preview</b></td><td>94.4% ±1.3%</td><td>86.9% ±2.2%</td><td>3.1% ±1.1%</td><td>4.7%<br>±1.4%</td></tr>
+<tr><td><b>Claude Mythos 5</b></td><td>94.2% ±1.3%</td><td>87.0% ±2.2%</td><td>3.2% ±1.2%</td><td>3.8% ±1.3%</td></tr>
+<tr><td><b>Claude Mythos Preview</b></td><td>94.4% ±1.3%</td><td>86.9% ±2.2%</td><td>3.1% ±1.1%</td><td>4.7% ±1.4%</td></tr>
 <tr><td><b>Claude Opus 4.8</b></td><td>93.1% ±1.4%</td><td>84.8% ±2.4%</td><td>3.9% ±1.3%</td><td>4.3% ±1.3%</td></tr>
 </tbody></table>
 

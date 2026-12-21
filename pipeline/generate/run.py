@@ -632,7 +632,20 @@ def stitch(blocks: list[dict]) -> list[dict]:
             prev = out[-1]
             off = len(prev["lines"])
             prev.setdefault("page_breaks_multi", []).append((blk["page"], off))
-            prev.setdefault("breaks", []).append(off)
+            # ...unless the seam cuts a SENTENCE: the prose seam tests (an
+            # unterminated line flowing into a lowercase start, or the PDF's
+            # tags) keep it one paragraph (opus-5-6 p.106→107, '…include
+            # one measure' | 'on which [Opus 5.6] did worse…')
+            tail = norm.INVISIBLES.sub("", prev["lines"][-1]["text"]).rstrip()
+            head = blk["lines"][0]["text"].lstrip()
+            flows = bool(tail) and tail[-1] not in UNTERMINATED and (
+                head[:1].islower() or tail[-1] in ",;")
+            if not flows:
+                flows = _tag_continues({"page": prev.get("last_page", prev["page"]),
+                                        "lines": prev["lines"]}, blk)
+            prev.setdefault("breaks", []).append(off)   # segment = page facts
+            if flows:
+                prev.setdefault("flow_seams", []).append(off)
             prev["lines"].extend(blk["lines"])
             if blk.get("breaks"):
                 prev["breaks"] = sorted(set(prev["breaks"])

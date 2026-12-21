@@ -2883,15 +2883,19 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
 
     import html as _h
 
-    # a line ending in U+200B is a SOFT RETURN (Google Docs' Shift+Enter;
-    # the tagged-table convention, D72): the line's last visible span is
-    # followed on the same line by a zero-width-only span. Table 8.1.A
-    # (opus-5-6 p.218) sets '57.6' and '52.1' over '(Xhigh)' this way, and
-    # 'Terminal-Bench-' over 'Science 0.1' (no join space to invent)
+    # a line ending in U+200B is a SOFT RETURN (Google Docs' Shift+Enter):
+    # the line's last visible span is followed on the same line by a
+    # zero-width-only span. In a cell it reflows like its naturally wrapped
+    # siblings ('52.1 (Xhigh)' beside '50.2 (Xhigh)' — forcing only the typed
+    # ones made rows ragged) EXCEPT after a hyphen, where the join would put
+    # a space inside the compound: Table 8.1.A's 'Terminal-Bench-' over
+    # 'Science 0.1' (opus-5-6 p.218) keeps its line break
     zw_spans = [z for z in _table_spans(oracle_page, bbox)
                 if "\u200b" in z["text"] and not _INVISIBLE.sub("", z["text"]).strip()]
 
     def _soft_return_after(a) -> bool:
+        if not re.search(r"\w-$", a["text"].rstrip()):
+            return False
         acy = (a["bbox"][1] + a["bbox"][3]) / 2
         return any(a["bbox"][2] - 1 <= z["bbox"][0] <= a["bbox"][2] + 3
                    and abs((z["bbox"][1] + z["bbox"][3]) / 2 - acy) < 3
