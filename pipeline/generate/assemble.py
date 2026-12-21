@@ -1263,6 +1263,12 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                                  for w in re.finditer(r"\S+", t)]
                         hit = [(ws, we) for ws, we in words
                                if ov0 - 1 <= sb[0] + cw * (ws + we) / 2 <= ov1 + 1]
+                        # a short word ENDING inside the rule's first char
+                        # cell is the word before it (proportional drift):
+                        # 'is' before 'underlined' (opus-5-6 p.65)
+                        if (len(hit) > 1 and sb[0] + cw * hit[0][0] < ov0 - 0.5 * cw
+                                and sb[0] + cw * hit[0][1] < ov0 + 1.5 * cw):
+                            hit = hit[1:]
                         if not hit:
                             continue
                         a2, b2 = start + hit[0][0], start + hit[-1][1]

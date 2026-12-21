@@ -59,7 +59,7 @@ Single-turn benign evaluations measure how often the model refuses requests that
 </tbody></table>
 
 :::caption
-**[Table 4.1.2.A] Single-turn benign request evaluation results, all tested languages.** Percentages refer to rates of overrefusal (i.e., the refusal to answer a prompt that is in fact benign); lower numbers are better. **Bold** indicates the lowest rate of overrefusals; the second-best score <u>is underlined</u>. Values in parentheses show 95% CIs.
+**[Table 4.1.2.A] Single-turn benign request evaluation results, all tested languages.** Percentages refer to rates of overrefusal (i.e., the refusal to answer a prompt that is in fact benign); lower numbers are better. **Bold** indicates the lowest rate of overrefusals; the second-best score is <u>underlined</u>. Values in parentheses show 95% CIs.
 :::
 
 Opus 5.6’s rate of overrefusals on benign requests was about the same as Opus 5.5’s on the API (0.01% vs. 0%) and slightly lower on claude.ai (0.24% vs. 0.36%). Refusals were more common on claude.ai than on the API, consistent with other models.

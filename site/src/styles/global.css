@@ -698,6 +698,9 @@ dialog.lightbox img { display: block; max-width: 100%; max-height: 94vh; cursor:
 .article td li:last-child, .article th li:last-child { margin-bottom: 0; }
 .article td li > p, .article th li > p { margin: 0 0 0.5em; }
 .article td li > p:last-child, .article th li > p:last-child { margin-bottom: 0; }
+/* a paragraph after an in-cell list keeps the paragraph gap the PDF draws
+   (opus-5-6 Table 2.3.7.A: the intro and 'Recommendations' paragraphs) */
+.article td :is(ul, ol) + p, .article th :is(ul, ol) + p { margin-top: 1.15em; }
 
 .article th, .article td {
   text-align: left;

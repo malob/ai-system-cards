@@ -1,0 +1,26 @@
+{"shot": "00-p-18-table-wrap.png", "page": 18, "status": "clean"}
+{"shot": "01-p-36-table-wrap.png", "page": 36, "status": "flagged", "findings": [{"severity": "minor", "desc": "Table 2.3.7.A Status cell (row 2): the paragraphs right after the in-cell lists ('We have identified the following threat pathways:' after the 2-item bullet list, 'Recommendations: …' after the 9-item numbered list) abut the list with no gap, whereas the PDF (pp.36-37) leaves a paragraph gap after each list; the numbered list's items are also spaced visibly looser than the bullet list's. Spacing only; content, order, italics (colons italic in source too), link, and p.37 seam marker are all correct.", "verdict": "confirmed"}]}
+{"shot": "02-p-64-table-wrap.png", "page": 64, "status": "flagged", "findings": [{"severity": "minor", "desc": "Table 4.1.1.A: auto column sizing makes the Model column narrow (~15% of width) so every bold row label wraps to two lines ('Claude Opus / 5.6', 'Claude / Sonnet 5.6') while the two value columns are mostly empty space; the PDF sets each label on one line (columns ~26/37/37%). The PDF's beige label-column fill is also not shown (bold weight carries the label role). Cosmetic only: cells, bold (Haiku 5.5 both columns), underlines (Opus 5.6 API, Sonnet 5.6 claude.ai), and caption bold/underline all match.", "verdict": "confirmed"}]}
+{"shot": "03-p-65-table-wrap.png", "page": 65, "status": "flagged", "findings": [{"severity": "minor", "desc": "Table 4.1.2.A caption: the underline covers 'is underlined' (md/HTML `<u>is underlined</u>`), but the PDF's underline rule (x 348.0-394.0 on p.65 y 541.5) spans only 'underlined' ('is' sits at x 339.2-345.9, not underlined; confirmed in a zoom-10 crop). The sibling caption of Table 4.1.1.A (p.64) correctly underlines only 'underlined'.", "verdict": "confirmed"}, {"severity": "minor", "desc": "Same narrow Model column as Table 4.1.1.A: bold row labels wrap ('Claude Sonnet / 5.6', 'Claude Fable / 5.2', 'Claude Haiku / 5.5', 'Claude Sonnet / 5.5') where the PDF sets each on one line; PDF beige label fill not shown. Cell values, bold (0% x3, 0.16%), underlines (0.01%/0.24% Opus 5.6, 0.01% Sonnet 5.5) all match.", "verdict": "confirmed"}]}
+{"shot": "04-p-68-table-wrap.png", "page": 68, "status": "clean"}
+{"shot": "05-p-69-table-wrap.png", "page": 69, "status": "clean"}
+{"shot": "06-p-71-table-wrap.png", "page": 71, "status": "clean"}
+{"shot": "07-p-71-table-wrap.png", "page": 71, "status": "clean"}
+{"shot": "08-p-74-table-wrap.png", "page": 74, "status": "clean"}
+{"shot": "09-p-79-table-wrap.png", "page": 79, "status": "clean"}
+{"shot": "10-p-80-table-wrap.png", "page": 80, "status": "clean"}
+{"shot": "11-p-81-table-wrap.png", "page": 81, "status": "clean"}
+{"shot": "12-p-82-table-wrap.png", "page": 82, "status": "clean"}
+{"shot": "13-p-84-table-wrap.png", "page": 84, "status": "clean"}
+{"shot": "14-p-85-table-wrap.png", "page": 85, "status": "clean"}
+{"shot": "15-p-88-table-wrap.png", "page": 88, "status": "clean"}
+{"shot": "23-p-218-table-wrap.png", "page": 218, "status": "flagged", "findings": [{"severity": "minor", "verdict": "confirmed", "desc": "Table 8.1.A (pp.218-219) is 779px wide inside a 722px .table-wrap at both 1338px and 1680px viewports, so the 9th data column 'Gemini Helium' (55 / 37.0 / 60.0 / 61.0 / ... / 64.7† / 1753 / 52 / ...) is entirely off-screen until the reader scrolls the wrapper horizontally; the screenshot shows only 8 model columns and the 'Other models' span label/rule runs into the clipped edge. The wrapper has no fade/shadow affordance (background-image, mask, ::after all none), so a desktop reader with overlay scrollbars may not know the column exists. Content itself is intact: scrolling the wrapper in the preview (127.0.0.1:4321) shows the Gemini Helium header and all 19 values matching the PDF. Everything else checked against PDF pp.218-219 at zoom: 2x2 'Evaluation' corner, 'Claude family models' colspan 5 / 'Other models' colspan 4, ArXivMath§ and Humanity's Last Exam Diamond rowspan-2 labels with bold-italic 'No tools'/'With tools' (italic confirmed at 3x DPR), every bold best score per row (incl. GDPval 1866, AA-Briefcase 1804, AutomationBench 71, HLE no-tools 79.3, HealthBench '76.7 (73.9)' fully bold), regular ¶/†/*/‡/§ marks, en-dash cells, 'Terminal-Bench-' / 'Science 0.1' break, p.219 label at the HealthBench row seam, header repeated once, caption text with links and the five symbol-key lines each on its own line. (Evaluation corner's inset rule = known D65 polish, not flagged.)"}]}
+{"shot": "24-p-249-table-wrap.png", "page": 249, "status": "clean"}
+{"shot": "16-p-104-box.png", "page": 104, "status": "clean"}
+{"shot": "17-p-105-box.png", "page": 105, "status": "clean"}
+{"shot": "18-p-114-box.png", "page": 114, "status": "clean"}
+{"shot": "19-p-114-PRE.png", "page": 114, "status": "clean"}
+{"shot": "20-p-115-box.png", "page": 115, "status": "clean"}
+{"shot": "21-p-164-box.png", "page": 164, "status": "clean"}
+{"shot": "22-p-164-box.png", "page": 164, "status": "clean"}
+{"shot": "25-p-270-PRE.png", "page": 270, "status": "clean"}

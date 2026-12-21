@@ -1561,7 +1561,7 @@
       "text": "Section 7.4"
     }
   ],
-  "canonical_sections_sha256": "7a9270a381bb57fc12abbb581f4a92919d89fb498b8ec725787a10d1e3a60639",
+  "canonical_sections_sha256": "61887f4a89b647c258e3e7485d712d5e72c8f766833a9ac897a4fab85451e4cf",
   "card_id": "anthropic/claude-opus-5-6",
   "exclusions": [
     {
@@ -4664,7 +4664,7 @@
     "01-introduction.md": "ba3b3ec138d3ade9eab82f68f054da853ce4b9bb86fea386a92b6d3fd0ef4f9c",
     "02-rsp-evaluations.md": "e116cc62a338d63582e48f93b492bfc92897a2152b0d9697675fd3e441751c73",
     "03-cyber.md": "fa0c20dc1b5bc2cb5a4f00c3157dec972ace95b87329a33bf8e0eb1d858b77bf",
-    "04-safeguards-harmlessness.md": "a0603e7065c0aae4af90ad0f51f4954e22f81bdb70819f69022cd7fdc7c8d001",
+    "04-safeguards-harmlessness.md": "725da1260303d12aaa7dd2f70ef012e456054989e1cbe4b78a3dadb3b2de532f",
     "05-agentic-safety.md": "a13f5e4e9bfd9f45f7f8648dc1cb07153b3f7476697e23919c9c2bc6d878b019",
     "06a-alignment-1.md": "8d30390e302ebae4f729306918060af0941b3e109c29e280eff34d09442e5c30",
     "06b-alignment-2.md": "1e6c4f4d48d2b17c8ff9b552dd3dd2c2ccc706c4279060927323abbaad804f6e",
