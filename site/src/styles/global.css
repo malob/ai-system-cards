@@ -692,6 +692,8 @@ dialog.lightbox img { display: block; max-width: 100%; max-height: 94vh; cursor:
    2026-08-15). Tighter than body lists — a cell is already a small column —
    and the last item loses its trailing margin so rows stay compact. */
 .article td ul, .article th ul { padding-left: 1.1em; margin: 0.2em 0 0; }
+/* numbered cell lists (opus-5-6 Table 2.3.7.A): room for a two-digit marker */
+.article td ol, .article th ol { padding-left: 1.6em; margin: 0.2em 0 0; }
 .article td li, .article th li { margin: 0 0 0.35em; }
 .article td li:last-child, .article th li:last-child { margin-bottom: 0; }
 .article td li > p, .article th li > p { margin: 0 0 0.5em; }

@@ -25,7 +25,7 @@
 <tr><th colspan="2">GDPval-AA v2.1</th><td>1766</td><td>1801</td><td><b>1866</b></td><td>1838</td><td>1833</td><td>–</td><td>1549</td><td>–</td><td>–</td></tr>
 <tr><th colspan="2">AA-Briefcase v1.1</th><td>1758</td><td>1733</td><td>1789</td><td><b>1804</b></td><td>1776</td><td>1751</td><td>1608</td><td>1692</td><td>1753</td></tr>
 <tr><th colspan="2">AutomationBench 1.5</th><td>63</td><td>50</td><td>27</td><td>35</td><td>45</td><td>45</td><td>–</td><td><b>71</b></td><td>52</td></tr><!-- p.219 --><tr><th colspan="2">HealthBench Professional</th><td><b>76.7 (73.9)</b></td><td>76.1 (73.6)</td><td>71.4 (59.9)</td><td>70.8 (63.0)</td><td>71.1 (67.7)</td><td>72.0 (62.6)</td><td>65.3 (65.4)</td><td>75.1 (64.1)</td><td>–</td></tr>
-<tr><th colspan="2">CVE Rediscovery‡</th><td>91.2</td><td>85.6</td><td>81.2</td><td>82.5</td><td>91.0 (Claude Mythos 5.2)</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+<tr><th colspan="2">CVE Rediscovery‡</th><td><b>91.2</b></td><td>85.6</td><td>81.2</td><td>82.5</td><td>91.0 (Claude Mythos 5.2)</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
 <tr><th colspan="2">Computational materials science</th><td><b>56.6</b></td><td>45.5</td><td>46.3</td><td>41.2</td><td>54.1</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
 </tbody></table>
 

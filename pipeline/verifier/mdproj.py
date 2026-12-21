@@ -102,6 +102,27 @@ def sections_at_ref(repo: Path, ref: str) -> list[tuple[str, str]]:
     return out
 
 
+def _number_cell_lists(t: str) -> str:
+    """'<ol><li>a</li><li>b</li></ol>' → '<ol><li>1. a</li><li>2. b</li></ol>'
+    (nesting-aware: a <ul> inside an item keeps its own unnumbered items)."""
+    out, stack, pos = [], [], 0
+    for m in re.finditer(r"<(/?)(ol|ul|li)\b[^>]*>", t, re.I):
+        out.append(t[pos:m.end()])
+        pos = m.end()
+        closing, tag = m.group(1), m.group(2).lower()
+        if tag in ("ol", "ul"):
+            if closing:
+                if stack:
+                    stack.pop()
+            else:
+                stack.append([tag, 0])
+        elif not closing and stack and stack[-1][0] == "ol":
+            stack[-1][1] += 1
+            out.append(f"{stack[-1][1]}. ")
+    out.append(t[pos:])
+    return "".join(out)
+
+
 def _table_to_text(m: re.Match, sec: "Section", page: int) -> str:
     t = m.group(0)
 
@@ -138,10 +159,17 @@ def _table_to_text(m: re.Match, sec: "Section", page: int) -> str:
         for digit in re.findall(r"\[\^?(\d+)\]", sm.group("body")):
             sec.fn_refs.append((int(digit), sup_page))
     t = RE_SUP.sub(" ", t)
+    # an in-cell NUMBERED list (<ol>, tables._cell_lists): the browser draws
+    # each item's 'N.' — the PDF's printed marker — so project it as text
+    t = _number_cell_lists(t)
     t = t.replace("<br>", " ").replace("<br/>", " ").replace("<br />", " ")
     t = RE_INLINE_TAG.sub("", t)
     t = RE_TAG.sub(" ", t)
-    return t
+    # a table is a raw HTML block: the renderer parses no markdown inside it,
+    # so '*' and '`' are literal ('87.4*' | '78.0*' in adjacent cells,
+    # opus-5-6 p.218, read as one italic run) — sentinel them past the
+    # seg-level emphasis/code strippers, restored with the escaped literals
+    return t.replace("*", "\x03").replace("`", "\x04")
 
 
 def _strip_sentinels(s: str) -> str:
@@ -269,6 +297,16 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
     # a '<' inside an inline code span is literal text ('`<thought>`',
     # gemini-4-argon pp.99/141/157): sentinel it like an escaped '\<' so the
     # final tag strip cannot read '<thought>' as markup
+    # a code span fenced by 2+ backticks — code that CONTAINS backticks
+    # ('Bun.$`ln …`.nothrow()', opus-5-6 p.116; the serializer's longer
+    # fence): the fence and one padding space each side vanish, inner
+    # backticks are content (sentineled like an escaped one)
+    def _multi_code(m):
+        inner = m.group(2)
+        if inner.startswith(" ") and inner.endswith(" ") and inner.strip():
+            inner = inner[1:-1]
+        return inner.replace("`", "\x04").replace("<", "\x05")
+    seg = re.sub(r"(?<!`)(`{2,})(?!`)(.+?)(?<!`)\1(?!`)", _multi_code, seg)
     seg = re.sub(r"(?<!`)`([^`\n]+)`(?!`)",
                  lambda m: "`" + m.group(1).replace("<", "\x05") + "`", seg)
     seg = re.sub(r"(?<!`)`(?!`)", "", seg)   # inline code backticks (mono spans)

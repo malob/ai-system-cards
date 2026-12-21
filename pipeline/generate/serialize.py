@@ -32,6 +32,16 @@ SYNTAX = {
 }
 
 
+def _space_caption_lead(body: str) -> str:
+    """'[Figure 6.5.4.3.A]Stealth' → '[Figure 6.5.4.3.A] Stealth': the
+    caption's LEAD label abuts its title span. Only the lead bracket — the
+    one opened at the caption's start, past its emphasis markup — takes the
+    space: a bracket inside the caption text is quoted as printed
+    ('it must “[n]ot answer…”', opus-5-6 p.175 Transcript 6.6.5.6.A)."""
+    m = re.match(r"^(?:\*\*|__|\*|_|<[^>]+>)*\[[^\]\n]*\](?=[A-Za-z0-9])", body)
+    return body[:m.end()] + " " + body[m.end():] if m else body
+
+
 def _flanking_stars(text: str) -> list[int]:
     """Positions of literal '*' that CommonMark could read as an emphasis
     opener or closer (left- or right-flanking): not whitespace on both
@@ -121,6 +131,14 @@ def _apply_marks(text: str, marks: list, escape_literals: bool = False) -> str:
             ops.append((b, 2, a, 0, lambda t, b=b, d=data: t[:b] + f"]({d})" + t[b:]))
         elif kind in SYNTAX:
             o, c = SYNTAX[kind]
+            if kind == "code" and "`" in text[a:b]:
+                # code that CONTAINS backticks ('Bun.$`ln -sfn …`.nothrow()',
+                # opus-5-6 p.116): a single-backtick span closes at the first
+                # inner one. CommonMark's longer fence — one more backtick
+                # than the longest inner run — padded by a space each side,
+                # which the parser strips, so the content may touch a fence
+                fence = "`" * (max(len(r) for r in re.findall(r"`+", text[a:b])) + 1)
+                o, c = fence + " ", " " + fence
             if kind == "bold":
                 # CommonMark flanking: a '**' run cannot CLOSE when it is
                 # preceded by punctuation and followed by a word character
@@ -196,11 +214,18 @@ def _apply_marks(text: str, marks: list, escape_literals: bool = False) -> str:
     # A source asterisk likewise, once two of them can pair as emphasis
     # ('Bash(python3:*) and Bash(source:*)', fable-5-2 p.102). A lone or
     # space-surrounded one already renders literally and stays bare.
+    # Inside a bold/italic run the run's OWN delimiters are the second
+    # asterisk: '**(a) … best public models* on the 10 …**' (opus-5-6 p.39,
+    # METR's quoted criteria) paired the lone star with the opener and lost
+    # the bold, so a flanking star inside emphasis is escaped even alone.
     if not escape_literals:
         stars = [i for i in _flanking_stars(text)
                  if not any(a <= i < b for a, b in code_cov)]
+        emph_cov = [(a, b) for kind, a, b, _ in marks if kind in ("bold", "italic")]
         for i, ch in enumerate(text):
-            if ((ch == "`" or (ch == "*" and len(stars) >= 2 and i in stars))
+            if ((ch == "`" or (ch == "*" and i in stars
+                               and (len(stars) >= 2
+                                    or any(a <= i < b for a, b in emph_cov))))
                     and not any(a <= i < b for a, b in code_cov)):
                 ops.append((i, 0.5, 0, 0, lambda t, i=i: t[:i] + "\\" + t[i:]))
     # ALWAYS: a source backslash before ASCII punctuation is a CommonMark
@@ -459,8 +484,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             if blk["caption_lines"]:  # legacy in-figure captions (rare)
                 cap_blk = {"lines": blk["caption_lines"], "page": pno}
                 text, marks = block_text_and_marks(cap_blk, page, chips)
-                cap = re.sub(r"\](?=[A-Za-z0-9])", "] ",
-                             _hyphen_join(_apply_marks(text, marks)).strip())
+                cap = _space_caption_lead(
+                    _hyphen_join(_apply_marks(text, marks)).strip())
                 out.append(":::caption\n" + cap + "\n:::\n")
         elif t == "caption":
             # first-class caption block (D23): marks applied (bold leads,
@@ -469,7 +494,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             # bracket-lead glue: '[Figure 6.5.4.3.A]Stealth' — the lead span
             # abuts the title span; ']' before a letter/digit takes a space
             # ('](' stays: link syntax)
-            body = re.sub(r"\](?=[A-Za-z0-9])", "] ", body)
+            body = _space_caption_lead(body)
             out.append(":::caption\n" + body + "\n:::\n")
         elif t == "turn":
             # multi-paragraph turns: gap-recorded breaks, falling back to

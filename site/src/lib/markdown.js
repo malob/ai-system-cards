@@ -45,6 +45,7 @@ const AUTHORED_RAW_ATTRIBUTES = new Map([
   ['dialog', new Set(['open'])],
   ['i', new Set()],
   ['li', new Set()],
+  ['ol', new Set()],
   ['p', new Set()],
   ['pre', new Set()],
   ['rb', new Set()],

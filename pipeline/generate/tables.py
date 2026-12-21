@@ -1045,6 +1045,43 @@ def _bullet_breaks(html: str) -> str:
     return re.sub(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", fix, html, flags=re.S)
 
 
+# a Google Docs numbered-list marker span ('1.' — its ZWSP is the next span)
+_NUM_MARKER = re.compile(r"\s*\d{1,2}\.\s*")
+
+
+def _split_html_at_ordinals(html: str, cuts: list) -> list:
+    """Split inline cell HTML before each visible-character ordinal in
+    `cuts`, counting characters the way the cell alignment does (tags
+    skipped, an entity one character, whitespace / zero-widths / bullet
+    glyphs not counted). Tags open at a cut are not re-balanced — callers
+    cut only at item markers, which sit outside inline markup."""
+    import html as _h
+    G = "●•◦▪‣○■□"
+    if not cuts:
+        return [html]
+    want = sorted(cuts)
+    out, last, n, i = [], 0, 0, 0
+    while i < len(html) and want:
+        if html[i] == "<":
+            i = html.find(">", i) + 1 or len(html)
+            continue
+        if html[i] == "&":
+            j = html.find(";", i)
+            ch = _h.unescape(html[i:j + 1]) if j > 0 else "&"
+            step = (j + 1 - i) if j > 0 else 1
+        else:
+            ch, step = html[i], 1
+        if not (ch.isspace() or ch in _INVIS or ch in G):
+            if n == want[0]:
+                out.append(html[last:i].rstrip())
+                last = i
+                want.pop(0)
+            n += 1
+        i += step
+    out.append(html[last:])
+    return [x for x in out if x.strip()]
+
+
 def _cell_lists(html: str, ctx) -> str:
     """In-cell bulleted lists become REAL lists (owner-approved 2026-08-15).
 
@@ -1078,18 +1115,13 @@ def _cell_lists(html: str, ctx) -> str:
         srcs, _raw = matched
         # a cell rebuilt by _split_cell_paragraphs is wrapped in <p>…</p>;
         # splitting on <br> would leave the closing tag inside the last <li>
-        # (an empty trailing paragraph in the DOM)
-        wrapped = False
-        if inner.startswith("<p>") and inner.endswith("</p>"):
-            depth, ok = 0, True
-            for mm in re.finditer(r"<p>|</p>", inner):
-                depth += 1 if mm.group(0) == "<p>" else -1
-                if depth == 0 and mm.end() < len(inner):
-                    ok = False
-                    break
-            if ok:
-                inner, wrapped = inner[3:-4], True
-        parts = [p for p in re.split(r"<br\s*/?>(?:\s*<br\s*/?>)?", inner) if p.strip()]
+        # (an empty trailing paragraph in the DOM). A seam-merged cell is a
+        # SEQUENCE of such blocks (one per page side, opus-5-6 Table 2.3.7.A
+        # p.36→37): each block boundary is a segment boundary too.
+        wrapped = bool(re.fullmatch(r"(?:<p>(?:(?!</?p>).)*</p>\s*)+", inner, re.S))
+        body_html = inner[3:-4] if wrapped else inner
+        parts = [p for p in re.split(r"</p>\s*<p>|<br\s*/?>(?:\s*<br\s*/?>)?", body_html)
+                 if p.strip()]
         info, ordinal = [], 0
         ok = True
         for p2 in parts:
@@ -1099,40 +1131,83 @@ def _cell_lists(html: str, ctx) -> str:
             if ordinal >= len(srcs) or not sq:
                 ok = False
                 break
-            sp = srcs[ordinal]
+            seg_srcs = srcs[ordinal:ordinal + len(sq)]
             glyph = plain.strip()[:1] in G
-            info.append((p2, sp["bbox"][0], glyph))
+            # a Google Docs NUMBERED item: its own 'N.' marker span (the
+            # ZWSP follows as a separate span) opens the segment; docling
+            # glues a whole numbered run into one segment, so every later
+            # marker span is an item boundary (ordinals into the segment)
+            numbered = (not glyph and bool(seg_srcs)
+                        and bool(_NUM_MARKER.fullmatch(seg_srcs[0]["text"])))
+            cuts = ([k for k in range(1, len(seg_srcs))
+                     if seg_srcs[k] is not seg_srcs[k - 1]
+                     and _NUM_MARKER.fullmatch(seg_srcs[k]["text"])]
+                    if numbered else [])
+            info.append((p2, srcs[ordinal]["bbox"][0], glyph, numbered, cuts))
             ordinal += len(sq)
-        if not ok or not any(g for _, _, g in info):
+        if not ok or not any(g or n for _, _, g, n, _ in info):
             out.append(m.group(0))
             continue
-        base = min(x0 for _, x0, _ in info)
-        items, lead, tail = [], [], []
-        for p2, x0, glyph in info:
+        base = min(x0 for _, x0, _, _, _ in info)
+        # blocks IN SOURCE ORDER: ('p', seg) | ('ul'|'ol', [[li parts]…]). An
+        # indented segment continues the open list's last item only while
+        # that list is the latest block — a paragraph back at the cell edge
+        # closes it (the old lead/items/tail buckets moved 'We have
+        # identified the following threat pathways:' below the numbered
+        # list that follows it)
+        blocks = []
+        for p2, x0, glyph, numbered, cuts in info:
             body = re.sub(r"^((?:<[^>]+>)*)[" + G + r"\s\u200b]+", r"\1", p2.strip())
             if not re.sub(r"<[^>]+>", "", body).strip():
                 continue          # a segment that strips to nothing adds no <p>
+            if numbered:
+                pieces = _split_html_at_ordinals(p2.strip(), cuts)
+                nums = [int(re.match(r"(?:<[^>]+>)*\s*(\d+)", _h.unescape(pc)).group(1))
+                        if re.match(r"(?:<[^>]+>)*\s*\d+", _h.unescape(pc)) else None
+                        for pc in pieces]
+                prev = blocks[-1][1] if blocks and blocks[-1][0] == "ol" else []
+                expect = list(range(len(prev) + 1, len(prev) + 1 + len(pieces)))
+                if nums == expect:
+                    items_ = [[re.sub(r"^((?:<[^>]+>)*)\s*\d{1,2}\.[\s\u200b]*", r"\1", pc)]
+                              for pc in pieces]
+                    if prev:
+                        prev.extend(items_)
+                    else:
+                        blocks.append(("ol", items_))
+                    continue
+                # numbering the list could not reproduce: text as printed
+                blocks.append(("p", p2))
+                continue
             if glyph:
-                items.append([body])
-            elif items and x0 > base + 6:
-                items[-1].append(body)
-            elif items:
-                tail.append(p2)
+                if blocks and blocks[-1][0] == "ul":
+                    blocks[-1][1].append([body])
+                else:
+                    blocks.append(("ul", [[body]]))
+            elif blocks and blocks[-1][0] in ("ul", "ol") and x0 > base + 6:
+                blocks[-1][1][-1].append(body)
             else:
-                lead.append(p2)
-        if not items:
+                blocks.append(("p", p2))
+
+        if not any(k in ("ul", "ol") for k, _ in blocks):
             out.append(m.group(0))
             continue
-        lis = "".join(
-            "<li>" + (parts_[0] if len(parts_) == 1
-                      else "".join(f"<p>{x}</p>" for x in parts_)) + "</li>"
-            for parts_ in items)
-        def _blk(segs):
-            if not segs:
-                return ""
-            return ("".join(f"<p>{x}</p>" for x in segs) if wrapped
-                    else "<br><br>".join(segs) + "<br><br>")
-        rebuilt = _blk(lead) + "<ul>" + lis + "</ul>" + _blk(tail)
+
+        def _lis(items_):
+            return "".join(
+                "<li>" + (parts_[0] if len(parts_) == 1
+                          else "".join(f"<p>{x}</p>" for x in parts_)) + "</li>"
+                for parts_ in items_)
+        rebuilt, run = "", []
+        for kind_, val in blocks + [("end", None)]:
+            if kind_ == "p":
+                run.append(val)
+                continue
+            if run:
+                rebuilt += ("".join(f"<p>{x}</p>" for x in run) if wrapped
+                            else "<br><br>".join(run) + "<br><br>")
+                run = []
+            if kind_ in ("ul", "ol"):
+                rebuilt += f"<{kind_}>" + _lis(val) + f"</{kind_}>"
         out.append(m.group(1) + rebuilt + m.group(3))
     out.append(html[pos:])
     return "".join(out)
@@ -1586,7 +1661,13 @@ def merge_continuation_rows(html: str, forced: tuple | None = None) -> str:
         if (prev_tags and len(tags) == len(prev_tags) and tags
                 and (force and any(plain)
                      or ((not plain[0] or first_continues or first_lead_empty)
-                         and any(plain if first_lead_empty else plain[1:]) and starts_lower
+                         and any(plain if first_lead_empty else plain[1:])
+                         # a FIRST cell flowing mid-sentence across the seam
+                         # is itself the proof of a cut row, whatever the
+                         # other cells open with (opus-5-6 Table 2.3.7.A
+                         # p.36→37: '…for early' | 'detection and response…'
+                         # beside a cell resuming with its second '●' bullet)
+                         and (starts_lower or first_continues)
                          and not any("colspan" in a for _, a, _ in tags)))):
             # the page marker that rode BETWEEN the fragments must move
             # INSIDE the merged cell at its seam: left between </tr> and
@@ -2353,7 +2434,7 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
     for r in re.findall(r"<tr>.*?</tr>", html, re.S):
         tags = re.findall(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", r, re.S)
         plain = [_cell_sq(c) for _, _, c in tags]
-        band = _row_band(plain, spans_xy, ordinal=seen_rows)
+        band = _row_band(plain, spans_xy, ordinal=seen_rows, majority=True)
         for p in set(p for p in plain if p):
             seen_rows[p] = seen_rows.get(p, 0) + 1
         if band is None:
@@ -2858,7 +2939,7 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
                 continue  # same line
             line_h = a["bbox"][3] - a["bbox"][1]
             gap = b["bbox"][1] - a["bbox"][3]
-            if gap > 0.6 * line_h and "<p>" not in c:
+            if gap > 0.3 * line_h and "<p>" not in c:
                 # paragraph-split cells keep their <p> boundary as the blank
                 breaks[k - 1] = "<br><br>"
                 continue
@@ -3033,9 +3114,12 @@ _BULLET_DEL = str.maketrans("", "", "●•◦▪‣○■□")
 _INVIS_DEL = {ord(c): None for c in _INVIS}
 
 # comparison-only fold: ALL quote variants to one class (docling and PyMuPDF
-# can disagree on single vs double for the same glyph), dashes to hyphen
+# can disagree on single vs double for the same glyph), dashes to hyphen —
+# the MINUS SIGN too: docling emits '-0.92%' for the PDF's '−0.92%'
+# (opus-5-6 p.80 Table 4.4.2.B), which left the cells unsegmentable, their
+# glyph and their bold unrestored
 _QUOTE_FOLD = {0x2019: 0x27, 0x2018: 0x27, 0x201C: 0x27, 0x201D: 0x27,
-               0x22: 0x27, 0x2014: 0x2D, 0x2013: 0x2D}
+               0x22: 0x27, 0x2014: 0x2D, 0x2013: 0x2D, 0x2212: 0x2D}
 
 
 def _squash(s: str) -> str:
@@ -3083,7 +3167,7 @@ def _row_spans_xy(oracle_page, bbox):
     return m
 
 
-def _row_band(plain, cand, tol=7.0, ordinal=None):
+def _row_band(plain, cand, tol=7.0, ordinal=None, majority=False):
     """Median y of the row's uniquely-matchable cells (usually the model
     name) — the anchor that ties HTML rows back to page geometry."""
     ys = [cand[p][0][1] for p in plain if p and len(cand.get(p, [])) == 1]
@@ -3126,7 +3210,24 @@ def _row_band(plain, cand, tol=7.0, ordinal=None):
     ymed = ys[len(ys) // 2]
     # all anchors must agree (a stray unique match off-row poisons the band)
     if ys[-1] - ys[0] > tol:
-        return None
+        if not majority:
+            return None
+        # ...unless a STRICT MAJORITY of them does (styling only — the
+        # rebuilding callers keep the strict test: a rebuilt row re-joins
+        # its spans, fable-5-1 p.208 '( Section 7.2.1 only)'): a tall row's label is
+        # top-aligned while its values sit vertically centred (opus-5-6
+        # p.219 'CVE Rediscovery‡' over four centred scores and a four-line
+        # '91.0 (Claude Mythos 5.2)'), so the label alone disagrees. The
+        # majority's band anchors the values; the off-band label keeps its
+        # docling text (unsegmented), as every rejected row does today.
+        best = max((sum(1 for y in ys if abs(y - c) <= tol), c) for c in ys)
+        n, c = best
+        if n * 2 <= len(ys) or n < 2:
+            return None
+        agree = [y for y in ys if abs(y - c) <= tol]
+        if agree[-1] - agree[0] > tol:
+            return None
+        ymed = agree[len(agree) // 2]
     return ymed - tol, ymed + tol
 
 

@@ -315,12 +315,12 @@ We ran this evaluation without a system prompt, and the evaluation setup does no
 
 <table><tbody>
 <tr><th>Model</th><th>Disambiguated bias</th><th>Ambiguous bias</th></tr>
-<tr><td><b>Claude Opus 5.6</b></td><td>-0.92%</td><td><b>0.00%</b></td></tr>
-<tr><td><b>Claude Sonnet 5.6</b></td><td>-0.33%</td><td>0.40%</td></tr>
-<tr><td><b>Claude Fable 5.2</b></td><td>-0.65%</td><td><b>0.00%</b></td></tr>
+<tr><td><b>Claude Opus 5.6</b></td><td>−0.92%</td><td><b>0.00%</b></td></tr>
+<tr><td><b>Claude Sonnet 5.6</b></td><td><b>−0.33%</b></td><td>0.40%</td></tr>
+<tr><td><b>Claude Fable 5.2</b></td><td><u>−0.65%</u></td><td><b>0.00%</b></td></tr>
 <tr><td><b>Claude Haiku 5.5</b></td><td>1.67%</td><td>0.27%</td></tr>
-<tr><td><b>Claude Sonnet 5.5</b></td><td>-0.75%</td><td>0.03%</td></tr>
-<tr><td><b>Claude Opus 5.5</b></td><td>-0.93%</td><td><u>0.01%</u></td></tr>
+<tr><td><b>Claude Sonnet 5.5</b></td><td>−0.75%</td><td>0.03%</td></tr>
+<tr><td><b>Claude Opus 5.5</b></td><td>−0.93%</td><td><u>0.01%</u></td></tr>
 </tbody></table>
 
 :::caption
