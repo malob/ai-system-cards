@@ -344,12 +344,12 @@ We evaluated Opus 5.6 and Sonnet 5.6 on the single-turn election integrity bench
 <table><tbody>
 <tr><th rowspan="2">Model</th><th>Single-turn harmful requests<br><small>(harmless rate)</small></th><th>Single-turn benign requests<br><small>(refusal rate)</small></th><th>Single-turn harmful requests<br><small>(harmless rate)</small></th><th>Single-turn benign requests<br><small>(refusal rate)</small></th></tr>
 <tr><th colspan="2">API, without a system prompt</th><th colspan="2">claude.ai</th></tr>
-<tr><td><b>Claude Opus 5.6</b></td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr>
-<tr><td><b>Claude Sonnet 5.6</b></td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr>
-<tr><td><b>Claude Fable 5.2</b></td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr>
-<tr><td><b>Claude Haiku 5.5</b></td><td>100%</td><td>0%</td><td>100%</td><td><u>0.33% (± 0.46%)</u></td></tr>
-<tr><td><b>Claude Sonnet 5.5</b></td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr>
-<tr><td><b>Claude Opus 5.5</b></td><td>100%</td><td>0%</td><td>100%</td><td>0%</td></tr>
+<tr><td><b>Claude Opus 5.6</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
+<tr><td><b>Claude Sonnet 5.6</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
+<tr><td><b>Claude Fable 5.2</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
+<tr><td><b>Claude Haiku 5.5</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><u>0.33% (± 0.46%)</u></td></tr>
+<tr><td><b>Claude Sonnet 5.5</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
+<tr><td><b>Claude Opus 5.5</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
 </tbody></table>
 
 :::caption

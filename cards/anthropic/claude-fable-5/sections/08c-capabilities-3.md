@@ -74,11 +74,7 @@ Claude Mythos 5 achieved an OSWorld score of 85.0% (first-attempt success rate, 
 
 BenchCAD[^54] is a benchmark for programmatic CAD reasoning built from 17,900 execution-verified CadQuery programs spanning 106 industrial part families, roughly half of which are anchored to real ISO, DIN, EN, ASME, and IEC specification tables. The benchmark decomposes CAD capability into four matched tasks and we report results on the Vision2Code task which requires models to generate CadQuery code from multi-view renders.
 
-Our internal implementation of BenchCAD matches the reference implementation[^55], except for two minor modifications. First, we corrected a typo in the reference system prompt which swapped all four camera positions in the rendered views provided to the model.
-
-<!-- p.282 -->
-
-Second, we omit 26 records whose CadQuery code failed to produce a STEP file. Additionally, we updated the grading to accept raw shapes in addition to Workplanes. On models like GPT-5.5, we noticed raw shapes would error out due to this stylistic difference in output, but otherwise equivalent geometry. However, unlike the first two changes, the grading change is not reflected in our scores. Though we expect the impact to be negligible, we will report scores with the grading change in future system cardsWe proposed the system prompt and grading changes to the reference repository in GitHub.
+Our internal implementation of BenchCAD matches the reference implementation[^55], except for two minor modifications. First, we corrected a typo in the reference system prompt which swapped all four camera positions in the rendered views provided to the model.<!-- p.282 --> Second, we omit 26 records whose CadQuery code failed to produce a STEP file. Additionally, we updated the grading to accept raw shapes in addition to Workplanes. On models like GPT-5.5, we noticed raw shapes would error out due to this stylistic difference in output, but otherwise equivalent geometry. However, unlike the first two changes, the grading change is not reflected in our scores. Though we expect the impact to be negligible, we will report scores with the grading change in future system cardsWe proposed the system prompt and grading changes to the reference repository in GitHub.
 
 The model is configured with adaptive thinking and max effort enabled in all runs, without tools. We evaluate the model on 17,874 of the published 17,900 Vision2Code files (accounting for the 26 omitted records) and report voxel IoU scores averaged over five runs.
 

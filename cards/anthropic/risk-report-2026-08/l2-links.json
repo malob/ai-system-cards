@@ -1453,7 +1453,7 @@
       "text": "Section 4.5.5.3.2"
     }
   ],
-  "canonical_sections_sha256": "529f2b41b3755bfe5181927403e9cf3a42593fc033e5b9bd8ec36ed36cb1d5af",
+  "canonical_sections_sha256": "6890bc1f349ff262db7dcc6ea8a3df5122c5026e5dda1751a36cbcc01159bff8",
   "card_id": "anthropic/risk-report-2026-08",
   "exclusions": [
     {
@@ -4302,7 +4302,7 @@
     "01-introduction.md": "1fa514a373bfd7b251c4847c1d7ee7a5ec48e8468142a5899fc9185405a59030",
     "02a-autonomy-misalignment-1.md": "ce01de9989e84b4741241b100e0029f320b71910f863482fa7467aa578810b43",
     "02b-autonomy-misalignment-2.md": "152d8b4cd3949173fe5a78eb46610be13cf053c6a3a5b49cc793a4ca0f3c3bcb",
-    "02c-autonomy-misalignment-3.md": "b777d82bcc88b59bb1327bb1814a8515ddad45b8a98f19b2f3bf7193f3134b0d",
+    "02c-autonomy-misalignment-3.md": "89ab7385d1d08961911aa64ac4d45dff78855fc9150d729f11bddd1d4808d06b",
     "03-automated-rd.md": "0df645a336c8765096af3a6c41ecc1bdb1345916c898ab7e43ae6acf3b12466f",
     "04a-chem-bio-1.md": "ab8b1b980c0fd490be34c8c08af01aa3d0dfda24f0344e904be76febae4c9775",
     "04b-chem-bio-2.md": "0dbb48fce5582b7dfcb38d76745693e5b3bf930045fdee662b788e87a21bb0dd",

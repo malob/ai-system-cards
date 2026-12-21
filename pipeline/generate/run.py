@@ -441,6 +441,88 @@ def _wrap_fit(prev: dict, nxt_text: str) -> bool:
     return slack < (len(word) + 1) * cw
 
 
+_TAG_LINES: dict[int, list] = {}
+_TAG_SEQ: dict[int, list] = {}   # paragraph-level tag paths in structure order, empty ones too
+
+
+def _tag_lines(pno: int) -> list:
+    """[(bbox, owner)] for every text line on the source page: owner is the
+    structure path of the line's nearest paragraph-level tag (P, H1–H6,
+    LBody, Caption…), or 'UNTAGGED' for text the export left outside the
+    structure tree. Google Docs PDFs are tagged; untagged ones yield []."""
+    if pno in _TAG_LINES:
+        return _TAG_LINES[pno]
+    import pymupdf as fitz
+    global _TAG_DOC
+    try:
+        _TAG_DOC
+    except NameError:
+        _TAG_DOC = fitz.open(CARD / "source.pdf")
+    out: list = []
+    try:
+        raw = _TAG_DOC[pno - 1].get_text(
+            "rawdict", flags=fitz.TEXTFLAGS_RAWDICT | fitz.TEXT_COLLECT_STRUCTURE)
+    except Exception:
+        _TAG_LINES[pno], _TAG_SEQ[pno] = out, []
+        return out
+    para_roles = {"P", "LBody", "Lbl", "Caption", "H1", "H2", "H3", "H4", "H5", "H6"}
+    seq: list = []
+
+    def walk(b, path, owner):
+        if b.get("type") == 0:
+            for ln in b.get("lines", []):
+                if "".join(ch["c"] for sp in ln["spans"] for ch in sp["chars"]).strip():
+                    out.append((ln["bbox"], owner))
+            return
+        if b.get("type") != 2:
+            return
+        role = b.get("std") or b.get("raw") or ""
+        here = path + ((role, b.get("index")),)
+        if role in para_roles and owner == "UNTAGGED":
+            seq.append(here)
+        for c in b.get("blocks", []) or []:
+            walk(c, here, here if role in para_roles else owner)
+    for b in raw.get("blocks", []):
+        walk(b, (), "UNTAGGED")
+    if not any(o != "UNTAGGED" for _, o in out):
+        out, seq = [], []          # an untagged PDF: no structure facts
+    _TAG_LINES[pno], _TAG_SEQ[pno] = out, seq
+    return out
+
+
+def _line_owner(pno: int, bbox) -> object:
+    best, best_a = None, 0.0
+    for lb, owner in _tag_lines(pno):
+        ix = max(0.0, min(lb[2], bbox[2]) - max(lb[0], bbox[0]))
+        iy = max(0.0, min(lb[3], bbox[3]) - max(lb[1], bbox[1]))
+        if ix * iy > best_a:
+            best, best_a = owner, ix * iy
+    return best
+
+
+def _tag_continues(prev: dict, blk: dict) -> bool:
+    """The PDF's tags say the page-top block continues the previous page's
+    last paragraph: both lines belong to the SAME paragraph tag (opus-5-6
+    p.100→101, P 925 on both pages), or the page-top text is left untagged
+    and the next page's first paragraph-level tag — an empty spacing
+    paragraph counts — is the very next index, so nothing tagged was skipped
+    (p.102→103: P 949 | untagged | P 950; p.176→177: P 1486 | untagged |
+    empty P 1487). The sentence-end test cannot see these: the outgoing line
+    ends a sentence."""
+    a = _line_owner(prev["page"], prev["lines"][-1]["bbox"])
+    b = _line_owner(blk["page"], blk["lines"][0]["bbox"])
+    if not isinstance(a, tuple) or b is None:
+        return False
+    if b == a:
+        return True
+    if b != "UNTAGGED":
+        return False
+    nxt = (_TAG_SEQ.get(blk["page"]) or [None])[0]
+    return (nxt is not None and len(nxt) == len(a) and nxt[:-1] == a[:-1]
+            and nxt[-1][0] == a[-1][0] and isinstance(a[-1][1], int)
+            and nxt[-1][1] == a[-1][1] + 1)
+
+
 def stitch(blocks: list[dict]) -> list[dict]:
     """Merge blocks split across a page break (v1's PM-02/03 lessons):
     - paragraph + paragraph: previous unterminated, next starts lowercase —
@@ -596,10 +678,12 @@ def stitch(blocks: list[dict]) -> list[dict]:
             nxt_line = blk["lines"][0]
             nxt = nxt_line["text"].lstrip()
             joinable = prev_text and prev_text[-1] not in UNTERMINATED
-            if prev["type"] == "paragraph" and joinable and (
+            if prev["type"] == "paragraph" and ((joinable and (
                     nxt[:1].islower()
                     or (prev.get("quote") == blk.get("quote")
-                        and (prev_text[-1] in ",;" or _wrap_fit(prev, nxt)))):
+                        and (prev_text[-1] in ",;" or _wrap_fit(prev, nxt)))))
+                    or (prev_text and prev.get("quote") == blk.get("quote")
+                        and _tag_continues(prev, blk))):
                 prev["page_break"] = (blk["page"], len(prev["lines"]))
                 prev["lines"].extend(blk["lines"])
                 continue

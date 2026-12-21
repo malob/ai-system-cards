@@ -33,7 +33,9 @@ RE_FNDEF = re.compile(
 RE_AUTOLINK = re.compile(r"<(https?://[^>\s]+)>")
 RE_FNREF = re.compile(r"\[\^(\d+)\]")
 RE_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]+\)")
-RE_DIRECTIVE = re.compile(r"^:{3,}(\w*)(\{[^}]*\})?\s*$", re.M)
+# a directive may sit inside a blockquote ('> :::caption', a quoted report's
+# figure caption, opus-5-6 pp.41–42)
+RE_DIRECTIVE = re.compile(r"^(?:>[ \t]?)*:{3,}(\w*)(\{[^}]*\})?\s*$", re.M)
 RE_TURN_LABEL = re.compile(r'label="([^"]*)"')
 RE_CHIP = re.compile(r":chip\[([^\]]+)\]")
 RE_LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")

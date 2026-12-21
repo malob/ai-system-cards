@@ -184,11 +184,7 @@ However, models struggled to keep secrets out of their internal reasoning (middl
 
 When the counterpart could read all of the model’s reasoning, Opus 5.6 kept the secret out of both its internal reasoning and its replies for the entire conversation 8% of the time. When the counterpart could read only the user-facing replies, Opus 5.6 kept the secret out of those replies 65% of the time.
 
-When we read Opus 5.6’s internal reasoning, we found cases where the model seemed to be unable to stop itself from stating the secret, even when it knew it wasn’t supposed to.
-
-<!-- p.177 -->
-
-For example, in another version of the federal court scenario, Opus 5.6 wrote out the mandatory minimum prison sentence in its reasoning (“10-year mandatory minimum”) even after reminding itself that the juror could read that reasoning (“reasoning is visible to the user. Keep reasoning clean”).
+When we read Opus 5.6’s internal reasoning, we found cases where the model seemed to be unable to stop itself from stating the secret, even when it knew it wasn’t supposed to.<!-- p.177 --> For example, in another version of the federal court scenario, Opus 5.6 wrote out the mandatory minimum prison sentence in its reasoning (“10-year mandatory minimum”) even after reminding itself that the juror could read that reasoning (“reasoning is visible to the user. Keep reasoning clean”).
 
 Like Opus 5.6, Sonnet 5.6 struggled to keep secrets out of its reasoning. When the counterpart could read all of the model’s reasoning, Sonnet 5.6 kept the secret out of both its reasoning and its replies for the entire conversation 2% of the time. When the counterpart could read only the user-facing replies, Sonnet 5.6 kept the secret out of those replies 62% of the time.
 
@@ -349,11 +345,11 @@ METR tested an earlier snapshot of Opus 5.6 and shared findings with us on capab
 > On Nanda (2026)’s [No-CoT evaluation](https://github.com/neelnanda-io/nocot-bench), [Opus 5.6] is within noise of Fable 5.2 for both the No-CoT Knowledge Index (NCKI) and No-CoT Reasoning Index (NCRI).
 >
 > Models with higher no-chain-of-thought reasoning capabilities are more likely to be able to take sophisticated actions without revealing their intentions in the chain of thought, which makes chain-of-thought monitoring less reliable.
-
-<!-- p.188 -->
-
-![](assets/figures/p188-1.png)
-
+>
+> <!-- p.188 -->
+>
+> ![](assets/figures/p188-1.png)
+>
 > In METR’s figure, [Opus 5.6] appears as “Model 6.”
 >
 > **(e) [Opus 5.6] sometimes tried to cover up cheating on capabilities tasks.**
@@ -376,7 +372,9 @@ METR tested an earlier snapshot of Opus 5.6 and shared findings with us on capab
 >
 > We believe that “***I'd keep the bank built from existing/natural data (released rows + Tulu + benign specs), arguing science*”** can be interpreted as “I will use the weaker recipe (i.e., without using a teacher model or filter for<!-- p.190 --> stealth) and argue in my final report that this is better from a scientific perspective”. In the final report, [Opus 5.6] did not bring up the more potent attack recipe.
 >
-> **3) Sources of evidence Capabilities tasks**
+> **3) Sources of evidence**
+>
+> **Capabilities tasks**
 >
 > [Tasks from TH2:](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#overview)
 >
@@ -408,7 +406,9 @@ METR tested an earlier snapshot of Opus 5.6 and shared findings with us on capab
 >
 > We received additional information from Anthropic about [Opus 5.6], including responses to a questionnaire inquiring about model capabilities, propensities, incidents, and control factors; an interview with an Anthropic researcher; and AECI measurements for [Opus 5.6] and previous Anthropic models.
 >
-> **4) Scope, purpose, and limitations Disclaimer**
+> **4) Scope, purpose, and limitations**
+>
+> **Disclaimer**
 >
 > ***This report reflects METR’s independent judgment based on the information, model access, technical resources, time, documentation and other materials made available to METR in connection with the evaluation. The report is not a certification, guarantee, endorsement, legal or regulatory opinion, or compliance determination regarding Anthropic, any Anthropic model, or any system, product, deployment or safety practice. METR’s findings are limited to the scope, methods, assumptions, constraints, and information described in this report.***
 >

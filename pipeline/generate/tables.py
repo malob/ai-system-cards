@@ -2380,8 +2380,13 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
     bold_share = sum(1 for s in boldish if s.get("bold")) / max(1, len(boldish))
     # suppress only NEAR-UNIFORM bold (the all-Lora-Bold case): a table with
     # bold row labels + bold best scores can reach ~0.6 share and its bolds
-    # are exactly the legend's promise (p.82/98 missing-bold cluster)
-    bold_signifies = bold_share < 0.9
+    # are exactly the legend's promise (p.82/98 missing-bold cluster). A
+    # table whose scores are ALL tied at best is bold nearly throughout too
+    # (opus-5-6 Table 4.4.3.A p.81, share 0.935) — any regular-weight body
+    # text ('0.33% (± 0.46%)') proves the weight is a choice there
+    has_regular = any(not s.get("bold") and _INVISIBLE.sub("", s["text"]).strip()
+                      for s in boldish)
+    bold_signifies = bold_share < 0.9 or has_regular
 
     def highlight_of(s):
         """Span class of a meaningful highlight fill under the span's centre."""
@@ -2878,6 +2883,20 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
 
     import html as _h
 
+    # a line ending in U+200B is a SOFT RETURN (Google Docs' Shift+Enter;
+    # the tagged-table convention, D72): the line's last visible span is
+    # followed on the same line by a zero-width-only span. Table 8.1.A
+    # (opus-5-6 p.218) sets '57.6' and '52.1' over '(Xhigh)' this way, and
+    # 'Terminal-Bench-' over 'Science 0.1' (no join space to invent)
+    zw_spans = [z for z in _table_spans(oracle_page, bbox)
+                if "\u200b" in z["text"] and not _INVISIBLE.sub("", z["text"]).strip()]
+
+    def _soft_return_after(a) -> bool:
+        acy = (a["bbox"][1] + a["bbox"][3]) / 2
+        return any(a["bbox"][2] - 1 <= z["bbox"][0] <= a["bbox"][2] + 3
+                   and abs((z["bbox"][1] + z["bbox"][3]) / 2 - acy) < 3
+                   for z in zw_spans)
+
     def cell_breaks(c):
         """Break map for one cell's inner HTML: char ordinal -> break tag.
         '<br><br>' at a full line-height gap (a blank line). '<br>' at a
@@ -2942,6 +2961,9 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
             if gap > 0.3 * line_h and "<p>" not in c:
                 # paragraph-split cells keep their <p> boundary as the blank
                 breaks[k - 1] = "<br><br>"
+                continue
+            if _soft_return_after(a):
+                breaks[k - 1] = "<br>"
                 continue
             label_edge = bool(a.get("bold") and not b.get("bold"))
             # the knob's fit test never fires across a PARAGRAPH gap: a

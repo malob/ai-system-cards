@@ -293,11 +293,7 @@ The performance of Claude models on this evaluation scales substantially with te
 
 #### 8.14.3 OSWorld 2.0
 
-OSWorld 2.0[^24] is a benchmark of 108 long-horizon computer-use tasks in which an agent operates a live Ubuntu virtual machine via screenshots and mouse and keyboard actions. Each task is graded against a set of weighted checkpoints, and we report two metrics: the partial score (mean per-task credit across checkpoints) and the strict pass rate (fraction of tasks with every checkpoint satisfied), each as Pass@1 averaged over five independent runs.
-
-<!-- p.189 -->
-
-We used the benchmark’s default settings of 1080p resolution and a maximum of 500 action steps per task, at maximum reasoning effort. For tasks that require a model grader, we used Claude Opus 4.8.
+OSWorld 2.0[^24] is a benchmark of 108 long-horizon computer-use tasks in which an agent operates a live Ubuntu virtual machine via screenshots and mouse and keyboard actions. Each task is graded against a set of weighted checkpoints, and we report two metrics: the partial score (mean per-task credit across checkpoints) and the strict pass rate (fraction of tasks with every checkpoint satisfied), each as Pass@1 averaged over five independent runs.<!-- p.189 --> We used the benchmark’s default settings of 1080p resolution and a maximum of 500 action steps per task, at maximum reasoning effort. For tasks that require a model grader, we used Claude Opus 4.8.
 
 We evaluated the authors’ August 2026 task release with their subsequent task fixes, plus fixes to task setup and grading scripts that we reported to the authors. Claude Fable 5.1 achieved a partial score of 77.9% and a strict pass rate of 41.7%. Re-evaluated under the same conditions, Claude Opus 5 scored 75.4% partial and 39.6% strict pass, and Claude Fable 5 scored 72.9% partial and 36.1% strict pass. Because the task files differ, these results supersede the OSWorld 2.0 figures in the [Claude Opus 5 System Card](https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf) and are not directly comparable to results reported on earlier releases of the benchmark.
 

@@ -480,7 +480,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 else:
                     out.append(f"{q}{indent}- " + inline_marker + body + "\n")
         elif t == "figure":
-            out.append(f"![{blk['alt']}](assets/figures/{blk['file']})\n")
+            out.append(f"{q}![{blk['alt']}](assets/figures/{blk['file']})\n")
             if blk["caption_lines"]:  # legacy in-figure captions (rare)
                 cap_blk = {"lines": blk["caption_lines"], "page": pno}
                 text, marks = block_text_and_marks(cap_blk, page, chips)
@@ -495,7 +495,9 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             # abuts the title span; ']' before a letter/digit takes a space
             # ('](' stays: link syntax)
             body = _space_caption_lead(body)
-            out.append(":::caption\n" + body + "\n:::\n")
+            cap = ":::caption\n" + body + "\n:::"
+            # a quoted caption (inside a quoted report) keeps the quote open
+            out.append("".join(q + l + "\n" for l in cap.split("\n")))
         elif t == "turn":
             # multi-paragraph turns: gap-recorded breaks, falling back to
             # short-line breaks (PDF intra-turn paragraphs are plain hard

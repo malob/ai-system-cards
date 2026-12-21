@@ -1561,7 +1561,7 @@
       "text": "Section 7.4"
     }
   ],
-  "canonical_sections_sha256": "3482fc42ed1ca8a81a2d068cc2176184a304306609481194f54d1370f2a5423a",
+  "canonical_sections_sha256": "46ff3abd587212d96eea997ffb93912f221f993ea95c8b61a38b223c6dbb5a37",
   "card_id": "anthropic/claude-opus-5-6",
   "exclusions": [
     {
@@ -4662,15 +4662,15 @@
   "section_sha256": {
     "00-executive-summary.md": "96cbd5d2015793571e8b0e6fd2d9ef79d3693953c95842b06cf10e44c728c637",
     "01-introduction.md": "ba3b3ec138d3ade9eab82f68f054da853ce4b9bb86fea386a92b6d3fd0ef4f9c",
-    "02-rsp-evaluations.md": "9b8fd9d118249f3c21895b78b5f289c98b32867b8b1febe9ba91bdfecba40b38",
+    "02-rsp-evaluations.md": "e116cc62a338d63582e48f93b492bfc92897a2152b0d9697675fd3e441751c73",
     "03-cyber.md": "fa0c20dc1b5bc2cb5a4f00c3157dec972ace95b87329a33bf8e0eb1d858b77bf",
-    "04-safeguards-harmlessness.md": "b16fd2c2d10cbd5b28f2d339e471f8224e11419fed4d67507de79b87a483e3c7",
+    "04-safeguards-harmlessness.md": "a0603e7065c0aae4af90ad0f51f4954e22f81bdb70819f69022cd7fdc7c8d001",
     "05-agentic-safety.md": "a13f5e4e9bfd9f45f7f8648dc1cb07153b3f7476697e23919c9c2bc6d878b019",
-    "06a-alignment-1.md": "4fe4b503129e496c9a3773b675caf548fa60aca8f6166f27a44f6e172868f465",
+    "06a-alignment-1.md": "ba4ae72dabddc4d5e6d750afb2f49a7fdae3b672717ce6b58ec7c62cda2fc0b9",
     "06b-alignment-2.md": "1e6c4f4d48d2b17c8ff9b552dd3dd2c2ccc706c4279060927323abbaad804f6e",
-    "06c-alignment-3.md": "fed23ad64f6287fd1463587040e261c17bf11283b2b95d48ad5ce3ca327f1f69",
+    "06c-alignment-3.md": "1413ce4290afbeb68b5418244dfef4d570d3987a98bedae3ae438f8eb0af3453",
     "07-model-welfare.md": "a5d5b441000a4b4518e9c5c0b296f83dd08588cea8c472b738d8e49b861c53df",
-    "08a-capabilities-1.md": "22b6aec2f9c4dd8e40951a09f20e31a3197a6bbfdcfe698b44cf8fae191737ea",
+    "08a-capabilities-1.md": "d7faa68a0bf3fb9207833875ea77594b41ef6a64b2ff54b91ad73f56889a253d",
     "08b-capabilities-2.md": "8fb970abb6f85082d9bef7f140dd22a1b973b8f2708c444e11e33dddc991653a",
     "09-appendix.md": "83fab38b063288a99ee5af9bc8df164e8aac454a94d67d1916e5527329082fca"
   },

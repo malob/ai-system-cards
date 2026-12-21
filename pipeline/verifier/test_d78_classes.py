@@ -204,5 +204,84 @@ class BoxCodeLineTests(unittest.TestCase):
         self.assertFalse(assemble._code_text_line(mixed))
 
 
+class QuotedFigureProjectionTests(unittest.TestCase):
+    def test_quoted_caption_directive_projects_like_a_plain_one(self):
+        quoted = _tokens("> text\n>\n> ![](assets/figures/p041-1.png)\n>\n> :::caption\n"
+                         "> **[Figure 2.4.1.A] Title.** Body.\n> :::\n")
+        plain = _tokens("> text\n\n![](assets/figures/p041-1.png)\n\n:::caption\n"
+                        "**[Figure 2.4.1.A] Title.** Body.\n:::\n")
+        self.assertEqual(plain, quoted)
+        self.assertNotIn(":::caption", " ".join(quoted))
+
+
+class TagContinuationTests(unittest.TestCase):
+    """run._tag_continues on stubbed structure facts (the real ones come
+    from the PDF's tag tree)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(HERE.parent / "generate"))
+        import run
+        self.run = run
+        self.saved = (dict(run._TAG_LINES), dict(run._TAG_SEQ))
+        doc = (("Document", 0),)
+        self.P = lambda i: doc + (("P", i),)
+        run._TAG_LINES.update({
+            100: [([72, 687, 500, 701], self.P(925))],
+            101: [([72, 72, 535, 86], self.P(925)), ([72, 104, 500, 118], self.P(926))],
+            102: [([72, 703, 524, 717], self.P(949))],
+            103: [([72, 72, 508, 86], "UNTAGGED"), ([72, 120, 537, 134], self.P(950))],
+            176: [([72, 703, 526, 718], self.P(1486))],
+            177: [([72, 72, 508, 86], "UNTAGGED"), ([72, 153, 537, 167], self.P(1488))],
+        })
+        run._TAG_SEQ.update({101: [self.P(925)], 103: [self.P(950)], 177: [self.P(1487)]})
+
+    def tearDown(self):
+        self.run._TAG_LINES.clear(); self.run._TAG_LINES.update(self.saved[0])
+        self.run._TAG_SEQ.clear(); self.run._TAG_SEQ.update(self.saved[1])
+
+    def _blk(self, page, bbox):
+        return {"page": page, "lines": [{"bbox": bbox, "text": "x"}]}
+
+    def test_same_paragraph_tag_across_the_seam(self):
+        self.assertTrue(self.run._tag_continues(self._blk(100, [72, 687, 500, 701]),
+                                                self._blk(101, [72, 72, 535, 86])))
+
+    def test_untagged_top_followed_by_the_next_index(self):
+        self.assertTrue(self.run._tag_continues(self._blk(102, [72, 703, 524, 717]),
+                                                self._blk(103, [72, 72, 508, 86])))
+        # an empty spacing paragraph (1487) is the next index too
+        self.assertTrue(self.run._tag_continues(self._blk(176, [72, 703, 526, 718]),
+                                                self._blk(177, [72, 72, 508, 86])))
+
+    def test_a_new_paragraph_tag_is_not_a_continuation(self):
+        self.assertFalse(self.run._tag_continues(self._blk(100, [72, 687, 500, 701]),
+                                                 self._blk(101, [72, 104, 500, 118])))
+
+    def test_a_skipped_index_is_not_a_continuation(self):
+        self.run._TAG_SEQ[103] = [self.P(951)]
+        self.assertFalse(self.run._tag_continues(self._blk(102, [72, 703, 524, 717]),
+                                                 self._blk(103, [72, 72, 508, 86])))
+
+
+class CaptionReturnTests(unittest.TestCase):
+    @staticmethod
+    def _line(x0, x1, y, text):
+        return {"bbox": [x0, y, x1, y + 12], "text": text,
+                "segs": [(0, len(text), {"text": text, "bbox": [x0, y, x1, y + 12]})]}
+
+    def test_a_key_line_whose_first_word_would_have_fit_breaks(self):
+        lines = [self._line(72, 530, 100, "a long caption line that fills the measure to the edge"),
+                 self._line(72, 420, 112, "for details on how models were evaluated."),
+                 self._line(72, 300, 124, "* Our own runs of other models.")]
+        blk = {"type": "caption", "lines": lines}
+        self.assertTrue(assemble._caption_fit_break(blk, lines[1], lines[2]))
+        self.assertFalse(assemble._caption_fit_break(blk, lines[0], lines[1]))
+
+    def test_two_line_captions_are_left_alone(self):
+        lines = [self._line(72, 300, 100, "Short caption."), self._line(72, 200, 112, "Next")]
+        self.assertFalse(assemble._caption_fit_break({"type": "caption", "lines": lines},
+                                                     lines[0], lines[1]))
+
+
 if __name__ == "__main__":
     unittest.main()

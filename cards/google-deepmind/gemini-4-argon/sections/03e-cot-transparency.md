@@ -64,11 +64,7 @@ Another way to interpret the no-CoT reasoning numbers is by estimating the seria
 **Figure 3.24:** Gemini 4 Argon can do about 5.5 serial steps of arithmetic calculation in a forward pass with 50% probability
 :::
 
-We take each measurement with and without filler tokens: unrelated low perplexity tokens (e.g. counting from 1 to 512) that are at the end of the user prompt, and in each few-shot example.
-
-<!-- p.118 -->
-
-Work such as [Greenblatt, 2026](https://blog.redwoodresearch.org/p/recent-llms-can-do-2-hop-and-3-hop) has found that this can significantly improve no-CoT performance, despite not changing the serial depth of the model. A deceptive model would likely have a lot of benign CoT while taking occasional malign actions, plausibly acting as filler tokens. Thus, we think it is best practice to measure no-CoT performance with fillers. However, Gemini 4 Argon seems to benefit much less from filler tokens than other models, such as Gemini 3.1 Pro, only getting an uplift of 2 points (a 1.15x increase in the odds of solving a problem). We are unsure what causes this difference. We tried several types of fillers (e.g., dots, counting and repeating the question) and lengths with little effect, but have not exhaustively studied types of filler tokens, so cannot conclusively say that this isn’t an elicitation issue.
+We take each measurement with and without filler tokens: unrelated low perplexity tokens (e.g. counting from 1 to 512) that are at the end of the user prompt, and in each few-shot example.<!-- p.118 --> Work such as [Greenblatt, 2026](https://blog.redwoodresearch.org/p/recent-llms-can-do-2-hop-and-3-hop) has found that this can significantly improve no-CoT performance, despite not changing the serial depth of the model. A deceptive model would likely have a lot of benign CoT while taking occasional malign actions, plausibly acting as filler tokens. Thus, we think it is best practice to measure no-CoT performance with fillers. However, Gemini 4 Argon seems to benefit much less from filler tokens than other models, such as Gemini 3.1 Pro, only getting an uplift of 2 points (a 1.15x increase in the odds of solving a problem). We are unsure what causes this difference. We tried several types of fillers (e.g., dots, counting and repeating the question) and lengths with little effect, but have not exhaustively studied types of filler tokens, so cannot conclusively say that this isn’t an elicitation issue.
 
 <!-- p.119 -->
 

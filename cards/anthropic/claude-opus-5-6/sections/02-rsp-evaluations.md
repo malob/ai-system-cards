@@ -234,11 +234,7 @@ Sonnet 5.6 outperformed Sonnet 5.5, but did not clearly outperform Opus 5.5.
 
 As threat actors move from planning to implementation, models may provide uplift by troubleshooting and providing tacit knowledge of laboratory techniques. We measure these capabilities by using models to annotate videos of real laboratory work. On 60 videos in the [EgoExoLearn dataset](https://arxiv.org/abs/2403.16182), Opus 5.6 annotated the start of 80% of 413 actions within five seconds of the human label, compared with 73% for Sonnet 5.6 and 67% for Claude Mythos 5.2 (Figure 2.2.5.3.A). The text labels (annotations) for these videos are publicly available; however, Opus 5.6 performed comparably on a similar, nonpublic video, suggesting that performance was not wholly conditioned on memorization.
 
-We conducted a follow-up experiment to evaluate multimodal troubleshooting capability. Given one nonpublic video of a routine assay, provided by Transfyr Bio, and an anomalous result constructed to be consistent with the video, Opus 5.6 and Claude Mythos 5.2 identified the root cause in eight of eight attempts, Sonnet 5.6 in six, and Opus 5.5 in two.
-
-<!-- p.29 -->
-
-In this proof of concept, responses were model-graded, and there is no human expert baseline.
+We conducted a follow-up experiment to evaluate multimodal troubleshooting capability. Given one nonpublic video of a routine assay, provided by Transfyr Bio, and an anomalous result constructed to be consistent with the video, Opus 5.6 and Claude Mythos 5.2 identified the root cause in eight of eight attempts, Sonnet 5.6 in six, and Opus 5.5 in two.<!-- p.29 --> In this proof of concept, responses were model-graded, and there is no human expert baseline.
 
 ![](assets/figures/p029-1.png)
 
@@ -417,21 +413,21 @@ Model Evaluation and Threat Research (METR) shared findings with us on capabilit
 > In the AECI plot below provided by Anthropic, [Opus 5.6] corresponds to Model 6. On a trend line with a fitted breakpoint in October 2025, [Opus 5.6] appears to sit on the line.
 >
 > The MCI fits show a smaller slope change in October 2025 than the AECI fit. However, when comparing endpoints rather than fitted slopes, the increase in score from Opus 4.5 to [Opus 5.6] is roughly 2.1x faster than the increase in score from 3.5 Sonnet to Opus 4.5 on both the MCI calibrated on Anthropic models and the AECI. Put another way, [Opus 5.6] is around 12 months ahead of the pre-Opus 4.5 trend on AECI, and around 13 months ahead of the pre-Opus 4.5 trend on MCI calibrated on Anthropic models.
-
-![](assets/figures/p041-1.png)
-
-:::caption
-**[Figure 2.4.1.A] METR Capability Index (MCI) over time.** Claude Opus 5.6 is labeled “Model 6.”
-:::
-
-<!-- p.42 -->
-
-![](assets/figures/p042-1.png)
-
-:::caption
-**[Figure 2.4.1.B] Anthropic ECI (AECI) over time.** Opus 5.6 is labeled “Model 6.” This is an earlier fit that we shared with METR. See Figure 8.2.A for our current fit.
-:::
-
+>
+> ![](assets/figures/p041-1.png)
+>
+> :::caption
+> **[Figure 2.4.1.A] METR Capability Index (MCI) over time.** Claude Opus 5.6 is labeled “Model 6.”
+> :::
+>
+> <!-- p.42 -->
+>
+> ![](assets/figures/p042-1.png)
+>
+> :::caption
+> **[Figure 2.4.1.B] Anthropic ECI (AECI) over time.** Opus 5.6 is labeled “Model 6.” This is an earlier fit that we shared with METR. See Figure 8.2.A for our current fit.
+> :::
+>
 > **(c) Qualitative impressions from researchers generally suggest that [Opus 5.6] is more useful than Fable 5.2, but still has some weaknesses on their work.**
 >
 > One METR engineer felt that [Opus 5.6] was a step up from Fable 5.2 on software design tasks. However, on a sample software design task for an event stream in a production system, [Opus 5.6] understood the task well, but ultimately did not help to improve the engineer’s design, and overreacted to a request not to open the browser by building a custom container for headless Chromium with an excessive number of tests, rather than focusing on the intended task.

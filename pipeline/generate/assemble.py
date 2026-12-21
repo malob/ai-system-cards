@@ -626,6 +626,15 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
     quote_ctx = quote_carry   # items INHERIT quote-ness from context: deep
     # x alone misfires on nested list items (the 6.1.2 'disaster')
     pending_tables = sorted(table_blocks, key=lambda b: b["_y"])
+    # the page's text-column right edge AT A GIVEN INDENT: the widest line
+    # sharing the line's left edge. The pair-break fit test needs it — two
+    # short bold lines measured against their own paragraph never fit
+    # (opus-5-6 p.190 '3) Sources of evidence' | 'Capabilities tasks')
+    _edges = [(l["bbox"][0], l["bbox"][2]) for l in lines
+              if norm.INVISIBLES.sub("", l["text"]).strip()]
+
+    def _indent_right(x0):
+        return max((r for x, r in _edges if abs(x - x0) <= 3), default=0)
     for line in sorted(lines, key=lambda l: (round(l["bbox"][1]), l["bbox"][0])):
         # emit any table whose top is above this line, in reading order
         while pending_tables and pending_tables[0]["_y"] <= line["bbox"][1]:
@@ -655,7 +664,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                and line["bbox"][1] > img_rects[min(len(figures_emitted), len(img_rects) - 1)][1]):
             flush()
             blocks.append({"type": "figure", "file": figures[len(figures_emitted)],
-                           "page": pno, "alt": "", "caption_lines": []})
+                           "page": pno, "alt": "", "caption_lines": [],
+                           "x0": img_rects[min(len(figures_emitted), len(img_rects) - 1)][0]})
             figures_emitted.append(1)
             if len(figures_emitted) == len(figures):
                 fig_done = True
@@ -707,7 +717,11 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                 # a bracket lead starts its OWN caption — two figures' captions
                 # were merging into one block (7.5.1.A/B)
                 flush()
-                cur = {"type": "caption", "lines": [line], "page": pno}
+                # a caption set at the quote indent INSIDE a quote belongs to
+                # the quoted report (opus-5-6 METR Figures 2.4.1.A/B pp.41–42,
+                # inside the quote's left rule) — so does its indented figure
+                cur = {"type": "caption", "lines": [line], "page": pno,
+                       "quote": bool(quote_ctx and _is_quote(line, page, list_tiers))}
         elif kind == "item":
             flush()
             # glyph-tier check: geometry alone can't tell a QUOTED level-0
@@ -889,6 +903,17 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                     w = ((first["bbox"][2] - first["bbox"][0]) * len(word)
                          / max(1, len(first["text"].rstrip())))
                     bold_pair_break = prev["bbox"][2] + 0.25 * line_h + w <= col_right - 2
+                    # two SHORT label lines (each well short of the widest
+                    # line at their indent, the second opening a new label
+                    # with a capital or digit) — their own paragraph is no
+                    # measure; a wrapped bold sentence continues lowercase
+                    # or mid-phrase ('…stayed calm after' | 'mistakes…')
+                    ind_r = _indent_right(prev["bbox"][0])
+                    head = line["text"].lstrip("​‌‍﻿­ ")[:1]
+                    if (not bold_pair_break and (head.isupper() or head.isdigit())
+                            and line["bbox"][2] < ind_r - 40
+                            and prev["bbox"][2] < ind_r - 40):
+                        bold_pair_break = prev["bbox"][2] + 0.25 * line_h + w <= ind_r - 2
                 same_para = (gap < max(4.0, 0.55 * line_h)
                              and not starts_bold_lead
                              and not ends_bold_label
@@ -906,6 +931,20 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
     flush()
     for tb in pending_tables:  # tables below all prose
         blocks.append(tb)
+    for i in range(1, len(blocks)):
+        if (blocks[i]["type"] == "caption" and blocks[i].get("quote")
+                and blocks[i - 1]["type"] == "figure"
+                and blocks[i - 1].get("x0", 0) >= QUOTE_X0 - 6):
+            blocks[i - 1]["quote"] = True
+    # an indented figure with no caption of its own, BETWEEN two quoted
+    # blocks, is inside the quote too (opus-5-6 p.188, METR's MCI chart)
+    # (a page-top figure's predecessor is the previous page's quote state)
+    for i in range(0, len(blocks) - 1):
+        prev_q = blocks[i - 1].get("quote") if i else quote_carry
+        if (blocks[i]["type"] == "figure" and not blocks[i].get("quote")
+                and blocks[i].get("x0", 0) >= QUOTE_X0 - 6
+                and prev_q and blocks[i + 1].get("quote")):
+            blocks[i]["quote"] = True
 
     assign_list_levels(blocks)
 
@@ -1047,6 +1086,21 @@ def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     return bool(word) and prev["bbox"][2] + 0.25 * line_h + w <= right - 12
 
 
+def _caption_fit_break(block: dict, prev: dict, line: dict) -> bool:
+    """The same deliberate-return test inside a multi-line CAPTION, measured
+    against the caption's own widest line: Table 8.1.A's symbol key (opus-5-6
+    p.219) sets '* Our own runs…', '† Artificial Analysis’s runs…' etc. each
+    on its own line under the caption text."""
+    if block.get("type") != "caption" or len(block["lines"]) < 3 or not line["segs"]:
+        return False
+    right = max(ln["bbox"][2] for ln in block["lines"])
+    line_h = prev["bbox"][3] - prev["bbox"][1]
+    s = line["segs"][0][2]
+    word = s["text"].strip().split(" ")[0]
+    w = (s["bbox"][2] - s["bbox"][0]) * len(word) / max(1, len(s["text"].rstrip()))
+    return bool(word) and prev["bbox"][2] + 0.25 * line_h + w <= right - 12
+
+
 def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple[str, list]:
     """Join a block's lines into text; compute inline marks as char ranges:
     bold/italic from span flags; links from annotation rects; chips and
@@ -1107,7 +1161,8 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                     and not nxt0.startswith(" ") and not tight):
                 text_parts.append(" ")
                 pos += 1
-            if BOX_FIT_BREAKS and _box_fit_break(block, block["lines"][li - 1], line):
+            if BOX_FIT_BREAKS and (_box_fit_break(block, block["lines"][li - 1], line)
+                                   or _caption_fit_break(block, block["lines"][li - 1], line)):
                 # the separator space (or the span's own trailing space)
                 # becomes a hard return
                 marks.append(("br", pos - 1, pos, None))

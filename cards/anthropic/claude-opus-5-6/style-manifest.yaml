@@ -58,3 +58,8 @@ document:
   # that also covers an empty neighbour proves colspan/rowspan (Table 8.1's
   # corner and multi-row row labels, p.218)
   merge_cells_by_fill: true
+  # one #faf9f5 box holds MANY paragraphs and continues across page cuts
+  # (the §6.1.3 review prompt pp.104–105 and Claude Mythos 5.2's review
+  # pp.105–107, each one tagged table cell spanning the pages) — the risk
+  # report's convention, not fable-5's box-per-paragraph quotes
+  bubble_page_continuation: true
