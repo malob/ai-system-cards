@@ -2241,3 +2241,37 @@ updates, `<kind>-<model>` for model-specific reports.
 Deferred side project: rewrite links between archived documents (a link to
 the August 2026 Risk Report PDF from the December updates, say) to the
 archive's own pages.
+
+### D79 addendum — classes from the first three risk documents (2026-12-21)
+
+The December updates (`4676c8d`) brought a page-level grid fallback: a
+reviewed table page docling returned nothing for (aird pp.47-48) is built
+from its drawn grid when the grid is unambiguous (3+ full-height vertical
+rules, top and bottom full-width rules, every span in one cell). Collinear
+per-cell border segments merge into one grid line first.
+
+The Mythos Preview update (`951a8b6`) added, all as classes:
+
+- **The drawn grid settles a ruled table's cells.** Where docling's table has
+  the grid's shape and every cell holds its drawn cell's characters, a cell
+  in the wrong order (a chip label read mid-line) takes the grid's order, and
+  the column-rotation rebuild is skipped — on a confirmed grid it only
+  splits cells (Table 6.A at its chips, p.32 at a link).
+- **Chips inside tables** become `<span class="chip">Label</span>`; the
+  renderer colours them from the card's registry like `:chip[…]`, and S2
+  counts them per page. A chip that opens a line breaks it.
+- **Cut rows**: a continuation that opens with a chip breaks rather than
+  flows; a header-tagged continuation joining an all-bold label keeps its
+  bold; a first cell flowing mid-sentence is a cut row even when every other
+  cell of the continuation is empty.
+- **`<pre>` boxes** keep blank lines at full line-height gaps, as fences do.
+- **Verifier**: L2 does not read `## ` lines inside `<pre>` as headings (the
+  renderer does not); T1 reads a pill-only line drawn after a same-row line
+  to its right in printed order. Fable 5's chip-order noise fell with it: two
+  p.37 accepted majors no longer fire, the p.43 one shrank from 7 to 5 tokens
+  (re-bound), T1 minors 21 → 8; the December Alignment update's 4 → 0.
+
+Two certified canon moves, PDF-verified, held for owner approval before any
+deploy: Fable 5's thinking boxes on pp.160 and 197 regain their blank lines,
+and the August 2026 Risk Report's Table 2.23.1.2.B (p.80) gets two row labels
+as `<th>` like every sibling (the rotation rebuild had made them bold `<td>`).
