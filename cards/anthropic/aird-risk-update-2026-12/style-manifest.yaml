@@ -35,3 +35,8 @@ document:
   page_number_footer: bottom-right bare integer, excluded
   # fill-geometry cell merges (D63)
   merge_cells_by_fill: true
+  # cell bold extents and paragraph breaks from each cell's own span run
+  # (D71): the roadmap tables (§4 pp.25-29, §6.3 pp.43-49) hold page-tall
+  # multi-paragraph cells with bold sub-heads ('Security team subgoal')
+  # that the row-band restyler cannot segment
+  cell_run_restyle: true

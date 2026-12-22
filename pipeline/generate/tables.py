@@ -69,7 +69,10 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
                     html, confirmed = _reorder_from_grid(t["html"], synth["html"])
                     if confirmed:
                         t = {**t, "html": html or t["html"], "grid_ordered": True}
-                    elif _grid_adds_empty_cells(t["html"], synth["html"]):
+                    elif _grid_adds_empty_cells(
+                            t["html"], synth["html"],
+                            "".join(_squash(sp["text"]) for sp in _table_spans(oracle_page, t["bbox"])
+                                    if sp.get("zone") == "fnref")):
                         # docling dropped an EMPTY drawn column (aird-risk-
                         # update-2026-12 p.45: a page-long cut row whose
                         # tinted label cell is blank); the grid's shape lets
@@ -180,7 +183,7 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
     return out
 
 
-def _grid_adds_empty_cells(doc_html: str, grid_html: str) -> bool:
+def _grid_adds_empty_cells(doc_html: str, grid_html: str, ref_digits: str = "") -> bool:
     """The drawn grid has the same rows as docling's table and more columns,
     every extra one EMPTY: per row, the grid's non-empty cells equal
     docling's cells character for character (folded, any order inside a
@@ -194,11 +197,20 @@ def _grid_adds_empty_cells(doc_html: str, grid_html: str) -> bool:
     g_rows = [re.findall(rx, r, re.S) for r in re.findall(r"<tr>.*?</tr>", grid_html, re.S)]
     if not d_rows or len(d_rows) != len(g_rows):
         return False
+    from collections import Counter
+    spare = Counter(ref_digits)   # footnote-ref digits docling baked into text
     wider = False
     for dc, gc in zip(d_rows, g_rows):
         filled = [c for c in gc if fold(c)]
-        if len(gc) < len(dc) or [fold(c) for c in dc if fold(c)] != [fold(c) for c in filled]:
+        dk = [fold(c) for c in dc if fold(c)]
+        gk = [fold(c) for c in filled]
+        if len(gc) < len(dc) or len(dk) != len(gk):
             return False
+        for a, b in zip(dk, gk):
+            extra = Counter(a) - Counter(b)
+            if Counter(b) - Counter(a) or extra - spare:
+                return False
+            spare -= extra
         wider = wider or len(gc) > len(dc)
     return wider
 
@@ -730,7 +742,10 @@ def _restyle_cells_from_runs(html: str, bbox: list, oracle_page: dict) -> str:
 
     def restyle(m):
         tg, attrs, c = m.groups()
-        if "<p>" in c or "<li>" in c:
+        # bulleted cells are the list builder's: it splits them at their
+        # breaks (aird-risk-update-2026-12 Table 5.A p.30 lost its blank
+        # lines here once the ruled column edges let the run match)
+        if "<p>" in c or "<li>" in c or any(g in c for g in "●•◦▪‣○■□"):
             return m.group(0)
         plain = _h.unescape(re.sub(r"\[\^\d+\]", "", re.sub(r"<[^>]+>", "", c)))
         sq = _squash(_INVISIBLE.sub("", plain))
@@ -796,7 +811,11 @@ def _restyle_cells_from_runs(html: str, bbox: list, oracle_page: dict) -> str:
             if (k in starts and TAGGED_TABLES
                     and re.search(r"(?<!<br>)<br>\s*$", "".join(out) + pending_space)):
                 out.append("<br>")   # an earlier single break at a GAP → blank line
-            if k in starts and not re.search(r"<br\s*/?>\s*$", "".join(out) + pending_space):
+            # a break already there may sit behind an opening inline tag
+            # ('<br><br><i>On catalog…', aird-risk-update-2026-12 p.27)
+            if k in starts and not re.search(
+                    r"<br\s*/?>\s*(?:<(?:i|u|small|span|a)\b[^>]*>\s*)*$",
+                    "".join(out) + pending_space):
                 if bold_open:
                     out.append("</b>")
                     bold_open = False
@@ -931,7 +950,7 @@ def _reading_seq(spans: list) -> list:
                   key=lambda s: (round((s["bbox"][1] + s["bbox"][3]) / 8), s["bbox"][0]))
 
 
-def _column_regions(spans: list) -> list:
+def _column_regions(spans: list, vrules: list | None = None) -> list:
     """Per-COLUMN reading sequences: spans bucketed by the column-edge
     intervals (x0 clusters with ≥3 members), reading order inside each
     bucket. A TALL cell whose lines mix x0s (a bold lead ending mid-line,
@@ -961,6 +980,13 @@ def _column_regions(spans: list) -> list:
         return True
 
     edges = sorted(k for k, mem in cl.items() if len(mem) >= 3 and not _mid_line(mem))
+    # in a RULED table a column starts just right of a drawn vertical rule;
+    # an x0 cluster elsewhere is an indent inside a cell (bullet text in the
+    # aird-risk-update-2026-12 roadmap cells, x 216 inside the column at 196)
+    if vrules:
+        ruled = [k for k in edges if any(0 <= k - v <= 15 for v in vrules)]
+        if ruled:
+            edges = ruled
     if not edges:
         return []
     regions: list[list] = [[] for _ in edges]
@@ -2015,8 +2041,14 @@ def _x_columns(oracle_page: dict, bbox: list) -> list[list]:
         cx = (s["bbox"][0] + s["bbox"][2]) / 2
         key = next((k for k in by_cx if abs(k - cx) <= 3), None)
         by_cx.setdefault(cx if key is None else key, []).append(s)
+    # the drawn vertical rules of a fully ruled table (the grid synthesis's
+    # own test) mark its true column starts
+    vr = None
+    if _synthesize_ruled_table(oracle_page, bbox) is not None:
+        vr = sorted({round(r[0], 1) for r in oracle_page.get("vrules", [])
+                     if bbox[0] - 4 <= r[0] <= bbox[2] + 4})
     return ([sorted(c, key=lambda s: s["bbox"][1]) for c in by_x.values()]
-            + _column_regions(spans)
+            + _column_regions(spans, vr)
             + [sorted(c, key=lambda s: s["bbox"][1]) for c in by_cx.values() if len(c) > 1])
 
 
