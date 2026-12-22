@@ -701,6 +701,8 @@ dialog.lightbox img { display: block; max-width: 100%; max-height: 94vh; cursor:
 /* a paragraph after an in-cell list keeps the paragraph gap the PDF draws
    (opus-5-6 Table 2.3.7.A: the intro and 'Recommendations' paragraphs) */
 .article td :is(ul, ol) + p, .article th :is(ul, ol) + p { margin-top: 1.15em; }
+/* a cell's last paragraph adds no space below the cell's text */
+.article :is(td, th) > p:last-child { margin-bottom: 0; }
 
 .article th, .article td {
   text-align: left;
