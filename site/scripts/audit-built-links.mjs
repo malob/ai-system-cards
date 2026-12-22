@@ -3,7 +3,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { auditPageHtml } from '../src/lib/article-dom.js';
+import { auditArchiveLinks, elementIds } from '../src/lib/archive-links.js';
 import { listCardIds } from '../src/lib/card-inventory.js';
+import { archiveIndex } from '../src/lib/cards.js';
 import {
   auditBuiltSourceProjectionAssets,
   auditSourceProjectionPageHtml,
@@ -22,6 +24,20 @@ let internalLinks = 0;
 let pageMarkers = 0;
 let renderedFigures = 0;
 let builtFigureAssets = 0;
+let archiveLinks = 0;
+let archivePageAnchors = 0;
+const index = archiveIndex();
+const builtIds = new Map();
+// IDs of a built card page, or null when the route was not built: links
+// between archived documents must land on a real route and, when they name a
+// page, on that page's own marker (D80).
+function builtTargetIds(cardId) {
+  if (!builtIds.has(cardId)) {
+    const path = join(SITE_ROOT, 'dist', ...cardId.split('/'), 'index.html');
+    builtIds.set(cardId, existsSync(path) ? elementIds(readFileSync(path, 'utf8')) : null);
+  }
+  return builtIds.get(cardId);
+}
 
 function twoLevelIds(root, requiredChild) {
   if (!existsSync(root)) return [];
@@ -65,13 +81,26 @@ for (const cardId of cardIds) {
   pageMarkers += projection.stats.renderedPagemarks ?? 0;
   renderedFigures += projection.stats.renderedFigures ?? 0;
   builtFigureAssets += builtAssets.stats.builtFigureAssets ?? 0;
-  if (linkFindings.length || projection.findings.length || builtAssets.findings.length) {
+  const archive = auditArchiveLinks(html, {
+    index,
+    base: `${SITE_BASE}/`,
+    targetIds: builtTargetIds,
+  });
+  archiveLinks += archive.stats.archiveLinks;
+  archivePageAnchors += archive.stats.pageAnchored;
+  if (
+    linkFindings.length
+    || projection.findings.length
+    || builtAssets.findings.length
+    || archive.findings.length
+  ) {
     failures.push({
       cardId,
       htmlPath,
       linkFindings,
       sourceProjectionFindings: projection.findings,
       builtAssetFindings: builtAssets.findings,
+      archiveLinkFindings: archive.findings,
     });
   }
 }
@@ -84,6 +113,7 @@ if (failures.length) {
     `built-page DOM audit: ${cardIds.length} cards, ${ids} ids, `
       + `${internalLinks} fragment links, ${pageMarkers} source page markers, `
       + `${renderedFigures} rendered source figures, ${builtFigureAssets} exact figure assets, `
+      + `${archiveLinks} links to archived documents (${archivePageAnchors} at a page), `
       + '0 findings',
   );
 }

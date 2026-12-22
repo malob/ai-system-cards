@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { listCards, siteMarkdown } from '../../../lib/cards.js';
+import { archiveIndex, listCards, siteMarkdown } from '../../../lib/cards.js';
 import { renderCard } from '../../../lib/markdown.js';
 
 export function getStaticPaths() {
@@ -16,6 +16,7 @@ const figuresDir = `${process.cwd()}/public/cards/${vendor}/${slug}/figures`;
 const { html, toc } = await renderCard(siteMarkdown(vendor, slug, assetBase), {
   figuresDir,
   chips: meta.chips ?? {},
+  archiveLinks: { index: archiveIndex(), base },
 });
 
 const fmt = (d) =>

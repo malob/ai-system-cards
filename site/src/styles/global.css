@@ -77,6 +77,24 @@ a:hover { text-decoration-color: var(--accent); }
   text-decoration-style: dotted;
 }
 .article a[href^="http"] { text-decoration-style: solid; }
+/* A citation of another document this archive hosts opens the archive's page
+   (D80): dashed — it stays in the archive but leaves this document. The empty
+   companion link after it opens the publisher's original; its arrow is
+   CSS-generated, like the heading anchors' "#", so no text enters the
+   article (selection, copy, search). Sidenotes clone footnotes outside
+   .article, so they carry the same treatment. */
+:is(.article, .sidenote) a.xdoc { text-decoration-style: dashed; }
+:is(.article, .sidenote) a.xdoc-src {
+  margin-left: 0.12em;
+  font: 0.72em var(--mono);
+  color: var(--ink-faint);
+  text-decoration: none;
+  vertical-align: 0.35em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+:is(.article, .sidenote) a.xdoc-src::after { content: "↗"; }
+:is(.article, .sidenote) a.xdoc-src:hover { color: var(--accent); }
 
 /* --- masthead ------------------------------------------------------------ */
 

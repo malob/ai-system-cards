@@ -93,6 +93,7 @@ Core, run every regen:
 | `verifier/calibrate.py` | run the gates (sections vs oracle) |
 | `site/src/lib/{l2-artifact,article-dom,source-projection}.js` | strict artifacts · serialized/final DOM link/page/figure/asset audits |
 | `site/src/lib/markdown.js` | production renderer + authored-raw-HTML V1 policy |
+| `site/src/lib/archive-links.js` | links to other archived documents → the archive's pages (D80) + their audit |
 | `pipeline/verify_release.py` | one pinned local fast-release graph over every discovered card + site build |
 
 Not per-regen: `generate/extract_figures.py` (PDF figure images → `assets/figures/` +
@@ -313,7 +314,11 @@ table task and not a mandate to automate editorial decisions.
 1. Create `cards/<vendor>/<slug>/` with `source.pdf` and a `meta.yaml` (copy the
    existing field shape; `source_pages` is read by the pipeline). That `meta.yaml`
    makes the card discoverable by both the site and the full-gate CI matrix; never add
-   a separate workflow literal.
+   a separate workflow literal. Record the publisher's pointers as `canonical_urls`
+   (every `anthropic.com/<doc-slug>` that redirects to these bytes) and, when other
+   cards cite an earlier print, its SHA-1 under `prior_revisions`: links between
+   archived documents open the archive's pages from these facts and the bytes'
+   SHA-1 (D80; `site/scripts/archive-link-inventory.mjs --check-live` verifies them).
 2. **Census the signals** (pymupdf probe over all pages: text colors, fill colors,
    fonts, per-page counts) and author `style-manifest.yaml`: every recurring hex gets a
    role from the fixed vocabulary (D39) — verify ambiguous ones against page renders,

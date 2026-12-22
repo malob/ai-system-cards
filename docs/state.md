@@ -15,7 +15,16 @@ running at the time of writing; all nine local runs matched their baselines.
 
 ## Open owner decisions
 
-None. Resolved 2026-12-21: the owner approved the four certified hunks
+- **Links between archived documents (D80, experiment 24; branch
+  `claude/determined-saha-666287`, unmerged, unpushed).** 218 links in 7 cards
+  now open the archive's pages (4 at a page), each with a ↗ companion to the
+  publisher's original. Owner to decide: adopt the behavior and look; earlier
+  prints open the current revision's top; pointer/source-URL page anchors
+  trusted under a reviewed list; Markdown exports keep canonical targets.
+  Merging it with the risk-document batch: give each new card's `meta.yaml`
+  its `canonical_urls`, and renumber D80 / experiment 24 if taken.
+
+Resolved 2026-12-21: the owner approved the four certified hunks
 (fable-5 ×2, fable-5-1, gemini-4-argon — tag-proven paragraph joins) and
 authorized publishing the ninth card.
 
@@ -105,9 +114,9 @@ sweeps fanned out to agents.
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 1 / TB2 3 | 36/36 | 90/48 | 4/4 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 0 unsuppressed majors, seams 0. 221 verifier tests. Built audit: 9 cards,
+All 0 unsuppressed majors, seams 0. 222 verifier tests. Built audit: 9 cards,
 4,382 ids, 3,601 fragment links, 1,938 page markers, 917 figures, 927 exact
-assets, 0 findings.
+assets, 218 links to archived documents (4 at a page; D80 branch), 0 findings.
 
 ## Mutation evidence
 

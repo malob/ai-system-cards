@@ -1,0 +1,295 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { inspectArticleHtml } from './article-dom.js';
+import {
+  MATCH_KINDS,
+  auditArchiveLinks,
+  buildArchiveIndex,
+  collectArticleLinks,
+  contentHash,
+  elementIds,
+  pdfPage,
+  resolveArchiveLink,
+  urlKey,
+} from './archive-links.js';
+import { archiveDocuments, archiveIndex, listCards, siteMarkdown } from './cards.js';
+import { auditL2Projection, loadL2Artifact } from './l2-artifact.js';
+import { renderCard } from './markdown.js';
+
+const BASE = '/ai-system-cards/';
+const SHA_A = 'a'.repeat(40);
+const SHA_A_OLD = 'b'.repeat(40);
+const SHA_B = 'c'.repeat(40);
+
+function fixtureIndex() {
+  return buildArchiveIndex([
+    {
+      id: 'anthropic/card-a',
+      title: 'Card A',
+      sha1: SHA_A,
+      sourceUrl: `https://www-cdn.anthropic.com/${SHA_A}/Card%20A.pdf`,
+      canonicalUrls: ['https://anthropic.com/card-a-system-card', 'https://anthropic.com/card-a-alias'],
+      priorRevisions: [{ sha1: SHA_A_OLD, label: 'June 9 first print' }],
+      pages: [2, 3, 5],
+    },
+    {
+      id: 'google-deepmind/report-b',
+      title: 'Report B',
+      sha1: SHA_B,
+      sourceUrl: 'https://storage.googleapis.com/deepmind-media/gemini/report_b.pdf',
+      pages: [1, 2],
+    },
+  ]);
+}
+
+test('URL keys fold scheme, www, trailing slash and anthropic.com /document only', () => {
+  const key = 'anthropic.com/card-a-system-card';
+  for (const href of [
+    'https://anthropic.com/card-a-system-card',
+    'http://www.anthropic.com/card-a-system-card/',
+    'https://WWW.Anthropic.com/document/card-a-system-card#page=3',
+  ]) assert.equal(urlKey(href), key, href);
+  assert.equal(urlKey('https://example.com/document/x'), 'example.com/document/x');
+  assert.equal(urlKey('https://trust.anthropic.com/resources?s=1&name=x'), 'trust.anthropic.com/resources?s=1&name=x');
+  assert.equal(urlKey('#p-3'), null);
+  assert.equal(urlKey('/ai-system-cards/anthropic/card-a/'), null);
+  assert.equal(urlKey('mailto:x@example.com'), null);
+});
+
+test('content hashes come only from the content-addressed CDN path', () => {
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A}/Card%20A.pdf`), SHA_A);
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A}.pdf`), SHA_A);
+  assert.equal(contentHash(`https://assets.claude.com/${SHA_A}.pdf#page=4`), SHA_A);
+  assert.equal(contentHash(`https://cdn.sanity.io/files/4zrzovbb/website/${SHA_A}.pdf`), SHA_A);
+  assert.equal(contentHash(`https://cdn.sanity.io/images/4zrzovbb/website/${SHA_A}.pdf`), null);
+  assert.equal(contentHash(`https://cdn.sanity.io/files/4zrzovbb/website/x/${SHA_A}.pdf`), null);
+  assert.equal(contentHash(`https://example.com/${SHA_A}.pdf`), null);
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/x/${SHA_A}.pdf`), null);
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A.slice(1)}.pdf`), null);
+});
+
+test('PDF page fragments open the integer page a viewer would open', () => {
+  assert.equal(pdfPage('https://x.test/a.pdf#page=83.26'), 83);
+  assert.equal(pdfPage('https://x.test/a.pdf#page=3&zoom=100'), 3);
+  assert.equal(pdfPage('https://x.test/a.pdf#zoom=100&page=7'), 7);
+  assert.equal(pdfPage('https://x.test/a.pdf#nameddest=intro'), null);
+  assert.equal(pdfPage('https://x.test/a.pdf#page=0'), null);
+  assert.equal(pdfPage('https://x.test/a.pdf'), null);
+});
+
+test('links resolve by exact print, prior print, pointer or source URL; unknown prints stay external', () => {
+  const index = fixtureIndex();
+  const resolve = (href) => {
+    const target = resolveArchiveLink(href, index);
+    return target && { id: target.id, kind: target.kind, page: target.page };
+  };
+  assert.deepEqual(resolve(`https://www-cdn.anthropic.com/${SHA_A}/Card%20A.pdf#page=3.5`), {
+    id: 'anthropic/card-a', kind: MATCH_KINDS.EXACT, page: 3,
+  });
+  assert.deepEqual(resolve(`https://assets.claude.com/${SHA_A}.pdf#page=4`), {
+    id: 'anthropic/card-a', kind: MATCH_KINDS.EXACT, page: null,
+  }, 'a page without a marker opens the card top');
+  assert.deepEqual(resolve(`https://www-cdn.anthropic.com/${SHA_A_OLD}.pdf#page=3`), {
+    id: 'anthropic/card-a', kind: MATCH_KINDS.PRIOR, page: null,
+  }, 'an earlier print never deep-links: its pages are not ours');
+  assert.deepEqual(resolve('http://www.anthropic.com/document/card-a-system-card'), {
+    id: 'anthropic/card-a', kind: MATCH_KINDS.POINTER, page: null,
+  });
+  assert.deepEqual(resolve('https://anthropic.com/card-a-alias#page=2'), {
+    id: 'anthropic/card-a', kind: MATCH_KINDS.POINTER, page: 2,
+  });
+  assert.deepEqual(resolve('https://storage.googleapis.com/deepmind-media/gemini/report_b.pdf#page=2'), {
+    id: 'google-deepmind/report-b', kind: MATCH_KINDS.SOURCE, page: 2,
+  });
+  assert.equal(resolve(`https://www-cdn.anthropic.com/${'d'.repeat(40)}/Card%20A.pdf`), null);
+  assert.equal(resolve('https://anthropic.com/another-system-card'), null);
+  assert.equal(resolve('https://storage.googleapis.com/deepmind-media/gemini/report_b_v2.pdf'), null);
+});
+
+test('the index fails closed on ambiguous or malformed claims', () => {
+  const doc = (id, extra = {}) => ({ id, title: id, sha1: SHA_A, pages: [], ...extra });
+  assert.throws(() => buildArchiveIndex([doc('a/x'), doc('a/y')]), /claimed by a\/x and a\/y/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { canonicalUrls: ['https://anthropic.com/p'] }),
+    doc('a/y', { sha1: SHA_B, canonicalUrls: ['https://www.anthropic.com/document/p'] }),
+  ]), /claimed by/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { priorRevisions: [{ sha1: SHA_B, label: 'old' }] }),
+    doc('a/y', { sha1: SHA_B }),
+  ]), /claimed by/);
+  assert.throws(() => buildArchiveIndex([doc('a/x', { sha1: SHA_A.toUpperCase() })]), /sha1/);
+  assert.throws(() => buildArchiveIndex([doc('a/x', { priorRevisions: [{ sha1: SHA_B }] })]), /label/);
+  assert.throws(() => buildArchiveIndex([doc('a/x', { canonicalUrls: ['anthropic.com/p'] })]), /http/);
+  assert.throws(() => buildArchiveIndex([doc('a/x', { canonicalUrls: 'https://anthropic.com/p' })]), /list/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { canonicalUrls: ['https://anthropic.com/p', 'http://anthropic.com/p/'] }),
+  ]), /claimed by a\/x and a\/x/);
+  assert.throws(() => buildArchiveIndex([doc('x')]), /vendor\/slug/);
+});
+
+const FIXTURE_MARKDOWN = [
+  '## Heading',
+  '',
+  `See the [Card A System Card](https://www-cdn.anthropic.com/${SHA_A}/Card%20A.pdf#page=3) and [Section 1](#heading).`,
+  '',
+  '<table><tbody><tr><td><a href="https://anthropic.com/card-a-system-card">Raw cell link</a></td></tr></tbody></table>',
+  '',
+  'Unrelated [blog post](https://www.anthropic.com/news/unrelated) and a footnote[^1].',
+  '',
+  `[^1]: The [earlier print](https://www-cdn.anthropic.com/${SHA_A_OLD}.pdf#page=3).`,
+].join('\n');
+
+test('the renderer re-points hosted documents and keeps the original one click away', async () => {
+  const index = fixtureIndex();
+  const plain = await renderCard(FIXTURE_MARKDOWN);
+  const rewritten = await renderCard(FIXTURE_MARKDOWN, { archiveLinks: { index, base: BASE } });
+
+  const links = collectArticleLinks(rewritten.html).map(({ href, classes, text, attrs }) => ({
+    href, classes, text, match: attrs['data-archive-match'] ?? null,
+  }));
+  const archive = links.filter(({ classes }) => classes.includes('xdoc'));
+  assert.deepEqual(archive.map(({ href, text, match }) => ({ href, text, match })), [
+    { href: `${BASE}anthropic/card-a/#p-3`, text: 'Card A System Card', match: MATCH_KINDS.EXACT },
+    { href: `${BASE}anthropic/card-a/`, text: 'Raw cell link', match: MATCH_KINDS.POINTER },
+    { href: `${BASE}anthropic/card-a/`, text: 'earlier print', match: MATCH_KINDS.PRIOR },
+  ]);
+  const originals = links.filter(({ classes }) => classes.includes('xdoc-src'));
+  assert.deepEqual(originals.map(({ href, text }) => ({ href, text })), [
+    { href: `https://www-cdn.anthropic.com/${SHA_A}/Card%20A.pdf#page=3`, text: '' },
+    { href: 'https://anthropic.com/card-a-system-card', text: '' },
+    { href: `https://www-cdn.anthropic.com/${SHA_A_OLD}.pdf#page=3`, text: '' },
+  ]);
+  assert.ok(links.some(({ href }) => href === 'https://www.anthropic.com/news/unrelated'));
+  assert.match(rewritten.html, /title="Opens this archive’s copy of Card A, page 3\. Original link: https:/);
+  assert.match(rewritten.html, /earlier print \(June 9 first print\); this archive holds the current revision/);
+
+  // No text enters the article and the fragment-link lane (L2's authored
+  // order) is unchanged.
+  const visible = (html) => inspectArticleHtml(html).elements.map(({ text }) => text).join('|');
+  const fragmentLinks = (html) => inspectArticleHtml(html).internalLinks
+    .map(({ href, text, rendererGenerated }) => ({ href, text, rendererGenerated }));
+  assert.equal(
+    inspectArticleHtml(rewritten.html).elements.find(({ tagName }) => tagName === 'p').text,
+    inspectArticleHtml(plain.html).elements.find(({ tagName }) => tagName === 'p').text,
+  );
+  assert.equal(visible(rewritten.html).replace(/\|/g, ''), visible(plain.html).replace(/\|/g, ''));
+  assert.deepEqual(fragmentLinks(rewritten.html), fragmentLinks(plain.html));
+  assert.deepEqual(rewritten.toc, plain.toc);
+});
+
+test('the archive-link audit accepts real targets and rejects every broken shape', async () => {
+  const index = fixtureIndex();
+  const { html } = await renderCard(FIXTURE_MARKDOWN, { archiveLinks: { index, base: BASE } });
+  const targets = new Map([['anthropic/card-a', new Map([['p-2', 1], ['p-3', 1], ['p-5', 1]])]]);
+  const audit = (candidate, targetIds = (id) => targets.get(id) ?? null) => auditArchiveLinks(
+    candidate,
+    { index, base: BASE, targetIds },
+  );
+  assert.deepEqual(audit(html), {
+    findings: [],
+    stats: { archiveLinks: 3, pageAnchored: 1, priorRevision: 1 },
+  });
+
+  const kinds = (candidate, targetIds) => audit(candidate, targetIds).findings.map(({ kind }) => kind);
+  assert.deepEqual(kinds(html, () => null), [
+    'archive-link-missing-route', 'archive-link-missing-route', 'archive-link-missing-route',
+  ]);
+  assert.deepEqual(
+    kinds(html, () => new Map([['p-3', 2]])),
+    ['archive-link-missing-target'],
+    'a duplicated page marker is not a unique target',
+  );
+  assert.deepEqual(kinds(html.replace(`${BASE}anthropic/card-a/#p-3`, `${BASE}anthropic/card-a/#p-5`)), [
+    'archive-link-disagrees-with-original',
+  ]);
+  assert.deepEqual(kinds(html.replace('data-archive-match="canonical-url"', 'data-archive-match="exact-bytes"')), [
+    'archive-link-disagrees-with-original',
+  ]);
+  assert.deepEqual(kinds(html.replace(/<a href="[^"]+" class="xdoc-src"[^>]*><\/a>/, '')), [
+    'archive-link-without-resolvable-original',
+  ]);
+  assert.deepEqual(kinds(html.replace(/<a href="[^"]+" class="xdoc"[^>]*>Card A System Card<\/a>/, '')), [
+    'orphan-original-link',
+  ]);
+  assert.deepEqual(kinds(html.replace(`${BASE}anthropic/card-a/#p-3`, `${BASE}cards/anthropic/card-a/source.pdf`)), [
+    'archive-link-not-a-card-route',
+  ]);
+  const { html: plain } = await renderCard(FIXTURE_MARKDOWN);
+  assert.deepEqual(kinds(plain), [
+    'hosted-document-left-external', 'hosted-document-left-external', 'hosted-document-left-external',
+  ]);
+  assert.deepEqual(kinds('<p><a href="/ai-system-cards/anthropic/card-a/#p-3">stray</a></p>'), [
+    'unclassified-card-route-link',
+  ]);
+});
+
+// Page anchors from a URL that names "whatever is current" (a pointer, a
+// storage object) trust the archive to be current (D66). Each one is reviewed
+// against the archived page: a new one fails here until it is added.
+const REVIEWED_MUTABLE_PAGE_ANCHORS = [
+  // Carbon §6 cites "Section 6.1 of the Gemini 4 Argon Safety & Security
+  // Report"; archived p.203 opens §6 / §6.1 (the storage object has since been
+  // re-uploaded, 2026-10-20; experiment 24).
+  'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon#p-203 (source-url)',
+];
+
+test('every card re-points its links to hosted documents onto real archived pages', async (t) => {
+  const index = archiveIndex();
+  const rendered = new Map();
+  for (const { vendor, slug, meta } of listCards()) {
+    const id = `${vendor}/${slug}`;
+    const options = { chips: meta.chips ?? {} };
+    const assetBase = `${BASE}cards/${id}`;
+    const plain = await renderCard(siteMarkdown(vendor, slug, assetBase), options);
+    const html = (await renderCard(siteMarkdown(vendor, slug, assetBase), {
+      ...options,
+      archiveLinks: { index, base: BASE },
+    })).html;
+    rendered.set(id, { plain: plain.html, html });
+  }
+  assert.deepEqual(
+    archiveDocuments().map(({ id }) => id).sort(),
+    [...rendered.keys()].sort(),
+    'every published card is an archive target',
+  );
+
+  const totals = { archiveLinks: 0, pageAnchored: 0, priorRevision: 0 };
+  const mutableAnchors = [];
+  for (const [id, { plain, html }] of rendered) {
+    const { findings, stats } = auditArchiveLinks(html, {
+      index,
+      base: BASE,
+      targetIds: (target) => (rendered.has(target) ? elementIds(rendered.get(target).html) : null),
+    });
+    assert.deepEqual(findings, [], `${id}: ${JSON.stringify(findings, null, 2)}`);
+    for (const key of Object.keys(totals)) totals[key] += stats[key];
+
+    // the rewrite is exactly the set of hosted-document links, in order
+    const hosted = collectArticleLinks(plain)
+      .filter(({ href }) => resolveArchiveLink(href, index))
+      .map(({ href }) => href);
+    const originals = collectArticleLinks(html)
+      .filter(({ classes }) => classes.includes('xdoc-src'))
+      .map(({ href }) => href);
+    assert.deepEqual(originals, hosted, `${id}: every hosted-document link is re-pointed once`);
+
+    // the L2 fragment lane is untouched by the rewrite
+    const [vendor, slug] = id.split('/');
+    const { artifact } = loadL2Artifact(vendor, slug);
+    assert.deepEqual(auditL2Projection(html, artifact).findings, [], `${id}: L2 lane`);
+
+    for (const link of collectArticleLinks(html)) {
+      const match = link.attrs['data-archive-match'];
+      if (!link.classes.includes('xdoc') || !link.href.includes('#')) continue;
+      if (match === MATCH_KINDS.EXACT) continue; // the exact print: its pages are ours
+      const target = link.href.slice(BASE.length).replace('/#', '#');
+      mutableAnchors.push(`${id} -> ${target} (${match})`);
+    }
+  }
+  assert.deepEqual(mutableAnchors.sort(), [...REVIEWED_MUTABLE_PAGE_ANCHORS].sort());
+  assert.ok(totals.archiveLinks > 0, 'the corpus must exercise links between archived documents');
+  assert.ok(totals.pageAnchored > 0, 'the corpus must exercise page anchors');
+  assert.ok(totals.priorRevision > 0, 'the corpus must exercise earlier prints');
+  t.diagnostic(`audited ${JSON.stringify(totals)}`);
+});

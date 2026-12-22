@@ -1,8 +1,10 @@
 // Load system cards from the repo's cards/ directory: metadata, stitched
 // markdown (with site-specific preprocessing), and per-card asset URLs.
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
+import { buildArchiveIndex } from './archive-links.js';
 import { CARDS_ROOT, listCardDirectories } from './card-inventory.js';
 import {
   assertSafeAuthoredMarkdown,
@@ -173,6 +175,38 @@ export function siteMarkdownFromText(rawMarkdown, assetBase, options = {}) {
 
 export function siteMarkdown(vendor, slug, assetBase) {
   return siteMarkdownFromText(stitchedMarkdown(vendor, slug), assetBase);
+}
+
+// The pages a card's site page anchors (`id="p-N"`): every page marker the
+// site transform above turns into a pagemark.
+export function markedPages(markdown) {
+  return [...new Set([...markdown.matchAll(/<!--\s*p\.(\d+)\s*-->/g)].map((m) => Number(m[1])))]
+    .sort((a, b) => a - b);
+}
+
+// What the archive hosts, for re-pointing links between archived documents
+// (archive-links.js, D80): each card's archived bytes (SHA-1, the publisher
+// CDN's own path key), its meta.yaml `source_url`, `canonical_urls` (the
+// publisher's pointers to the current revision) and `prior_revisions` (earlier
+// prints of the same document), and the pages its site page anchors.
+let archiveDocumentsCache = null;
+export function archiveDocuments() {
+  archiveDocumentsCache ??= listCards().map(({ vendor, slug, meta }) => ({
+    id: `${vendor}/${slug}`,
+    title: meta.title,
+    sha1: createHash('sha1')
+      .update(readFileSync(join(CARDS_ROOT, vendor, slug, 'source.pdf')))
+      .digest('hex'),
+    sourceUrl: meta.source_url,
+    canonicalUrls: meta.canonical_urls ?? [],
+    priorRevisions: meta.prior_revisions ?? [],
+    pages: markedPages(stitchedMarkdown(vendor, slug)),
+  }));
+  return archiveDocumentsCache;
+}
+
+export function archiveIndex() {
+  return buildArchiveIndex(archiveDocuments());
 }
 
 // Top-level section groups: consecutive section files form one group until a

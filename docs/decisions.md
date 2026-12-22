@@ -2241,3 +2241,54 @@ updates, `<kind>-<model>` for model-specific reports.
 Deferred side project: rewrite links between archived documents (a link to
 the August 2026 Risk Report PDF from the December updates, say) to the
 archive's own pages.
+
+## D80 — links between archived documents open the archive's pages (2026-12-21)
+
+The deferred side project from D79, done on a branch for owner review
+(experiment 24). A link in one archived document to another the archive hosts
+now opens the archive's page — at the page marker when the link names a page —
+with the publisher's original one click away.
+
+- **The rewrite is a presentation layer.** A rehype plugin in the site
+  renderer (`site/src/lib/archive-links.js`); canonical sections keep the PDF's
+  own targets, so the verifier, L2/P2/F3/RF1/V1 and every hash-bound artifact
+  are untouched (card gates byte-identical). Markdown exports keep the
+  canonical targets too.
+- **Identity, strongest first.** (1) The archived bytes: Anthropic's CDNs —
+  `www-cdn.anthropic.com`, `assets.claude.com`, `cdn.sanity.io/files/…` — key
+  every file by the SHA-1 of its bytes, so `source.pdf` itself identifies
+  every link to that exact print, with no configuration. (2) The publisher's
+  pointers, `meta.yaml` `canonical_urls` (a list: Fable 5 has two), matched
+  scheme-, `www.`-, trailing-slash- and anthropic.com-`/document/`-insensitively.
+  (3) `source_url` for non-content-addressed sources (Google storage).
+  (4) `prior_revisions` — earlier prints by SHA-1 — open the card without a
+  page anchor. A print the archive does not know stays external, so an older
+  archived copy is never passed off as a newer content-addressed target. Two
+  cards (or two roles) claiming one URL or print fail the build.
+- **Page anchors** (`#page=N` → `#p-N`, fractional Google Docs destinations
+  truncated as viewers do) for exact prints always; for pointer and source-URL
+  links on the D66 assumption that the archive is current, pinned to a
+  reviewed list in the test suite (today one: Carbon → Argon p.203); never for
+  earlier prints. A page the target does not anchor opens its top.
+- **Reaching the original.** An empty companion link (`a.xdoc-src`, ↗ drawn by
+  CSS) right after each re-pointed link keeps the PDF's own URL; the
+  re-pointed link's tooltip names the archived document, page, and original
+  URL; the cited card's masthead keeps "Original PDF". Re-pointed links are
+  dashed (in-page cross-references dotted, external solid).
+- **Audited both ways.** `audit-built-links.mjs` checks every re-pointed link
+  against the built target page (route exists, `#p-N` unique, agrees with its
+  original, none left external); the site tests replay the whole corpus with
+  the rewrite on, including the L2 projection.
+
+Corpus at adoption: 218 links in 7 citing cards (70 exact, 93 pointer, 19
+source URL, 36 earlier print), 4 at a page. Onboarding now records
+`canonical_urls` (and `prior_revisions` when a cited print predates the
+archived one) in `meta.yaml`.
+
+**Owner decisions pending:** adopt the behavior and its look (dashed link + ↗
+companion, versus a tooltip only); earlier prints open the current revision's
+top (versus staying external); trust pointer/source-URL page anchors under
+review (versus exact prints only); exports keep canonical targets (versus
+absolute archive URLs). Numbering: written on a branch while the risk-document
+batch (D79) was in flight on main; renumber D80 / experiment 24 at merge if
+those are taken.
