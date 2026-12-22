@@ -77,6 +77,21 @@ jobs:
           - card: anthropic/claude-opus-5-6
             baseline: results-anthropic-claude-opus-5-6.json
             result: mutation-anthropic-claude-opus-5-6.json
+          - card: anthropic/alignment-risk-update-2026-12
+            baseline: results-anthropic-alignment-risk-update-2026-12.json
+            result: mutation-anthropic-alignment-risk-update-2026-12.json
+          - card: anthropic/aird-risk-update-2026-12
+            baseline: results-anthropic-aird-risk-update-2026-12.json
+            result: mutation-anthropic-aird-risk-update-2026-12.json
+          - card: anthropic/alignment-risk-update-claude-mythos-preview
+            baseline: results-anthropic-alignment-risk-update-claude-mythos-preview.json
+            result: mutation-anthropic-alignment-risk-update-claude-mythos-preview.json
+          - card: anthropic/sabotage-risk-report-claude-opus-4-6
+            baseline: results-anthropic-sabotage-risk-report-claude-opus-4-6.json
+            result: mutation-anthropic-sabotage-risk-report-claude-opus-4-6.json
+          - card: anthropic/risk-report-2026-02
+            baseline: results-anthropic-risk-report-2026-02.json
+            result: mutation-anthropic-risk-report-2026-02.json
     env:
       CARD: ${{ matrix.card }}
     steps:
