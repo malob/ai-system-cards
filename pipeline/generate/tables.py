@@ -2743,13 +2743,16 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                        and -1 <= sb[1] - m["bbox"][3] < 9 for m in chosen):
                     chosen.append(s)
                     grew = True
-                # a run drawn hard against a member on the member's own line:
-                # in a CENTRED column a longer lower line's opening bracket
-                # hangs left of everything above it (claude-haiku-5-5 p.111
-                # '(' | 'xhigh' | ')' under '45.8')
-                elif any(abs((sb[1] + sb[3]) - (m["bbox"][1] + m["bbox"][3])) <= 2
-                         and (abs(sb[2] - m["bbox"][0]) <= 0.5 or abs(sb[0] - m["bbox"][2]) <= 0.5)
-                         for m in chosen):
+                # a small-tier bracket drawn as its own run hard against a
+                # member on the member's line: in a CENTRED column the longer
+                # lower line hangs outside everything above it (claude-haiku-
+                # 5-5 p.111 '(' | 'xhigh' | ')' under '45.8')
+                elif (s["text"].strip() in ("(", ")")
+                        and s.get("size", 0) <= max(m.get("size", 0) for m in chosen) - 1.5
+                        and any(abs((sb[1] + sb[3]) - (m["bbox"][1] + m["bbox"][3])) <= 2
+                                and (abs(sb[2] - m["bbox"][0]) <= 0.5
+                                     or abs(sb[0] - m["bbox"][2]) <= 0.5)
+                                for m in chosen)):
                     chosen.append(s)
                     grew = True
                 # the text a chip pill introduces starts AT the pill's right

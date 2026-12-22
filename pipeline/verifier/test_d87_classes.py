@@ -139,10 +139,10 @@ class HangingBracketTests(unittest.TestCase):
     run, the opening one left of everything above it."""
 
     @staticmethod
-    def _cell(gap):
+    def _cell():
         page = {"spans": [_span("Model", 77, 80, 137), _span("Score", 322, 80, 352),
                           _span("Haiku", 77, 100, 120), _span("45.8", 330, 100, 350),
-                          _span("(", 318 - gap, 114, 321 - gap, 7), _span("xhigh", 321, 114, 358, 7),
+                          _span("(", 318, 114, 321, 7), _span("xhigh", 321, 114, 358, 7),
                           _span(")", 358, 114, 361, 7),
                           _span("Other", 77, 140, 120), _span("7", 337, 140, 343)],
                 "tags": [], "vrules": [], "hrules": [], "fills": [], "boxes": [], "rules": [], "pills": [],
@@ -152,8 +152,22 @@ class HangingBracketTests(unittest.TestCase):
         return tables._restyle_cells(html, [70, 75, 520, 160], page)
 
     def test_the_brackets_share_the_small_tier(self):
-        out = self._cell(0)
+        out = self._cell()
         self.assertRegex(out, r"45\.8.*<small>\(xhigh\)</small>")
+
+    def test_a_full_size_bracket_is_left_to_the_text_already_read(self):
+        # risk-report-2026-08 p.184: 'list in' | 'appendix' | ')', where the
+        # bracket completed a segmentation that lost the space before the link
+        spans = [_span("Kind", 77, 80, 137), _span("Use", 322, 80, 352),
+                 _span("Legacy (see", 77, 100, 140), _span("7", 337, 100, 343),
+                 _span("list in", 77, 112, 107), _span("appendix", 77, 124, 125), _span(")", 125, 124, 131),
+                 _span("Other", 77, 150, 120), _span("8", 337, 150, 343)]
+        page = {"spans": spans, "tags": [], "vrules": [], "hrules": [], "fills": [], "boxes": [],
+                "rules": [], "pills": [], "links": {"uri": [], "goto": []}}
+        html = ("<table><tbody><tr><th>Kind</th><th>Use</th></tr>"
+                "<tr><td>Legacy (see list in appendix)</td><td>7</td></tr>"
+                "<tr><td>Other</td><td>8</td></tr></tbody></table>")
+        self.assertEqual(html, tables._restyle_cells(html, [70, 75, 520, 170], page))
 
 
 if __name__ == "__main__":
