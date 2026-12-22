@@ -1,0 +1,22 @@
+{
+  "_comment": "Maintainer/source-adjudicated exact T1 residual (2026-12-21), checked against the page renders: Table 6.A's last row ('Decision sabotage within major governments' | 'High frequency, moderate complexity' | Strong | Weak | Limited affordances) is cut by the pp.31→32 page break, and p.32 carries only 'major governments' and 'complexity'. The stitched row reads as printed, so those three tokens move from the top of p.32 into the row that starts on p.31 (the gemini-4-argon pp.184–185 / gemini-4-carbon pp.33–34 seam-attribution class). No canonical content is missing or invented. Full token counts and SHA-256 digests bind the accepted occurrence, and the full WORKTREE gate rejects stale entries; this is not permission to alter canonical content.",
+  "accepted": [
+    {
+      "invariant": "T1",
+      "page": 32,
+      "severity": "major",
+      "detail": {
+        "op": "delete",
+        "missing_from_md": "major governments complexity",
+        "extra_in_md": "",
+        "n_tokens": 3,
+        "missing_n_tokens": 3,
+        "extra_n_tokens": 0,
+        "missing_sha256": "9b9c2b2b5224377e82b53812fb9bc05031ad23c352060f17ffb43b95c1c9a18c",
+        "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zone": "table"
+      },
+      "fingerprint": "c696feda2c82e5ee2887ae3ef1fc00d8a558cc5ac1e08adeaf88969738b6af0a"
+    }
+  ]
+}

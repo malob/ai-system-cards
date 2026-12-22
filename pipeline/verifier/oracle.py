@@ -422,7 +422,8 @@ def page_body_text(p: dict) -> str:
         for i in range(1, len(ordered)):
             a, b = ordered[i - 1], ordered[i]
             if (all(_in_pill(sp) for sp in b)
-                    and abs(a[0]["bbox"][1] - b[0]["bbox"][1]) < 2
+                    and abs((a[0]["bbox"][1] + a[0]["bbox"][3])
+                            - (b[0]["bbox"][1] + b[0]["bbox"][3])) / 2 < 3
                     and max(sp["bbox"][2] for sp in b) <= a[0]["bbox"][0] + 2):
                 ordered[i - 1], ordered[i] = b, a
     rendered, mono_flags = [], []
@@ -432,7 +433,11 @@ def page_body_text(p: dict) -> str:
         buf = norm.guard_inline_hyphens(spans[0]["text"])
         for prev, cur in zip(spans, spans[1:]):
             gap = cur["bbox"][0] - prev["bbox"][2]
-            buf += (" " if gap > 1.0 else "") + norm.guard_inline_hyphens(cur["text"])
+            # a numbered list marker ends in a ZWSP whose advance can overlap
+            # the item text ('10.​' | 'Network…', sabotage-risk-report-claude-
+            # opus-4-6 p.53): the marker is always its own token
+            marker = re.fullmatch(r"\d+\.\u200b", prev["text"].strip(" ")) is not None
+            buf += (" " if gap > 1.0 or marker else "") + norm.guard_inline_hyphens(cur["text"])
         rendered.append(buf)
         mono_flags.append(any("Mono" in sp.get("font", "") or "Courier" in sp.get("font", "")
                               or "Inconsolata" in sp.get("font", "")

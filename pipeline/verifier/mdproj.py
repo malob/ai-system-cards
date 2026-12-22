@@ -189,7 +189,7 @@ def _strip_sentinels(s: str) -> str:
     # _clean_segment): collectors run BEFORE the seg-level restoration, so a
     # bold like '**\<answer>B\</answer>**' (opus-5 p.85) was recorded with
     # raw \x05 bytes and could never match its oracle run
-    s = s.replace("\x03", "*").replace("\x04", "`").replace("\x05", "<")
+    s = s.replace("\x03", "*").replace("\x04", "`").replace("\x05", "<").replace("\x0e", "")
     return RE_SENTINEL.sub(" ", s).strip()
 
 
@@ -285,7 +285,11 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
 
     def link(m):
         sec.links.append((_strip_sentinels(m.group(1)), m.group(2), pg(m)))
-        return m.group(1)
+        # fenced by an invisible separator (removed at the end): emphasis
+        # inside the link and emphasis just after it must not fuse into a
+        # bold delimiter once the brackets go ('…in* [*Section 4*](#…)*.*'
+        # read '*Section 4**.*', sabotage-risk-report-claude-opus-4-6 p.23)
+        return "\x0e" + m.group(1) + "\x0e"
     seg = RE_LINK.sub(link, seg)
 
     def autolink(m):
@@ -386,7 +390,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
     # source backslash that precedes ASCII punctuation ('\\"' -> '\\\\"'),
     # and the projection must read it back as the one source character
     seg = re.sub(r"\\([\\*_\[\]()#`~.!|+-])", r"\1", seg)
-    return seg.replace("\x08", "")
+    return seg.replace("\x08", "").replace("\x0e", "")
 
 
 SENTINEL = "XQPAGEQX{n}XQX"

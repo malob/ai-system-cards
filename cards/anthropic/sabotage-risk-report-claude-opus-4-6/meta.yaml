@@ -1,0 +1,54 @@
+title: "Sabotage Risk Report: Claude Opus 4.6"
+slug: sabotage-risk-report-claude-opus-4-6
+vendor: Anthropic
+# document type shown in the page eyebrow and OG image (defaults to
+# "System Card" when absent — the archive's founding document type)
+doc_type: Risk Report
+models:
+  - Claude Opus 4.6
+# The cover carries no date. Anthropic's RSP page (anthropic.com/
+# responsible-scaling-policy) dates the publication in its update log: the
+# "February 10, 2026" entry says "Today … we are publishing the external-facing
+# version of the Sabotage Risk Report we prepared for Claude Opus 4.6" and
+# links it ("Read the Sabotage Risk Report"). The model itself launched five
+# days earlier (anthropic.com/news/claude-opus-4-6, Feb 5, 2026); p.4 quotes
+# the system card's promise that the report "will be published shortly after
+# the launch".
+release_date: 2026-02-10
+source_url: https://assets.claude.com/f21d93f21602ead5cdbecb8c8e1c765759d9e232.pdf
+# The canonical pointer https://anthropic.com/claude-opus-4-6-risk-report
+# (→ www.anthropic.com/document/claude-opus-4-6-risk-report) redirects to this
+# print (53 pages, Skia/PDF m146 Google Docs Renderer, 999,747 bytes, SHA-256
+# d5979442…74d670; the CDN path is its SHA-1), fetched 2026-12-21.
+source_pages: 53
+# docling pin: the table cache (gitignored) was built 2026-12-21 with docling
+# 2.124.0 on the reviewed table-page set (pp.5, 31-32, 43-45 — every page
+# drawing black non-separator rules: the §2 overview table p.5, Table 6.A
+# pp.31-32, Table 7.A pp.43-45; no page's black rules are only box borders);
+# rebuild with `--with docling==2.124.0` on that set (D66).
+description: >-
+  Anthropic’s Sabotage Risk Report for Claude Opus 4.6 (public redacted
+  edition), written under the commitment made at the Claude Opus 4.5 launch
+  to prepare sabotage risk reports meeting the Responsible Scaling Policy’s
+  AI R&D-4 standard for every later frontier model. It argues that the risk
+  of Claude Opus 4.6 autonomously taking actions that contribute
+  significantly to later catastrophic outcomes is very low but not
+  negligible, through four claims about the model’s alignment and
+  capabilities, Anthropic’s monitoring and security mitigations, and an
+  assessment of eight sabotage pathways.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+# The §6 pathway ratings are Google Docs dropdown chips (pp.32-42), one fill
+# per rating tier. Color names follow the registries for the same source
+# fills: #ffe5a0 yellow and #ffc8aa peach (fable-5), #ffcfc9 with #b10202
+# text red (alignment-risk-update-2026-12; fable-5's red pairs them inverted).
+chips:
+  Strong Mitigating Factor: red
+  Low Frequency: red
+  Low Complexity: red
+  Weak Mitigating Factor: yellow
+  High Frequency: yellow
+  High Complexity: yellow
+  Moderate Mitigating Factor: peach
+  Moderate Frequency: peach
+  Moderate Complexity: peach

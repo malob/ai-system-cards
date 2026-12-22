@@ -1,0 +1,93 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-21 signal census (pymupdf span/fill/
+# stroke probe over all 53 pages) + page-render inspection of every ambiguous
+# signal (pp.1-5, 10-11, 13, 17, 23, 31-32, 43, 45).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the August 2026 Risk Report: the same Google Docs template (Lora
+# body, Poppins heads, gray #666666 subsection heads, #1155cc links), but a
+# smaller vocabulary — NO prompt/transcript boxes, NO placeholder pills, NO
+# code spans. Its three tables (§2 overview p.5, Table 6.A pp.31-32, Table 7.A
+# pp.43-45) use a dark #434343 header band and a #f0eee6 row-label tint
+# (fable-5's #f0eee6 is an example box; here it only tints table cells,
+# which the table code owns). NEW against the August report are the §6
+# pathway ratings: Google Docs dropdown chips (pp.32-42), mapped below and in
+# meta.yaml as in fable-5 and alignment-risk-update-2026-12.
+# Strokes (no manifest section; recorded for closure): #e2decf 2pt left
+# quote bars (pp.4, 12-15, 23-24 — quoted system-card passages, the pp.12-15
+# one holding a two-level bullet list); #888888 cover rule p.1; #000000 table
+# rules and the 144pt footnote separators; #1155cc link underlines; chip
+# outlines in the chip fill colours.
+# Publisher quirks seen while checking (not manifest signals): '4.4 Claim 4'
+# (p.23) is styled as a gray 13pt subsection head like 4.x.y (the PDF outline
+# and contents page nest it one level too deep too); the outline carries
+# ten EMPTY bookmarks (two on p.1, one each on pp.3, 4, 5, 16, 24, 28, 42, 45
+# — blank heading-styled paragraphs); footnote 1 (p.10) runs onto p.11 with an
+# indented prompt holding bullet and numbered lists.
+
+card: anthropic/sabotage-risk-report-claude-opus-4-6
+status: >-
+  roles seeded mechanically 2026-12-21; verified against page renders
+  (pp.1-5, 10-11, 13, 17, 23, 31-32, 43, 45); closure rule applies to
+  anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 110 spans / 36 pages
+  "#666666": {role: heading}   # 38 spans / 20 pages — gray subsection heads
+  # p.17 footnote reference '3' is set green (#38761d, the colour the August
+  # report uses for code) — a stray colour on a superscript, not code
+  "#38761d": {role: body, note: stray-color}
+  "#ffffff": {role: table-header-text}         # header text on #434343, pp.31, 43
+  # chip label text colours are contrast pairs of the pill fills (see chips)
+  "#b10202": {role: chip-text}                 # Strong / Low (red pills)
+  "#473821": {role: chip-text}                 # Weak / High (yellow pills)
+  "#753800": {role: chip-text}                 # Moderate (peach pills)
+
+fills:
+  "#434343": {role: table-header-fill, exclude: true}   # dark header cells, pp.31, 43
+  "#f0eee6": {role: table-cell-bg, exclude: true}       # row-label tint, pp.5, 31-32
+  # the chips' dropdown carets are thin shapes in the chip text colour
+  "#b10202": {role: page-furniture, exclude: true}
+  "#473821": {role: page-furniture, exclude: true}
+  "#753800": {role: page-furniture, exclude: true}
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Chip vocabulary: label ↔ pill fill hex (registry color names live in meta.yaml
+# `chips:`). One fill per rating tier, verified against pp.32, 34, 36 renders:
+# 'Frequency and complexity:' rows and 'Mitigating factors:' bullet leads.
+chips:
+  Strong Mitigating Factor:     "#ffcfc9"
+  Low Frequency:                "#ffcfc9"
+  Low Complexity:               "#ffcfc9"
+  Weak Mitigating Factor:       "#ffe5a0"
+  High Frequency:               "#ffe5a0"
+  High Complexity:              "#ffe5a0"
+  Moderate Mitigating Factor:   "#ffc8aa"
+  Moderate Frequency:           "#ffc8aa"
+  Moderate Complexity:          "#ffc8aa"
+
+document:
+  toc_pages: [2, 3]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # The August report's `link_text_resolution: extended` does NOT carry over:
+  # this document's anchor NUMBERS are stale by one section while its named
+  # destinations (h.… bookmarks) land on the right heading — 'Section 4'
+  # (pp.8, 23, 47) jumps to §5 Our risk mitigations, 'Section 3' (pp.36,
+  # 38-41) to §4, 'Section 5' (p.50) to §6, 'Appendix 8/9/10' (pp.20, 23, 26,
+  # 49) to 8.3/8.4/8.5, 'Appendix 9.8' (p.28) to 8.4.8; 'Claim 3' (p.38) jumps
+  # to 4.3.1. Text resolution (default or extended) would re-point those
+  # anchors at the heading their stale number names; `geometry` (the
+  # gemini-4-argon knob, D70-71) reproduces where the PDF jumps, as L2 demands.
+  link_text_resolution: geometry
+  # fill-geometry cell merges (D63/D65, on for every Anthropic card since):
+  # one drawn fill under a non-empty cell that also covers an empty neighbour
+  # proves colspan/rowspan. Every tint here is one drawn cell (pp.5, 31-32,
+  # 43), so it is a guard, not a change.
+  merge_cells_by_fill: true
+  # `bubble_page_continuation` does NOT carry over: the document draws no
+  # prompt/transcript boxes (its only boxes are table cells).

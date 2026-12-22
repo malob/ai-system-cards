@@ -2429,7 +2429,14 @@ def _inject_fnrefs(html: str, bbox: list, oracle_page: dict) -> str:
                 and min(s["bbox"][3], rb[3]) - max(s["bbox"][1], rb[1]) > 0]
         if not left:
             continue
-        anchor = max(left, key=lambda s: s["bbox"][2])["text"].strip()
+        # the line the superscript SITS ON wins over a line above that only
+        # grazes its top (sabotage-risk-report-claude-opus-4-6 p.43: ref 13
+        # after '…will still be covered.' went to '…qualitatively similar
+        # to', whose right edge reached 1pt further)
+        def sits_on(s):
+            ov = min(s["bbox"][3], rb[3]) - max(s["bbox"][1], rb[1])
+            return ov >= 0.5 * (rb[3] - rb[1])
+        anchor = max(left, key=lambda s: (sits_on(s), s["bbox"][2]))["text"].strip()
         if not anchor:
             continue
         # an ORPHAN ref (oracle-tagged: no def anywhere in the document) is a
