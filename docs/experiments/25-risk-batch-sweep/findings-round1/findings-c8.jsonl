@@ -1,0 +1,35 @@
+{"card": "risk-report-2026-02", "page": 2, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 7, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 8, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 9, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 10, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 11, "status": "flagged", "findings": [{"severity": "major", "construct": "table", "desc": "Summary table, 'Relevant AI model(s)' row: two cells carry a spurious mid-sentence '<br><br>' (blank-line break) the PDF does not draw \u2014 col 4 'We discuss Claude<br><br>Opus 4.6, our most capable model subject to ASL-3\u2026' and col 5 'We focus our analysis on Claude Opus 4.6,<br><br>our most capable model.' In the PDF both cells are one continuous paragraph (col 4's PDF line break is after 'Claude' but col 5's break position '4.6,|our' is mid-line, so this is not a wrap artefact). PDF raw lines carry no U+200B/soft-return; docling cache (tables.json) has the cells as plain continuous text, so the break is introduced by the generator. Served HTML renders a blank line mid-sentence in both cells. Possible same class elsewhere (NOT checked, outside this inspector's pages): 02b-autonomy-sabotage-2.md has mid-phrase '<br><br>' in table cells ('at least 5<br><br>\u2a09 the RL episodes', 'a 5\u2a09<br><br>compute scale-up').", "evidence": "crop pipeline/.cache/crops/p11-340x140.png vs served.html '<td>We discuss Claude<br><br>Opus 4.6' and '<td>We focus our analysis on Claude Opus 4.6,<br><br>our most capable model.</td>'; slice p-011.md line 1", "verdict": "confirmed"}]}
+{"card": "risk-report-2026-02", "page": 12, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 13, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 14, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 15, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 16, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 17, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 18, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 19, "status": "flagged", "findings": [{"severity": "major", "construct": "footnote", "desc": "Footnote 4 (pp.19\u201320, the RL-environment narrowness rubric) loses its internal paragraph/list structure \u2014 same class as the known fn 26 / Sabotage fn 1 but a DIFFERENT footnote not on the known list. The PDF sets an intro paragraph, then an indented rubric block: 'Core Prompt:' paragraph; '1. Broad world-optimization: \u2026Look for language that suggests:' + 4 bullets; '2. Power-seeking as instrumental goal: \u2026Look for:' + 4 bullets; 'Focus your analysis on:' + 4 bullets; 'Provide a brief summary of:' + numbered lines 1\u20133; 'Scoring Criteria: \u2026' paragraph. Served HTML: 'Core Prompt' and item '1.' run inline into the intro paragraph; '2. Power-seeking as instrumental goal\u2026Look for:' is absorbed into the 4th bullet ('Open-ended objectives without clear boundaries 2. Power-seeking\u2026'); 'Focus your analysis on:' is absorbed into the 8th bullet; 'Provide a brief summary of: 1. \u2026 2. \u2026 3. \u2026' AND 'Scoring Criteria: \u2026' are all absorbed into the last bullet ('Any language about goals, objectives, or desired outcomes Provide a brief summary of: 1. What\u2026'). The two bullet groups are also merged into one 12-item list with the lead-ins lost as separators.", "evidence": "PDF render p-019.png (y\u22481150\u20131500) and p-020.png (y\u22481070\u20131470) vs served.html <li id=\"user-content-fn-4\"> and snapshot 02a-autonomy-sabotage-1.md line 508", "verdict": "confirmed"}]}
+{"card": "risk-report-2026-02", "page": 20, "status": "clean", "note": "body prose and fn 5 clean; the fn 4 continuation at the page bottom carries the structure defect recorded once under p.19"}
+{"card": "risk-report-2026-02", "page": 21, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 22, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 23, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 24, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 25, "status": "flagged", "findings": [{"severity": "minor", "construct": "heading", "desc": "Heading 2.4.2.3 'Little significant contamination or Goodhart\u2019s Law risk': the PDF sets 'Goodhart\u2019s Law' in bold-italic inside the bold heading (span Lora-BoldItalic); md/served heading is plain text, the italic is dropped. No heading in the corpus carries inline emphasis, so this is likely a pipeline-wide heading convention \u2014 cosmetic.", "evidence": "pymupdf span flags p.25 y=88 (B,I 'Goodhart\u2019s Law') vs served <h5 id=\"2423-little-significant-contamination-or-goodharts-law-risk\">", "verdict": "confirmed"}]}
+{"card": "risk-report-2026-02", "page": 26, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 27, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 28, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 29, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 30, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 31, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 32, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 33, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 34, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 35, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 36, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 37, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 38, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 39, "status": "clean"}
+{"card": "risk-report-2026-02", "page": 40, "status": "clean"}

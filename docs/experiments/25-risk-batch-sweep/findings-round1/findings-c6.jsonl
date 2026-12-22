@@ -1,0 +1,25 @@
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 4, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 5, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 6, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 7, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 8, "status": "clean", "note": "Claim 4 link text \"Section 4\" targets \u00a75 in the PDF; md follows the PDF destination (source-faithful)"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 9, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 10, "status": "clean", "note": "footnote 1 structure loss is the known/open item; its text is complete"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 11, "status": "clean", "note": "footnote 1 continuation known/open; fn2 def and all links verified"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 12, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 13, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 14, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 15, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 16, "status": "flagged", "findings": [{"severity": "minor", "construct": "heading", "desc": "4.2.3 heading sets \u201cGoodhart\u2019s Law\u201d in italic (Poppins italic, same grey); md heading and served <h4> drop the italic (plain text \"Little significant contamination or Goodhart\u2019s Law risk\")", "evidence": "crop p16-66x95-125.png (italic visible) + PyMuPDF span flags I13.0 #666666 vs <h4 id=\"423-little-significant-contamination-or-goodharts-law-risk\"> in served.html", "verdict": "confirmed"}]}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 17, "status": "clean", "note": "fn3 ref is printed green (#38761d) in the PDF; served as a standard footnote ref \u2014 colour only, not flagged"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 18, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 19, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 20, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 21, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 22, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 23, "status": "clean", "note": "PDF sets the 4.4 heading in the grey 13pt subsection face (4.1-4.3 are black 14pt); served as h3 by its number, consistent with 4.1-4.3 \u2014 source styling inconsistency, not flagged. Link text \"Section 4\" targets \u00a75 in the PDF; md follows the destination."}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 24, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 25, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 26, "status": "clean", "note": "list ends \"codebases; and\" with no following item in the PDF too (source-faithful)"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 27, "status": "clean"}
+{"card": "sabotage-risk-report-claude-opus-4-6", "page": 28, "status": "clean"}

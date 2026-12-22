@@ -105,3 +105,21 @@ test('a footnote reference in a heading stays out of its anchor id and TOC title
   assert.equal(toc[0].title, 'CB weapons threat model 1');
   assert.match(html, /<h2[^>]*>[\s\S]*CB[\s\S]*fn-24[\s\S]*weapons/);
 });
+
+test('roman sub-lists and a one-item lettered list render as ordered lists without literal markers', async () => {
+  const md = [
+    '1. Item one',
+    '    - a. The most capable models',
+    '2. Item two',
+    '    - i. Since then',
+    '    - ii. This result',
+    '    - iii. Despite these',
+    '',
+    '- b. A lone b is not lettered',
+    '',
+  ].join('\n');
+  const { html } = await renderCard(md);
+  assert.match(html, /<ol type="a">\s*<li>The most capable models<\/li>/);
+  assert.match(html, /<ol type="i">\s*<li>Since then<\/li>\s*<li>This result<\/li>\s*<li>Despite these<\/li>/);
+  assert.match(html, /<li>b\. A lone b is not lettered<\/li>/);
+});

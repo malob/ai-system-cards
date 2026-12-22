@@ -2807,7 +2807,39 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 # drawn as split spans ('9' + '9.4', gemini-4-carbon p.61)
                 # took its twin's bold
                 reused = used.get(k, 0) >= len(pool[k])
-                inst = pool[k][min(used.get(k, 0), len(pool[k]) - 1)]
+                idx = min(used.get(k, 0), len(pool[k]) - 1)
+                inst = pool[k][idx]
+                # the instance must sit in the cell's own COLUMN: when it
+                # lies wholly outside the column of the cell's previous span
+                # and a later unused instance does not, take that one
+                # (risk-report-2026-02 p.11: column 4's 'Opus 4.6, our most'
+                # took column 2's instance, and the jump read as a blank line)
+                if prev_inst is not None and not reused:
+                    _cy = lambda i: (i["bbox"][1] + i["bbox"][3]) / 2
+
+                    def _in_col(i, ref=prev_inst):
+                        # overlapping the previous span's x-range, or running
+                        # straight on from it along the same line
+                        return (min(i["bbox"][2], ref["bbox"][2]) - max(i["bbox"][0], ref["bbox"][0]) > 0
+                                or (abs(_cy(i) - _cy(ref)) < 3
+                                    and -2 <= i["bbox"][0] - ref["bbox"][2] <= 3))
+
+                    def _after(i, ref=prev_inst):
+                        if abs(_cy(i) - _cy(ref)) < 3:
+                            return i["bbox"][0] >= ref["bbox"][2] - 2
+                        return _cy(i) > _cy(ref)
+                    # ...and of a key repeated INSIDE the cell, the next one in
+                    # reading order (p.53 '5⨉' twice: the pool's x-order handed
+                    # the second line's '⨉' to the first)
+                    cands = [j for j in range(idx, len(pool[k]))
+                             if _in_col(pool[k][j]) and _after(pool[k][j])]
+                    if cands:
+                        best = min(cands, key=lambda j: (round(_cy(pool[k][j])), pool[k][j]["bbox"][0]))
+                        if best != idx and (not _in_col(inst) or not _after(inst)
+                                            or (round(_cy(pool[k][best])), pool[k][best]["bbox"][0])
+                                            < (round(_cy(inst)), inst["bbox"][0])):
+                            pool[k][idx], pool[k][best] = pool[k][best], pool[k][idx]
+                            inst = pool[k][idx]
                 used[k] = used.get(k, 0) + 1
                 if reused:
                     inst = {**inst, "bold": False, "italic": False}
@@ -2859,7 +2891,15 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                         tail = re.sub(r"<[^>]+>", "", pieces[-1])
                         head = re.sub(r"<[^>]+>", "", seg_text)[:1]
                         wrap_join = bool(re.search(r"(\d\.|-)$", tail)) and head.isdigit()
-                        if wrap_join:
+                        # a word the column width broke MID-WORD: Google Docs
+                        # ends every ordinary wrapped line with its space,
+                        # these with a letter ('Self-exfiltratio' | 'n and',
+                        # alignment-risk-update-claude-mythos-preview p.46;
+                        # 'General-purpo' | 'se', risk-report-2026-02 p.104)
+                        split_word = (prev_inst["text"][-1:].isalpha()
+                                      and tail[-1:].isalpha()
+                                      and inst["text"][:1].islower())
+                        if wrap_join or split_word:
                             gap = ""
                         else:
                             gap = gap or " "

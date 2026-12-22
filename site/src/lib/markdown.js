@@ -302,6 +302,18 @@ function remarkSourceFigureSkips({ allowHiddenAuthoredHtmlForAudit = false } = {
 // inside bullet items (markdown has no lettered markers). A list whose items
 // ALL lead with consecutive letters becomes <ol type="a"> with the literal
 // prefixes stripped — ordered semantics, letter markers, content untouched.
+function romanValue(token = '') {
+  const v = { i: 1, v: 5, x: 10, l: 50 };
+  if (!token || !/^[ivxl]+$/.test(token)) return 0;
+  let total = 0;
+  for (let i = 0; i < token.length; i += 1) {
+    const cur = v[token[i]];
+    const nxt = v[token[i + 1]] ?? 0;
+    total += cur < nxt ? -cur : cur;
+  }
+  return total;
+}
+
 function remarkLetterLists() {
   return (tree) => {
     visit(tree, 'list', (node) => {
@@ -317,8 +329,11 @@ function remarkLetterLists() {
         while (k < kids.length && kids[k].type === 'html' && /^<!--[\s\S]*?-->\s*$/.test(kids[k].value ?? '')) k++;
         const text = kids[k];
         if (text?.type === 'text') {
+          const r = /^([ivxl]+)([.)])\s+/.exec(text.value);
           const m = /^([a-z])([.)])\s+/.exec(text.value);
-          return m ? { text, letter: m[1], len: m[0].length } : null;
+          if (!m && !r) return null;
+          return { text, letter: m ? m[1] : '', roman: r ? r[1] : '', len: (m ?? r)[0].length,
+                   rlen: r ? r[0].length : 0 };
         }
         // a BOLD letter marker ('**c.** …', source-faithful in the
         // risk-report taxonomy) parses as a leading strong node whose text
@@ -330,12 +345,19 @@ function remarkLetterLists() {
         }
         return null;
       });
-      if (leads.some((l) => !l) || leads.length < 2) return;
-      const seq = leads.every((l, i) => l.letter.charCodeAt(0) === 97 + i);
-      if (!seq) return;
+      if (leads.some((l) => !l)) return;
+      // lower-roman sub-lists ('i. Since then…', 'ii. …', 'iii. …',
+      // alignment-risk-update-2026-12 p.9): the marker is the numeral
+      const romans = leads.map((l) => romanValue(l.roman));
+      const roman = leads.length >= 2 && romans.every((v, i) => v === i + 1);
+      // a ONE-item lettered list ('a. The most capable models…', p.8) is
+      // lettered when its letter is 'a'
+      const seq = leads.every((l, i) => l.letter.charCodeAt(0) === 97 + i)
+        && (leads.length >= 2 || leads[0].letter === 'a');
+      if (!roman && !seq) return;
       for (const l of leads) {
         if (l.text) {
-          l.text.value = l.text.value.slice(l.len);
+          l.text.value = l.text.value.slice(roman ? l.rlen : l.len);
         } else {
           // bold letter marker: remove the strong node and any following
           // whitespace-only text node
@@ -345,7 +367,7 @@ function remarkLetterLists() {
         }
       }
       node.ordered = true;
-      node.data = { ...(node.data ?? {}), hProperties: { type: 'a' } };
+      node.data = { ...(node.data ?? {}), hProperties: { type: roman ? 'i' : 'a' } };
     });
   };
 }

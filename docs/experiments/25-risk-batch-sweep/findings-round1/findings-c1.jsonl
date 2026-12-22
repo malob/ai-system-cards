@@ -1,0 +1,39 @@
+{"card": "alignment-risk-update-2026-12", "page": 3, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 4, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 5, "status": "flagged", "findings": [{"severity": "major", "construct": "seam", "desc": "p.4\u2192p.5 seam: the p.5 paragraph 'However, we are only somewhat confident in our mitigations overall \u2026 inherent difficulty of causing such harm.' is the continuation of numbered item 3 (PDF sets it at the list-body indent x=108, not the body margin x=72), but it renders as a top-level <p> after </ol>, escaping the list item and losing its indent. PDF tags place it in the same L#65/LI#2/LBody as item 3 (span indices continue #3 on p.4 \u2192 #5 on p.5; item 3's p.4 text has no ZWSP paragraph end), so per the tags it may even be the same paragraph as item 3's text.", "evidence": "pymupdf line x0=108.0 for every line of p.5 para 1 vs 72.0 for later body paras; struct tree p.5: L#65/LI#2/LBody#0 Span#5..#14; served.html: '</ol>\\n<p class=\"pagemark-row\"><a class=\"pagemark\" id=\"p-5\"></a></p>\\n<p>However, we are only somewhat confident\u2026'", "verdict": "confirmed"}]}
+{"card": "alignment-risk-update-2026-12", "page": 6, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 7, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 8, "status": "flagged", "findings": [{"severity": "major", "construct": "list", "desc": "Item 1's one-item lettered sub-list ('a. The most capable models in that report \u2026') renders as a bulleted <ul> whose text starts with the literal 'a.' \u2014 reader sees '\u2022 a. The most capable\u2026' where the PDF draws a plain lettered 'a.' item. remarkLetterLists only converts lists with \u22652 consecutive letters (leads.length < 2 \u2192 skipped), so single-item lettered lists keep the bullet + literal marker; the sibling item 2 sub-list (a., b.) correctly becomes <ol type=\"a\">, so the two parallel sub-lists render inconsistently.", "evidence": "p-008.png item 1 sub-item 'a.'; served.html: '<li>Claim 3.1, \u2026 August Risk Report.\\n<ul>\\n<li>a. The most capable models\u2026'; site/src/lib/markdown.js remarkLetterLists 'leads.length < 2' guard", "verdict": "confirmed"}]}
+{"card": "alignment-risk-update-2026-12", "page": 9, "status": "flagged", "findings": [{"severity": "major", "construct": "list", "desc": "The lower-roman sub-sub-list under item 2a ('i. Since then\u2026', 'ii. This result suggests\u2026', 'iii. Despite these observations\u2026') renders as a bulleted <ul> with the literal 'i.'/'ii.'/'iii.' kept as text \u2014 reader sees '\u2022 i. Since then\u2026' where the PDF draws a roman-numbered ordered list with no bullets. remarkLetterLists handles only single letters a., b., \u2026 in sequence (regex ^([a-z])([.)])), so roman markers are never converted (and 'i.' alone would not even be read as a sequence start).", "evidence": "p-009.png sub-items i./ii./iii. at x\u2248155pt; served.html: '<ul>\\n<li>i. Since then, we have constructed\u2026</li><li>ii. This result\u2026</li><li>iii. Despite\u2026</li></ul>'; slice p-009.md '        - i. Since then\u2026'", "verdict": "confirmed"}]}
+{"card": "alignment-risk-update-2026-12", "page": 10, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 11, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 12, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 13, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 14, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 15, "status": "flagged", "findings": [{"severity": "major", "construct": "seam", "desc": "p.14\u2192p.15 seam: the p.15 paragraph 'Finally, although we believe our staged deployment process mitigated risk \u2026 not have been well evaluated during the staged deployment.' is a second paragraph of the third bullet ('Our alignment assessment claim\u2026'), set at the list-body indent x=108 between bullets 3 and 4 of one list (PDF tags: L#129 LI#2 ends p.14, LI#3 'In theory\u2026' continues the same L#129 on p.15). The output closes the <ul> after bullet 3, emits 'Finally\u2026' as a top-level <p>, then opens a NEW <ul> for 'In theory\u2026' \u2014 the paragraph escapes its list item and the single 4-bullet list is split in two. Same class as p.4\u2192p.5 (list-item continuation paragraph at a page seam).", "evidence": "pymupdf x0=108.0 for all 8 lines of p.15 para 1 (bullet glyph at x=90, body paras x=72); p.14 last list line 'during alignment assessments.\\u200b' + empty ZWSP line at x=108; served.html '</ul>\\n<p class=\"pagemark-row\">\u2026p-15\u2026</p>\\n<p>Finally, although\u2026</p>\\n<ul>\\n<li>In theory\u2026'", "verdict": "confirmed"}]}
+{"card": "alignment-risk-update-2026-12", "page": 16, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 17, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 18, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 19, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 20, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 21, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 22, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 23, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 24, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 25, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 26, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 27, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 28, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 29, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 30, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 31, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 32, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 33, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 34, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 35, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 36, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 37, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 38, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 39, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 40, "status": "clean"}
+{"card": "alignment-risk-update-2026-12", "page": 41, "status": "clean"}

@@ -433,7 +433,7 @@
       "text": "Section 6.1"
     }
   ],
-  "canonical_sections_sha256": "16ee130babe4f1af3bbcd3361328bad4ae7d7d4bee56e9ecfa9188ef98b3bb6a",
+  "canonical_sections_sha256": "354d83f01f0beb18497bf144a9d1195f9aa99ecb8362bc8f24a8e4c83bc93369",
   "card_id": "google-deepmind/gemini-4-carbon",
   "exclusions": [
     {
@@ -1460,7 +1460,7 @@
   "section_sha256": {
     "01-introduction.md": "6b8731502763d8150fc6da0b8da402721284e4cbb66bae1e377506e8479b9d2d",
     "02-mitigations.md": "dc07e46ed1ca04f1acd2ebef7fe0b8406f4a24ba7d71f040bba1dd8cc7919828",
-    "03-frontier-safety.md": "8c7a1a599f8ddd7a1241e0940c0d10f2c427e71e023ced567a72d4525f26b2a8",
+    "03-frontier-safety.md": "77d37f71310182ccd28d9946225bca572f05a30099b0a7de367f8df83bcebf9e",
     "04-content-safety.md": "df016eaa8e55c26a76a37a436677b4b9171083b3d6fb1c9f45c1c3084d43db37",
     "05-aligned-interactions.md": "2b51929568ee26b730162db0e2b047a577d82c612e07f617e2fc2b2b0ddd59ef",
     "06-prompt-injection.md": "eaf7fa1599c837339075bec04bdb096410251c44689b700c81fdc5310b4b0529",

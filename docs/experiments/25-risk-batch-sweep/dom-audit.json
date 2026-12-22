@@ -1,0 +1,222 @@
+{
+ "aird-risk-update-2026-12": {
+  "1338": {
+   "broken": [],
+   "docWidth": 1338,
+   "hScroll": false,
+   "images": 6,
+   "labelOverlaps": [],
+   "labels": 47,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1338,
+   "wide": []
+  },
+  "1680": {
+   "broken": [],
+   "docWidth": 1680,
+   "hScroll": false,
+   "images": 6,
+   "labelOverlaps": [],
+   "labels": 47,
+   "sidenotes": 15,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1680,
+   "wide": []
+  },
+  "375": {
+   "broken": [],
+   "docWidth": 375,
+   "hScroll": false,
+   "images": 6,
+   "labelOverlaps": [],
+   "labels": 0,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 375,
+   "wide": []
+  }
+ },
+ "alignment-risk-update-2026-12": {
+  "1338": {
+   "broken": [],
+   "docWidth": 1338,
+   "hScroll": false,
+   "images": 27,
+   "labelOverlaps": [],
+   "labels": 79,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1338,
+   "wide": []
+  },
+  "1680": {
+   "broken": [],
+   "docWidth": 1680,
+   "hScroll": false,
+   "images": 27,
+   "labelOverlaps": [],
+   "labels": 79,
+   "sidenotes": 10,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1680,
+   "wide": []
+  },
+  "375": {
+   "broken": [],
+   "docWidth": 375,
+   "hScroll": false,
+   "images": 27,
+   "labelOverlaps": [],
+   "labels": 0,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 375,
+   "wide": []
+  }
+ },
+ "alignment-risk-update-claude-mythos-preview": {
+  "1338": {
+   "broken": [],
+   "docWidth": 1338,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 56,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1338,
+   "wide": []
+  },
+  "1680": {
+   "broken": [],
+   "docWidth": 1680,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 56,
+   "sidenotes": 26,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1680,
+   "wide": []
+  },
+  "375": {
+   "broken": [],
+   "docWidth": 375,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 0,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 375,
+   "wide": []
+  }
+ },
+ "risk-report-2026-02": {
+  "1338": {
+   "broken": [],
+   "docWidth": 1338,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 101,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1338,
+   "wide": []
+  },
+  "1680": {
+   "broken": [],
+   "docWidth": 1680,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 101,
+   "sidenotes": 50,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1680,
+   "wide": []
+  },
+  "375": {
+   "broken": [],
+   "docWidth": 375,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 0,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 375,
+   "wide": []
+  }
+ },
+ "sabotage-risk-report-claude-opus-4-6": {
+  "1338": {
+   "broken": [],
+   "docWidth": 1338,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 50,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1338,
+   "wide": []
+  },
+  "1680": {
+   "broken": [],
+   "docWidth": 1680,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 50,
+   "sidenotes": 19,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 1680,
+   "wide": []
+  },
+  "375": {
+   "broken": [],
+   "docWidth": 375,
+   "hScroll": false,
+   "images": 0,
+   "labelOverlaps": [],
+   "labels": 0,
+   "sidenotes": 0,
+   "snBody": [],
+   "snLabel": [],
+   "snOverlaps": [],
+   "viewport": 375,
+   "wide": []
+  }
+ }
+}
