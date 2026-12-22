@@ -29,10 +29,11 @@ def _hex(c: int) -> str:
 
 
 def _image_rects(page) -> list[fitz.Rect]:
-    rects = []
-    for img in page.get_images(full=True):
-        rects.extend(page.get_image_rects(img[0]))
-    return rects
+    """Every raster draw's rect in DRAWING order — the order figures-map.json
+    lists them in, which the generator pairs them with. Listing them per image
+    object instead repeats every rect of an object used more than once
+    (claude-haiku-5-5 p.73: two charts drawn again for their title and legend)."""
+    return [fitz.Rect(i["bbox"]) for i in page.get_image_info()]
 
 
 def _zone(span, page_height, image_rects):

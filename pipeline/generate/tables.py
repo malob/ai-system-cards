@@ -2743,6 +2743,15 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                        and -1 <= sb[1] - m["bbox"][3] < 9 for m in chosen):
                     chosen.append(s)
                     grew = True
+                # a run drawn hard against a member on the member's own line:
+                # in a CENTRED column a longer lower line's opening bracket
+                # hangs left of everything above it (claude-haiku-5-5 p.111
+                # '(' | 'xhigh' | ')' under '45.8')
+                elif any(abs((sb[1] + sb[3]) - (m["bbox"][1] + m["bbox"][3])) <= 2
+                         and (abs(sb[2] - m["bbox"][0]) <= 0.5 or abs(sb[0] - m["bbox"][2]) <= 0.5)
+                         for m in chosen):
+                    chosen.append(s)
+                    grew = True
                 # the text a chip pill introduces starts AT the pill's right
                 # edge on its line (Table 6.A 'Moderate ▾' | 'Limited trust
                 # in overall'): it belongs to the chip's cell even where no
@@ -2899,7 +2908,10 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 # in its tier: claude-fable-5 p.251 '(single-agent' | ')')
                 closes = (k in ")].,;:" and prev_inst is not None
                           and prev_inst.get("size") == inst.get("size"))
-                if (styleable or closes) and inst.get("size", 0) <= lead_size - 1.5:
+                # (and so does an opening bracket drawn apart from the run it
+                # opens: claude-haiku-5-5 p.111 '(' | 'max' | ')')
+                opens = k in "([" and cell_insts
+                if (styleable or closes or opens) and inst.get("size", 0) <= lead_size - 1.5:
                     wraps.append(("<small>", "</small>"))
                 # a chip pill's label is a chip, outermost (the renderer colours
                 # it from the label, as it does a prose :chip[…])
@@ -4082,7 +4094,15 @@ def _repair_rotation(html: str, bbox: list, oracle_page: dict) -> str:
         if len(tags) < 2 or any("colspan" in a or "rowspan" in a for _, a, _ in tags):
             continue
         plain = [_cell_sq(c) for _, _, c in tags]
-        if tuple(_squash(_INVISIBLE.sub("", p)) for p in plain) in tagged:
+        sq = tuple(_squash(_INVISIBLE.sub("", p)) for p in plain)
+        if sq in tagged:
+            continue
+        # nor does one whose filled cells do, where the tags hold FEWER cells
+        # and none empty: docling wrote a merged label as the label plus an
+        # empty cell, which the cell-fill merge settles. The rebuild put that
+        # empty cell among the scores, moving them a column left (claude-
+        # haiku-5-5 Table 8.1.A p.111, 'SWE-Bench Pro' over two columns)
+        if "" in sq and sq[0] and tuple(c for c in sq if c) in tagged:
             continue
         band = _row_band(plain, spans_xy)
         if band is None:
