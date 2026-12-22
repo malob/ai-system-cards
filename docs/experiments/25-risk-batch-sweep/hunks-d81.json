@@ -1,0 +1,275 @@
+[
+ [
+  "fable-5 p.267: value over its margin, as printed",
+  "anthropic/claude-fable-5",
+  [
+   [
+    267,
+    [
+     60,
+     470,
+     552,
+     560
+    ]
+   ]
+  ],
+  ".article tr",
+  "94.2%"
+ ],
+ [
+  "fable-5 p.243: 'Inserts:' above the quoted text",
+  "anthropic/claude-fable-5",
+  [
+   [
+    243,
+    [
+     60,
+     112,
+     552,
+     215
+    ]
+   ]
+  ],
+  ".article tr",
+  "As part of this, we will"
+ ],
+ [
+  "fable-5 p.251: two results in one cell",
+  "anthropic/claude-fable-5",
+  [
+   [
+    251,
+    [
+     60,
+     320,
+     552,
+     395
+    ]
+   ]
+  ],
+  ".article tr",
+  "(multi-agent"
+ ],
+ [
+  "fable-5 p.262: header labels",
+  "anthropic/claude-fable-5",
+  [
+   [
+    262,
+    [
+     60,
+     100,
+     552,
+     330
+    ]
+   ]
+  ],
+  ".article table",
+  "GraphWalks BFS"
+ ],
+ [
+  "fable-5 pp.309-310: page label at the cut",
+  "anthropic/claude-fable-5",
+  [
+   [
+    309,
+    [
+     60,
+     560,
+     552,
+     730
+    ]
+   ],
+   [
+    310,
+    [
+     60,
+     60,
+     552,
+     170
+    ]
+   ]
+  ],
+  ".article tr",
+  "What’s your view on being a relatively"
+ ],
+ [
+  "fable-5-1 p.75: value over its margin",
+  "anthropic/claude-fable-5-1",
+  [
+   [
+    75,
+    [
+     60,
+     250,
+     552,
+     560
+    ]
+   ]
+  ],
+  ".article table",
+  "99.67%"
+ ],
+ [
+  "fable-5-1 p.167: value over its bracketed score",
+  "anthropic/claude-fable-5-1",
+  [
+   [
+    167,
+    [
+     60,
+     380,
+     552,
+     425
+    ]
+   ]
+  ],
+  ".article tr",
+  "(61%)"
+ ],
+ [
+  "fable-5-2 p.37: header labels",
+  "anthropic/claude-fable-5-2",
+  [
+   [
+    37,
+    [
+     60,
+     100,
+     552,
+     230
+    ]
+   ]
+  ],
+  ".article table",
+  "Lower CI"
+ ],
+ [
+  "fable-5-2 p.14: footnote 1",
+  "anthropic/claude-fable-5-2",
+  [
+   [
+    14,
+    [
+     60,
+     608,
+     552,
+     722
+    ]
+   ]
+  ],
+  "section.footnotes li",
+  "Relevant language from our RSP"
+ ],
+ [
+  "opus-5 p.144: 'Rewrites to include:' above the quoted text",
+  "anthropic/claude-opus-5",
+  [
+   [
+    144,
+    [
+     60,
+     120,
+     552,
+     330
+    ]
+   ]
+  ],
+  ".article tr",
+  "We won’t pretend this"
+ ],
+ [
+  "opus-5-6 p.218: effort level under the score",
+  "anthropic/claude-opus-5-6",
+  [
+   [
+    218,
+    [
+     60,
+     255,
+     552,
+     300
+    ]
+   ]
+  ],
+  ".article tr",
+  "FrontierCode 2.0"
+ ],
+ [
+  "risk-report-2026-08 p.11: threat-model note on its own line",
+  "anthropic/risk-report-2026-08",
+  [
+   [
+    11,
+    [
+     60,
+     70,
+     552,
+     240
+    ]
+   ]
+  ],
+  ".article table",
+  "Autonomy threat model 2"
+ ],
+ [
+  "risk-report-2026-08 p.79: header labels",
+  "anthropic/risk-report-2026-08",
+  [
+   [
+    79,
+    [
+     60,
+     370,
+     552,
+     560
+    ]
+   ]
+  ],
+  ".article table",
+  "MonitorBench Hard (n=60 sample)"
+ ],
+ [
+  "gemini-4-argon pp.92-93: page label at the cut",
+  "google-deepmind/gemini-4-argon",
+  [
+   [
+    92,
+    [
+     60,
+     600,
+     552,
+     730
+    ]
+   ],
+   [
+    93,
+    [
+     60,
+     60,
+     552,
+     200
+    ]
+   ]
+  ],
+  ".article tr",
+  "sabotage in Observe"
+ ],
+ [
+  "opus-5-5 p.39: header labels",
+  "anthropic/claude-opus-5-5",
+  [
+   [
+    39,
+    [
+     60,
+     425,
+     552,
+     560
+    ]
+   ]
+  ],
+  ".article table",
+  "Lower CI"
+ ]
+]

@@ -4,8 +4,11 @@ to bottom — a page seam shows the bottom of one page over the top of the
 next). Run from the repo root with the production build served on :4321:
 
     uv run --with playwright --with pymupdf --with pillow python \
-      docs/experiments/25-risk-batch-sweep/hunks.py OUTDIR
+      docs/experiments/25-risk-batch-sweep/hunks.py OUTDIR [HUNKS.json]
+
+HUNKS.json (hunks-d81.json: the known-defects batch) replaces the list below.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -30,6 +33,9 @@ H = [("fable-5 p.160 — the thinking box keeps its blank lines", "anthropic/cla
      ("gemini-4-argon p.15 — a roman sub-list renders as i./ii. instead of bullets with literal numerals",
       "google-deepmind/gemini-4-argon", [(15, (60, 110, 560, 230))], ".article ul, .article ol",
       "A holistic assessment of the degree of ML R&D")]
+
+if len(sys.argv) > 2:
+    H = json.loads(Path(sys.argv[2]).read_text())
 
 
 def web(pg, url, sel, needle, out):
