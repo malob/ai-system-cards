@@ -1177,7 +1177,7 @@
       "text": "above"
     }
   ],
-  "canonical_sections_sha256": "30c5b2b2eadee44cfec9124119c9b0ca428363402fb799388df5a5937f041ee7",
+  "canonical_sections_sha256": "c01464b431e89155cbf7f1f2e1d9b17b269a82fbe57c8724176a061848569864",
   "card_id": "anthropic/risk-report-2026-02",
   "exclusions": [
     {
@@ -3435,12 +3435,12 @@
   "schema_version": 1,
   "section_sha256": {
     "00-changelog.md": "c268ce7771dac05f1d1d9fe8922c6bc13316b3f806c5b9f12f805ad86327c859",
-    "01-introduction.md": "5e3b1e1779c97dbf38f3c25280686325150c52103f0646a4d2ad7ab9f50732a2",
-    "02a-autonomy-sabotage-1.md": "ab17ac5672f1f0170a21f80f5831b16cb9350c314daf14c85f5120d6cd8b8d54",
-    "02b-autonomy-sabotage-2.md": "0e8ba63aa6bc1d3daff8402ac67bd24b98263d0fdcf3bbdc4a2fa9800e01e476",
-    "03-automated-rd.md": "3c97804d4a3bd049798631cf6325e84c6612a0eef6c8694175dc05b014f608fc",
-    "04-chem-bio-non-novel.md": "8cab0dc6e215cb3947fc1259d6ac156ba8e7beba80f7084213fb94b681c4b021",
-    "05-chem-bio-novel.md": "b8fd6cfec40bfd9982ef8d94d2921a716c72261544f0703b7631ba6677b724ed",
+    "01-introduction.md": "1d4bd1486619c15af1c4050108b03c7470dd1f560156e7ec0da6acec55c93644",
+    "02a-autonomy-sabotage-1.md": "2d026b5ad3dae5921e696de5e474b6374becc48070b6e6aa2761137de69456b4",
+    "02b-autonomy-sabotage-2.md": "a9094fcce5636d4c49fae79b1c2780a44d7c304223ff1103a4ab2d578a6e9b26",
+    "03-automated-rd.md": "7223e57ba1058cd6ac3ee4f2ace61411f0bc27cc44a2268353f53a2196d09b16",
+    "04-chem-bio-non-novel.md": "98e2c820b967ebd94c1d83f19553930f783796d4ae64a210a53c6acb8e911f6b",
+    "05-chem-bio-novel.md": "e85823b0c3a52d802ce141b664451a71c192fa632b9d3dd6845cb534ccbe0773",
     "06-cross-cutting.md": "a03cde7fafd81e57fd4e5785165ac876624c4ca5a795315c3fe59f110ece8e67",
     "07-appendices.md": "96665faef6cfa539a10745be920b6045aae288b534336851349877841363dcea"
   },

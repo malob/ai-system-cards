@@ -793,7 +793,7 @@
       "text": "Section 7.2.1"
     }
   ],
-  "canonical_sections_sha256": "f1549d0c9f9317c01f84d02e76158d6741cb9f565a218794b6c636ab4d5b2cf3",
+  "canonical_sections_sha256": "1b17864231f677ed54d787253796e10b8dc979a70b160b225240a63dd669f712",
   "card_id": "anthropic/claude-fable-5-1",
   "exclusions": [
     {
@@ -2747,12 +2747,12 @@
     "01-introduction.md": "e7d0ec47a7e144dda714a380b0a87dcbd4aea0ed36e5a544bf53a4b2d3230e83",
     "02-rsp-evaluations.md": "0a427ba0743e1a2e4d0cb79bedd00b83e32ee19296555aee93581dddb6f0ce66",
     "03-cyber.md": "229e380d5631187dad8aa1987b46aa91244f847e8a5dd5f69f3600f8bfc6c8ca",
-    "04-safeguards-harmlessness.md": "cf117fd752c0ae85577aa5cfa171a27c4c73dcf04d785cc10fe00e70fe7a2ed5",
+    "04-safeguards-harmlessness.md": "97d25b6a7e6411339687c4d00f14a17b31260f189be12d085b569e98211f8f31",
     "05-agentic-safety.md": "421ee20f0e26e24656676af7162b85eb9e88b92ec1d4cbccea212b7859722d03",
     "06a-alignment-1.md": "924a91162c8869e5c95b8b7269e1eb54a7d13bea28b1b84a1d2e3e76516ea7be",
     "06b-alignment-2.md": "17fa6d417d653bb1f7363ff6d2da6507bd08da4f43ba9679b5a88b768335df92",
-    "07-model-welfare.md": "2545ecae6d2e1b4603c853fc17dc4f61d78d983f06da9553afa886eebf77d292",
-    "08-capabilities.md": "064f5105495ea2ea2aba22f567580fd22e934ae4123678b8d50aa8badcca0e98",
+    "07-model-welfare.md": "58a24194ef4e99bc6cf34236880c41c5d92225ce3ecd435306c1cfbece9736a8",
+    "08-capabilities.md": "80928e55fb7dab85e0930b15863d3e97764bae981ceef71e32e1e174fde077fe",
     "09-appendix.md": "411e93b6c18fdeec927b9f78bf6c1022b23f45ff9d29fd3de8e01b8e53f2c992"
   },
   "source_pdf": "source.pdf",

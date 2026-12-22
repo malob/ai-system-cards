@@ -1021,7 +1021,7 @@
       "text": "Section 6.1.2.2"
     }
   ],
-  "canonical_sections_sha256": "c89931792e831c66988499f0240446a3820899703efe3e600b47c705646574f1",
+  "canonical_sections_sha256": "8875c1ed651f8ae0a6a6fcbe328fdcc26f828ae497bd2f8e04a5aba008e96f72",
   "card_id": "anthropic/alignment-risk-update-2026-12",
   "exclusions": [
     {
@@ -2580,13 +2580,13 @@
   "flags": [],
   "schema_version": 1,
   "section_sha256": {
-    "01-introduction.md": "05820eecc963a0a0350f5d6110ddd464f24753001fc8dc80131e04c3cb9af400",
+    "01-introduction.md": "05f435102b465c7382921334e0166967e5089c6290bb64b21e1c707140a49a69",
     "02-updated-risk-assessment.md": "fcefe713ce4651688d173ee618c1fd6d90a14bb65efdfb6cc45815d5b8c8e199",
-    "03-limitations-counterarguments.md": "1ce09bbdb0896d6ac13b4932626a8049e9d044a23c954eb7fd55396e48f8652b",
+    "03-limitations-counterarguments.md": "8ddfe5c9b17df97c2c6132630ef6afb238b0246f9ad6cc09c6424ebf5d8fe103",
     "04-looking-forward.md": "eb149ee6ec27e068a9a1f068e2c4b12e799587aaae7da7b89318ba1cd336560b",
     "05a-supporting-evidence-1.md": "86570f31ae5f2948314025eba2884fe681a524804ef12be5cb3c55d39ed2cb23",
     "05b-supporting-evidence-2.md": "b3b43c2e04d89774ec3d72be2625339c36f38d29e1f4f6421b797ae373a55ea1",
-    "06-appendix.md": "a39b2bdd1828f47519937c02463ad01a3eb96542e67a3d3d88c58c18b79ae0a7"
+    "06-appendix.md": "860ec1ff9bbb4eff9b74ead25b03c9901f72b0194be29156f51c9ac0d50e51c5"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "3d0bf6b91aa0aa6b8d106a98f01b773b32c7643167733bef9eada637f962c974",

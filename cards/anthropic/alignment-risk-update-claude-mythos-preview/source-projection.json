@@ -312,7 +312,7 @@
   "inputs": {
     "canonical_sections": {
       "digest_method": "l2.sections_sha256.v1",
-      "sha256": "4ab5eb63a1147005b11728ab5a1b4301e21d536b6c866c67ed2a1239ef261c3b"
+      "sha256": "7b65f638c73c2c63d3f60182c8cb0ceebe80e07022f4e0a50475373c1529d8a8"
     },
     "figures_map": {
       "file": "extracted/figures-map.json",

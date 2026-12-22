@@ -337,7 +337,7 @@
       "text": "pathway-specific analysis"
     }
   ],
-  "canonical_sections_sha256": "4ab5eb63a1147005b11728ab5a1b4301e21d536b6c866c67ed2a1239ef261c3b",
+  "canonical_sections_sha256": "7b65f638c73c2c63d3f60182c8cb0ceebe80e07022f4e0a50475373c1529d8a8",
   "card_id": "anthropic/alignment-risk-update-claude-mythos-preview",
   "exclusions": [
     {
@@ -1099,10 +1099,10 @@
     "02-overview.md": "5597226320358a1341dfc943fb29443e3120446030346c9adf9f660f66098b29",
     "03-threat-model.md": "38e35b4586b26fff2207f003f04f0f52ede43723a148cb759e2d10d6dca2e46d",
     "04-methodology.md": "c1c66247e4794bdf0ad676f9b0666bfe791cf450bbf4e4d676d2eef3bd64f129",
-    "05-evidence.md": "e95d78be56dcaa2805421e0cb754a9e16c9b9a1866042adf902ad77e15dde36e",
+    "05-evidence.md": "fcea671d0dd6c8c6648e1edb6090c9491993c6a2ad5a8fbd47aeb869f3406ead",
     "06-alignment-risk.md": "b680d05f376d9ee2a831b4d0ab3ba349a7cbba7258360ac350d87c15c5e3bcdd",
     "07-monitoring-security-risk.md": "3f7ce5efc6c296577352d04ccf1dd0042a327a1dd0e9e39a1d4ca15a398a10ca",
-    "08-risk-pathways.md": "897bc1774fdcae5bd83ab1fb8f92a74dbb115f62f8728768d0d57387df28d705",
+    "08-risk-pathways.md": "eeee2c7c45e5baf45ad3367963f6af649eb801a9b4bb52c4c5b74a3841c78fab",
     "09-overall-risk.md": "3380668f7ae8506ce064fe8edd3cf8c563aeafa7820311fd39af524966a8341f",
     "10-looking-forward.md": "3875fdf7540f6107adde58eb857c2cd85d10f7e9d36ca2072703b61c164a95f1",
     "11-appendix.md": "5437b720ac01f00d977952ae8c74e4df618722b2f53df6bbc2ff9ba3894fcafc"

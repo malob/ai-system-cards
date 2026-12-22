@@ -1561,7 +1561,7 @@
       "text": "Section 7.4"
     }
   ],
-  "canonical_sections_sha256": "572e61684fd5e59fa1ee922e756f16a3b7142f7eb1879d96062a51fa11a2a046",
+  "canonical_sections_sha256": "e299ee1c0932959c57638d300faa2934154da19c5f65bda8a20ed99ce5b0c825",
   "card_id": "anthropic/claude-opus-5-6",
   "exclusions": [
     {
@@ -4670,7 +4670,7 @@
     "06b-alignment-2.md": "1e6c4f4d48d2b17c8ff9b552dd3dd2c2ccc706c4279060927323abbaad804f6e",
     "06c-alignment-3.md": "b700f3711c1578393b048b722bcef757cdb28bb040580715dda0b0c493cdf169",
     "07-model-welfare.md": "a5d5b441000a4b4518e9c5c0b296f83dd08588cea8c472b738d8e49b861c53df",
-    "08a-capabilities-1.md": "a470ad0ba501374c964b60f834489b59508ef8703c50af9d40cb46f89a3043eb",
+    "08a-capabilities-1.md": "573baa46d09eda21cf836379bb8656f6f89e681776f254b5e78248a4ffa5fd0d",
     "08b-capabilities-2.md": "8fb970abb6f85082d9bef7f140dd22a1b973b8f2708c444e11e33dddc991653a",
     "09-appendix.md": "83fab38b063288a99ee5af9bc8df164e8aac454a94d67d1916e5527329082fca"
   },

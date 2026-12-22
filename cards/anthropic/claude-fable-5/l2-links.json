@@ -1309,7 +1309,7 @@
       "text": "6.2.5"
     }
   ],
-  "canonical_sections_sha256": "a4388bc3f98be629ca9267a7aa3c572d02ac934b78134d2ca4bcfb736ad09dda",
+  "canonical_sections_sha256": "2f9e382ef00944b428b61c40538ac966f3763d10e71c134f6b7fcda60d94eafd",
   "card_id": "anthropic/claude-fable-5",
   "exclusions": [
     {
@@ -4388,12 +4388,12 @@
     "06f-reliability-1.md": "51639d1a0bd3ef801103b0200eb17ea133a583f396e183365a3ad47fba6cea32",
     "06g-reliability-2.md": "dcea95bb5b3fddc3b379fa22500ea3e4de830d523e13f600204e7796ff2d45a4",
     "07a-model-welfare-1.md": "2501b54b063e07793357f8b918a00e59ee339bfd4fcd21f58dabfdcf6e0291a2",
-    "07b-model-welfare-2.md": "eaaa072a1be9d985a95946b623b0a65bd51016f32dc40b0887cc420f527314f0",
-    "08a-capabilities-1.md": "ad31269b94091981aba849a81c79f9b651c49bf09f69e5ceda244d78e4a78aac",
-    "08b-capabilities-2.md": "6b97803ced1f14a221dd4dd8b3a0754a050fd5b535e906135a930146e80ccd6b",
+    "07b-model-welfare-2.md": "0f10529a098ba547e37b3e58ab01a42519a4769fdf534454935f059020ef9bab",
+    "08a-capabilities-1.md": "5c5f0d231f3d950597d5202c75cbba64ccc20bf4a41db525f1ae3c1f0ad353a8",
+    "08b-capabilities-2.md": "4a6c9601e2a30ade53a44c093d7b3c142a714531495a44b5eb7110664bcadcc8",
     "08c-capabilities-3.md": "e9a709b97f3759f98eb37f8a3efc2edb7196949d2a019b948bf93edbd18861bb",
     "08d-capabilities-4.md": "eecf994f0a192b788ef8ddb0be71d1a55558f081cd05ff95b85aa626a85c0678",
-    "09-appendix.md": "3da4358b31b0fb3e7829dc4d93f8cb285b759f1f8dc60db9dacb81f9beee4f8d"
+    "09-appendix.md": "605b359cab6073a81e05c3d0d2acde2a685e2793920a4feec6017b0e989eb8f5"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "f95d413845ad8624f384ba026963f2bad2158f10f2626575bb45e823e3c2e0ca",
