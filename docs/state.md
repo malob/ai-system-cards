@@ -3,21 +3,20 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-22. **16 cards LIVE** (deployed `39204c1`; every live
-page compared byte for byte with the local build), the newest **Gemini 4
-Hydrogen** (D85). The seventeenth, **Gemini Helium** (D86), is certified on
-local main and waits for the owner's word to publish.
+**Last updated:** 2026-12-22. **17 cards LIVE**, the newest **Gemini Helium**
+(D86). The eighteenth, **Claude Haiku 5.5** (D87), is certified on the branch
+`claude/project-thread-8lxinb` and waits for the owner's word to publish. It was
+converted in a Claude Code cloud container, a trial for finding and converting
+new cards automatically.
 
 ## Open owner decisions
 
-Publish Gemini Helium. Standing rule (D81): clear inaccuracies get fixed without asking, ripples
+Publish Haiku 5.5. The same branch corrects paragraph breaks on four live cards
+(D87). Standing rule (D81): clear inaccuracies get fixed without asking, ripples
 into published cards included, after checking each against its PDF; pushing
-needs a word. The mutation suite is about 13 times faster (D83, experiment 26;
-reviewed by Codex at the owner's request, then merged). Unpushed besides Helium:
-that work, and the Neon, Hydrogen and Helium rows in
-`.github/workflows/mutations.yml`, in a commit of their own because pushing that
-file needs the SSH key; the `gh` sign-in has no `workflow` scope. A push while a deploy is running cancels that
-deploy: the later one carries both.
+needs a word. The owner's Mac may hold two small unpushed commits (the hosted
+mutation time limit and an edit of this file): expect a conflict here. A push
+while a deploy is running cancels that deploy: the later one carries both.
 
 ## Risk documents (D79, D81; experiment 25)
 
@@ -47,7 +46,7 @@ Not yet in the archive, in proposed order:
 1. **Google DeepMind**: nothing queued. The owner passed on the shorter Frontier
    Safety Framework reports (2026-12-22): Gemini 3.7 Flash (41pp, Aug 2026) and
    Gemini 3 Pro (26pp, Nov 2025, before the 2026 cut).
-2. **Anthropic 2026 system cards**: Haiku 5.5 (144pp), Sonnet 5.5 (148pp),
+2. **Anthropic 2026 system cards**: Sonnet 5.5 (148pp),
    Sonnet 5 (146pp), Opus 4.8 (246pp), Mythos Preview (245pp), Opus 4.7
    (232pp), Opus 4.6 (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
@@ -76,6 +75,7 @@ sweeps fanned out to agents.
 | gemini-4-neon | 3 T1 (pp.11–12) | T1 1 | 36/36 | 72/46 | 7/7 |
 | gemini-4-hydrogen | 1 T1 (p.27) | — | 47/47 | 76/42 | 7/7 |
 | gemini-helium | — | — | 38/38 | 79/47 | 7/7 |
+| claude-haiku-5-5 | — | T1 1 | 41/41 | 139/84 | 21/21 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
 All 17 cards: 0 unsuppressed majors, seams 0 (S4 included). 316 verifier tests,
@@ -100,6 +100,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Gemini 4 Argon | 24 | 192 | 187 | 179 | 179 |
 | Fable 5.2 | 24 | 192 | 177 | 169 | 171 |
 | Gemini 4 Carbon | 24 | 192 | 179 | 171 | 173 |
+| Haiku 5.5 | 24 | 192 | 176 | 168 | 171 |
 | Opus 5.6 | 24 | 192 | 182 | 174 | 175 |
 | Gemini 4 Neon | 24 | 192 | 179 | 170 | 173 |
 | Gemini 4 Hydrogen | 24 | 192 | 178 | 170 | 172 |
@@ -170,7 +171,7 @@ fewer than eight trials where a card has fewer eligible sites.
 The first attempt converted one card but made the human the test suite. The
 rebuild's goal is unattended mechanical conversion followed by bounded,
 evidence-directed review. Read [charter.md](charter.md),
-[decisions.md](decisions.md) (D1…D86),
+[decisions.md](decisions.md) (D1…D87),
 [architecture-roadmap.md](architecture-roadmap.md),
 [verification-contract.md](verification-contract.md), and
 [verification-methodology.md](verification-methodology.md). D78 / experiment

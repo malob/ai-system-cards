@@ -25,7 +25,7 @@ process rules. `docs/` holds the design notes and decision log.
 
 ## Where this is headed
 
-The D35 question — one shared pipeline vs per-document pipelines — now has a
+The D35 question — one shared pipeline vs per-document pipelines — now has an
 eighteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
