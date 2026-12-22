@@ -35,7 +35,9 @@ storage URL.
    `dec-2026-alignment-risk-update` (81pp, 2026-12-10),
    `dec-2026-aird-risk-update` (49pp, 2026-12-10),
    `document/aug-2026-risk-report-review` (adversarial-review excerpts, 9pp,
-   2026-12-02), `feb-2026-risk-report` (104pp), the Mythos Preview Alignment
+   2026-12-02), `feb-2026-risk-report` (106pp — the canonical pointer serves a
+   revision titled 'Updated 7.8.26'; the transparency page still links the
+   original 104-page print), the Mythos Preview Alignment
    Risk Update (`assets.claude.com/79c2d46d….pdf`, 59pp, 2026-04-07),
    `claude-opus-4-6-risk-report` (Sabotage Risk Report, 53pp, 2026-02).
 2. **Google DeepMind** (the Gemini template), from
