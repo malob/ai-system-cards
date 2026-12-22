@@ -369,18 +369,25 @@ table task and not a mandate to automate editorial decisions.
    plus every non-target certified document; inspect every diff, and require non-target
    byte identity unless a PDF-verified canon improvement was explicitly approved.
    Once the canon is final, run `cd site && node scripts/archive-link-inventory.mjs
-   --check-live --update --out <scratch dir>` (D80). The live check must pass: every
-   declared pointer serves these bytes, and no undeclared pointer serves an archived
-   print. `--update` rewrites `site/archive-links.json`, the tracked expectation the
-   site tests and built audit enforce; review what it prints (`+` new citations of
-   and by this card, `-` anything removed) and the `inventory.md` table of document
-   links the archive does not host (a citation of this card in an unfamiliar URL form
-   belongs in its identities), then commit the file with the card. Re-onboarding a
-   revision (D66) changes a CDN card's SHA-1: `--update` refuses until the old SHA-1
-   is in `prior_revisions`, refuses any removed identity or citation without
-   `--accept-removals`, and a hand-reviewed page anchor into the card
-   (`REVIEWED_MUTABLE_PAGE_ANCHORS` in `archive-links.test.js`) must be re-checked
-   against the new page.
+   --check-live --update --out <scratch dir>` (D80; add `--fetch-sources` for a
+   source that is neither on Anthropic's CDN nor a storage object with an MD5). The
+   live check must pass: the source URL, every declared pointer and every earlier
+   print serve exactly the recorded bytes, and every cited anthropic.com pointer the
+   archive does not resolve is probed as cited — one serving an archived print is an
+   undeclared identity, and a document-like one that cannot be checked is
+   inconclusive; both fail. `--update` then rewrites `site/archive-links.json`, the
+   tracked expectation the site tests and built audit enforce, and prints every
+   change by kind (added, count, changed representation, removed from canon,
+   LOST); review them and the `inventory.md` table of document links the archive
+   does not host (every unresolved PDF, CDN file and document-like pointer: a
+   citation of this card in an unfamiliar URL form belongs in its identities), then
+   commit the file with the card. Re-onboarding a revision (D66): when the old
+   source was a CDN print, `--update` refuses until that SHA-1 is in
+   `prior_revisions` (a storage object has no per-print URL, so nothing to keep; a
+   move between hosts follows the old source's kind); a LOST identity or citation
+   needs `--accept-removals`; and a hand-reviewed page anchor into the card
+   (`REVIEWED_MUTABLE_PAGE_ANCHORS` in `archive-links.test.js`, keyed by the
+   target's SHA-1) must be re-checked against the new page.
 7. Run the pinned corpus-wide `pipeline/verify_release.py`; it owns all card gates,
    artifact freshness, seams, site tests, and the clean build. If verifier/renderer
    code, source authority, or document canon changed, run the strict 8-trial, seed-5
@@ -403,7 +410,10 @@ table task and not a mandate to automate editorial decisions.
    correct markup but renders split (opus-5.5 p.98, caught by the owner in the
    curated review of 2026-09-28). Run experiment 19's pass on the production build
    (`docs/experiments/19-rendered-visual-pass/README.md`):
-   - **DOM layout audit** at ~1340px, 1680px (sidenotes on) and 375px: overlapping
+   - **DOM layout audit** (`docs/experiments/23-opus-5-6-sweep-round1/dom_audit.py`;
+     it also follows a page-anchored link to another archived document and checks
+     every original-link companion is drawn and focusable, D80) at ~1340px, 1680px
+     (sidenotes on) and 375px: overlapping
      gutter page labels, sidenote collisions (with each other, labels, body text),
      horizontal page scroll, content wider than the column outside a scroll
      wrapper, broken images.

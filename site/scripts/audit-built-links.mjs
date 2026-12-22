@@ -12,12 +12,15 @@ import {
   originalLinkProjection,
 } from '../src/lib/archive-links.js';
 import {
+  canonicalExternalLinks,
+  diffExternalLinks,
   loadArchiveLinkExpectation,
   renderPlainCards,
+  renderedExternalLinks,
   staleDocumentFindings,
 } from '../src/lib/archive-link-expectations.js';
 import { listCardIds } from '../src/lib/card-inventory.js';
-import { archiveIndex } from '../src/lib/cards.js';
+import { archiveIndex, stitchedMarkdown } from '../src/lib/cards.js';
 import {
   auditBuiltSourceProjectionAssets,
   auditSourceProjectionPageHtml,
@@ -110,7 +113,15 @@ for (const cardId of cardIds) {
     base: `${SITE_BASE}/`,
     targetIds: builtTargetIds,
     origin: SITE_ORIGIN,
+    citingId: cardId,
   });
+  // independent of the site's Markdown preparation: the built page carries
+  // exactly the canonical sections' (text, URL) links
+  const canonicalDiff = diffExternalLinks(
+    canonicalExternalLinks(stitchedMarkdown(vendor, slug)),
+    renderedExternalLinks(html),
+  );
+  if (canonicalDiff) archive.findings.push({ kind: 'external-links-differ-from-canonical', ...canonicalDiff });
   const projectionDiff = diffLinkProjections(
     originalLinkProjection(plainArticles.get(cardId)),
     originalLinkProjection(html),

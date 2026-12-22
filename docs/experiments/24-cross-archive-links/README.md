@@ -40,10 +40,14 @@ PDF's own link targets) and without weakening any gate?
    production renderer (no re-pointing), reads every http(s) link in the final
    article, classifies it against the same index the site uses, and lists the
    document-like links the archive does not host. `--check-live` re-verifies
-   every alias over the network: each pointer (both forms) redirects to the
-   archived SHA-1, each earlier print is still served, each storage object's
-   MD5 matches the archived bytes. Output: [inventory.md](inventory.md) (every
-   link, with its source page) and [inventory.json](inventory.json).
+   every identity over the network exactly as declared (the final behaviour,
+   after two review rounds): each source URL, pointer (both anthropic.com
+   forms) and earlier print must serve exactly the recorded bytes, and every
+   cited anthropic.com pointer the archive does not resolve is probed as cited
+   — serving an archived print makes it an undeclared identity, and a
+   document-like one that cannot be checked is inconclusive; both fail. Output:
+   [inventory.md](inventory.md) (every link, with its source page) and
+   [inventory.json](inventory.json).
 3. *Closure.* A separate pass listed every link left external whose text names
    an archived document; all 25 name pages the archive does not host (news
    posts, METR reports, model cards, the February 2026 Risk Report).
@@ -64,9 +68,12 @@ PDF's own link targets) and without weakening any gate?
 - **Live check:** every pointer and earlier print verifies. One drift: the
   Argon storage object was re-uploaded 2026-10-20 (generation
   1792503303995793); the archive holds the 2026-10-15 upload (state.md queue).
-  The one page-anchored Argon link still lands on the cited §6.1.
-- **150 further document links** name 32 prints or pointers the archive does
-  not host (Mythos Preview, Opus 4.x, Sonnet 5/5.5, Haiku 5.5, the RSP, the
+  Its `meta.yaml` `known_upstream_drift` excuses exactly that (200 at that
+  generation) until re-onboarding. The one page-anchored Argon link still
+  lands on the cited §6.1.
+- **161 further document links** (every unresolved PDF, publisher-CDN file
+  and document-like pointer; 150 under the first, narrower filter) name prints
+  or pointers the archive does not host (Mythos Preview, Opus 4.x, Sonnet 5/5.5, Haiku 5.5, the RSP, the
   February 2026 Risk Report, the December updates…). Content-addressed ones
   start resolving the moment a card with those bytes is added; pointer ones
   once the new card's `meta.yaml` declares them.
@@ -114,7 +121,8 @@ PDF's own link targets) and without weakening any gate?
   - A page with no marker on the target (an excluded cover, out of range)
     opens the card top.
 - **Checks.**
-  - `site/src/lib/archive-links.test.js` (8 tests): URL keys, content hashes,
+  - `site/src/lib/archive-links.test.js` (13 tests at the end; 8 in the first
+    cut): URL keys, content hashes,
     page fragments, resolution of every identity kind, fail-closed index
     claims (two cards or two roles claiming one URL or print), renderer output
     on a fixture (raw-HTML table links and footnotes included; visible text,
@@ -144,7 +152,7 @@ now closed and each demonstrated by simulating it on a scratch copy:
 | silent path | now | demonstrated |
 | --- | --- | --- |
 | a new card without its pointers (93 of 218 links are pointer links) | `canonical_urls` is required for a CDN-hosted source (`[]` states "none"); the build and tests fail naming the card | removed Opus 5.5's field → `declare canonical_urls in meta.yaml` |
-| a cited card re-onboarded to a new print: citations of the old print go external | `site/archive-links.json` records every archived SHA-1 and every re-pointed (card, URL) row; tests and the built audit require equality. `--update` refuses while a changed card's old SHA-1 is missing from `prior_revisions` | appended a byte to Opus 5.5 → tests fail "archived bytes changed"; `--update` exits 1 naming `fc1b4471…`; with it listed, Fable 5.2's 24 citations become prior-revision rows (card top) |
+| a cited card re-onboarded to a new print: citations of the old print go external | `site/archive-links.json` records every archived identity and every re-pointed (card, URL) row; tests and the built audit require equality. `--update` refuses while a replaced CDN print is missing from `prior_revisions` | re-onboarding Opus 5.5 in simulation (new bytes, `source_url` at the new hash): tests fail (identities changed); `--update` refuses naming `fc1b4471…` and lists the 24 Fable 5.2 citations as LOST; with the old print recorded they become "changed" prior-revision rows and the file is written without any override |
 | a reviewed pointer/storage page anchor whose target is re-onboarded and the page moves | reviewed entries name the target's SHA-1 prefix (`gemini-4-argon@bc63c1f3da19#p-203`), so re-onboarding Argon (queued) forces a re-check | changed the recorded prefix → the reviewed-anchor assertion fails with the re-check instruction |
 | a citation bound to the wrong destination, or a removed identity no current citation uses | see the review table below (#2, #4) | |
 
@@ -176,6 +184,28 @@ Codex confirmed what holds: canonical fidelity (no canon or hash-bound
 artifact changed; all 218 companions match the Markdown targets), byte-identical
 article renders, the L2/P2/F3/V1 lanes, search and export text, and the
 mutation worker (the rewrite is opt-in and never runs there).
+
+**Second review round (Codex, verifying `9e34ba2..dcf60d2`).** It confirmed
+the first round's fixes held (the swap now fails, all reported identity
+losses fail, URL edge cases behave, onboarding order fixed, Pagefind fixed)
+and found the safeguards could still certify some wrong results; all fixed:
+
+| finding | fix |
+| --- | --- |
+| the swap regression test assumed the December update stays external — it would break the day that approved card is onboarded | frozen as a Markdown fixture with a synthetic index |
+| a fault in the site's own Markdown preparation feeds both renders, so the ordered projection cannot see URLs exchanged before rendering | a third, independent lane: the canonical sections' (text, URL) multiset, read with remark and parse5 (comments removed first), must equal the rendered page's — exact on all nine cards, in the tests and the built audit; a fixture exchanges two URLs before rendering and fails |
+| the undeclared-pointer probe used a reconstructed URL, ignored failed lookups and query-bearing pointers; Argon's excuse covered any failure | probes each cited form; a document-like pointer that cannot be checked is "inconclusive" and fails; query forms included; `known_upstream_drift: { generation, reason }` excuses only a 200 at that generation |
+| CDN source URLs were never fetched; earlier prints were checked for status only; non-storage sources could not pass | source URL must land on the archived SHA-1; earlier prints and their pointers must serve their own SHA-1; other hosts need `--fetch-sources` (SHA-1 of the downloaded bytes) |
+| a pointer still serving an earlier print could not be represented | `prior_revisions[].pointers`: those URLs open the card top like that print, and the live check requires them to serve it |
+| `--update` called routine re-onboarding "removals" (a changed `source_url`, citations becoming prior-revision links, a count change), making `--accept-removals` routine; it skipped `--out` when refusing | changes are reported by kind; only an identity or citation that no longer opens the same card is LOST and needs `--accept-removals`; a citation removed from the canon is reported (the canon diff is reviewed under D25); `--out` is always written |
+| companions with wrong but non-empty labels passed; static CSS checks missed hiding rules | tooltip and accessible name must equal the strings derived from the resolved target; every CSS rule that can select a marker anchor or a companion is checked; `dom_audit.py` (the rendered visual pass) checks in a browser that each shown companion draws its arrow and takes focus, and that following a page-anchored citation lands below the masthead at 1338/1680/375 px |
+| relative card routes (`../claude-opus-5-5/`) escaped classification; one more CDN form (`www-cdn.anthropic.com/files/<project>/<dataset>/<sha1>.pdf`) | routes resolve against the citing page; the form is recognised (it redirects to `assets.claude.com/<sha1>.pdf`) |
+
+Running the new browser checks found that a page opened at a fragment
+scrolls smoothly (the site sets `scroll-behavior: smooth`), settling about
+two seconds after load at 64–68px below the top. It does not land wrong, and
+the audit now waits for the scroll to settle. Fable 5.2, Carbon and the Risk
+Report pass at all three widths.
 
 **Conclusion.** The rewrite is a presentation-layer projection with its own
 closed audit: canonical Markdown and every source-bound gate are unchanged,

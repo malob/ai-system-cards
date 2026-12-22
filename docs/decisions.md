@@ -2322,5 +2322,22 @@ identity set and `--update` refuses removals without `--accept-removals`;
 identity claims must agree with the bytes; URL matching uses each host's
 established forms; companions have an enforced shape and 5.3:1 contrast;
 onboarding runs the inventory at step 6. The strict mutation suite (the
-renderer changed) replayed byte-identically against the committed baselines
-for eight cards; Fable 5's run was still in progress at this commit.
+renderer changed) replayed byte-identically (key-sorted JSON) against the
+committed baselines for all nine cards.
+
+**Addendum 3 (2026-12-21): second review round.** Codex verified those fixes
+and found the safeguards could still certify some wrong results; all fixed:
+the swap regression test is a fixture (it would have broken when the approved
+December update is onboarded); a third, independent lane compares the
+canonical sections' (text, URL) multiset with each rendered page, so URLs
+exchanged by the site's own Markdown preparation are caught; the live check
+probes cited forms, fails on inconclusive document lookups, fetches CDN
+sources and verifies earlier prints' identity, and binds `known_upstream_drift`
+to a storage generation; `prior_revisions[].pointers` represents a pointer that
+still serves an earlier print; `--update` reports changes by kind and requires
+`--accept-removals` only for an identity or citation that no longer opens the
+same card (routine re-onboarding needs no override); labels must equal the
+target-derived strings; and the rendered visual pass's `dom_audit.py` checks
+companions and citation landing in a browser. The re-onboarding rule follows
+the old source: a replaced CDN print must be kept in `prior_revisions`; a
+storage object has no per-print URL.

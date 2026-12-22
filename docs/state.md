@@ -21,8 +21,11 @@ running at the time of writing; all nine local runs matched their baselines.
   publisher's original. Owner to decide: adopt the behavior and look; earlier
   prints open the current revision's top; pointer/source-URL page anchors
   trusted under a reviewed list; Markdown exports keep canonical targets.
-  Merging it with the risk-document batch: give each new card's `meta.yaml`
-  its `canonical_urls`, and renumber D80 / experiment 24 if taken.
+  Reviewed twice by Codex (gpt-6.3-astra); all findings fixed, mutation suite
+  byte-identical on all nine baselines. Merging it with the risk-document
+  batch: give each new card's `meta.yaml` its `canonical_urls`, run
+  `archive-link-inventory.mjs --check-live --update`, and renumber D80 /
+  experiment 24 if taken.
 
 Resolved 2026-12-21: the owner approved the four certified hunks
 (fable-5 ×2, fable-5-1, gemini-4-argon — tag-proven paragraph joins) and

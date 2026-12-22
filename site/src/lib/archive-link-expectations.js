@@ -11,13 +11,21 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { expectedArchiveLinkRows, sortArchiveLinkRows } from './archive-links.js';
+import { parseFragment } from 'parse5';
+import remarkDirective from 'remark-directive';
+import remarkGfm from 'remark-gfm';
+import remarkParse from 'remark-parse';
+import { unified } from 'unified';
+import { visit } from 'unist-util-visit';
+
+import { expectedArchiveLinkRows, originalLinkProjection, sortArchiveLinkRows } from './archive-links.js';
 import { archiveDocuments, archiveIndex, listCards, siteMarkdown } from './cards.js';
 import { renderCard } from './markdown.js';
 
 export const ARCHIVE_LINKS_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'archive-links.json');
 export const ARCHIVE_LINKS_SCHEMA = 1;
-export const ARCHIVE_LINKS_UPDATE = 'cd site && node scripts/archive-link-inventory.mjs --update';
+export const ARCHIVE_LINKS_UPDATE = 'cd site && node scripts/archive-link-inventory.mjs '
+  + '--check-live --update --out <scratch dir>';
 
 /**
  * Every card's article rendered without re-pointing: the canonical links.
@@ -48,6 +56,7 @@ export function documentIdentities() {
       sourceUrl,
       canonicalUrls: [...(canonicalUrls ?? [])].sort(),
       priorRevisions: priorRevisions.map((prior) => prior.sha1).sort(),
+      priorPointers: priorRevisions.flatMap((prior) => prior.pointers ?? []).sort(),
     }))
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 }
@@ -94,4 +103,57 @@ export function staleDocumentFindings(expectation) {
   return changed.length
     ? [{ kind: 'archive-link-expectation-stale-documents', changed, update: ARCHIVE_LINKS_UPDATE }]
     : [];
+}
+
+// --- an independent lane: canonical Markdown → rendered links ------------------
+//
+// Every other check compares the site against another run of the site's own
+// Markdown preparation, so a defect there (two citations' URLs exchanged before
+// rendering) would pass them all. This lane reads the http(s) links straight
+// from the canonical sections — Markdown links and raw-HTML anchors, with their
+// text — and requires the rendered page to carry the same (text, original URL)
+// multiset. Comments are removed first because they are never content (a page
+// marker opening a list item would otherwise make CommonMark read the rest of
+// that line as raw HTML).
+
+const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+const mdText = (node) => (node.type === 'text' || node.type === 'inlineCode'
+  ? node.value
+  : node.type === 'html' ? '' : (node.children ?? []).map(mdText).join(''));
+const htmlText = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(htmlText).join(''));
+
+/** The canonical Markdown's http(s) links as "text\u0000url" keys. */
+export function canonicalExternalLinks(markdown) {
+  const links = [];
+  const tree = unified().use(remarkParse).use(remarkGfm).use(remarkDirective)
+    .parse(markdown.replace(/<!--[\s\S]*?-->/g, ''));
+  visit(tree, (node) => {
+    if (node.type === 'link' && /^https?:/i.test(node.url)) links.push(`${normalize(mdText(node))}\u0000${node.url}`);
+    if (node.type !== 'html') return;
+    const walk = (element) => {
+      const href = element.tagName === 'a' ? element.attrs.find(({ name }) => name === 'href')?.value : null;
+      if (href && /^https?:/i.test(href)) links.push(`${normalize(htmlText(element))}\u0000${href}`);
+      for (const child of element.childNodes ?? []) walk(child);
+    };
+    walk(parseFragment(node.value));
+  });
+  return links;
+}
+
+/** A rendered page's http(s) links, re-pointed ones reported by their original URL. */
+export function renderedExternalLinks(html) {
+  return originalLinkProjection(html)
+    .filter(({ href }) => /^https?:/i.test(href ?? ''))
+    .map(({ text, href }) => `${text}\u0000${href}`);
+}
+
+/** (text, URL) pairs present more often on one side, or null when equal. */
+export function diffExternalLinks(canonical, rendered) {
+  const counts = (keys) => keys.reduce((map, key) => map.set(key, (map.get(key) ?? 0) + 1), new Map());
+  const [want, have] = [counts(canonical), counts(rendered)];
+  const only = (a, b) => [...a].filter(([key, n]) => (b.get(key) ?? 0) < n)
+    .map(([key]) => { const [text, href] = key.split('\u0000'); return { text, href }; });
+  const missing = only(want, have);
+  const unexpected = only(have, want);
+  return missing.length || unexpected.length ? { missing, unexpected } : null;
 }

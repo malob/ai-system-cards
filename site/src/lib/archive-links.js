@@ -14,12 +14,13 @@ import { visit, SKIP } from 'unist-util-visit';
 // Publisher CDNs that address a file by the SHA-1 of its bytes, with the same
 // keys on all three (Anthropic's website CMS is Sanity, whose file IDs are
 // content hashes; experiment 24 checked one archived print on each). Only each
-// host's established PDF form counts: www-cdn.anthropic.com/<sha1>.pdf and
-// /<sha1>/<name>.pdf, assets.claude.com/<sha1>.pdf (the 2026 CDN), and
+// host's established PDF form counts: www-cdn.anthropic.com/<sha1>.pdf,
+// /<sha1>/<name>.pdf and /files/<project>/<dataset>/<sha1>.pdf (Sanity's path,
+// proxied), assets.claude.com/<sha1>.pdf (the 2026 CDN), and
 // cdn.sanity.io/files/<project>/<dataset>/<sha1>.pdf, on the default port. A
 // hash identifies one exact print: the strongest identity a link can carry.
 export const CONTENT_ADDRESSED_PATHS = new Map([
-  ['www-cdn.anthropic.com', /^\/([0-9a-f]{40})(?:\.pdf|\/[^/]+\.pdf)$/],
+  ['www-cdn.anthropic.com', /^\/(?:files\/[^/]+\/[^/]+\/)?([0-9a-f]{40})(?:\.pdf|\/[^/]+\.pdf)$/],
   ['assets.claude.com', /^\/([0-9a-f]{40})\.pdf$/],
   ['cdn.sanity.io', /^\/files\/[^/]+\/[^/]+\/([0-9a-f]{40})\.pdf$/],
 ]);
@@ -119,7 +120,7 @@ export function pdfPage(href) {
 
 /**
  * documents: [{ id: 'vendor/slug', title, sha1, sourceUrl, canonicalUrls?: [],
- *   priorRevisions?: [{ sha1, label }], pages: number[] }]
+ *   priorRevisions?: [{ sha1, label, pointers?: [] }], pages: number[] }]
  * Fails closed when two documents (or two roles of one) claim the same URL or
  * print, so a mapping can never silently pick one.
  */
@@ -166,6 +167,17 @@ export function buildArchiveIndex(documents) {
         throw new TypeError(`${raw.id}: prior revision ${prior.sha1} needs a label`);
       }
       claim(byHash, prior.sha1, { document, kind: MATCH_KINDS.PRIOR, label: prior.label.trim() }, 'print');
+      // a publisher pointer that still serves this earlier print (an old
+      // alias the publisher never moved): citing it means that print
+      if (prior.pointers !== undefined && !Array.isArray(prior.pointers)) {
+        throw new TypeError(`${raw.id}: prior revision ${prior.sha1} pointers must be a list`);
+      }
+      for (const href of prior.pointers ?? []) {
+        if (contentAddressedHost(href) || !urlKey(href)) {
+          throw new TypeError(`${raw.id}: prior revision pointer must be a publisher URL, not a CDN file: ${href}`);
+        }
+        claim(byUrl, urlKey(href), { document, kind: MATCH_KINDS.PRIOR, label: prior.label.trim() }, 'URL');
+      }
     }
     if (raw.canonicalUrls !== undefined && !Array.isArray(raw.canonicalUrls)) {
       throw new TypeError(`${raw.id}: canonicalUrls must be a list`);
@@ -232,12 +244,22 @@ export function archiveHref(target, base) {
   return `${base}${target.id}/${target.page ? `#p-${target.page}` : ''}`;
 }
 
-function archiveTitle(target, original) {
+/** The tooltip an archive link carries (exported so audits compare it exactly). */
+export function archiveTitle(target, original) {
   const where = target.page ? `, page ${target.page}` : '';
   const revision = target.kind === MATCH_KINDS.PRIOR
     ? ` The link names an earlier print (${target.priorLabel}); this archive holds the current revision.`
     : '';
   return `Opens this archive’s copy of ${target.title}${where}.${revision} Original link: ${original}`;
+}
+
+/** The companion's accessible name and tooltip. */
+export function companionLabel(target) {
+  return `Original: ${target.title} (publisher’s link)`;
+}
+
+export function originalTitle(original) {
+  return `Original link: ${original}`;
 }
 
 function classList(node) {
@@ -278,8 +300,8 @@ export function rehypeArchiveLinks(options) {
         properties: {
           href: original,
           className: [ORIGINAL_LINK_CLASS],
-          title: `Original link: ${original}`,
-          ariaLabel: `Original: ${target.title} (publisher’s link)`,
+          title: originalTitle(original),
+          ariaLabel: companionLabel(target),
           dataPagefindIgnore: true,
         },
         children: [],
@@ -368,16 +390,20 @@ function nextElementSibling(node, parent) {
 const SITE_PLACEHOLDER_ORIGIN = 'https://archive-site.invalid';
 
 /**
- * The card a site link opens, or null: `{ id, fragment, exact }`. Relative,
+ * The card a site link opens, or null: `{ id, fragment, exact }`. Relative
+ * (resolved against the citing card's page when `citingId` is given),
  * path-absolute and (given `origin`) absolute same-site forms all count, with
  * or without the trailing slash or a query, so no route into a card can hide
  * from the audit; `exact` is true only for the renderer's own canonical form.
  */
-export function cardRoute(href, base, origin = null) {
-  if (typeof href !== 'string' || !href.trim()) return null;
+export function cardRoute(href, base, origin = null, citingId = null) {
+  // a bare fragment stays on the page it is on: L2's lane, not a card route
+  if (typeof href !== 'string' || !href.trim() || href.trim().startsWith('#')) return null;
+  // a relative href resolves against the citing card's own page
+  const page = `${SITE_PLACEHOLDER_ORIGIN}${base}${citingId ? `${citingId}/` : ''}`;
   let url;
   try {
-    url = new URL(href, SITE_PLACEHOLDER_ORIGIN);
+    url = new URL(href, page);
   } catch {
     return null;
   }
@@ -427,7 +453,7 @@ function shapeProblem(node, kind) {
  * into a card route. Binding each archive link to its own citation (text and
  * position) is `originalLinkProjection`'s job.
  */
-export function auditArchiveLinks(html, { index, base, targetIds, origin = null }) {
+export function auditArchiveLinks(html, { index, base, targetIds, origin = null, citingId = null }) {
   const findings = [];
   const stats = { archiveLinks: 0, pageAnchored: 0, priorRevision: 0 };
   for (const link of collectArticleLinks(html)) {
@@ -437,7 +463,7 @@ export function auditArchiveLinks(html, { index, base, targetIds, origin = null 
       stats.archiveLinks += 1;
       const shape = shapeProblem(link.node, 'archive');
       if (shape) findings.push({ kind: 'archive-link-shape', problem: shape, ...at });
-      const route = cardRoute(href, base, origin);
+      const route = cardRoute(href, base, origin, citingId);
       const companion = nextElementSibling(link.node, link.parent);
       const original = companion?.tagName === 'a' && tokens(companion).includes(ORIGINAL_LINK_CLASS)
         ? attrsOf(companion).href
@@ -460,6 +486,15 @@ export function auditArchiveLinks(html, { index, base, targetIds, origin = null 
           ...at,
         });
         continue;
+      }
+      // the words a reader and a screen reader get must describe this target
+      const companionAttrs = attrsOf(companion);
+      if (
+        link.attrs.title !== archiveTitle(expected, original)
+        || companionAttrs['aria-label'] !== companionLabel(expected)
+        || companionAttrs.title !== originalTitle(original)
+      ) {
+        findings.push({ kind: 'archive-link-label-disagrees', original, ...at });
       }
       if (expected.page) stats.pageAnchored += 1;
       if (expected.kind === MATCH_KINDS.PRIOR) stats.priorRevision += 1;
@@ -487,7 +522,7 @@ export function auditArchiveLinks(html, { index, base, targetIds, origin = null 
       }
       continue;
     }
-    if (cardRoute(href, base, origin)) {
+    if (cardRoute(href, base, origin, citingId)) {
       findings.push({ kind: 'unclassified-card-route-link', ...at });
     } else if (resolveArchiveLink(href, index)) {
       findings.push({ kind: 'hosted-document-left-external', target: resolveArchiveLink(href, index).id, ...at });

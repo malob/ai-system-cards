@@ -1,30 +1,43 @@
 // Inventory of links between archived documents, and the maintenance tool for
 // their tracked expectation (experiment 24, D80).
 //
-//   node scripts/archive-link-inventory.mjs [--check-live] [--update [--init] [--accept-removals]] [--out DIR]
+//   node scripts/archive-link-inventory.mjs [--check-live [--fetch-sources]]
+//     [--update [--init] [--accept-removals]] [--out DIR]
 //
 // Renders every card with the production renderer (no re-pointing), reads
 // every link in the article, and classifies it against the archive index the
-// site uses: a hosted document (how it was identified, which page), or a
-// document-like link the archive does not host yet.
+// site uses: a hosted document (how it was identified, which page), or an
+// unresolved document link (any PDF, any publisher-CDN file, any
+// document-like anthropic.com pointer).
 //
-// --check-live  verifies every identity over the network, exactly as declared:
-//               each canonical pointer (and its anthropic.com /document twin)
-//               must answer 200 and serve the archived SHA-1; each earlier
-//               print must still be served; each storage object's MD5 must
-//               match the archived bytes; and no undeclared anthropic.com
-//               pointer may serve an archived print. A card's meta.yaml
-//               `known_upstream_drift` (a reason) excuses its own drift. Any
-//               other failure exits 1 and blocks --update.
+// --check-live  verifies every identity over the network, exactly as declared.
+//               Each card's source_url must answer 200 with the archived bytes
+//               (a CDN redirect must land on the archived SHA-1; a storage
+//               object's MD5 must match; any other host needs --fetch-sources,
+//               which downloads it and compares SHA-1). Each canonical pointer
+//               (and its anthropic.com /document twin) must serve the archived
+//               SHA-1; each earlier print must still be served as itself, and
+//               each of its pointers must serve it. Every cited anthropic.com
+//               pointer the index does not resolve is probed in the form it is
+//               cited: one that serves an archived print is an undeclared
+//               identity, and a document-like one that cannot be checked
+//               (error, timeout, non-2xx) is inconclusive. Both fail. A card's
+//               meta.yaml `known_upstream_drift: { generation, reason }`
+//               excuses exactly one thing: its storage object answering 200
+//               with that recorded generation. Failures exit 1 and block
+//               --update.
 // --update      rewrites site/archive-links.json, which the site tests and the
-//               built-page audit enforce. It refuses while a re-onboarded
-//               card's replaced print is missing from its prior_revisions, and
-//               refuses any removed identity or citation row unless
-//               --accept-removals is given (review them first; they are
-//               printed). --init is required when no expectation exists yet.
-// --out DIR     writes inventory.json and inventory.md (a review aid: every
-//               hosted link with its source page, and every unresolved
-//               document link).
+//               built-page audit enforce. It prints every change, sorted into
+//               additions, count changes, representation changes (same
+//               citation, same card, new kind or anchor — e.g. a re-onboarded
+//               print's citations becoming earlier-print links), citations
+//               removed from the canon, and losses: an identity or citation
+//               that no longer opens the same card. It refuses while an old
+//               CDN print is not kept in prior_revisions, and refuses losses
+//               unless --accept-removals is given. --init creates a missing
+//               expectation.
+// --out DIR     writes inventory.json and inventory.md (written even when
+//               --update refuses, so the review material exists).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,9 +52,9 @@ import {
 import {
   collectArticleLinks,
   contentHash,
-  diffArchiveLinkRows,
   resolveArchiveLink,
   urlKey,
+  CONTENT_ADDRESSED_PATHS,
 } from '../src/lib/archive-links.js';
 import { CARDS_ROOT } from '../src/lib/card-inventory.js';
 import { archiveDocuments, archiveIndex, listCards } from '../src/lib/cards.js';
@@ -53,7 +66,7 @@ const checkLive = flag('--check-live');
 const update = flag('--update');
 
 const DOCUMENT_LIKE = /(system-card(?!s)|risk-report|risk-update|safety[-_]report|fsf[-_]report)/i;
-const POINTER_SHAPED = /^anthropic\.com\/[^/?]+$/;
+const POINTER_SHAPED = /^anthropic\.com\/[^/?]+(\?.*)?$/;
 const index = archiveIndex();
 const documents = archiveDocuments();
 const metaById = new Map(listCards().map(({ vendor, slug, meta }) => [`${vendor}/${slug}`, meta]));
@@ -68,7 +81,7 @@ for (const doc of documents) {
 const plain = await renderPlainCards();
 const hosted = [];
 const unhosted = new Map();
-const pointerShaped = new Map();
+const pointerCitations = new Map(); // urlKey → Set of cited hrefs (fragment stripped)
 for (const [id, html] of plain) {
   for (const link of collectArticleLinks(html)) {
     if (!/^https?:/i.test(link.href ?? '')) continue;
@@ -89,12 +102,17 @@ for (const [id, html] of plain) {
       continue;
     }
     const key = urlKey(link.href);
-    if (POINTER_SHAPED.test(key ?? '')) pointerShaped.set(key, (pointerShaped.get(key) ?? 0) + 1);
+    if (POINTER_SHAPED.test(key ?? '')) {
+      const forms = pointerCitations.get(key) ?? new Set();
+      forms.add(link.href.replace(/#.*$/, ''));
+      pointerCitations.set(key, forms);
+    }
     const hash = contentHash(link.href);
     const url = new URL(link.href);
     const pdf = /\.pdf$/i.test(url.pathname);
+    const cdn = CONTENT_ADDRESSED_PATHS.has(url.hostname.toLowerCase());
     const pointer = /(^|\.)anthropic\.com$/i.test(url.hostname) && DOCUMENT_LIKE.test(url.pathname);
-    if (!hash && !(pdf && DOCUMENT_LIKE.test(url.pathname)) && !pointer) continue;
+    if (!hash && !pdf && !cdn && !pointer) continue;
     const group = hash ? `print ${hash}` : key;
     const entry = unhosted.get(group) ?? { key: group, hrefs: new Set(), texts: new Set(), sources: new Set(), count: 0 };
     entry.hrefs.add(link.href);
@@ -107,12 +125,13 @@ for (const [id, html] of plain) {
 
 // --- live verification ----------------------------------------------------------
 
-async function head(url) {
+async function request(url, method = 'HEAD') {
   try {
-    const response = await fetch(url, { method: 'HEAD', redirect: 'follow' });
-    return { status: response.status, url: response.url, headers: response.headers };
+    const response = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
+    const body = method === 'GET' ? Buffer.from(await response.arrayBuffer()) : null;
+    return { status: response.status, url: response.url, headers: response.headers, body };
   } catch (error) {
-    return { status: null, url: null, headers: null, error: String(error) };
+    return { status: null, url: null, headers: null, body: null, error: String(error) };
   }
 }
 
@@ -132,110 +151,142 @@ const live = [];
 if (checkLive) {
   for (const doc of documents) {
     const meta = metaById.get(doc.id);
-    const excuse = typeof meta.known_upstream_drift === 'string' ? meta.known_upstream_drift : null;
-    const row = (fields) => live.push({ id: doc.id, excuse, ...fields });
+    const drift = meta.known_upstream_drift ?? null;
+    const row = (fields) => live.push({ id: doc.id, excused: false, ...fields });
+    const servesPrint = async (check, url, sha1) => {
+      const result = await request(url);
+      const served = result.url ? contentHash(result.url) : null;
+      row({ check, url, status: result.status, served, ok: result.status === 200 && served === sha1 });
+    };
     for (const pointer of doc.canonicalUrls ?? []) {
-      for (const form of pointerForms(pointer)) {
-        const result = await head(form);
-        const served = result.url ? contentHash(result.url) : null;
-        row({ check: 'canonical pointer', url: form, status: result.status, served, ok: result.status === 200 && served === doc.sha1 });
+      for (const form of pointerForms(pointer)) await servesPrint('canonical pointer', form, doc.sha1);
+    }
+    // earlier prints have per-print URLs only on the content-addressed CDNs
+    for (const prior of contentHash(doc.sourceUrl) ? doc.priorRevisions : []) {
+      await servesPrint(`earlier print (${prior.label})`, `https://assets.claude.com/${prior.sha1}.pdf`, prior.sha1);
+      for (const pointer of prior.pointers ?? []) {
+        for (const form of pointerForms(pointer)) await servesPrint(`earlier-print pointer (${prior.label})`, form, prior.sha1);
       }
     }
     if (contentHash(doc.sourceUrl)) {
-      for (const prior of doc.priorRevisions) {
-        const url = `https://assets.claude.com/${prior.sha1}.pdf`;
-        const result = await head(url);
-        row({
-          check: `earlier print (${prior.label})`, url, status: result.status,
-          bytes: Number(result.headers?.get('content-length')) || null, ok: result.status === 200,
+      await servesPrint('source URL', doc.sourceUrl, doc.sha1);
+      continue;
+    }
+    const local = readFileSync(join(CARDS_ROOT, ...doc.id.split('/'), 'source.pdf'));
+    const result = await request(doc.sourceUrl);
+    const md5 = /md5=([^,\s]+)/.exec(result.headers?.get('x-goog-hash') ?? '')?.[1] ?? null;
+    const generation = result.headers?.get('x-goog-generation') ?? null;
+    let ok = false;
+    let how = 'no content hash';
+    if (result.status === 200 && md5) {
+      ok = md5 === createHash('md5').update(local).digest('base64');
+      how = 'storage MD5';
+    } else if (result.status === 200 && flag('--fetch-sources')) {
+      const fetched = await request(doc.sourceUrl, 'GET');
+      ok = fetched.status === 200 && createHash('sha1').update(fetched.body ?? '').digest('hex') === doc.sha1;
+      how = 'downloaded SHA-1';
+    }
+    // the documented drift excuses only itself: this storage object, answering
+    // 200, at the generation recorded when the drift was noted
+    const excused = !ok && result.status === 200 && drift !== null
+      && String(drift.generation) === String(generation);
+    live.push({
+      id: doc.id, check: `source URL (${how}${how === 'no content hash' ? '; pass --fetch-sources' : ''})`,
+      url: doc.sourceUrl, status: result.status, generation, ok, excused, excuse: excused ? drift.reason : null,
+    });
+  }
+  // Every cited anthropic.com pointer the index does not resolve, probed in the
+  // form it is cited: serving an archived print means an undeclared identity.
+  for (const [key, forms] of pointerCitations) {
+    for (const form of forms) {
+      const result = await request(form);
+      const served = result.url ? contentHash(result.url) : null;
+      const entry = unhosted.get(key);
+      if (entry && served) entry.serves = served;
+      if (served && archivedPrints.has(served)) {
+        live.push({
+          id: archivedPrints.get(served), check: 'undeclared pointer', url: form, status: result.status,
+          served, ok: false, excused: false,
+        });
+      } else if ((result.status === null || result.status >= 400) && DOCUMENT_LIKE.test(key)) {
+        live.push({
+          id: '(unresolved citation)', check: 'inconclusive document pointer', url: form, status: result.status,
+          served: null, ok: false, excused: false,
         });
       }
-    } else {
-      const result = await head(doc.sourceUrl);
-      const remote = /md5=([^,\s]+)/.exec(result.headers?.get('x-goog-hash') ?? '')?.[1] ?? null;
-      const local = createHash('md5')
-        .update(readFileSync(join(CARDS_ROOT, ...doc.id.split('/'), 'source.pdf')))
-        .digest('base64');
-      row({
-        check: 'source object', url: doc.sourceUrl, status: result.status,
-        generation: result.headers?.get('x-goog-generation') ?? null,
-        ok: result.status === 200 && remote !== null && remote === local,
-      });
-    }
-  }
-  // An anthropic.com pointer that serves an archived print but is not
-  // declared would leave its citations external: that is drift too.
-  for (const [key, count] of pointerShaped) {
-    const result = await head(`https://${key}`);
-    const served = result.url ? contentHash(result.url) : null;
-    const entry = unhosted.get(key);
-    if (entry) entry.serves = served;
-    if (served && archivedPrints.has(served)) {
-      live.push({
-        id: archivedPrints.get(served), excuse: null, check: `undeclared pointer (${count} citations)`,
-        url: `https://${key}`, status: result.status, served, ok: false,
-      });
     }
   }
 }
-const liveFailures = live.filter(({ ok, excuse }) => !ok && !excuse);
+const liveFailures = live.filter(({ ok, excused }) => !ok && !excused);
 
 // --- the tracked expectation ----------------------------------------------------
 
+let refused = null;
+const changes = { added: [], count: [], changed: [], removedFromCanon: [], lost: [], problems: [] };
 if (update) {
   if (liveFailures.length) {
-    console.error('not updating: the live check failed (see liveFailures below)');
+    refused = 'the live check failed (see liveFailures)';
   } else if (!existsSync(ARCHIVE_LINKS_PATH) && !flag('--init')) {
-    console.error(`${ARCHIVE_LINKS_PATH} is missing; pass --init to create it`);
-    process.exit(1);
+    refused = `${ARCHIVE_LINKS_PATH} is missing; pass --init to create it`;
   } else {
     const previous = existsSync(ARCHIVE_LINKS_PATH) ? loadArchiveLinkExpectation() : { documents: [], links: [] };
     const next = archiveLinkExpectation(plain);
-    const nowById = new Map(next.documents.map((doc) => [doc.id, doc]));
-    const problems = [];
-    const removals = [];
-    for (const was of previous.documents) {
-      const now = nowById.get(was.id);
-      if (!now) {
-        removals.push(`${was.id}: the card is gone`);
-        continue;
-      }
-      // A re-onboarded CDN card (D66): citations of the print it replaced must
-      // keep opening the archive, so that print must become an earlier print.
-      if (contentHash(now.sourceUrl) && was.sha1 !== now.sha1 && !now.priorRevisions.includes(was.sha1)) {
-        problems.push(
-          `${was.id} now has different bytes (${was.sha1.slice(0, 12)}… → ${now.sha1.slice(0, 12)}…): add `
-          + `{ sha1: ${was.sha1}, label: … } to its meta.yaml prior_revisions so citations of that print `
-          + 'keep opening the archive',
-        );
-      }
-      for (const pointer of was.canonicalUrls ?? []) {
-        if (!now.canonicalUrls.includes(pointer)) removals.push(`${was.id}: canonical_urls lost ${pointer}`);
-      }
-      for (const sha of was.priorRevisions ?? []) {
-        if (!now.priorRevisions.includes(sha) && now.sha1 !== sha) removals.push(`${was.id}: prior_revisions lost ${sha}`);
-      }
-      if (was.sourceUrl !== undefined && was.sourceUrl !== now.sourceUrl) {
-        removals.push(`${was.id}: source_url changed from ${was.sourceUrl}`);
-      }
-    }
-    const { missing, unexpected } = diffArchiveLinkRows(previous.links, next.links);
+    const opens = (href) => resolveArchiveLink(href, index)?.id ?? null;
     const describe = (row) => `${row.source} → ${row.target}${row.anchor ? `#${row.anchor}` : ''} `
       + `(${row.match} ×${row.count}) ${row.original}`;
-    for (const row of missing) removals.push(`citation row gone: ${describe(row)}`);
-    for (const row of unexpected) console.log(`+ ${describe(row)}`);
-    for (const line of removals) console.log(`- ${line}`);
-    if (problems.length) {
-      for (const line of problems) console.error(line);
-      process.exit(1);
+
+    // identities: everything that opened a card must still open that card
+    for (const was of previous.documents) {
+      const now = next.documents.find((doc) => doc.id === was.id);
+      if (!now) {
+        changes.lost.push(`${was.id}: the card is gone`);
+        continue;
+      }
+      if (contentHash(was.sourceUrl) && index.byHash.get(was.sha1)?.document.id !== was.id) {
+        changes.problems.push(
+          `${was.id}: its print ${was.sha1.slice(0, 12)}… was replaced; add { sha1: ${was.sha1}, label: … } `
+          + 'to its meta.yaml prior_revisions so citations of that print keep opening the archive',
+        );
+      }
+      const urls = [
+        ['source_url', was.sourceUrl],
+        ...(was.canonicalUrls ?? []).map((href) => ['canonical_urls', href]),
+        ...(was.priorPointers ?? []).map((href) => ['prior_revisions pointer', href]),
+      ];
+      for (const [field, href] of urls) {
+        if (href && opens(href) !== was.id) changes.lost.push(`${was.id}: ${field} ${href} no longer opens it`);
+      }
+      for (const sha of was.priorRevisions ?? []) {
+        if (index.byHash.get(sha)?.document.id !== was.id) changes.lost.push(`${was.id}: earlier print ${sha} no longer opens it`);
+      }
     }
-    if (removals.length && !flag('--accept-removals')) {
-      console.error('not updating: identities or citations were removed (listed with "-"); '
-        + 're-run with --accept-removals once each is intended');
-      process.exit(1);
+
+    // citations, keyed by (citing card, original URL)
+    const key = (row) => `${row.source} ${row.original}`;
+    const before = new Map(previous.links.map((row) => [key(row), row]));
+    const after = new Map(next.links.map((row) => [key(row), row]));
+    for (const [k, was] of before) {
+      const now = after.get(k);
+      if (!now) {
+        if (opens(was.original) === was.target) changes.removedFromCanon.push(describe(was));
+        else changes.lost.push(`citation no longer opens ${was.target}: ${describe(was)}`);
+      } else if (now.target !== was.target) {
+        changes.lost.push(`citation now opens ${now.target} instead of ${was.target}: ${describe(was)}`);
+      } else if (now.match !== was.match || now.anchor !== was.anchor) {
+        changes.changed.push(`${describe(was)} → ${now.match}${now.anchor ? ` #${now.anchor}` : ''}`);
+      } else if (now.count !== was.count) {
+        changes.count.push(`${describe(was)} → ×${now.count}`);
+      }
     }
-    writeArchiveLinkExpectation(next);
-    console.log(`wrote ${ARCHIVE_LINKS_PATH}`);
+    for (const [k, now] of after) if (!before.has(k)) changes.added.push(describe(now));
+
+    if (changes.problems.length) {
+      refused = 'a replaced CDN print is not kept in prior_revisions';
+    } else if (changes.lost.length && !flag('--accept-removals')) {
+      refused = 'identities or citations would stop opening their card; re-run with --accept-removals once each loss is intended';
+    } else {
+      writeArchiveLinkExpectation(next);
+    }
   }
 }
 
@@ -270,6 +321,7 @@ const report = {
   hosted,
   unhosted: unhostedRows,
   live: checkLive ? live : null,
+  update: update ? { refused, changes } : null,
 };
 
 const md = (value) => String(value ?? '').replace(/\|/g, '\\|');
@@ -313,18 +365,19 @@ const lines = [
     '| card | check | URL | result |',
     '| --- | --- | --- | --- |',
     ...live.map((row) => `| ${row.id} | ${md(row.check)} | \`${md(row.url)}\` | `
-      + `${row.ok ? 'ok' : row.excuse ? `drift, excused: ${md(row.excuse)}` : '**FAIL**'} `
+      + `${row.ok ? 'ok' : row.excused ? `drift, excused: ${md(row.excuse)}` : '**FAIL**'} `
       + `(HTTP ${row.status}${row.served ? `, serves \`${row.served.slice(0, 8)}…\`` : ''}`
-      + `${row.bytes ? `, ${row.bytes} bytes` : ''}${row.generation ? `, generation ${row.generation}` : ''}) |`),
+      + `${row.generation ? `, generation ${row.generation}` : ''}) |`),
     '',
   ] : []),
   '## Document links the archive does not host',
   '',
-  'Grouped by print (CDN hash) or URL. A print is matched by its hash alone, so these '
-    + 'links start opening the archive automatically when a card with those bytes (or that '
-    + 'canonical pointer) is added.',
+  'Every unresolved link to a PDF, a publisher-CDN file or a document-like anthropic.com '
+    + 'pointer, grouped by print (CDN hash) or URL. A print is matched by its hash alone, so '
+    + 'these start opening the archive automatically when a card with those bytes is added; '
+    + 'a pointer or another URL form needs the new card to declare it.',
   '',
-  `| links | print or URL | link text (sample) | citing cards${checkLive ? ' | pointer serves' : ''} |`,
+  `| links | print or URL | link text (sample) | citing cards${checkLive ? ' | serves' : ''} |`,
   `| ---: | --- | --- | ---${checkLive ? ' | ---' : ''} |`,
   ...unhostedRows.map((row) => `| ${row.count} | \`${md(row.key)}\` | ${md(row.texts.slice(0, 2).join(' / '))} | `
     + `${row.sources.join(', ')}${checkLive ? ` | ${row.serves ? `\`${row.serves.slice(0, 8)}…\`` : ''}` : ''} |`),
@@ -343,9 +396,18 @@ if (outDir) {
   writeFileSync(join(outDir, 'inventory.json'), `${JSON.stringify(report, null, 2)}\n`);
   writeFileSync(join(outDir, 'inventory.md'), lines.join('\n'));
 }
+
+if (update) {
+  const sections = [
+    ['+ added', changes.added], ['~ count', changes.count], ['~ changed', changes.changed],
+    ['- removed from canon', changes.removedFromCanon], ['! LOST', changes.lost], ['! PROBLEM', changes.problems],
+  ];
+  for (const [label, items] of sections) for (const item of items) console.log(`${label}: ${item}`);
+  console.log(refused ? `not updating: ${refused}` : `wrote ${ARCHIVE_LINKS_PATH}`);
+}
 console.log(JSON.stringify({
   totals: report.totals,
   liveFailures: liveFailures.map(({ id, check, url }) => `${id}: ${check} ${url}`),
-  liveExcused: live.filter(({ ok, excuse }) => !ok && excuse).map(({ id, check }) => `${id}: ${check}`),
+  liveExcused: live.filter(({ ok, excused }) => !ok && excused).map(({ id, check }) => `${id}: ${check}`),
 }, null, 2));
-if (liveFailures.length || (update && liveFailures.length)) process.exitCode = 1;
+if (liveFailures.length || refused) process.exitCode = 1;

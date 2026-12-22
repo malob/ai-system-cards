@@ -9,7 +9,12 @@ At 1338px (page labels on, sidenotes off), 1680px (sidenotes on) and 375px
 (narrow tier) it reports: overlapping gutter page labels; sidenote/sidenote,
 sidenote/page-label and sidenote/body overlaps; horizontal page scroll;
 elements wider than the text column outside a scroll wrapper; broken images.
-Playwright drives the installed Chrome (`channel="chrome"`)."""
+Links to other archived documents (D80): every visible original-link companion
+(sidenote clones included) must draw its CSS arrow, have a box and take
+keyboard focus; and following the page's first page-anchored citation must
+land with the target page marker below the sticky masthead, in the upper half
+of the viewport — at every width, including the narrow tier where the marker
+labels are hidden. Playwright drives the installed Chrome (`channel="chrome"`)."""
 import json
 import sys
 
@@ -48,12 +53,38 @@ AUDIT = r"""() => {
                  && !e.matches('.sidenote, .pagemark') && R(e).right > col.right + 2)
     .map(e => e.tagName + '.' + (e.className || '') + ': ' + (e.textContent || '').trim().slice(0, 50))
     .slice(0, 20);
+  // original-link companions whose container is shown (sidenote clones exist
+  // only while sidenotes are on)
+  // (the footnote list a wide screen replaces with sidenotes hides its own
+  // copies: a companion counts only where its citation is rendered)
+  const comps = [...document.querySelectorAll('a.xdoc-src')]
+    .filter(c => c.parentElement && c.parentElement.getClientRects().length > 0);
+  const compProblems = comps.filter(c => {
+    const s = getComputedStyle(c), r = R(c);
+    return s.display === 'none' || s.visibility === 'hidden' || r.width === 0 || r.height === 0
+      || getComputedStyle(c, '::after').content !== '"↗"';
+  }).map(c => (c.closest('.sidenote') ? 'sidenote ' : '') + c.getAttribute('href'));
+  const y = window.scrollY;
+  const unfocusable = comps.filter(c => { c.focus({preventScroll: true}); return document.activeElement !== c; })
+    .map(c => c.getAttribute('href')).slice(0, 10);
+  document.activeElement?.blur?.(); window.scrollTo(0, y);
   const imgs = [...article.querySelectorAll('img')];
   const broken = imgs.filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src'));
   return {labels: labels.length, labelOverlaps, sidenotes: sns.length, snOverlaps, snLabel,
           snBody, hScroll: document.documentElement.scrollWidth > window.innerWidth,
           docWidth: document.documentElement.scrollWidth, viewport: window.innerWidth,
-          wide, images: imgs.length, broken};
+          wide, images: imgs.length, broken,
+          companions: comps.length, compProblems, unfocusable,
+          citation: document.querySelector('.article a.xdoc[href*="#p-"]')?.href ?? null};
+}"""
+
+LANDING = r"""(id) => {
+  const m = document.getElementById(id);
+  const head = document.querySelector('.masthead').getBoundingClientRect().bottom;
+  if (!m) return {ok: false, reason: 'missing target'};
+  const top = m.getBoundingClientRect().top;
+  return {top: Math.round(top), mastheadBottom: Math.round(head), viewport: innerHeight,
+          ok: top >= head - 1 && top < innerHeight / 2};
 }"""
 
 
@@ -74,6 +105,22 @@ def audit(url: str) -> dict:
             pg.wait_for_timeout(500)
             out[str(w)] = pg.evaluate(AUDIT)
             pg.close()
+            # follow a page-anchored citation as a reader would arrive
+            target = out[str(w)]["citation"]
+            if target:
+                pg = b.new_page(viewport={"width": w, "height": 1000})
+                pg.goto(target, wait_until="load")
+                pg.evaluate("() => document.fonts.ready")
+                # the site scrolls smoothly to a fragment: wait until it settles
+                pg.evaluate("""async () => {
+                  let last = null, still = 0;
+                  for (let i = 0; i < 80 && still < 4; i++) {
+                    await new Promise(r => setTimeout(r, 125));
+                    still = scrollY === last ? still + 1 : 0; last = scrollY;
+                  }
+                }""")
+                out[str(w)]["landing"] = {"href": target, **pg.evaluate(LANDING, target.split("#", 1)[1])}
+                pg.close()
         b.close()
     return out
 
@@ -84,4 +131,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         open(sys.argv[2], "w").write(text + "\n")
     for w, r in res.items():
-        print(w, {k: (len(v) if isinstance(v, list) else v) for k, v in r.items()})
+        print(w, {k: (len(v) if isinstance(v, list) else v) for k, v in r.items() if k != "citation"})

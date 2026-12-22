@@ -5,7 +5,10 @@ import { inspectArticleHtml } from './article-dom.js';
 import {
   ARCHIVE_LINKS_UPDATE,
   archiveLinkExpectation,
+  canonicalExternalLinks,
+  diffExternalLinks,
   loadArchiveLinkExpectation,
+  renderedExternalLinks,
   staleDocumentFindings,
 } from './archive-link-expectations.js';
 import {
@@ -25,7 +28,14 @@ import {
   resolveArchiveLink,
   urlKey,
 } from './archive-links.js';
-import { archiveDocuments, archiveIndex, listCards, siteMarkdown } from './cards.js';
+import {
+  archiveDocuments,
+  archiveIndex,
+  listCards,
+  siteMarkdown,
+  siteMarkdownFromText,
+  stitchedMarkdown,
+} from './cards.js';
 import { auditL2Projection, loadL2Artifact } from './l2-artifact.js';
 import { renderCard } from './markdown.js';
 
@@ -42,7 +52,7 @@ function fixtureIndex() {
       sha1: SHA_A,
       sourceUrl: `https://www-cdn.anthropic.com/${SHA_A}/Card%20A.pdf`,
       canonicalUrls: ['https://anthropic.com/card-a-system-card', 'https://anthropic.com/card-a-alias'],
-      priorRevisions: [{ sha1: SHA_A_OLD, label: 'June 9 first print' }],
+      priorRevisions: [{ sha1: SHA_A_OLD, label: 'June 9 first print', pointers: ['https://anthropic.com/card-a-old-alias'] }],
       pages: [2, 3, 5],
     },
     {
@@ -88,6 +98,8 @@ test('content hashes come only from the content-addressed CDN path', () => {
   assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A}`), null);
   assert.equal(contentHash(`https://assets.claude.com:8443/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://assets.claude.com/%61${SHA_A.slice(1)}.pdf`), SHA_A);
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/files/4zrzovbb/website/${SHA_A}.pdf`), SHA_A);
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/files/4zrzovbb/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://example.com/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://www-cdn.anthropic.com/x/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A.slice(1)}.pdf`), null);
@@ -127,6 +139,9 @@ test('links resolve by exact print, prior print, pointer or source URL; unknown 
   assert.deepEqual(resolve('https://storage.googleapis.com/deepmind-media/gemini/report_b.pdf#page=2'), {
     id: 'google-deepmind/report-b', kind: MATCH_KINDS.SOURCE, page: 2,
   });
+  assert.deepEqual(resolve('https://anthropic.com/card-a-old-alias#page=3'), {
+    id: 'anthropic/card-a', kind: MATCH_KINDS.PRIOR, page: null,
+  }, 'a pointer still serving an earlier print opens the card top, like that print');
   assert.equal(resolve(`https://www-cdn.anthropic.com/${'d'.repeat(40)}/Card%20A.pdf`), null);
   assert.equal(resolve('https://anthropic.com/another-system-card'), null);
   assert.equal(resolve('https://storage.googleapis.com/deepmind-media/gemini/report_b_v2.pdf'), null);
@@ -169,6 +184,12 @@ test('the index fails closed on ambiguous or malformed claims', () => {
   assert.throws(() => buildArchiveIndex([
     doc('a/x', { canonicalUrls: [`https://assets.claude.com/${SHA_B}.pdf`] }),
   ]), /CDN file/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { priorRevisions: [{ sha1: SHA_B, label: 'old', pointers: [`https://assets.claude.com/${SHA_B}.pdf`] }] }),
+  ]), /not a CDN file/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { canonicalUrls: ['https://anthropic.com/p'], priorRevisions: [{ sha1: SHA_B, label: 'old', pointers: ['https://anthropic.com/p'] }] }),
+  ]), /claimed by a\/x and a\/x/, 'one pointer cannot serve two prints');
 });
 
 const FIXTURE_MARKDOWN = [
@@ -286,7 +307,14 @@ test('the archive-link audit accepts real targets and rejects every broken shape
     'original-link-shape',
   ]);
   assert.deepEqual(kinds(html.replace(/(class="xdoc-src"[^>]*>)(<\/a>)/, '$1text$2')), ['original-link-shape']);
-  assert.deepEqual(kinds(html.replace(/aria-label="Original:[^"]*"/, 'aria-label=" "')), ['original-link-shape']);
+  assert.deepEqual(kinds(html.replace(/aria-label="Original:[^"]*"/, 'aria-label=" "')), [
+    'archive-link-label-disagrees', 'original-link-shape',
+  ]);
+  // non-empty but wrong words fail too: they must describe this target
+  assert.deepEqual(kinds(html.replace(/aria-label="Original: Card A/, 'aria-label="Original: Totally unrelated card')), [
+    'archive-link-label-disagrees',
+  ]);
+  assert.deepEqual(kinds(html.replace('copy of Card A, page 3.', 'copy of Card A, page 9.')), ['archive-link-label-disagrees']);
   assert.deepEqual(kinds(html.replace('class="xdoc" title=', 'class="xdoc" aria-hidden="true" title=')), [
     'archive-link-shape',
   ]);
@@ -302,6 +330,16 @@ test('card routes are recognised in every same-site form', () => {
   assert.equal(cardRoute(`${BASE}cards/anthropic/card-a/source.pdf#page=3`, BASE), null);
   assert.equal(cardRoute('https://example.com/ai-system-cards/anthropic/card-a/', BASE), null);
   assert.equal(cardRoute('#p-3', BASE), null);
+  assert.equal(cardRoute('#p-3', BASE, null, 'anthropic/citing'), null, 'a bare fragment stays in-page');
+  // relative to the citing card's own page
+  assert.deepEqual(cardRoute('../card-a/', BASE, null, 'anthropic/citing'), { id: 'anthropic/card-a', fragment: null, exact: false });
+  assert.equal(cardRoute('../../google-deepmind/report-b/#p-2', BASE, null, 'anthropic/citing').id, 'google-deepmind/report-b');
+  assert.deepEqual(
+    auditArchiveLinks('<p><a href="../card-a/">relative</a></p>', {
+      index: fixtureIndex(), base: BASE, targetIds: () => null, citingId: 'anthropic/citing',
+    }).findings.map(({ kind }) => kind),
+    ['unclassified-card-route-link'],
+  );
 });
 
 test('expected and observed rows agree on the fixture and diff what moved', async () => {
@@ -327,39 +365,60 @@ test('expected and observed rows agree on the fixture and diff what moved', asyn
   assert.equal(dropped.length, 3);
 });
 
-test('a destination moved to another citation fails the occurrence projection (Codex review)', async () => {
-  // Opus 5.6 p.2: exchange the destinations of "August 2026 Risk Report" (an
-  // archive link) and "December 2026 AI R&D Risk Update" (external), moving the
-  // archive link and its companion together and keeping all visible text.
-  const index = archiveIndex();
-  const markdown = siteMarkdown('anthropic', 'claude-opus-5-6', `${BASE}cards/anthropic/claude-opus-5-6`);
+test('a destination moved to another citation fails the occurrence lanes (Codex review)', async () => {
+  // Codex's reproduction on Opus 5.6 p.2 ("August 2026 Risk Report" and
+  // "December 2026 AI R&D Risk Update"), frozen as a fixture so it survives
+  // the December update being archived: exchange the destinations of a
+  // re-pointed citation and an external one, moving the archive link and its
+  // companion together and keeping all visible text.
+  const index = fixtureIndex();
+  const markdown = 'Since our [Card A System Card](https://anthropic.com/card-a-system-card) and the '
+    + '[December update](https://www.anthropic.com/dec-update), we reviewed coverage.';
   const { html: plain } = await renderCard(markdown);
   const { html } = await renderCard(markdown, { archiveLinks: { index, base: BASE } });
-  const pair = /<a href="[^"]+" class="xdoc"[^>]*>August 2026 Risk Report<\/a><a [^>]*class="xdoc-src"[^>]*><\/a>/.exec(html)[0];
-  const december = '<a href="https://www.anthropic.com/dec-2026-aird-risk-update">December 2026 AI R&#x26;D Risk Update</a>';
-  assert.ok(html.includes(december));
+  const pair = /<a href="[^"]+" class="xdoc"[^>]*>Card A System Card<\/a><a [^>]*class="xdoc-src"[^>]*><\/a>/.exec(html)[0];
+  const external = '<a href="https://www.anthropic.com/dec-update">December update</a>';
+  assert.ok(html.includes(external));
   const swapped = html
-    .replace(december, '\u0000')
-    .replace(pair, '<a href="https://www.anthropic.com/dec-2026-aird-risk-update">August 2026 Risk Report</a>')
-    .replace('\u0000', pair.replace('>August 2026 Risk Report<', '>December 2026 AI R&#x26;D Risk Update<'));
+    .replace(external, '\u0000')
+    .replace(pair, '<a href="https://www.anthropic.com/dec-update">Card A System Card</a>')
+    .replace('\u0000', pair.replace('>Card A System Card<', '>December update<'));
 
   // every per-link and aggregate check still passes…
-  const ids = (id) => new Map([[`p-${id}`, 1]]);
-  assert.deepEqual(auditArchiveLinks(swapped, { index, base: BASE, targetIds: () => ids(0) }).findings, []);
+  assert.deepEqual(auditArchiveLinks(swapped, { index, base: BASE, targetIds: () => new Map() }).findings, []);
   assert.deepEqual(
-    diffArchiveLinkRows(
-      observedArchiveLinkRows('x', html, BASE),
-      observedArchiveLinkRows('x', swapped, BASE),
-    ),
+    diffArchiveLinkRows(observedArchiveLinkRows('x', html, BASE), observedArchiveLinkRows('x', swapped, BASE)),
     { missing: [], unexpected: [] },
   );
-  // …but the citation-bound projection does not
+  // …but both citation-bound lanes do not: the ordered projection against a
+  // render without re-pointing, and the canonical Markdown's (text, URL) pairs
   assert.equal(diffLinkProjections(originalLinkProjection(plain), originalLinkProjection(html)), null);
   const moved = diffLinkProjections(originalLinkProjection(plain), originalLinkProjection(swapped));
   assert.deepEqual(
     [moved.expected.text, moved.expected.href, moved.actual.href],
-    ['August 2026 Risk Report', 'https://www.anthropic.com/aug-2026-risk-report', 'https://www.anthropic.com/dec-2026-aird-risk-update'],
+    ['Card A System Card', 'https://anthropic.com/card-a-system-card', 'https://www.anthropic.com/dec-update'],
   );
+  assert.equal(diffExternalLinks(canonicalExternalLinks(markdown), renderedExternalLinks(html)), null);
+  assert.deepEqual(diffExternalLinks(canonicalExternalLinks(markdown), renderedExternalLinks(swapped)).missing, [
+    { text: 'Card A System Card', href: 'https://anthropic.com/card-a-system-card' },
+    { text: 'December update', href: 'https://www.anthropic.com/dec-update' },
+  ]);
+});
+
+test('the canonical-Markdown lane catches URLs exchanged before rendering', async () => {
+  // a defect in the site's own Markdown preparation would feed both renders
+  // the same wrong input; only the canonical sections can catch it
+  const canonical = 'See [Alpha](https://a.example/one) and [Beta](https://b.example/two).\n\n'
+    + '- <!-- p.3 -->[Gamma](https://c.example/three) opens a list item\n\n'
+    + '<table><tbody><tr><td><a href="https://d.example/four"><b>Delta</b></a></td></tr></tbody></table>';
+  const render = async (markdown) => (await renderCard(siteMarkdownFromText(markdown, '/cards/v/s'))).html;
+  const html = await render(canonical);
+  assert.equal(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(html)), null);
+  const exchanged = await render(canonical
+    .replace('https://a.example/one', 'https://TMP')
+    .replace('https://b.example/two', 'https://a.example/one')
+    .replace('https://TMP', 'https://b.example/two'));
+  assert.ok(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(exchanged)));
 });
 
 // Page anchors from a URL that names "whatever is current" (a pointer, a
@@ -416,9 +475,17 @@ test('every card re-points its links to hosted documents onto real archived page
   const totals = { archiveLinks: 0, pageAnchored: 0, priorRevision: 0 };
   const mutableAnchors = [];
   for (const [id, { plain, html }] of rendered) {
-    const { findings, stats } = auditArchiveLinks(html, { index, base: BASE, targetIds });
+    const { findings, stats } = auditArchiveLinks(html, { index, base: BASE, targetIds, citingId: id });
     assert.deepEqual(findings, [], `${id}: ${JSON.stringify(findings, null, 2)}`);
     for (const key of Object.keys(totals)) totals[key] += stats[key];
+
+    // independent of the site's own Markdown preparation: the page carries
+    // exactly the canonical sections' (text, URL) links
+    {
+      const [vendor, slug] = id.split('/');
+      const drift = diffExternalLinks(canonicalExternalLinks(stitchedMarkdown(vendor, slug)), renderedExternalLinks(html));
+      assert.equal(drift, null, `${id}: rendered links differ from the canonical sections: ${JSON.stringify(drift)}`);
+    }
 
     // every link projects back onto its own citation: same text, position and
     // original URL, so no destination is attached to the wrong citation
@@ -476,21 +543,33 @@ test('the stylesheet keeps page markers scrollable and the companion visible', a
   const { readFileSync } = await import('node:fs');
   const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
-  // every rule whose selector names .pagemark, at any width: a display:none
-  // target cannot be scrolled to, so links to #p-N would open the page top
-  // (Codex review: the narrow tier hid them that way)
-  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter(([, selector]) => /\.pagemark\b/.test(selector))
-    .map(([, selector, body]) => ({ selector: selector.trim(), body }));
-  assert.ok(rules.length > 0);
-  for (const { selector, body } of rules) {
-    assert.doesNotMatch(body, /display\s*:\s*none/, `${selector} hides page markers from fragment navigation`);
+  // every rule that can select a page-marker anchor (not its ::before label),
+  // at any width: a display:none target cannot be scrolled to, so links to
+  // #p-N would open the page top (Codex review: the narrow tier hid them so)
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
+    selectors: selector.split(',').map((part) => part.trim()),
+    body,
+  }));
+  const markerRules = rules.filter(({ selectors }) => selectors.some(
+    (s) => /(\.pagemark|\[data-page|#p-|\[id\^?=["']?p-)/.test(s) && !/::?(before|after)\b/.test(s),
+  ));
+  assert.ok(markerRules.length > 0);
+  for (const { selectors, body } of markerRules) {
+    assert.doesNotMatch(body, /display\s*:\s*none/, `${selectors.join(', ')} hides page markers from fragment navigation`);
   }
-  assert.ok(rules.some(({ body }) => /scroll-margin-top/.test(body)), 'page markers clear the sticky masthead');
+  assert.ok(markerRules.some(({ body }) => /scroll-margin-top/.test(body)), 'page markers clear the sticky masthead');
   // the companion's arrow is CSS-only, so its rules are the only thing that
-  // makes it visible; it keeps --ink-soft contrast, not --ink-faint (2.8:1)
+  // makes it visible: none may hide it, and it keeps --ink-soft contrast
+  // (--ink-faint is 2.8:1). The rendered visual pass (dom_audit.py) checks the
+  // computed result in a browser, sidenote clones included.
   assert.match(css, /a\.xdoc-src::after\s*\{\s*content:\s*"↗"/);
+  for (const { selectors, body } of rules.filter(({ selectors }) => selectors.some((s) => /xdoc-src/.test(s)))) {
+    assert.doesNotMatch(
+      body,
+      /display\s*:\s*none|visibility\s*:\s*hidden|content\s*:\s*(none|"")|opacity\s*:\s*0(?![.\d])|font-size\s*:\s*0(?![.\d])/,
+      `${selectors.join(', ')} hides the original-link companion`,
+    );
+  }
   const companion = /:is\(\.article, \.sidenote\) a\.xdoc-src\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
   assert.match(companion, /color:\s*var\(--ink-soft\)/);
-  assert.doesNotMatch(companion, /display\s*:\s*none|visibility\s*:\s*hidden/);
 });

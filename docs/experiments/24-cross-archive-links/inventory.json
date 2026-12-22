@@ -125,7 +125,7 @@
       "exact-bytes": 70,
       "prior-revision": 36
     },
-    "unhostedDocumentLinks": 150
+    "unhostedDocumentLinks": 161
   },
   "bySourceTarget": [
     {
@@ -3286,6 +3286,20 @@
       "count": 2
     },
     {
+      "key": "storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/gdm-ai-control-roadmap.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/gdm-ai-control-roadmap.pdf"
+      ],
+      "texts": [
+        "Google DeepMind AI Control Roadmap"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-carbon",
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 2
+    },
+    {
       "key": "anthropic.com/claude-4-system-card",
       "hrefs": [
         "https://www.anthropic.com/document/claude-4-system-card"
@@ -3323,6 +3337,45 @@
       ],
       "sources": [
         "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cdn.openai.com/pdf/df438d70-e3fe-4a6c-a403-ff632def8f79/disrupting-malicious-uses-of-ai.pdf",
+      "hrefs": [
+        "https://cdn.openai.com/pdf/df438d70-e3fe-4a6c-a403-ff632def8f79/disrupting-malicious-uses-of-ai.pdf"
+      ],
+      "texts": [
+        "Disrupting malicious uses of our models: an update"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf",
+      "hrefs": [
+        "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf"
+      ],
+      "texts": [
+        "OpenAI, 2026"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nissenbaum.tech.cornell.edu/papers/H. Nissenbaum%2C _Privacy as Contextual Integrity.pdf",
+      "hrefs": [
+        "https://nissenbaum.tech.cornell.edu/papers/H.%20Nissenbaum%2C%20_Privacy%20as%20Contextual%20Integrity.pdf"
+      ],
+      "texts": [
+        "Nissenbaum, 2004"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
       ],
       "count": 1
     },
@@ -3405,6 +3458,19 @@
       "count": 1
     },
     {
+      "key": "print 9ea607a5dd67c168093829b701f3a0a6d21156d5",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/files/4zrzovbb/website/9ea607a5dd67c168093829b701f3a0a6d21156d5.pdf"
+      ],
+      "texts": [
+        "Economic Policy Framework"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    },
+    {
       "key": "print c886650a2e96fc0925c805a1a7ca77314ccbf4a6",
       "hrefs": [
         "https://cdn.sanity.io/files/4zrzovbb/website/c886650a2e96fc0925c805a1a7ca77314ccbf4a6.pdf"
@@ -3429,12 +3495,77 @@
         "google-deepmind/gemini-4-argon"
       ],
       "count": 1
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/gemini-robotics/Gemini-Robotics-2-Safety.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/gemini-robotics/Gemini-Robotics-2-Safety.pdf"
+      ],
+      "texts": [
+        "ASIMOV-Agentic"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf"
+      ],
+      "texts": [
+        "Gemini 4 Model Card"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf"
+      ],
+      "texts": [
+        "Gemini 4 Carbon Model Card"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-carbon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "www.nber.org/system/files/working_papers/w30565/w30565.pdf",
+      "hrefs": [
+        "https://www.nber.org/system/files/working_papers/w30565/w30565.pdf"
+      ],
+      "texts": [
+        "Glennerster, Snyder, and Tan 2023"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    },
+    {
+      "key": "www.state.gov/wp-content/uploads/2025/04/2025-Arms-Control-Treaty-Compliance-Report_Final-Accessible.pdf",
+      "hrefs": [
+        "https://www.state.gov/wp-content/uploads/2025/04/2025-Arms-Control-Treaty-Compliance-Report_Final-Accessible.pdf"
+      ],
+      "texts": [
+        "https://www.state.gov/wp-content/uploads/2025/04/2025-Arms-Control-Treaty-Compliance-Report_Final-Accessible.pdf"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
     }
   ],
   "live": [
     {
       "id": "anthropic/claude-opus-5-6",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-opus-5-6-sonnet-5-6-system-card",
       "status": 200,
@@ -3443,7 +3574,7 @@
     },
     {
       "id": "anthropic/claude-opus-5-6",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
       "status": 200,
@@ -3451,17 +3582,27 @@
       "ok": true
     },
     {
-      "id": "google-deepmind/gemini-4-carbon",
-      "excuse": null,
-      "check": "source object",
-      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "id": "anthropic/claude-opus-5-6",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
       "status": 200,
-      "generation": "1794326790243583",
+      "served": "7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9",
       "ok": true
     },
     {
+      "id": "google-deepmind/gemini-4-carbon",
+      "check": "source URL (storage MD5)",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "status": 200,
+      "generation": "1794326790243583",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
       "id": "anthropic/claude-fable-5-2",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
       "status": 200,
@@ -3470,7 +3611,7 @@
     },
     {
       "id": "anthropic/claude-fable-5-2",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
       "status": 200,
@@ -3478,17 +3619,27 @@
       "ok": true
     },
     {
+      "id": "anthropic/claude-fable-5-2",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+      "status": 200,
+      "served": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "ok": true
+    },
+    {
       "id": "google-deepmind/gemini-4-argon",
-      "excuse": "2026-10-20 re-upload not yet re-onboarded (docs/state.md queue)",
-      "check": "source object",
+      "check": "source URL (storage MD5)",
       "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
       "status": 200,
       "generation": "1792503303995793",
-      "ok": false
+      "ok": false,
+      "excused": true,
+      "excuse": "2026-10-20 re-upload not yet re-onboarded (docs/state.md queue)"
     },
     {
       "id": "anthropic/claude-opus-5-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-opus-5-5-system-card",
       "status": 200,
@@ -3497,7 +3648,7 @@
     },
     {
       "id": "anthropic/claude-opus-5-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-opus-5-5-system-card",
       "status": 200,
@@ -3505,8 +3656,17 @@
       "ok": true
     },
     {
+      "id": "anthropic/claude-opus-5-5",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "status": 200,
+      "served": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "ok": true
+    },
+    {
       "id": "anthropic/claude-fable-5-1",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
       "status": 200,
@@ -3515,7 +3675,7 @@
     },
     {
       "id": "anthropic/claude-fable-5-1",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-fable-5-1-mythos-5-1-system-card",
       "status": 200,
@@ -3523,8 +3683,17 @@
       "ok": true
     },
     {
+      "id": "anthropic/claude-fable-5-1",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "status": 200,
+      "served": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "ok": true
+    },
+    {
       "id": "anthropic/risk-report-2026-08",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/aug-2026-risk-report",
       "status": 200,
@@ -3533,7 +3702,7 @@
     },
     {
       "id": "anthropic/risk-report-2026-08",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/aug-2026-risk-report",
       "status": 200,
@@ -3541,8 +3710,17 @@
       "ok": true
     },
     {
+      "id": "anthropic/risk-report-2026-08",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "status": 200,
+      "served": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "ok": true
+    },
+    {
       "id": "anthropic/claude-opus-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-opus-5-system-card",
       "status": 200,
@@ -3551,7 +3729,7 @@
     },
     {
       "id": "anthropic/claude-opus-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-opus-5-system-card",
       "status": 200,
@@ -3560,25 +3738,34 @@
     },
     {
       "id": "anthropic/claude-opus-5",
-      "excuse": null,
+      "excused": false,
       "check": "earlier print (July 24, 2026 first print)",
       "url": "https://assets.claude.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf",
       "status": 200,
-      "bytes": 15981937,
+      "served": "c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48",
       "ok": true
     },
     {
       "id": "anthropic/claude-opus-5",
-      "excuse": null,
+      "excused": false,
       "check": "earlier print (July 24, 2026 reprint)",
       "url": "https://assets.claude.com/b514064af1408018e64b1ad24e7d5e75850b4ffd.pdf",
       "status": 200,
-      "bytes": 15994568,
+      "served": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "ok": true
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/ceaf5c7ff2783855203fde8208ec311252dced5b/Claude%20Opus%205%20System%20Card.pdf",
+      "status": 200,
+      "served": "ceaf5c7ff2783855203fde8208ec311252dced5b",
       "ok": true
     },
     {
       "id": "anthropic/claude-fable-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
       "status": 200,
@@ -3587,7 +3774,7 @@
     },
     {
       "id": "anthropic/claude-fable-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-fable-5-mythos-5-system-card",
       "status": 200,
@@ -3596,7 +3783,7 @@
     },
     {
       "id": "anthropic/claude-fable-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/claude-mythos-5-system-card",
       "status": 200,
@@ -3605,7 +3792,7 @@
     },
     {
       "id": "anthropic/claude-fable-5",
-      "excuse": null,
+      "excused": false,
       "check": "canonical pointer",
       "url": "https://anthropic.com/document/claude-mythos-5-system-card",
       "status": 200,
@@ -3614,21 +3801,31 @@
     },
     {
       "id": "anthropic/claude-fable-5",
-      "excuse": null,
+      "excused": false,
       "check": "earlier print (June 9, 2026 first print)",
       "url": "https://assets.claude.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
       "status": 200,
-      "bytes": 27001265,
+      "served": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
       "ok": true
     },
     {
       "id": "anthropic/claude-fable-5",
-      "excuse": null,
+      "excused": false,
       "check": "earlier print (June 11, 2026 revision)",
       "url": "https://assets.claude.com/2f9323abbcc4abe219577539efe19a623c9ca2bd.pdf",
       "status": 200,
-      "bytes": 26957495,
+      "served": "2f9323abbcc4abe219577539efe19a623c9ca2bd",
+      "ok": true
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "excused": false,
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "status": 200,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
       "ok": true
     }
-  ]
+  ],
+  "update": null
 }
