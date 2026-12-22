@@ -2830,7 +2830,11 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 # '(median campaign execution score…)' (owner-spotted,
                 # pp.69/71 family). <small> is outermost.
                 lead_size = (cell_insts[0] if cell_insts else inst).get("size", 0)
-                if styleable and inst.get("size", 0) <= lead_size - 1.5:
+                # (closing punctuation the column pushed onto its own line stays
+                # in its tier: claude-fable-5 p.251 '(single-agent' | ')')
+                closes = (k in ")].,;:" and prev_inst is not None
+                          and prev_inst.get("size") == inst.get("size"))
+                if (styleable or closes) and inst.get("size", 0) <= lead_size - 1.5:
                     wraps.append(("<small>", "</small>"))
                 # a chip pill's label is a chip, outermost (the renderer colours
                 # it from the label, as it does a prose :chip[…])
@@ -2864,7 +2868,10 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                         split_word = (prev_inst["text"][-1:].isalpha()
                                       and tail[-1:].isalpha()
                                       and inst["text"][:1].islower())
-                        if wrap_join or split_word:
+                        # or pushed closing punctuation off the end of
+                        closing = (not prev_inst["text"][-1:].isspace()
+                                   and inst["text"][:1] in ")].,;:")
+                        if wrap_join or split_word or closing:
                             gap = ""
                         else:
                             gap = gap or " "

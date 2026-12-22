@@ -1309,7 +1309,7 @@
       "text": "6.2.5"
     }
   ],
-  "canonical_sections_sha256": "2f9e382ef00944b428b61c40538ac966f3763d10e71c134f6b7fcda60d94eafd",
+  "canonical_sections_sha256": "d974572150465b1edf0dc6a060379f5857bee422899072632bf6ff884881da81",
   "card_id": "anthropic/claude-fable-5",
   "exclusions": [
     {
@@ -4389,7 +4389,7 @@
     "06g-reliability-2.md": "dcea95bb5b3fddc3b379fa22500ea3e4de830d523e13f600204e7796ff2d45a4",
     "07a-model-welfare-1.md": "2501b54b063e07793357f8b918a00e59ee339bfd4fcd21f58dabfdcf6e0291a2",
     "07b-model-welfare-2.md": "0f10529a098ba547e37b3e58ab01a42519a4769fdf534454935f059020ef9bab",
-    "08a-capabilities-1.md": "5c5f0d231f3d950597d5202c75cbba64ccc20bf4a41db525f1ae3c1f0ad353a8",
+    "08a-capabilities-1.md": "877410879ccc47a321833e21116a0e08883bc69aa533003d554c505a4bce8151",
     "08b-capabilities-2.md": "4a6c9601e2a30ade53a44c093d7b3c142a714531495a44b5eb7110664bcadcc8",
     "08c-capabilities-3.md": "e9a709b97f3759f98eb37f8a3efc2edb7196949d2a019b948bf93edbd18861bb",
     "08d-capabilities-4.md": "eecf994f0a192b788ef8ddb0be71d1a55558f081cd05ff95b85aa626a85c0678",
