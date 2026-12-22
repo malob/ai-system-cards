@@ -145,7 +145,7 @@
     },
     {
       "id": "google-deepmind/gemini-4-argon",
-      "sha1": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "sha1": "66e201355a8dee25b2ab9ae69dc16ce252792e94",
       "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
       "canonicalUrls": [],
       "priorRevisions": []

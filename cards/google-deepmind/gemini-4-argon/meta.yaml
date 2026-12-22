@@ -9,21 +9,18 @@ models:
 release_date: 2026-10-13
 source_url: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
 # Linked from the model card https://deepmind.google/models/model-cards/gemini-4-argon/
-# and the 2026-10-13 launch post. Cover-dated "October 2026", 217 pages. The
-# storage object fetched 2026-10-15 is generation 1792077359102092 (uploaded
-# 2026-10-15 15:15:59 UTC, metageneration 2) — a re-upload after the
-# 2026-10-13 release; SHA-256 21043f9b…44be7. The archive is faithful to these
-# bytes; compare the live object's generation/hash to detect a later revision.
-# Google re-uploaded the report 2026-10-20; this archive still holds the
-# 2026-10-15 upload. Excuses exactly that drift in the live link check
-# (archive-link-inventory.mjs --check-live, D80): these archived bytes, with
-# the storage object answering 200 at this generation. Any other failure still
-# fails. Remove it when the re-onboarding queued in docs/state.md lands.
-known_upstream_drift:
-  generation: "1792503303995793"
-  archived_sha1: bc63c1f3da19279bfe1005c8b2b02983da577706
-  reason: 2026-10-20 re-upload not yet re-onboarded (docs/state.md queue)
+# and the 2026-10-13 launch post. Cover-dated "October 2026", 217 pages. This is
+# the 2026-10-20 re-upload (storage generation 1792503303995793, 17,378,918
+# bytes, SHA-256 8124f190…, SHA-1 66e20135…), re-onboarded
+# 2026-12-21 (D66, D82). It rewords the evaluation-awareness grading (pp.94,
+# 104, 107), corrects p.111's figure (10% → 8%) and redraws the charts on
+# pp.96, 106 and 110. The first archived upload was generation
+# 1792077359102092 (2026-10-15). A storage object has no per-print URL:
+# compare its generation/hash to detect a later revision.
 source_pages: 217
+# docling pin: the table cache (gitignored) keeps the 2026-10-15 upload's tables
+# for unchanged pages; pp.108-109 and 183-185 were rebuilt 2026-12-21 with
+# docling 2.124.0 (D66).
 description: >-
   Google DeepMind’s Safety & Security Report for Gemini 4 Argon, the first
   model in the Gemini 4 series. Covers safety and security mitigations,

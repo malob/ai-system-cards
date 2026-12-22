@@ -468,9 +468,9 @@ test('the canonical-Markdown lane reads every link serialization the renderer ac
 // the page again and updates the entry.
 const REVIEWED_MUTABLE_PAGE_ANCHORS = [
   // Carbon §6 cites "Section 6.1 of the Gemini 4 Argon Safety & Security
-  // Report"; archived p.203 opens §6 / §6.1 (the storage object has since been
-  // re-uploaded, 2026-10-20; experiment 24).
-  'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon@bc63c1f3da19#p-203 (source-url)',
+  // Report"; archived p.203 opens §6 / §6.1 (re-checked 2026-12-21 on the
+  // 2026-10-20 re-upload).
+  'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon@66e201355a8d#p-203 (source-url)',
 ];
 
 test('every card re-points its links to hosted documents onto real archived pages', async (t) => {
