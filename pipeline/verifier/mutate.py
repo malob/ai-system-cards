@@ -805,9 +805,12 @@ def validate_mutation_envelope(document, *, card_id: str, seed: int,
             raise MutationBaselineError(
                 f"{label}.invariant {result['invariant']!r} != {CLASSES[kind]!r}", 2)
         tried = _natural_int(result["tried"], f"{label}.tried")
-        if tried != per_class:
+        # a class runs per_class trials, or every eligible site when the card
+        # has fewer (alignment-risk-update-2026-12 offers 7 split-item sites);
+        # the baseline comparison still binds the exact count
+        if not 1 <= tried <= per_class:
             raise MutationBaselineError(
-                f"{label}.tried {tried} != envelope per_class {per_class}", 2)
+                f"{label}.tried {tried} not in 1..envelope per_class {per_class}", 2)
         counts = {}
         for key in (
             "caught", "detected", "intended_major", "major_blocked", "gate_blocked"
