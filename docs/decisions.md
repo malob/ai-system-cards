@@ -2219,3 +2219,25 @@ composites (experiment 23 `hunks/`) and the follow-up fixes, approved all
 four tag-proven paragraph joins — fable-5 pp.153–154 and pp.281–282,
 fable-5-1 pp.188–189, gemini-4-argon pp.117–118 — and authorized publishing
 the ninth card.
+
+## D79 — archive scope is the current year; the risk-document batch (2026-12-21)
+
+After the 2026-12-21 inventory (state.md §Queue) the owner set scope: the
+archive covers documents from 2026 on; earlier ones only when something is
+particularly compelling. Pre-2026 system cards and RSP policy versions are
+out unless he asks.
+
+First batch, owner-approved: five Anthropic risk documents — the December 2026
+Alignment Risk Update (81pp) and AI R&D Risk Update (49pp), the February 2026
+Risk Report (its canonical pointer's July 8 revision, 106pp), the Claude
+Mythos Preview Alignment Risk Update (59pp) and the Claude Opus 4.6 Sabotage
+Risk Report (53pp). The 9-page excerpts from the internal adversarial review
+of the August 2026 Risk Report are skipped (owner: too short to be useful
+converted; the maintainer's mild case for it — the only published critique of
+a report the archive hosts — was offered, not pressed). Slugs follow D44:
+`risk-report-YYYY-MM` for periodic reports, `<kind>-YYYY-MM` for the dated
+updates, `<kind>-<model>` for model-specific reports.
+
+Deferred side project: rewrite links between archived documents (a link to
+the August 2026 Risk Report PDF from the December updates, say) to the
+archive's own pages.

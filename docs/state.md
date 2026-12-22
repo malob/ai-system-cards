@@ -54,8 +54,9 @@ storage URL.
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
    without 'Google Docs Renderer', creator a Chrome UA) — still tagged and
    letter-size, but a new export path to watch.
-4. **Scope calls:** pre-2026 system cards (Claude 2 → Opus 4.5, ~12) and RSP
-   policy versions.
+4. **Out of scope (D79):** pre-2026 documents (Claude 2 → Opus 4.5, the
+   Gemini 3 Pro FSF report) and RSP policy versions, unless compelling. The
+   9-page adversarial-review excerpts are skipped by owner call.
 
 Work them one at a time on main (shared-pipeline fixes stack; each card's
 regression net covers every certified card), with per-card scaffolding and
