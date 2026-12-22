@@ -42,9 +42,9 @@ jobs:
   mutations:
     name: Mutations (${{ matrix.card }})
     runs-on: ubuntu-latest
-    # Fable's 25-class / 200-trial composite replay measured just over the old
-    # 30-minute hosted ceiling. Keep enough headroom for teardown/artifact upload
-    # without turning a hung worker into an unbounded job.
+    # Set when the serial suite took 37 minutes on Fable. The parallel suite
+    # (D83, one worker per runner CPU) should need a few minutes; lower this once
+    # a hosted run has measured it.
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -74,6 +74,15 @@ jobs:
           - card: google-deepmind/gemini-4-carbon
             baseline: results-google-deepmind-gemini-4-carbon.json
             result: mutation-google-deepmind-gemini-4-carbon.json
+          - card: google-deepmind/gemini-4-neon
+            baseline: results-google-deepmind-gemini-4-neon.json
+            result: mutation-google-deepmind-gemini-4-neon.json
+          - card: google-deepmind/gemini-4-hydrogen
+            baseline: results-google-deepmind-gemini-4-hydrogen.json
+            result: mutation-google-deepmind-gemini-4-hydrogen.json
+          - card: google-deepmind/gemini-helium
+            baseline: results-google-deepmind-gemini-helium.json
+            result: mutation-google-deepmind-gemini-helium.json
           - card: anthropic/claude-opus-5-6
             baseline: results-anthropic-claude-opus-5-6.json
             result: mutation-anthropic-claude-opus-5-6.json
