@@ -2570,14 +2570,34 @@ def _inject_links(html: str, bbox: list, oracle_page: dict) -> str:
         post = "".join(s["text"] for s in row if s["bbox"][0] >= rect[2] - 1)
         return _sq(pre), _sq(post)
 
+    def _rect_text(rect):
+        # the text a link rect covers, from the spans it holds
+        return "".join(s["text"] for s in sorted(
+            (s for s in oracle_page["spans"]
+             if s["bbox"][0] >= rect[0] - 1.5 and s["bbox"][2] <= rect[2] + 1.5
+             and min(s["bbox"][3], rect[3]) - max(s["bbox"][1], rect[1])
+             > 0.5 * (s["bbox"][3] - s["bbox"][1])),
+            key=lambda s: s["bbox"][0]))
+
     links = []
     for l in oracle_page["links"]["uri"] + oracle_page["links"]["goto"]:
-        rects = [r for r in (l.get("rects") or [])
+        every = l.get("rects") or []
+        rects = [r for r in every
                  if min(r[2], bbox[2]) - max(r[0], bbox[0]) > 1
                  and min(r[3], bbox[3]) - max(r[1], bbox[1]) > 1]
         if not rects:
             continue
-        chars = [c for c in (l.get("anchor") or "") if not c.isspace()]
+        anchor = l.get("anchor") or ""
+        if len(rects) < len(every):
+            # the oracle merges a page's same-URI annotations: only the rects
+            # INSIDE the table name this table's anchor (aird-risk-update-
+            # 2026-12 p.25: 'here' and 'archive of previous goals' in the
+            # prose above, 'Updated' in the cell, one concatenated string
+            # that no cell can hold)
+            inside = "".join(_rect_text(r) for r in rects)
+            if _sq(inside) and _sq(inside) in _sq(anchor):
+                anchor = inside
+        chars = [c for c in anchor if not c.isspace()]
         if len(chars) < 3:
             continue
         target = l.get("uri") or "DEST:{}:{}".format(
@@ -2597,11 +2617,17 @@ def _inject_links(html: str, bbox: list, oracle_page: dict) -> str:
                        if len(text_all) % k == 0
                        and text_all == text_all[: len(text_all) // k] * k), 1)
         unit = text_all[: len(text_all) // n_inst]
-        pre, _ = _row_ctx(rects[0])
-        _, post = _row_ctx(rects[-1])
-        links.append({"pat": re.compile(sep.join(esc(c) for c in unit)),
-                      "target": target, "sq": _sq(unit),
-                      "pre": pre[-10:], "post": post[:10], "n": n_inst})
+        # each instance keeps its OWN rects, so its row context names its
+        # occurrence even when two sit in one cell (aird-risk-update-2026-12
+        # p.49: 'bug bounty' linked twice in a page-tall cell)
+        per = len(rects) // n_inst if len(rects) % n_inst == 0 else 0
+        for k in range(n_inst):
+            own = rects[k * per:(k + 1) * per] if per else rects
+            pre, _ = _row_ctx(own[0])
+            _, post = _row_ctx(own[-1])
+            links.append({"pat": re.compile(sep.join(esc(c) for c in unit)),
+                          "target": target, "sq": _sq(unit),
+                          "pre": pre[-10:], "post": post[:10]})
     if not links:
         return html
 
@@ -2620,18 +2646,26 @@ def _inject_links(html: str, bbox: list, oracle_page: dict) -> str:
             key=lambda i: (0 if ((lk["pre"] and lk["pre"] + lk["sq"] in _cell_sq(i))
                                  or (lk["post"] and lk["sq"] + lk["post"] in _cell_sq(i)))
                            else 1, i))
-        remaining = lk["n"]
         for i in scored:
-            if remaining == 0:
-                break
-            for mm in lk["pat"].finditer(inners[i]):
-                before = inners[i][:mm.start()]
-                if before.count("<a ") > before.count("</a>"):
-                    continue   # already inside an anchor
-                inners[i] = (before + f'<a href="{lk["target"]}">' + mm.group(0)
-                             + "</a>" + inners[i][mm.end():])
-                remaining -= 1
-                break
+            free = [mm for mm in lk["pat"].finditer(inners[i])
+                    if inners[i][:mm.start()].count("<a ")
+                    <= inners[i][:mm.start()].count("</a>")]   # not already linked
+            if not free:
+                continue
+
+            def _occ(mm):
+                # the occurrence whose own neighbours are the rect's row
+                # neighbours (aird-risk-update-2026-12 p.47: 'Constitution'
+                # is linked at '… stays in sync with what we use internally',
+                # not at its first mention)
+                before = _sq(_h.unescape(re.sub(r"<[^>]+>", "", inners[i][:mm.start()])))
+                after = _sq(_h.unescape(re.sub(r"<[^>]+>", "", inners[i][mm.end():])))
+                return -(bool(lk["pre"]) and before.endswith(lk["pre"])) \
+                    - (bool(lk["post"]) and after.startswith(lk["post"]))
+            mm = min(free, key=_occ)
+            inners[i] = (inners[i][:mm.start()] + f'<a href="{lk["target"]}">'
+                         + mm.group(0) + "</a>" + inners[i][mm.end():])
+            break
     out, pos = [], 0
     for i, m in enumerate(cells):
         out.append(html[pos:m.start()])
