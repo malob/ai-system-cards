@@ -15,6 +15,7 @@ for p in (HERE, HERE.parent, HERE.parent / "generate"):
 import pymupdf  # noqa: E402
 
 import l2_links  # noqa: E402
+import norm  # noqa: E402
 import pdftext  # noqa: E402
 import run  # noqa: E402
 import tables  # noqa: E402
@@ -47,7 +48,20 @@ class PrintedTextTests(unittest.TestCase):
         self.assertEqual("settings.3 ", _text(_line((f"{Z}settings.{Z}", 0), (f"{Z}3{Z}", 45))))
 
     def test_a_real_space_is_not_doubled(self):
-        self.assertEqual("● We ", _text(_line((f"{Z}●{Z}", 0), (f" {Z}We{Z}", 5))))
+        self.assertEqual("Section 2 ", _text(_line((f"{Z}Section{Z}", 0), (f" {Z}2{Z}", 35))))
+
+    def test_a_list_marker_keeps_its_signature(self):
+        # without it the ST gate counts no items at all (0 of 8 planted
+        # item-to-paragraph errors caught)
+        for line, text in ((_line((f"{Z}●{Z}", 0), (f" {Z}We{Z}", 5)), f"●{Z} We "),
+                           (_line((f"{Z}1.{Z}", 0), (f" {Z}Ask.{Z}", 10)), f"1.{Z} Ask. ")):
+            self.assertEqual(text, _text(line))
+            self.assertRegex(_text(line), norm.LIST_MARKER)
+        # a bullet drawn on a line of its own (p.7) still is one
+        self.assertRegex(_text(_line((f"{Z}●{Z}", 0))), norm.LIST_MARKER)
+        # a heading's number, or a lone dash, is not a marker
+        self.assertNotIn(Z, _text(_line((f"{Z}2. Safety{Z}", 0), (f"{Z}and{Z}", 60))))
+        self.assertNotIn(Z, _text(_line((f"{Z}-{Z}", 0))))
 
     def test_a_gap_without_a_run_boundary_is_kerning(self):
         self.assertEqual("AV ", _text(_line(("A", 0), ("V", 7))))

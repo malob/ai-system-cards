@@ -11,17 +11,23 @@ seven, all footnote numerals, measure zero.
 It also leaves off the space the ordinary renderer writes at the end of a
 line, which is how the generator tells a wrap between words from one inside a
 word ('out-of-' / 'model'); a line ending in anything but a hyphen or a slash
-gets it back.
+gets it back. A list marker, a run of its own at the start of a line, keeps
+the U+200B the ordinary renderer writes after it: that is the signature the
+list builder and the ST gate count items by.
 
 Every reader of page text goes through here, so a word boundary means the same
 thing to the generator and to each gate. A PDF from the ordinary renderer is
 passed through untouched.
 """
 
+import re
+
 import pymupdf as fitz
 
 ZWSP = "\u200b"
 GAP_EM = 0.1
+BULLETS = "●•◦▪‣○■□"
+_MARKER = re.compile(rf"[{BULLETS}-]|\d{{1,2}}[.)]|[a-z][.)]|(?:ii|iii|iv|vi{{1,3}}|ix|xi{{1,3}})[.)]")
 
 
 def browser_print(doc) -> bool:
@@ -41,7 +47,14 @@ def printed_line(line: dict) -> dict | None:
     """A rawdict line with its run brackets removed and the spaces between
     runs restored; None when nothing visible is on it. A restored space takes
     the width of its gap."""
+    raw = [c for span in line["spans"] for c in span["chars"]]
+    runs = [r for r in re.split(f"{ZWSP}+", "".join(c["c"] for c in raw)) if r.strip()]
+    # a bullet glyph is a marker even on a line of its own; a lone '-' or
+    # number can be a table value, so it needs its item's text beside it
+    marker = (len(runs[0]) if runs and _MARKER.fullmatch(runs[0])
+              and (len(runs) > 1 or runs[0] in BULLETS) else 0)
     spans, prev = [], None      # prev: (char, its span, a bracket followed it)
+    seen = 0
     for span in line["spans"]:
         chars = []
         for c in span["chars"]:
@@ -56,6 +69,10 @@ def printed_line(line: dict) -> dict | None:
                     home.append({**prev[0], "c": " ", "bbox": (a[2], a[1], b[0], a[3])})
             chars.append(c)
             prev = (c, span, False)
+            seen += 1
+            if seen == marker:
+                x1 = c["bbox"][2]
+                chars.append({**c, "c": ZWSP, "bbox": (x1, c["bbox"][1], x1, c["bbox"][3])})
         if chars:
             spans.append({**span, "chars": chars})
     if not spans:

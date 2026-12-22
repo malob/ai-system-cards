@@ -26,14 +26,15 @@ process rules. `docs/` holds the design notes and decision log.
 ## Where this is headed
 
 The D35 question — one shared pipeline vs per-document pipelines — now has a
-sixteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+seventeen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
 **Claude Fable 5.2 & Claude Mythos 5.2** (264pp, D75), Google DeepMind's **Gemini 4
 Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76),
 **Gemini 4 Neon Safety & Security Report** (74pp, `google-deepmind/gemini-4-neon`, D84), **Gemini 4
-Hydrogen Safety & Security Report** (78pp, `google-deepmind/gemini-4-hydrogen`, D85), and
+Hydrogen Safety & Security Report** (78pp, `google-deepmind/gemini-4-hydrogen`, D85), **Gemini Helium Safety & Security
+Report** (81pp, `google-deepmind/gemini-helium`, D86, the first printed from a browser), and
 **Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) all convert through the shared pipeline,
 and so do five Anthropic risk documents (D79): the December
 2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos
@@ -89,6 +90,7 @@ Core, run every regen:
 
 | Module | Role |
 | --- | --- |
+| `verifier/pdftext.py` | page text as printed: restores the spaces a browser's print drops (D86) |
 | `verifier/oracle.py` | legacy structured PyMuPDF observations (the historical "oracle") |
 | `generate/assemble.py` | oracle facts → typed blocks |
 | `generate/tables.py` | table reconstruction (docling structure + oracle geometry) |
@@ -151,6 +153,9 @@ env CARD=google-deepmind/gemini-4-neon uv run --with pymupdf python pipeline/ver
 env CARD=google-deepmind/gemini-4-hydrogen uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=google-deepmind/gemini-4-hydrogen uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
+env CARD=google-deepmind/gemini-helium uv run --with pymupdf python pipeline/generate/run.py --all
+env CARD=google-deepmind/gemini-helium uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
@@ -172,7 +177,7 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All sixteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All seventeen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 The five risk documents' exact acceptances are seam classes only (aird Table 5.A
 pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
 every card's current typed minors are in docs/state.md. The figures below describe
@@ -246,7 +251,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all sixteen documents. Each non-target's `sections/` must remain byte-identical (`git
+all seventeen documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless a PDF-verified fidelity improvement intentionally moves its canon: the
 owner approves those in general (D81) — check every moved hunk against the PDF, revert
 any that is not better, and report them before a deploy. This regression net has repeatedly caught real cross-document damage.
@@ -364,7 +369,10 @@ table task and not a mandate to automate editorial decisions.
    the PDF's own tags say it is one paragraph (D78); a box holding many paragraphs across
    a page cut needs `bubble_page_continuation: true` (the risk report, opus-5-6). On every
    tagged card, whatever its knobs, stitched table cells take their inner structure from the
-   tags (D81).
+   tags (D81). A document PRINTED FROM A BROWSER (creator `Mozilla/…`, producer `Skia/PDF`
+   without 'Google Docs Renderer') has no outline and no tags beyond links and figures: leave
+   out `heading_source` and `tagged_tables`, and give every heading style a `headings:` tier,
+   which L2 then reads its heading inventory from (D86).
 3. Extract candidate observations: oracle (auto-cached per-document on first run), page renders
    (`pdftoppm -png -r 150 source.pdf extracted/pages/p`), figures (`pdfimages -p -png`
    + `extract_figures.py` — note the `-p`), docling tables (`tables.py <pages>` with
@@ -427,10 +435,11 @@ table task and not a mandate to automate editorial decisions.
    schema-v2 mutation suite across every certified document. The new card's baseline
    (`docs/experiments/05-mutation-testing/results-<vendor>-<slug>.json`) is generated on
    its final canon and needs its own row in `.github/workflows/mutations.yml` (the one
-   per-card workflow literal). Then run the two agent sweeps (latest rulebooks: Anthropic system
+   per-card workflow literal). Compare each class with the sibling cards' baselines: a class
+   far below them means a gate is blind to this source, not that the card is clean (D86). Then run the two agent sweeps (latest rulebooks: Anthropic system
    cards `docs/experiments/23-opus-5-6-sweep-round1/rulebook.md`; Anthropic risk documents
    `docs/experiments/25-risk-batch-sweep/rulebook.md`; Google DeepMind cards
-   `docs/experiments/28-gemini-4-hydrogen-sweep/rulebook.md`) to convergence.
+   `docs/experiments/29-gemini-helium-sweep/rulebook.md`) to convergence.
 8. Verify the production preview: the hash-bound article-DOM lane must preserve every
    authored link/target and source-bound page/figure event; copied source PDF/PNG bytes
    must be exact; the full page must have a closed, unique fragment graph. Check the

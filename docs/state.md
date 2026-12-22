@@ -3,20 +3,20 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-22. **15 cards LIVE** (deployed `f615049`; every live
-page compared byte for byte with the local build), the newest **Gemini 4 Neon**
-(D84). The sixteenth, **Gemini 4 Hydrogen** (D85), is certified and approved to
-publish; this commit is its release.
+**Last updated:** 2026-12-22. **16 cards LIVE** (deployed `39204c1`; every live
+page compared byte for byte with the local build), the newest **Gemini 4
+Hydrogen** (D85). The seventeenth, **Gemini Helium** (D86), is certified on
+local main and waits for the owner's word to publish.
 
 ## Open owner decisions
 
-None. Standing rule (D81): clear inaccuracies get fixed without asking, ripples
+Publish Gemini Helium. Standing rule (D81): clear inaccuracies get fixed without asking, ripples
 into published cards included, after checking each against its PDF; pushing
 needs a word. In flight elsewhere: the mutation suite made about 13 times faster
 (branch `mutation-suite-speed`, experiment 26, D83); the owner asked for a Codex
-review and approved the merge once that is satisfactory. Unpushed: the Neon and
-Hydrogen rows in `.github/workflows/mutations.yml`, in the commit after this
-one, which needs the SSH key; the `gh` sign-in has no `workflow` scope. A push while a deploy is running cancels that
+review and approved the merge once that is satisfactory. Unpushed besides
+Helium: the Neon, Hydrogen and Helium rows in `.github/workflows/mutations.yml`,
+in commits of their own, which need the SSH key; the `gh` sign-in has no `workflow` scope. A push while a deploy is running cancels that
 deploy: the later one carries both.
 
 ## Risk documents (D79, D81; experiment 25)
@@ -44,18 +44,16 @@ exceptions; Argon follows the 2026-10-20 re-upload, D82).
 
 Not yet in the archive, in proposed order:
 
-1. **Google DeepMind** (the Gemini template), from
-   `storage.googleapis.com/deepmind-media/gemini/`:
-   `gemini_helium_safety_report.pdf` (81pp, Dec 2026; Chrome-printed, still
-   tagged). Shorter Frontier Safety Framework reports also exist for Gemini 3
-   (`gemini_3_pro_fsf_report.pdf` 26pp, `gemini_3-7_flash_fsf_report.pdf`
-   41pp) — a scope call.
+1. **Google DeepMind**: nothing queued. The owner passed on the shorter Frontier
+   Safety Framework reports (2026-12-22): Gemini 3.7 Flash (41pp, Aug 2026) and
+   Gemini 3 Pro (26pp, Nov 2025, before the 2026 cut).
 2. **Anthropic 2026 system cards**: Haiku 5.5 (144pp), Sonnet 5.5 (148pp),
    Sonnet 5 (146pp), Opus 4.8 (246pp), Mythos Preview (245pp), Opus 4.7
    (232pp), Opus 4.6 (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
-   without 'Google Docs Renderer', creator a Chrome UA) — still tagged and
-   letter-size, but a new export path to watch.
+   without 'Google Docs Renderer', creator a Chrome UA), Gemini Helium's path
+   (D86): expect no outline, no useful tags and dropped spaces, and check
+   that first.
 3. **Out of scope (D79):** pre-2026 documents and RSP policy versions, unless
    compelling; the 9-page adversarial-review excerpts (owner call).
 
@@ -77,11 +75,12 @@ sweeps fanned out to agents.
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 2 | 36/36 | 90/48 | 4/4 |
 | gemini-4-neon | 3 T1 (pp.11–12) | T1 1 | 36/36 | 72/46 | 7/7 |
 | gemini-4-hydrogen | 1 T1 (p.27) | — | 47/47 | 76/42 | 7/7 |
+| gemini-helium | — | — | 38/38 | 79/47 | 7/7 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 16 cards: 0 unsuppressed majors, seams 0 (S4 included). 285 verifier tests,
-67 site tests. Built audit: 5,722 ids, 4,983 fragment links, 2,422 page markers,
-1,038 figures, 1,055 exact assets, 340 links to archived documents, 0 findings.
+All 17 cards: 0 unsuppressed majors, seams 0 (S4 included). 298 verifier tests,
+67 site tests. Built audit: 5,923 ids, 5,163 fragment links, 2,501 page markers,
+1,085 figures, 1,103 exact assets, 360 links to archived documents, 0 findings.
 
 ## Mutation evidence
 
@@ -104,6 +103,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Opus 5.6 | 24 | 192 | 182 | 174 | 175 |
 | Gemini 4 Neon | 24 | 192 | 179 | 170 | 173 |
 | Gemini 4 Hydrogen | 24 | 192 | 178 | 170 | 172 |
+| Gemini Helium | 23 | 184 | 175 | 167 | 169 |
 | Dec 2026 Alignment Update | 25 | 199 | 191 | 183 | 186 |
 | Dec 2026 AI R&D Update | 24 | 192 | 179 | 172 | 179 |
 | Mythos Preview Alignment Update | 19 | 152 | 134 | 126 | 131 |
@@ -147,8 +147,8 @@ fewer than eight trials where a card has fewer eligible sites.
 - **Live check before a deploy:** `cd site && node scripts/archive-link-inventory.mjs
   --check-live --out <scratch>` shows whether a publisher pointer has moved off an
   archived print (it caught two on 2026-12-21).
-- **Different producer** is still untested: every card so far is Skia/PDF Google
-  Docs Renderer. The table-evidence ask (D61) still wants sparse/unruled
+- **Different producer** is still untested: every card so far is a Google Doc
+  written by Skia/PDF, Gemini Helium through a browser's print (D86). The table-evidence ask (D61) still wants sparse/unruled
   positives and a natural absent-rule negative from another producer.
 - **Visual-pass capture speed:** `shoot.py` full-page clips take ~25 s per
   construct on a 264-page card (experiment 21 made it resumable); element
@@ -164,13 +164,13 @@ fewer than eight trials where a card has fewer eligible sites.
 The first attempt converted one card but made the human the test suite. The
 rebuild's goal is unattended mechanical conversion followed by bounded,
 evidence-directed review. Read [charter.md](charter.md),
-[decisions.md](decisions.md) (D1…D85),
+[decisions.md](decisions.md) (D1…D86),
 [architecture-roadmap.md](architecture-roadmap.md),
 [verification-contract.md](verification-contract.md), and
 [verification-methodology.md](verification-methodology.md). D78 / experiment
 23 is the most recent system-card onboarding, D79 / experiment 25 the
 risk-document batch, D81 the defects batch that made the PDF's tags settle
-table cells; D85 / experiment 28 the most recent Google DeepMind one (D70–D72 /
+table cells; D86 / experiment 29 the most recent Google DeepMind one (D70–D72 /
 experiment 20 for the template's first card); D66 / experiment 16 record how a certified card follows a
 publisher revision (D81 did it twice more). Write regenerated figures over the
 old ones and delete leftovers by explicit name: F3 rejects unexplained files. For a changed corpus, experiment 11 remains the

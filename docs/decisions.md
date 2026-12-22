@@ -2657,3 +2657,49 @@ definition boxes were the only defect. Left: the decorative rule that closes
 rectangles include the full stop. Publisher inconsistency, kept: Table 5.1 says
 62.1 where Figure 5.1 says 62.0. Neon's eight links to this report now open
 the archive's page.
+
+## D86 — seventeenth card: Gemini Helium, the first browser print (2026-12-22)
+
+Google DeepMind's Gemini Helium Safety & Security Report (81pp, published
+2026-12-18; storage generation 1797642783666176). The gemini-4-argon template
+again, but printed from Chrome instead of exported by Google Docs (producer
+`Skia/PDF m160`, a browser as creator). The queue note calling it “still tagged”
+was wrong: its structure tree names only links and figures. It has no outline
+and no table, paragraph, list or heading tags, and the exporter brackets every
+text run in U+200B and drops the space between two runs. Gate: 0 majors, 0
+minors, no acceptances, L2 38/38, inventory 79 pages / 47 figures, RF1 7/7,
+seams 0.
+
+The Docs template's knobs that read tags (D70 `heading_source: outline`, D72
+`tagged_tables`) cannot apply, so what they supplied now comes from the page:
+
+- **Words** (`verifier/pdftext.py`, used by the oracle, L2 and RF1): a run
+  boundary with a gap over 0.1 em is a space. 697 of the 704 bare boundaries
+  measure 0.16–0.39 em; the other seven, footnote numerals, measure zero. A
+  line gets its closing space back unless it ends in a hyphen or a slash. All
+  readers share this one rule, so no gate could catch it being wrong; it was
+  checked against poppler's own reading of all 17,280 words, which differs only
+  where poppler splits a word at a bracket. Any other PDF passes through
+  untouched.
+- **List markers** keep the U+200B the ordinary renderer writes after them. The
+  first version stripped it with the brackets; the page came out right, but ST1
+  counts items by that character and so counted none. Mutation testing showed it
+  (item-to-paragraph 0/8, where sibling cards catch 5–7); with the marker
+  restored it catches 7/8. **On a new kind of source, compare each mutation
+  class with the sibling cards before trusting a clean gate.**
+- **Headings**: L2's inventory is every line set wholly in one of the
+  manifest's heading styles, read from the PDF. It has to agree with the
+  contents page, whose 31 entries are links to named headings
+  (`contents-entry-unmatched`).
+- **Tables**: a bordered one-column box docling skipped is a table; a cut row
+  is known by its shape (the D76 test, without tags); a cell line that could
+  not have fitted before the drawn border is a wrap; right-aligned cells
+  locate by their right edge. None of it moves a published card.
+
+Sweep (experiment 29): 79 pages, no defects. Kept as printed: 'Pass@1
+rate(compared with' (p.5), an upright 'forward' inside an italic phrase (p.13),
+two links that include the full stop (p.42), and 'Section 6.1.2' (p.72),
+coloured like its linked neighbours but carrying no link.
+
+Four Anthropic cards in the queue (Opus 4.6, Opus 4.7, Sonnet 4.6, Sonnet 5)
+are browser prints too: expect the same path, and check their tags first.
