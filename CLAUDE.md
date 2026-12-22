@@ -26,15 +26,19 @@ process rules. `docs/` holds the design notes and decision log.
 ## Where this is headed
 
 The D35 question — one shared pipeline vs per-document pipelines — now has a
-nine-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+fourteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
 **Claude Fable 5.2 & Claude Mythos 5.2** (264pp, D75), Google DeepMind's **Gemini 4
 Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76), and
-**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) all convert through the shared pipeline. Per-document config supplies manifest roles, section stubs, and narrowly
+**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) all convert through the shared pipeline,
+and so do five Anthropic risk documents (D79, committed, awaiting deploy): the December
+2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos
+Preview Alignment Risk Update** (59pp), the **Claude Opus 4.6 Sabotage Risk Report** (53pp)
+and the **February 2026 Risk Report** (106pp, its July 8 revision). Per-document config supplies manifest roles, section stubs, and narrowly
 scoped grammar knobs; generalization fixes live as classes in `pipeline/`, never as
-document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D78). The Gemini card is the first
+document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79). The Gemini card is the first
 DIFFERENT VENDOR and visual grammar (Google Sans, unnumbered style-tier headings,
 light header bands, bold `Figure N:` captions, fully ruled tables) — but the SAME
 producer (Skia/PDF Google Docs Renderer), so a different producer remains
@@ -135,6 +139,14 @@ env CARD=google-deepmind/gemini-4-carbon uv run --with pymupdf python pipeline/v
 
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
+# the five D79 risk documents, same two commands each
+for c in alignment-risk-update-2026-12 aird-risk-update-2026-12 \
+         alignment-risk-update-claude-mythos-preview \
+         sabotage-risk-report-claude-opus-4-6 risk-report-2026-02; do
+  env CARD=anthropic/$c uv run --with pymupdf python pipeline/generate/run.py --all
+  env CARD=anthropic/$c uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+done
 ```
 
 Full generation now prints the pinned, corpus-wide handoff below. After the site
@@ -146,7 +158,11 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All nine gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All fourteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+The five risk documents' exact acceptances are seam classes only (aird Table 5.A
+pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
+their typed minors and the batch's certified-baseline moves are in docs/state.md
+(D79 addenda). The figures below describe the nine published cards.
 Fable has 20 exact accepted T1 majors: 3 historical owner-adjudicated visual-order
 findings and 17 maintainer/source-adjudicated table-order findings under broad owner
 authorization. Opus has 4 maintainer/source-adjudicated exact T1 findings; Risk has 1; Fable 5.1 has 5
@@ -220,7 +236,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all nine documents. Each non-target's `sections/` must remain byte-identical (`git
+all fourteen documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless an owner-approved, PDF-verified fidelity improvement intentionally moves
 its canon. This regression net has repeatedly caught real cross-document damage.
 
@@ -369,8 +385,9 @@ table task and not a mandate to automate editorial decisions.
    schema-v2 mutation suite across every certified document. The new card's baseline
    (`docs/experiments/05-mutation-testing/results-<vendor>-<slug>.json`) is generated on
    its final canon and needs its own row in `.github/workflows/mutations.yml` (the one
-   per-card workflow literal). Then run the two agent sweeps (latest rulebooks: Anthropic cards
-   `docs/experiments/23-opus-5-6-sweep-round1/rulebook.md`; Google DeepMind cards
+   per-card workflow literal). Then run the two agent sweeps (latest rulebooks: Anthropic system
+   cards `docs/experiments/23-opus-5-6-sweep-round1/rulebook.md`; Anthropic risk documents
+   `docs/experiments/25-risk-batch-sweep/rulebook.md`; Google DeepMind cards
    `docs/experiments/22-gemini-4-carbon-sweep-round1/rulebook.md`) to convergence.
 8. Verify the production preview: the hash-bound article-DOM lane must preserve every
    authored link/target and source-bound page/figure event; copied source PDF/PNG bytes
