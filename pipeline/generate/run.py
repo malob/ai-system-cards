@@ -781,6 +781,13 @@ def stitch(blocks: list[dict]) -> list[dict]:
     return out
 
 
+def missing_table_cache(cache: Path, sections: Path) -> bool:
+    """The gitignored docling cache is absent though the committed sections
+    hold tables — a fresh checkout. Regenerating then would quietly turn every
+    table into prose (D87: a cloud container's claude-fable-5)."""
+    return not cache.exists() and any("<table" in f.read_text() for f in sections.glob("*.md"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", nargs="*", type=int)
@@ -792,6 +799,10 @@ def main():
     )
     if not want:
         ap.error("give --pages, --seed, or --all")
+    if missing_table_cache(cardcfg.TABLES_CACHE, OUT):
+        ap.error(f"{cardcfg.TABLES_CACHE} is missing, and {cardcfg.CARD_ID}'s sections hold "
+                 "tables: they would be rewritten without them. Rebuild it with "
+                 "pipeline/generate/tables.py (the pages and docling version are in meta.yaml)")
 
     pages = oracle.extract(CARD / "source.pdf", cache=cardcfg.ORACLE_CACHE)
     figures_map = json.loads((CARD / "extracted/figures-map.json").read_text())

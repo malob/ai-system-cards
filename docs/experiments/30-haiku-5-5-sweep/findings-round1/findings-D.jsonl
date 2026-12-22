@@ -1,0 +1,36 @@
+{"page": 109, "status": "clean"}
+{"page": 110, "status": "clean"}
+{"page": 111, "status": "clean"}
+{"page": 112, "status": "clean"}
+{"page": 113, "status": "clean"}
+{"page": 114, "status": "clean"}
+{"page": 115, "status": "clean"}
+{"page": 116, "status": "clean"}
+{"page": 117, "status": "clean"}
+{"page": 118, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "The full stop after '(see Appendix 9.1)' is bold in the PDF; the site prints it in regular weight. Stray publisher styling on one punctuation mark, no meaning.", "evidence": "300dpi crop /tmp/crops-D/p118-118.png vs served '...Appendix 9.1</a>). We also screen'", "verdict": "confirmed"}]}
+{"page": 119, "status": "clean"}
+{"page": 120, "status": "clean"}
+{"page": 121, "status": "clean"}
+{"page": 122, "status": "clean"}
+{"page": 123, "status": "clean"}
+{"page": 124, "status": "clean"}
+{"page": 125, "status": "clean"}
+{"page": 126, "status": "clean"}
+{"page": 127, "status": "clean"}
+{"page": 128, "status": "clean"}
+{"page": 129, "status": "clean"}
+{"page": 130, "status": "clean"}
+{"page": 131, "status": "clean"}
+{"page": 132, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "Figure 8.11.2.A: the site's image shows an x-axis title 'Model' under the bar labels that the PDF does not show (the PDF crops the image's bottom strip). Same whole-image policy as rulebook item 11; nothing is missing.", "evidence": "assets/figures/p132-2.png vs p-132.png", "verdict": "source-faithful"}]}
+{"page": 133, "status": "clean"}
+{"page": 134, "status": "flagged", "findings": [{"severity": "major", "construct": "paragraph", "desc": "Section 8.12: two paragraphs merged into one. The PDF ends the first at 'across a range of languages.' and starts 'GMMLU extends the standard MMLU evaluation...' on a new line, with no extra space between them; the site runs them together in one <p>.", "evidence": "200dpi crop /tmp/crops-D/p134-134.png: 'languages.' ends a short line where 'GMMLU' would have fit; the PDF structure tree (pdfinfo -struct-text) has two separate P blocks; served.html and slice p-134.md have one paragraph", "verdict": "confirmed"}]}
+{"page": 135, "status": "clean"}
+{"page": 136, "status": "clean"}
+{"page": 137, "status": "clean"}
+{"page": 138, "status": "clean"}
+{"page": 139, "status": "clean"}
+{"page": 140, "status": "clean"}
+{"page": 141, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "Two long blocklist entries are printed as two lines each, broken where the PDF box wraps them: '...paves-a-bigger-future' / '-for-ai' and '...b278-c25' / '8aad557ba/content'. The PDF's tags hold each as one entry, so a copied list gets four broken entries. Matches the PDF's visual lines, and every sibling Anthropic card with these entries also breaks them.", "evidence": "p-141.png; pdfinfo -struct-text shows each as one P; served <pre> has a newline inside each", "verdict": "source-faithful"}]}
+{"page": 142, "status": "clean"}
+{"page": 143, "status": "clean"}
+{"page": 144, "status": "clean"}

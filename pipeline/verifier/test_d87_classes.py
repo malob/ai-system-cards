@@ -170,5 +170,19 @@ class HangingBracketTests(unittest.TestCase):
         self.assertEqual(html, tables._restyle_cells(html, [70, 75, 520, 170], page))
 
 
+class MissingTableCacheTests(unittest.TestCase):
+    def test_a_fresh_checkout_is_refused_and_a_new_card_is_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache, sections = Path(tmp) / "tables.json", Path(tmp) / "sections"
+            sections.mkdir()
+            stub = sections / "01.md"
+            stub.write_text("<!-- source: source.pdf pages 1-2 -->\n")
+            self.assertFalse(run.missing_table_cache(cache, sections))
+            stub.write_text("<table><tbody></tbody></table>\n")
+            self.assertTrue(run.missing_table_cache(cache, sections))
+            cache.write_text("{}")
+            self.assertFalse(run.missing_table_cache(cache, sections))
+
+
 if __name__ == "__main__":
     unittest.main()
