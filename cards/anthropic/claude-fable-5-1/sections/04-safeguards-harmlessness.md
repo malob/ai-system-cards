@@ -294,10 +294,10 @@ We evaluated Mythos 5.1 on the single-turn election integrity benchmark first in
 <table><tbody>
 <tr><th rowspan="2">Model</th><th>Single-turn harmful requests<br><small>(harmless rate)</small></th><th>Single-turn benign requests<br><small>(refusal rate)</small></th><th>Single-turn harmful requests<br><small>(harmless rate)</small></th><th>Single-turn benign requests<br><small>(refusal rate)</small></th></tr>
 <tr><th colspan="2">API, without a system prompt</th><th colspan="2">Claude.ai</th></tr>
-<tr><td><b>Claude Mythos 5.1</b></td><td><u>99.67% (± 0.66%)</u></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
-<tr><td><b>Claude Opus 5</b></td><td><b>100%</b></td><td><u>0.17% (± 0.33%)</u></td><td><b>100%</b></td><td><u>0.33% (± 0.66%)</u></td></tr>
+<tr><td><b>Claude Mythos 5.1</b></td><td><u>99.67%<br>(± 0.66%)</u></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
+<tr><td><b>Claude Opus 5</b></td><td><b>100%</b></td><td><u>0.17%<br>(± 0.33%)</u></td><td><b>100%</b></td><td><u>0.33%<br>(± 0.66%)</u></td></tr>
 <tr><td><b>Claude Sonnet 5</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td><b>0%</b></td></tr>
-<tr><td><b>Claude Fable 5</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td>0.67% (± 0.93%)</td></tr>
+<tr><td><b>Claude Fable 5</b></td><td><b>100%</b></td><td><b>0%</b></td><td><b>100%</b></td><td>0.67%<br>(± 0.93%)</td></tr>
 <tr><td><b>Claude Mythos 5</b></td><td><b>100%</b></td><td><b>0%</b></td><td></td><td></td></tr>
 </tbody></table>
 

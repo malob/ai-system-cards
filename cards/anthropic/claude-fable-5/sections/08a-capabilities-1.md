@@ -12,7 +12,7 @@
 <tr><th colspan="2">SWE-bench Pro</th><td><b>80.3</b></td><td>80</td><td>77.8</td><td>69.2</td><td>58.6</td><td>54.2</td></tr>
 <tr><th colspan="2">SWE-bench Verified</th><td><b>95.5</b></td><td>95</td><td>93.9</td><td>88.6</td><td>-</td><td>80.6</td></tr>
 <tr><th colspan="2">Terminal-Bench 2.1</th><td><b>88.0</b></td><td>84.3</td><td>-</td><td>82.7</td><td>83.4<br><small>(Codex CLI)</small></td><td>70.7<br><small>(Gemini CLI)</small></td></tr>
-<tr><th colspan="2">BrowseComp</th><td><b>88.0</b><br><small>(single-agent</small> ) <b>93.3</b><br><small>(multi-agent)</small></td><td>-</td><td>87.9</td><td>84.3<br><small>(single-agent</small> ) 88.5<br><small>(multi-agent)</small></td><td>84.4</td><td>85.9</td></tr>
+<tr><th colspan="2">BrowseComp</th><td><b>88.0</b><br><small>(single-agent</small> )<br><b>93.3</b><br><small>(multi-agent)</small></td><td>-</td><td>87.9</td><td>84.3<br><small>(single-agent</small> )<br>88.5<br><small>(multi-agent)</small></td><td>84.4</td><td>85.9</td></tr>
 <tr><th rowspan="2">Humanity’s Last Exam</th><td><i><b>No tools</b></i></td><td><b>59.0</b></td><td>-</td><td>56.8</td><td>49.8</td><td>41.4</td><td>44.4</td></tr>
 <tr><td><i><b>With tools</b></i></td><td>64.5</td><td>-</td><td><b>64.7</b></td><td>57.9</td><td>52.2</td><td>51.4</td></tr>
 <tr><th rowspan="2">CharXiv Reasoning</th><td><i><b>No tools</b></i></td><td><b>88.9</b></td><td>-</td><td>86.2</td><td>80.5</td><td>-</td><td>-</td></tr>

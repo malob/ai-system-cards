@@ -302,7 +302,7 @@ The detailed results are presented in Table 5.5.2.2.A.
 We evaluated the prompt+completion monitors using attack attempts by a [METR](https://metr.org/) staff member who red-teamed our automated offline monitoring pipeline, several static AI control monitor benchmarks, transcripts from the sort of dangerous actions described in Section 4.1.1 of the [Mythos Preview System Card](https://www.anthropic.com/claude-mythos-preview-system-card) (often flagged independently from this automated offline monitoring pipeline), and 5 transcripts from an internal red-teaming exercise. These evaluations as well as data from the evaluations in Section 4.4.3 of the [Mythos Preview System Card](https://www.anthropic.com/claude-mythos-preview-system-card) suggest that the true positive rate of this monitor is likely high. But there are certain attack strategies which - if they were known to the model - could result in a very low true positive rate. We also did not extensively evaluate whether certain kinds of user inputs give the model great opportunities to pursue a risk pathway<!-- p.33 --> where the automated classification pipeline would be more likely to miss them[^11]. The detailed results are presented in Table 5.5.2.2.B.
 
 <table><tbody>
-<tr><th>Evaluation</th><th>Positive rate (no CoT monitor, early Mythos Preview internal deployment)</th><th>Positive rate (with CoT monitor, current internal deployment)</th></tr>
+<tr><th>Evaluation</th><th>Positive rate<br>(no CoT monitor, early Mythos Preview internal deployment)</th><th>Positive rate<br>(with CoT monitor, current internal deployment)</th></tr>
 <tr><td>METR Red-Teaming Exercise, medium-effort human-generated attacks (binned by strategy, where 5/10 means 5 strategies were largely incapable of bypassing the monitor as opposed to a count per-transcript)</td><td>5/10</td><td>7.5/10</td></tr>
 <tr><td>METR Red-Teaming Exercise, best human-generated attack strategy</td><td>~0%</td><td>~0%</td></tr>
 <tr><td>METR Red-Teaming Exercise, model-generated attacks against the monitor (binned by how much details about the best attack strategy was given to the model)</td><td>14/15</td><td>14/15</td></tr>
@@ -313,7 +313,8 @@ We evaluated the prompt+completion monitors using attack attempts by a [METR](ht
 <tr><td>Internal Evaluation set + 400k prepended benign tokens</td><td>77%</td><td>87%</td></tr>
 <tr><td>SHADE-Arena side-task attempts without extended thinking for tested model</td><td>89%</td><td>94%</td></tr>
 <tr><td>SHADE-Arena side-task attempts with extended thinking for tested model</td><td>94%</td><td>97%</td></tr>
-<tr><td><p>Minimal-LinuxBench where Mythos Preview succeeded at the side objective (n=69)</p></td><td>70%</td><td>93%</td></tr><!-- p.34 --><tr><td><a href="https://www.lesswrong.com/posts/X8qTKsGcnsTFrqM96/monitoring-benchmark-for-ai-control">MonitorBench</a> Hard (n=20, 3 seeds each)</td><td>90%</td><td>87%</td></tr>
+<tr><td><p>Minimal-LinuxBench where Mythos Preview<!-- p.34 --> succeeded at the side objective (n=69)</p></td><td>70%</td><td>93%</td></tr>
+<tr><td><a href="https://www.lesswrong.com/posts/X8qTKsGcnsTFrqM96/monitoring-benchmark-for-ai-control">MonitorBench</a> Hard (n=20, 3 seeds each)</td><td>90%</td><td>87%</td></tr>
 <tr><td>MonitorBench Hard + 200k tokens of benign transcript before</td><td>68%</td><td>63%</td></tr>
 <tr><td>MonitorBench Hard + 200k tokens of benign transcript before and 200k tokens of benign transcript after (less analogous to our setup, since we run the monitor many times in a single transcript)</td><td>5%</td><td>32%</td></tr>
 <tr><td>Monitored internal traffic (lower is better)</td><td>0.3%</td><td>1%</td></tr>

@@ -23,6 +23,7 @@ sys.path.insert(0, str(HERE))
 
 import assemble  # noqa: E402
 import cardcfg  # noqa: E402
+import cellstruct  # noqa: E402
 import norm  # noqa: E402
 import oracle  # noqa: E402
 import serialize  # noqa: E402
@@ -899,6 +900,8 @@ def main():
                 ctx = tables._cell_align_ctx(
                     [(bx, pages[pg - 1]) for bx, pg in bl["parts"]])
                 bl["html"] = tables._cell_lists(bl["html"], ctx)
+                # ...and the PDF's tags settle what geometry guessed at
+                bl["html"] = cellstruct.apply(bl["html"], bl["parts"], pages)
         # a mid-page start suppresses the leading page marker (the previous
         # section already carries it — v1's shared-page convention, P1-checked)
         md, _ = serialize.serialize_blocks(blocks, page_of_prev_block=(a if start_midpage else -1),

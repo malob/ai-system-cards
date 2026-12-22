@@ -341,7 +341,7 @@ As in the [Claude Opus 5.5 System Card](https://www.anthropic.com/document/claud
 ##### 2.3.5.3 AECI values and trend
 
 <table><tbody>
-<tr><th>Model</th><th>AECI</th><th>Lower CI (global)</th><th>Upper CI (global)</th><th>Lower CI (local)</th><th>Upper CI (local)</th></tr>
+<tr><th>Model</th><th>AECI</th><th>Lower CI<br>(global)</th><th>Upper CI<br>(global)</th><th>Lower CI<br>(local)</th><th>Upper CI<br>(local)</th></tr>
 <tr><td><b>Claude Mythos Preview</b></td><td>165.71</td><td>162.70</td><td>169.65</td><td>164.01</td><td>168.00</td></tr>
 <tr><td><b>Claude Mythos 5</b></td><td>168.68</td><td>165.24</td><td>172.99</td><td>167.72</td><td>169.72</td></tr>
 <tr><td><b>Claude Opus 5</b></td><td>169.40</td><td>165.83</td><td>173.89</td><td>168.27</td><td>170.73</td></tr>

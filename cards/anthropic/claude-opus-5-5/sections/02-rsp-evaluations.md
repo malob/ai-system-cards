@@ -360,7 +360,7 @@ Local error bars are the 95% range of the release’s difference from the averag
 ##### 2.3.5.3 AECI values and trend
 
 <table><tbody>
-<tr><th>Model</th><th>AECI</th><th>Lower CI (global)</th><th>Upper CI (global)</th><th>Lower CI (local)</th><th>Upper CI (local)</th></tr>
+<tr><th>Model</th><th>AECI</th><th>Lower CI<br>(global)</th><th>Upper CI<br>(global)</th><th>Lower CI<br>(local)</th><th>Upper CI<br>(local)</th></tr>
 <tr><th>Claude Mythos Preview</th><td>161.88</td><td>158.3</td><td>166.73</td><td>159.64</td><td>164.49</td></tr>
 <tr><th>Claude Mythos 5</th><td>164.49</td><td>160.63</td><td>170.26</td><td>163.43</td><td>165.7</td></tr>
 <tr><th>Claude Opus 5</th><td>165.18</td><td>161.16</td><td>171.11</td><td>164.23</td><td>166.51</td></tr>

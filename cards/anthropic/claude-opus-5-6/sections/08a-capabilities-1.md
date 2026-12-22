@@ -10,7 +10,7 @@
 <tr><th colspan="2" rowspan="2">Evaluation</th><th colspan="5">Claude family models</th><th colspan="4">Other models</th></tr>
 <tr><th>Opus 5.6</th><th>Sonnet 5.6</th><th>Opus 5.5</th><th>Sonnet 5.5</th><th>Fable 5.2</th><th>GPT-6.3 Astra</th><th>GPT-6.2 Sol</th><th>Gemini 4 Neon</th><th>Gemini Helium</th></tr>
 <tr><th colspan="2">AA Intelligence Index v5.1</th><td><b>65</b></td><td>59</td><td>55</td><td>52</td><td>62</td><td>61</td><td>54</td><td>59</td><td>55</td></tr>
-<tr><th colspan="2">FrontierCode 2.0</th><td><b>57.6</b><br>(Xhigh)</td><td>52.1 (Xhigh)</td><td>47.3</td><td>42.2</td><td>50.2 (Xhigh)</td><td>44.1</td><td>43.8</td><td>46.2 (High)</td><td>37.0</td></tr>
+<tr><th colspan="2">FrontierCode 2.0</th><td><b>57.6</b><br>(Xhigh)</td><td>52.1<br>(Xhigh)</td><td>47.3</td><td>42.2</td><td>50.2<br>(Xhigh)</td><td>44.1</td><td>43.8</td><td>46.2<br>(High)</td><td>37.0</td></tr>
 <tr><th colspan="2">Terminal-Bench 4.1</th><td><b>73.0</b></td><td>67.9</td><td>69.2</td><td>68.8</td><td>68.0</td><td>67.3</td><td>61.5</td><td>65.2</td><td>60.0</td></tr>
 <tr><th colspan="2">Terminal-Bench-<br>Science 0.1</th><td><b>79.3</b></td><td>74.9</td><td>58.7</td><td>59.9</td><td>74.6</td><td>78.9</td><td>68.0</td><td>70.5</td><td>61.0</td></tr>
 <tr><th rowspan="2">ArXivMath§</th><td><i><b>No</b> <b>tools</b></i></td><td><b>92.9</b></td><td>86.7</td><td>74.0</td><td>64.8</td><td>81.1</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>

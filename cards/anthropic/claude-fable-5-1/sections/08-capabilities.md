@@ -14,7 +14,7 @@ Claude Fable 5.1 is more capable than Fable 5 and achieves state of the art perf
 <tr><th colspan="2">SWE-bench Pro</th><td><b>81.2</b></td><td>80</td><td>79.2</td><td>64.6</td></tr>
 <tr><th colspan="2">SWE-bench Multilingual</th><td>89.1</td><td>86.6</td><td><b>89.5</b></td><td>-</td></tr>
 <tr><th colspan="2">SWE-bench Multimodal</th><td>54.7</td><td>54.1</td><td><b>59.4</b></td><td>-</td></tr>
-<tr><th colspan="2">Terminal-Bench 4.0</th><td><b>56% (61%)</b></td><td>42% (45%)</td><td>52%</td><td>37%</td></tr>
+<tr><th colspan="2">Terminal-Bench 4.0</th><td><b>56%<br>(61%)</b></td><td>42%<br>(45%)</td><td>52%</td><td>37%</td></tr>
 <tr><th colspan="2">Terminal-Bench-Science 0.1</th><td><b>52.6%</b></td><td>24.7%</td><td>29.0%</td><td>22.4%</td></tr>
 <tr><th rowspan="2">Humanity’s Last Exam</th><td><i><b>No tools</b></i></td><td><b>60.9%</b></td><td>57.8%</td><td>56.6%</td><td>-</td></tr>
 <tr><td><i><b>With tools</b></i></td><td><b>65.0%</b></td><td>63.8%</td><td>63.6%</td><td>-</td></tr>
