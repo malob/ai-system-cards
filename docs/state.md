@@ -19,6 +19,46 @@ None. Resolved 2026-12-21: the owner approved the four certified hunks
 (fable-5 ×2, fable-5-1, gemini-4-argon — tag-proven paragraph joins) and
 authorized publishing the ninth card.
 
+## Queue (inventory 2026-12-21)
+
+Every published card is current except **gemini-4-argon**: Google re-uploaded
+the report 2026-10-20 (generation 1792503303995793, 17,378,918 bytes; ours is
+the 2026-10-15 upload, 17,297,591 bytes). Re-onboard it as a source revision
+(the D66 procedure). Anthropic's CDN paths are SHA-1 content hashes, so a
+changed hash at the canonical redirect is the revision signal.
+
+Not yet in the archive, in proposed order (owner priority: risk documents
+first). Canonical pointers are anthropic.com/<slug> redirects or the Google
+storage URL.
+
+1. **Anthropic risk documents** (the risk-report template):
+   `dec-2026-alignment-risk-update` (81pp, 2026-12-10),
+   `dec-2026-aird-risk-update` (49pp, 2026-12-10),
+   `document/aug-2026-risk-report-review` (adversarial-review excerpts, 9pp,
+   2026-12-02), `feb-2026-risk-report` (104pp), the Mythos Preview Alignment
+   Risk Update (`assets.claude.com/79c2d46d….pdf`, 59pp, 2026-04-07),
+   `claude-opus-4-6-risk-report` (Sabotage Risk Report, 53pp, 2026-02).
+2. **Google DeepMind** (the Gemini template), from
+   `storage.googleapis.com/deepmind-media/gemini/`: the Argon revision, then
+   `gemini_4_neon_safety_report.pdf` (74pp, Nov 2026),
+   `gemini_4_hydrogen_safety_report.pdf` (78pp, Nov 2026, re-uploaded once),
+   `gemini_helium_safety_report.pdf` (81pp, Dec 2026; Chrome-printed, still
+   tagged). Shorter Frontier Safety Framework reports also exist for Gemini 3
+   (`gemini_3_pro_fsf_report.pdf` 26pp, `gemini_3-7_flash_fsf_report.pdf`
+   41pp) — a scope call.
+3. **Anthropic 2026 system cards**: Haiku 5.5 (144pp), Sonnet 5.5 (148pp),
+   Sonnet 5 (146pp), Opus 4.8 (246pp), Mythos Preview (245pp), Opus 4.7
+   (232pp), Opus 4.6 (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
+   4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
+   without 'Google Docs Renderer', creator a Chrome UA) — still tagged and
+   letter-size, but a new export path to watch.
+4. **Scope calls:** pre-2026 system cards (Claude 2 → Opus 4.5, ~12) and RSP
+   policy versions.
+
+Work them one at a time on main (shared-pipeline fixes stack; each card's
+regression net covers every certified card), with per-card scaffolding and
+sweeps fanned out to agents.
+
 ## Claude Opus 5.6 onboarding (D78, experiment 23)
 
 - **Template:** Fable 5.2 / Opus 5.5 vocabulary; no placeholder pills, no turn
