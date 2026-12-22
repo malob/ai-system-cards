@@ -9,6 +9,7 @@ repo root with the production build served on :4321:
       docs/experiments/25-risk-batch-sweep/walkthrough.py OUTDIR ID [ID…]
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -70,7 +71,7 @@ with sync_playwright() as p:
             doc[page - 1].get_pixmap(clip=pymupdf.Rect(*rect), dpi=200).save(f)
             pdfs.append(Image.open(f).convert("RGB"))
         webs = []
-        for k, (needle, nth, above, below) in enumerate(it["site"]):
+        for k, (needle, nth, above, below) in enumerate(it.get("site_after" if os.environ.get("AFTER") else "site", it["site"])):
             f = OUT / f"{it['id']}-site{k}.png"
             shot(pg, f"http://localhost:4321/ai-system-cards/{it['card']}/", needle, nth, above, below, f)
             webs.append(Image.open(f).convert("RGB"))

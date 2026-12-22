@@ -36,6 +36,20 @@
     40,
     60
    ]
+  ],
+  "site_after": [
+   [
+    ": October 19, 2026",
+    0,
+    30,
+    60
+   ],
+   [
+    "abilities of all of our",
+    0,
+    40,
+    60
+   ]
   ]
  },
  {
@@ -386,6 +400,14 @@
   "site": [
    [
     "CCL not reached (carried forward from Argon)",
+    0,
+    130,
+    130
+   ]
+  ],
+  "site_after": [
+   [
+    "As Argon did not reach the CCL alert threshold",
     0,
     130,
     130
