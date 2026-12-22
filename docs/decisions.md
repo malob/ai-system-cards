@@ -2763,7 +2763,7 @@ L2 41/41, inventory 139 pages / 84 figures, seams 0. New classes:
   files them under different, adjacent P tags, the first line ends a sentence,
   and the next word would have fitted on it; a tag change alone is not enough.
   The class corrects published pages, each checked against its PDF (D81):
-  fable-5-1 p.84, opus-5-5 p.86 and p.166 (where the publisher's stray '.' on
+  fable-5 p.195, fable-5-1 p.84, opus-5-5 p.86 and p.166 (where the publisher's stray '.' on
   its own line now stands alone, as printed), gemini-4-argon p.72.
 - **An image drawn more than once on a page** (p.73: two charts drawn again,
   cropped to a title and a legend). The oracle listed rectangles per image
@@ -2797,7 +2797,8 @@ agents. What differed:
   **Without its cache a card regenerated with no tables at all, and `run.py`
   still exited 0**; it now refuses. Rebuilt caches reproduce the committed text exactly. The
   page lists of fable-5, fable-5-1, opus-5, risk-report-2026-08 and
-  gemini-4-argon are recorded nowhere and were read back from their sections.
+  gemini-4-argon were recorded nowhere; read back from their sections, they
+  are now in each `meta.yaml`.
 - Docling's models come from `huggingface.co` and `us.aws.cdn.hf.co`, with
   `HF_HUB_DISABLE_XET=1`.
 - `archive-link-inventory.mjs --check-live` needs `NODE_USE_ENV_PROXY=1`:

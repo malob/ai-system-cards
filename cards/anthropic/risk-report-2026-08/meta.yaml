@@ -15,6 +15,9 @@ source_url: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a83
 canonical_urls:
   - https://anthropic.com/aug-2026-risk-report
 source_pages: 186
+# docling pages (D87): pp.10-14, 17-18, 22, 78-80, 93-94, 113-116, 125-132,
+# 155-156, 182-185. Rebuilt on exactly these with docling 2.115.0, the
+# committed text reproduces byte for byte.
 description: >-
   Anthropic’s Risk Report for August 2026 (public redacted edition), published
   under version 3.4 of the Responsible Scaling Policy. Unlike a system card, it

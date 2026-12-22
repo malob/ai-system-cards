@@ -12,6 +12,9 @@ source_url: https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d142
 canonical_urls:
   - https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card
 source_pages: 212
+# docling pages (D87): pp.18, 20, 60-61, 65, 67, 69, 73-76, 78-80, 85-89, 152,
+# 159-160, 167, 194, 206-210. Rebuilt on exactly these with docling 2.124.0,
+# the committed text reproduces byte for byte.
 description: >-
   System card for Claude Fable 5.1 and Claude Mythos 5.1, two configurations of
   Anthropic’s latest and most capable large language model, sharing identical

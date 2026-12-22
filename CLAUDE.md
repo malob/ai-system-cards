@@ -26,7 +26,7 @@ process rules. `docs/` holds the design notes and decision log.
 ## Where this is headed
 
 The D35 question — one shared pipeline vs per-document pipelines — now has a
-seventeen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+eighteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
@@ -34,14 +34,14 @@ Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70�
 Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76),
 **Gemini 4 Neon Safety & Security Report** (74pp, `google-deepmind/gemini-4-neon`, D84), **Gemini 4
 Hydrogen Safety & Security Report** (78pp, `google-deepmind/gemini-4-hydrogen`, D85), **Gemini Helium Safety & Security
-Report** (81pp, `google-deepmind/gemini-helium`, D86, the first printed from a browser), and
-**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) all convert through the shared pipeline,
+Report** (81pp, `google-deepmind/gemini-helium`, D86, the first printed from a browser),
+**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) and **Claude Haiku 5.5** (144pp, D87) all convert through the shared pipeline,
 and so do five Anthropic risk documents (D79): the December
 2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos
 Preview Alignment Risk Update** (59pp), the **Claude Opus 4.6 Sabotage Risk Report** (53pp)
 and the **February 2026 Risk Report** (106pp, its July 8 revision). Per-document config supplies manifest roles, section stubs, and narrowly
 scoped grammar knobs; generalization fixes live as classes in `pipeline/`, never as
-document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79). The Gemini card is the first
+document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79, D84–D87). The Gemini card is the first
 DIFFERENT VENDOR and visual grammar (Google Sans, unnumbered style-tier headings,
 light header bands, bold `Figure N:` captions, fully ruled tables) — but the SAME
 producer (Skia/PDF Google Docs Renderer), so a different producer remains
@@ -118,6 +118,14 @@ Not per-regen: `generate/extract_figures.py` (PDF figure images → `assets/figu
 
 ## Running the pipeline
 
+**Fresh checkout or cloud container (D87).** The docling table caches
+(`pipeline/.cache/`) and page renders are gitignored. `run.py` refuses a card whose
+sections hold tables when its cache is missing; rebuild it first with
+`tables.py <pages>`, using the pages and docling version in that card's `meta.yaml`
+(models: `HF_HUB_DISABLE_XET=1`; hosts `huggingface.co`, `us.aws.cdn.hf.co`). Gates,
+the site build and the mutation suite do not need it. Behind a proxy the live link
+check needs `NODE_USE_ENV_PROXY=1`. Pin `pymupdf==1.28.2` in every command below.
+
 The pipeline targets the document named by the `CARD` env var (`vendor/slug`; default
 `anthropic/claude-fable-5` — see `pipeline/cardcfg.py`, D38). Regenerate its markdown
 from the PDF, then run the verifier gates (`uv` fetches the Python deps inline —
@@ -160,6 +168,9 @@ env CARD=google-deepmind/gemini-helium uv run --with pymupdf python pipeline/ver
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
+env CARD=anthropic/claude-haiku-5-5 uv run --with pymupdf python pipeline/generate/run.py --all
+env CARD=anthropic/claude-haiku-5-5 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
 # the five D79 risk documents, same two commands each
 for c in alignment-risk-update-2026-12 aird-risk-update-2026-12 \
          alignment-risk-update-claude-mythos-preview \
@@ -178,7 +189,7 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All seventeen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All eighteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 The five risk documents' exact acceptances are seam classes only (aird Table 5.A
 pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
 every card's current typed minors are in docs/state.md. The figures below describe
@@ -252,7 +263,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all seventeen documents. Each non-target's `sections/` must remain byte-identical (`git
+all eighteen documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless a PDF-verified fidelity improvement intentionally moves its canon: the
 owner approves those in general (D81) — check every moved hunk against the PDF, revert
 any that is not better, and report them before a deploy. This regression net has repeatedly caught real cross-document damage.
