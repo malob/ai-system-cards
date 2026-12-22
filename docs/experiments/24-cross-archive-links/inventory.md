@@ -98,7 +98,7 @@ Grouped by print (CDN hash) or URL. A print is matched by its hash alone, so the
 | 5 | `print 0b4915911bb0d19eca5b5ee635c80fef830a37ea` | its system card / Claude Opus 4.8 System Card | anthropic/claude-fable-5-1, anthropic/claude-fable-5 |  |
 | 5 | `print 870c8f525702625d2c62fc6dd04c857e3250bec1` | Claude Sonnet 5.5 / Sonnet 5.5 | anthropic/claude-fable-5-2 |  |
 | 5 | `storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf` | Frontier Safety Report for Gemini 3.7 Flash / Gemini 3.7 Flash Frontier Safety Report | google-deepmind/gemini-4-argon |  |
-| 4 | `anthropic.com/dec-2026-alignment-risk-update` | December 2026 Alignment Risk Update | anthropic/claude-opus-5-6 | `3199356b…` |
+| 4 | `anthropic.com/dec-2026-alignment-risk-update` | December 2026 Alignment Risk Update | anthropic/claude-opus-5-6 | `b0793686…` |
 | 4 | `print 79c2d46d997783b9d2fb3241de43218158e5f25c` | Mythos Preview Alignment Risk Update / Section 5.5.1 | anthropic/risk-report-2026-08, anthropic/claude-opus-5, anthropic/claude-fable-5 |  |
 | 4 | `print c11e84981d0a7281a1b229f3fa6af0da66eaf43f` | Responsible Scaling Policy / RSP | anthropic/claude-opus-5, anthropic/claude-fable-5 |  |
 | 3 | `anthropic.com/claude-opus-4-6-system-card` | Claude Opus 4.6 System Card | anthropic/claude-fable-5-1, anthropic/risk-report-2026-08, anthropic/claude-fable-5 | `6a5fa276…` |

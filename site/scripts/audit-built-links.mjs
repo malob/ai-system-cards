@@ -3,7 +3,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { auditPageHtml } from '../src/lib/article-dom.js';
-import { auditArchiveLinks, elementIds } from '../src/lib/archive-links.js';
+import {
+  auditArchiveLinks,
+  diffArchiveLinkRows,
+  elementIds,
+  observedArchiveLinkRows,
+} from '../src/lib/archive-links.js';
+import { loadArchiveLinkExpectation, staleDocumentFindings } from '../src/lib/archive-link-expectations.js';
 import { listCardIds } from '../src/lib/card-inventory.js';
 import { archiveIndex } from '../src/lib/cards.js';
 import {
@@ -27,6 +33,12 @@ let builtFigureAssets = 0;
 let archiveLinks = 0;
 let archivePageAnchors = 0;
 const index = archiveIndex();
+// The committed expectation (site/archive-links.json): the final DOM must
+// carry exactly its rows, and it must describe the archived bytes it was made
+// from — a re-onboarded card fails here until the reviewed file is updated.
+const expectation = loadArchiveLinkExpectation();
+const staleDocuments = staleDocumentFindings(expectation);
+if (staleDocuments.length) failures.push({ archiveLinkExpectation: staleDocuments });
 const builtIds = new Map();
 // IDs of a built card page, or null when the route was not built: links
 // between archived documents must land on a real route and, when they name a
@@ -88,6 +100,13 @@ for (const cardId of cardIds) {
   });
   archiveLinks += archive.stats.archiveLinks;
   archivePageAnchors += archive.stats.pageAnchored;
+  const rowDiff = diffArchiveLinkRows(
+    expectation.links.filter(({ source }) => source === cardId),
+    observedArchiveLinkRows(cardId, html, `${SITE_BASE}/`),
+  );
+  if (rowDiff.missing.length || rowDiff.unexpected.length) {
+    archive.findings.push({ kind: 'archive-links-differ-from-expectation', ...rowDiff });
+  }
   if (
     linkFindings.length
     || projection.findings.length

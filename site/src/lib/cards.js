@@ -198,7 +198,7 @@ export function archiveDocuments() {
       .update(readFileSync(join(CARDS_ROOT, vendor, slug, 'source.pdf')))
       .digest('hex'),
     sourceUrl: meta.source_url,
-    canonicalUrls: meta.canonical_urls ?? [],
+    canonicalUrls: meta.canonical_urls,
     priorRevisions: meta.prior_revisions ?? [],
     pages: markedPages(stitchedMarkdown(vendor, slug)),
   }));

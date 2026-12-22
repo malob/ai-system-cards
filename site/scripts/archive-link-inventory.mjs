@@ -1,7 +1,10 @@
 // Inventory of links between archived documents (experiment 24, D80).
 //
-//   node scripts/archive-link-inventory.mjs [--out DIR] [--check-live]
+//   node scripts/archive-link-inventory.mjs [--update] [--out DIR] [--check-live]
 //
+// --update rewrites site/archive-links.json, the tracked expectation the site
+// tests and the built-page audit enforce: run it whenever a card is added or
+// re-onboarded, and review its diff with the change that caused it.
 // Renders every card with the production renderer (no re-pointing), reads
 // every http(s) link in the article, and classifies it against the archive
 // index the site uses: a hosted document (how it was identified, which page),
@@ -15,13 +18,22 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { contentHash, resolveArchiveLink, urlKey, collectArticleLinks } from '../src/lib/archive-links.js';
+import { existsSync } from 'node:fs';
+
+import {
+  ARCHIVE_LINKS_PATH,
+  archiveLinkExpectation,
+  loadArchiveLinkExpectation,
+  renderPlainCards,
+  writeArchiveLinkExpectation,
+} from '../src/lib/archive-link-expectations.js';
 import { CARDS_ROOT } from '../src/lib/card-inventory.js';
-import { archiveDocuments, archiveIndex, listCards, siteMarkdown } from '../src/lib/cards.js';
-import { renderCard } from '../src/lib/markdown.js';
+import { archiveDocuments, archiveIndex, listCards } from '../src/lib/cards.js';
 
 const args = process.argv.slice(2);
 const outDir = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
 const checkLive = args.includes('--check-live');
+const update = args.includes('--update');
 
 const DOCUMENT_LIKE = /(system-card(?!s)|risk-report|risk-update|safety[-_]report|fsf[-_]report)/i;
 const index = archiveIndex();
@@ -29,9 +41,31 @@ const documents = archiveDocuments();
 const hosted = [];
 const unhosted = new Map();
 
-for (const { vendor, slug, meta } of listCards()) {
-  const id = `${vendor}/${slug}`;
-  const { html } = await renderCard(siteMarkdown(vendor, slug, `/cards/${id}`), { chips: meta.chips ?? {} });
+const plain = await renderPlainCards();
+if (update) {
+  // A re-onboarded card (D66) changes its SHA-1; other cards' citations of
+  // the print it replaced must keep opening the archive, so the old SHA-1 has
+  // to be one of its prior_revisions before the expectation may move on.
+  const previous = existsSync(ARCHIVE_LINKS_PATH) ? loadArchiveLinkExpectation() : { documents: [] };
+  const now = new Map(documents.map((doc) => [doc.id, doc]));
+  const forgotten = previous.documents.filter(({ id, sha1 }) => (
+    now.has(id) && now.get(id).sha1 !== sha1
+    && !now.get(id).priorRevisions.some((prior) => prior.sha1 === sha1)
+  ));
+  if (forgotten.length) {
+    for (const { id, sha1 } of forgotten) {
+      console.error(
+        `${id} now has different bytes (${sha1.slice(0, 12)}… → ${now.get(id).sha1.slice(0, 12)}…): `
+        + `add the old print to its meta.yaml prior_revisions ({ sha1: ${sha1}, label: … }) `
+        + 'so citations of it keep opening the archive, then re-run --update.',
+      );
+    }
+    process.exit(1);
+  }
+  writeArchiveLinkExpectation(archiveLinkExpectation(plain));
+  console.log(`wrote ${ARCHIVE_LINKS_PATH}`);
+}
+for (const [id, html] of plain) {
   for (const link of collectArticleLinks(html)) {
     if (!/^https?:/i.test(link.href ?? '')) continue;
     const target = resolveArchiveLink(link.href, index);
@@ -127,7 +161,7 @@ const unhostedRows = [...unhosted.values()]
 const report = {
   generated: new Date().toISOString().slice(0, 10),
   archive: documents.map(({ id, title, sha1, sourceUrl, canonicalUrls, priorRevisions, pages }) => ({
-    id, title, sha1, sourceUrl, canonicalUrls,
+    id, title, sha1, sourceUrl, canonicalUrls: canonicalUrls ?? [],
     priorRevisions, markedPages: pages.length,
   })),
   totals: {

@@ -136,12 +136,31 @@ PDF's own link targets) and without weakening any gate?
     sidenote (1680px) keeps the earlier-print tooltip and glyph; at 375px no
     horizontal scroll and no companion outside the column.
 
+**Safeguards: a break must show up in the commit that causes it (owner
+standard, 2026-12-21).** The first cut failed loudly on broken links but
+silently on links that quietly *stop* being re-pointed. Three such paths, each
+now closed and each demonstrated by simulating it on a scratch copy:
+
+| silent path | now | demonstrated |
+| --- | --- | --- |
+| a new card without its pointers (93 of 218 links are pointer links) | `canonical_urls` is required for a CDN-hosted source (`[]` states "none"); the build and tests fail naming the card | removed Opus 5.5's field → `declare canonical_urls in meta.yaml` |
+| a cited card re-onboarded to a new print: citations of the old print go external | `site/archive-links.json` records every archived SHA-1 and every re-pointed (card, URL) row; tests and the built audit require equality. `--update` refuses while a changed card's old SHA-1 is missing from `prior_revisions` | appended a byte to Opus 5.5 → tests fail "archived bytes changed"; `--update` exits 1 naming `fc1b4471…`; with it listed, Fable 5.2's 24 citations become prior-revision rows (card top) |
+| a reviewed pointer/storage page anchor whose target is re-onboarded and the page moves | reviewed entries name the target's SHA-1 prefix (`gemini-4-argon@bc63c1f3da19#p-203`), so re-onboarding Argon (queued) forces a re-check | changed the recorded prefix → the reviewed-anchor assertion fails with the re-check instruction |
+
+The expectation is base-independent and carries no link text or source page,
+so pipeline fixes that keep every link target leave it unchanged; it moves
+only when citations, archived bytes or page anchors do. Still not caught: a
+mistyped (rather than missing) pointer, which only `--check-live` (network,
+run at onboarding) detects; and a new publisher's URL scheme, which its
+onboarding must inspect in `inventory.md` (new producers already get a full
+owner scroll).
+
 **Conclusion.** The rewrite is a presentation-layer projection with its own
 closed audit: canonical Markdown and every source-bound gate are unchanged,
 and new cards join automatically (bytes) or with one recorded fact (their
 pointers). Decisions for the owner are in D80. To re-run:
 
 ```sh
-cd site && node scripts/archive-link-inventory.mjs --check-live --out ../docs/experiments/24-cross-archive-links
+cd site && node scripts/archive-link-inventory.mjs --check-live --update --out ../docs/experiments/24-cross-archive-links
 node --test src/lib/archive-links.test.js
 ```

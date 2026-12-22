@@ -3,12 +3,21 @@ import test from 'node:test';
 
 import { inspectArticleHtml } from './article-dom.js';
 import {
+  ARCHIVE_LINKS_UPDATE,
+  archiveLinkExpectation,
+  loadArchiveLinkExpectation,
+  staleDocumentFindings,
+} from './archive-link-expectations.js';
+import {
   MATCH_KINDS,
   auditArchiveLinks,
   buildArchiveIndex,
   collectArticleLinks,
   contentHash,
+  diffArchiveLinkRows,
   elementIds,
+  expectedArchiveLinkRows,
+  observedArchiveLinkRows,
   pdfPage,
   resolveArchiveLink,
   urlKey,
@@ -126,6 +135,14 @@ test('the index fails closed on ambiguous or malformed claims', () => {
     doc('a/x', { canonicalUrls: ['https://anthropic.com/p', 'http://anthropic.com/p/'] }),
   ]), /claimed by a\/x and a\/x/);
   assert.throws(() => buildArchiveIndex([doc('x')]), /vendor\/slug/);
+  // a CDN-hosted document must state its pointers, even if there are none
+  const cdn = `https://assets.claude.com/${SHA_A}.pdf`;
+  assert.throws(() => buildArchiveIndex([doc('a/x', { sourceUrl: cdn })]), /declare canonical_urls/);
+  assert.throws(() => buildArchiveIndex([doc('a/x', { sourceUrl: cdn, canonicalUrls: null })]), /list/);
+  assert.doesNotThrow(() => buildArchiveIndex([doc('a/x', { sourceUrl: cdn, canonicalUrls: [] })]));
+  assert.doesNotThrow(() => buildArchiveIndex([
+    doc('a/x', { sourceUrl: 'https://storage.googleapis.com/b/x.pdf' }),
+  ]), 'a storage URL is its own identity');
 });
 
 const FIXTURE_MARKDOWN = [
@@ -224,14 +241,39 @@ test('the archive-link audit accepts real targets and rejects every broken shape
   ]);
 });
 
+test('expected and observed rows agree on the fixture and diff what moved', async () => {
+  const index = fixtureIndex();
+  const { html: plain } = await renderCard(FIXTURE_MARKDOWN);
+  const { html } = await renderCard(FIXTURE_MARKDOWN, { archiveLinks: { index, base: BASE } });
+  const expected = expectedArchiveLinkRows('anthropic/citing', plain, index);
+  assert.deepEqual(expected.map(({ target, anchor, match, count }) => ({ target, anchor, match, count })), [
+    { target: 'anthropic/card-a', anchor: null, match: MATCH_KINDS.POINTER, count: 1 },
+    { target: 'anthropic/card-a', anchor: 'p-3', match: MATCH_KINDS.EXACT, count: 1 },
+    { target: 'anthropic/card-a', anchor: null, match: MATCH_KINDS.PRIOR, count: 1 },
+  ]);
+  assert.deepEqual(observedArchiveLinkRows('anthropic/citing', html, BASE), expected);
+  assert.deepEqual(diffArchiveLinkRows(expected, observedArchiveLinkRows('anthropic/citing', html, BASE)), {
+    missing: [],
+    unexpected: [],
+  });
+  const moved = observedArchiveLinkRows('anthropic/citing', html.replace('#p-3', '#p-5'), BASE);
+  const { missing, unexpected } = diffArchiveLinkRows(expected, moved);
+  assert.deepEqual([missing.map(({ anchor }) => anchor), unexpected.map(({ anchor }) => anchor)], [['p-3'], ['p-5']]);
+  // a citation that stopped resolving (e.g. its card was re-onboarded) is a missing row
+  const { missing: dropped } = diffArchiveLinkRows(expected, observedArchiveLinkRows('anthropic/citing', plain, BASE));
+  assert.equal(dropped.length, 3);
+});
+
 // Page anchors from a URL that names "whatever is current" (a pointer, a
 // storage object) trust the archive to be current (D66). Each one is reviewed
-// against the archived page: a new one fails here until it is added.
+// against the archived page of the print named by its SHA-1 prefix: a new
+// anchor, or the re-onboarding of its target, fails here until someone checks
+// the page again and updates the entry.
 const REVIEWED_MUTABLE_PAGE_ANCHORS = [
   // Carbon §6 cites "Section 6.1 of the Gemini 4 Argon Safety & Security
   // Report"; archived p.203 opens §6 / §6.1 (the storage object has since been
   // re-uploaded, 2026-10-20; experiment 24).
-  'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon#p-203 (source-url)',
+  'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon@bc63c1f3da19#p-203 (source-url)',
 ];
 
 test('every card re-points its links to hosted documents onto real archived pages', async (t) => {
@@ -254,6 +296,18 @@ test('every card re-points its links to hosted documents onto real archived page
     'every published card is an archive target',
   );
 
+  // the committed expectation is current: a new card, a re-onboarded print,
+  // a moved anchor or a citation that stopped resolving all change it
+  const expectation = loadArchiveLinkExpectation();
+  const current = archiveLinkExpectation(new Map([...rendered].map(([id, { plain }]) => [id, plain])));
+  assert.deepEqual(staleDocumentFindings(expectation), [], `archived bytes changed; run: ${ARCHIVE_LINKS_UPDATE}`);
+  assert.deepEqual(
+    diffArchiveLinkRows(expectation.links, current.links),
+    { missing: [], unexpected: [] },
+    `site/archive-links.json is stale; review the change, then run: ${ARCHIVE_LINKS_UPDATE}`,
+  );
+
+  const sha = new Map(archiveDocuments().map(({ id, sha1 }) => [id, sha1.slice(0, 12)]));
   const totals = { archiveLinks: 0, pageAnchored: 0, priorRevision: 0 };
   const mutableAnchors = [];
   for (const [id, { plain, html }] of rendered) {
@@ -274,6 +328,16 @@ test('every card re-points its links to hosted documents onto real archived page
       .map(({ href }) => href);
     assert.deepEqual(originals, hosted, `${id}: every hosted-document link is re-pointed once`);
 
+    // the final DOM carries exactly the committed rows
+    assert.deepEqual(
+      diffArchiveLinkRows(
+        expectation.links.filter(({ source }) => source === id),
+        observedArchiveLinkRows(id, html, BASE),
+      ),
+      { missing: [], unexpected: [] },
+      `${id}: rendered archive links differ from site/archive-links.json`,
+    );
+
     // the L2 fragment lane is untouched by the rewrite
     const [vendor, slug] = id.split('/');
     const { artifact } = loadL2Artifact(vendor, slug);
@@ -283,11 +347,16 @@ test('every card re-points its links to hosted documents onto real archived page
       const match = link.attrs['data-archive-match'];
       if (!link.classes.includes('xdoc') || !link.href.includes('#')) continue;
       if (match === MATCH_KINDS.EXACT) continue; // the exact print: its pages are ours
-      const target = link.href.slice(BASE.length).replace('/#', '#');
-      mutableAnchors.push(`${id} -> ${target} (${match})`);
+      const [target, anchor] = link.href.slice(BASE.length).split('/#');
+      mutableAnchors.push(`${id} -> ${target}@${sha.get(target)}#${anchor} (${match})`);
     }
   }
-  assert.deepEqual(mutableAnchors.sort(), [...REVIEWED_MUTABLE_PAGE_ANCHORS].sort());
+  assert.deepEqual(
+    mutableAnchors.sort(),
+    [...REVIEWED_MUTABLE_PAGE_ANCHORS].sort(),
+    'a page anchor through a pointer or storage URL is new or its target was re-onboarded: '
+      + 'check the cited content is on that archived page, then update REVIEWED_MUTABLE_PAGE_ANCHORS',
+  );
   assert.ok(totals.archiveLinks > 0, 'the corpus must exercise links between archived documents');
   assert.ok(totals.pageAnchored > 0, 'the corpus must exercise page anchors');
   assert.ok(totals.priorRevision > 0, 'the corpus must exercise earlier prints');

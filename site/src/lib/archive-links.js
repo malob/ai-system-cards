@@ -141,6 +141,16 @@ export function buildArchiveIndex(documents) {
     if (raw.canonicalUrls !== undefined && !Array.isArray(raw.canonicalUrls)) {
       throw new TypeError(`${raw.id}: canonicalUrls must be a list`);
     }
+    // A document on a content-addressed CDN is almost always cited through the
+    // publisher's pointer too (93 of 218 links at adoption). Forgetting them
+    // would leave those citations external without any failure, so the field
+    // is required; an explicit empty list records that there is none.
+    if (contentHash(raw.sourceUrl) && raw.canonicalUrls === undefined) {
+      throw new Error(
+        `${raw.id}: declare canonical_urls in meta.yaml — the publisher's pointers to this `
+        + 'document (anthropic.com/<doc-slug>), or [] if it has none',
+      );
+    }
     const urls = [
       ...(raw.canonicalUrls ?? []).map((href) => [href, MATCH_KINDS.POINTER]),
       ...(raw.sourceUrl === undefined || raw.sourceUrl === null ? [] : [[raw.sourceUrl, MATCH_KINDS.SOURCE]]),
@@ -397,4 +407,87 @@ export function elementIds(html) {
   };
   walk(root);
   return ids;
+}
+
+// --- the tracked expectation (site/archive-links.json) -----------------------
+//
+// One row per (citing card, original URL): the archived document and page it
+// opens, how it was identified, and how many times the card cites it. Rows are
+// base-independent and carry no link text or source page, so a canon change
+// that keeps every link target leaves them alone, while a new card, a
+// re-onboarded revision (its SHA-1 changes) or a moved page anchor changes them
+// — and the commit that caused it must carry the reviewed diff.
+
+function aggregateRows(source, entries) {
+  const rows = new Map();
+  for (const entry of entries) {
+    const key = JSON.stringify([entry.original, entry.target, entry.anchor, entry.match]);
+    const row = rows.get(key) ?? { source, ...entry, count: 0 };
+    row.count += 1;
+    rows.set(key, row);
+  }
+  return sortArchiveLinkRows([...rows.values()]);
+}
+
+export function sortArchiveLinkRows(rows) {
+  const key = (row) => [row.source, row.original ?? '', row.target ?? '', row.anchor ?? '', row.match ?? ''];
+  return [...rows].sort((a, b) => {
+    const [ka, kb] = [key(a), key(b)];
+    for (let i = 0; i < ka.length; i += 1) {
+      if (ka[i] !== kb[i]) return ka[i] < kb[i] ? -1 : 1;
+    }
+    return 0;
+  });
+}
+
+/** Rows a card should produce, from its links rendered without re-pointing. */
+export function expectedArchiveLinkRows(source, plainHtml, index) {
+  const entries = [];
+  for (const { href } of collectArticleLinks(plainHtml)) {
+    const target = resolveArchiveLink(href, index);
+    if (!target) continue;
+    entries.push({
+      original: href,
+      target: target.id,
+      anchor: target.page ? `p-${target.page}` : null,
+      match: target.kind,
+    });
+  }
+  return aggregateRows(source, entries);
+}
+
+/** Rows a rendered or built page actually carries: each archive link and its companion. */
+export function observedArchiveLinkRows(source, html, base) {
+  const routePattern = new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^/#?]+/[^/#?]+)/(?:#(.*))?$`);
+  const entries = [];
+  for (const link of collectArticleLinks(html)) {
+    if (!link.classes.includes(ARCHIVE_LINK_CLASS)) continue;
+    const companion = nextElementSibling(link.node, link.parent);
+    const route = routePattern.exec(link.href ?? '');
+    entries.push({
+      original: companion && tokens(companion).includes(ORIGINAL_LINK_CLASS) ? attrsOf(companion).href ?? null : null,
+      target: route?.[1] ?? null,
+      anchor: route?.[2] ?? null,
+      match: link.attrs['data-archive-match'] ?? null,
+    });
+  }
+  return aggregateRows(source, entries);
+}
+
+/** Rows present on one side only (JSON-comparable), for a readable failure. */
+export function diffArchiveLinkRows(expected, actual) {
+  const FIELDS = ['source', 'original', 'target', 'anchor', 'match', 'count'];
+  const counts = (rows) => {
+    const map = new Map();
+    for (const row of rows) {
+      const key = JSON.stringify(FIELDS.map((field) => row[field] ?? null));
+      map.set(key, (map.get(key) ?? 0) + 1);
+    }
+    return map;
+  };
+  const [want, have] = [counts(expected), counts(actual)];
+  const only = (a, b) => [...a]
+    .filter(([key, n]) => (b.get(key) ?? 0) < n)
+    .map(([key]) => Object.fromEntries(JSON.parse(key).map((value, i) => [FIELDS[i], value])));
+  return { missing: only(want, have), unexpected: only(have, want) };
 }
