@@ -3,20 +3,22 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-21. **Nine cards LIVE (`53192b1`); everything since is
-committed on main and NOT pushed:** the five Anthropic risk documents (D79),
-links between archived documents (D80, merged), and the known-defects batch
-(D81), which improves passages on all nine live cards. 14 cards pass the corpus-wide release gate.
+**Last updated:** 2026-12-21. **All 14 cards LIVE** (deployed `fc4dac9`): the
+nine earlier cards plus five Anthropic risk documents (D79), links between
+archived documents (D80), and the known-defects batch (D81). Every live page
+was compared byte for byte with the local build after the deploy.
 
 ## Open owner decisions
 
-1. **Deploy** (push to main): five new cards, D80's links, and the published
-   cards' improvements (composites: `docs/experiments/25-risk-batch-sweep/hunks/`
-   for the D79 five, `hunks-d81/` for D81's). Standing rule (D81):
-   clear inaccuracies get fixed without asking, ripples into published cards
-   included, after checking each against its PDF; pushing needs a word.
+1. **What next:** proposed order is the Gemini 4 Argon revision, then Neon,
+   Hydrogen and Helium, then Anthropic's 2026 system cards (Queue below), each
+   in its own session, one at a time.
 2. **Figure alt text** is empty on ~950 figures. Proposal: use each figure's
    own caption (the document's words) rather than model-written descriptions.
+
+Standing rule (D81): clear inaccuracies get fixed without asking, ripples into
+published cards included, after checking each against its PDF; pushing needs a
+word.
 
 ## Risk documents (D79, D81; experiment 25)
 
