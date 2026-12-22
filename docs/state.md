@@ -78,8 +78,8 @@ sweeps fanned out to agents.
 | gemini-helium | — | — | 38/38 | 79/47 | 7/7 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 17 cards: 0 unsuppressed majors, seams 0 (S4 included). 298 verifier tests,
-67 site tests. Built audit: 5,923 ids, 5,163 fragment links, 2,501 page markers,
+All 17 cards: 0 unsuppressed majors, seams 0 (S4 included). 316 verifier tests,
+68 site tests. Built audit: 5,923 ids, 5,163 fragment links, 2,501 page markers,
 1,085 figures, 1,103 exact assets, 360 links to archived documents, 0 findings.
 
 ## Mutation evidence
@@ -110,7 +110,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Opus 4.6 Sabotage Report | 20 | 160 | 143 | 135 | 138 |
 | February 2026 Risk Report | 21 | 168 | 141 | 133 | 147 |
 
-D81 batch, on the final code: all 14 pass. Every published card's counts held
+Every card holds its baseline exactly on the D86 code (2026-12-22). D81 batch: all 14 pass. Every published card's counts held
 exactly; fable-5, opus-5-5 and the AI R&D update re-sampled some sites because
 their text moved (baselines refreshed), and the two re-onboarded updates and
 February have new baselines. The replay found one verifier gap, now closed: a
@@ -153,8 +153,9 @@ fewer than eight trials where a card has fewer eligible sites.
 - **Visual-pass capture speed:** `shoot.py` full-page clips take ~25 s per
   construct on a 264-page card (experiment 21 made it resumable); element
   screenshots would be the fix.
-- **Mutation-suite speed:** done (D83, experiment 26): about 7 minutes for all
-  15 cards locally, 10–70 s each. The hosted time is unmeasured; after the first hosted run,
+- **Mutation-suite speed:** done (D83, experiment 26). On the merged code all 17
+  cards match their baselines in 4m48s, 5–37 s each; Hydrogen's and Helium's
+  baselines came from the old code, an independent check. The hosted time is unmeasured; after the first hosted run,
   lower the 45-minute limit in `.github/workflows/mutations.yml`. A further
   speed-up of every ordinary gate run (not decoding images that L2 and RF1
   discard) is measured there and needs a decision.
