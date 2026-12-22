@@ -2,16 +2,16 @@
 
 Generated 2026-12-22 by `node site/scripts/archive-link-inventory.mjs --check-live` over the canonical sections (no re-pointing).
 
-**218** links name a document the archive hosts (93 canonical-url, 19 source-url, 70 exact-bytes, 36 prior-revision); 4 open a page marker. 150 further links name documents the archive does not host.
+**218** links name a document the archive hosts (93 canonical-url, 19 source-url, 70 exact-bytes, 36 prior-revision); 4 open a page marker. 150 further links name documents the archive does not host. Page "fn" = a link inside a footnote definition.
 
 ## Archive identities
 
 | card | SHA-1 (CDN path key) | canonical pointers | earlier prints |
 | --- | --- | --- | --- |
 | anthropic/claude-opus-5-6 | `7996e9381a20…` | https://anthropic.com/claude-opus-5-6-sonnet-5-6-system-card | — |
-| google-deepmind/gemini-4-carbon | `c9f5cf98942e…` | storage object: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf | — |
+| google-deepmind/gemini-4-carbon | `c9f5cf98942e…` | source: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf | — |
 | anthropic/claude-fable-5-2 | `27d60918d218…` | https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card | — |
-| google-deepmind/gemini-4-argon | `bc63c1f3da19…` | storage object: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf | — |
+| google-deepmind/gemini-4-argon | `bc63c1f3da19…` | source: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf | — |
 | anthropic/claude-opus-5-5 | `fc1b44717c85…` | https://anthropic.com/claude-opus-5-5-system-card | — |
 | anthropic/claude-fable-5-1 | `0339e6a7c5c7…` | https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card | — |
 | anthropic/risk-report-2026-08 | `f61d49fa5596…` | https://anthropic.com/aug-2026-risk-report | — |
@@ -58,25 +58,25 @@ Generated 2026-12-22 by `node site/scripts/archive-link-inventory.mjs --check-li
 | card | check | URL | result |
 | --- | --- | --- | --- |
 | anthropic/claude-opus-5-6 | canonical pointer | `https://anthropic.com/claude-opus-5-6-sonnet-5-6-system-card` | ok (HTTP 200, serves `7996e938…`) |
-| anthropic/claude-opus-5-6 | canonical pointer | `https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card` | ok (HTTP 200, serves `7996e938…`) |
-| google-deepmind/gemini-4-carbon | storage object | `https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf` | ok (HTTP 200, generation 1794326790243583) |
+| anthropic/claude-opus-5-6 | canonical pointer | `https://anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card` | ok (HTTP 200, serves `7996e938…`) |
+| google-deepmind/gemini-4-carbon | source object | `https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf` | ok (HTTP 200, generation 1794326790243583) |
 | anthropic/claude-fable-5-2 | canonical pointer | `https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card` | ok (HTTP 200, serves `27d60918…`) |
-| anthropic/claude-fable-5-2 | canonical pointer | `https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card` | ok (HTTP 200, serves `27d60918…`) |
-| google-deepmind/gemini-4-argon | storage object | `https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf` | **drift** (HTTP 200, generation 1792503303995793) |
+| anthropic/claude-fable-5-2 | canonical pointer | `https://anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card` | ok (HTTP 200, serves `27d60918…`) |
+| google-deepmind/gemini-4-argon | source object | `https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf` | drift, excused: 2026-10-20 re-upload not yet re-onboarded (docs/state.md queue) (HTTP 200, generation 1792503303995793) |
 | anthropic/claude-opus-5-5 | canonical pointer | `https://anthropic.com/claude-opus-5-5-system-card` | ok (HTTP 200, serves `fc1b4471…`) |
-| anthropic/claude-opus-5-5 | canonical pointer | `https://www.anthropic.com/document/claude-opus-5-5-system-card` | ok (HTTP 200, serves `fc1b4471…`) |
+| anthropic/claude-opus-5-5 | canonical pointer | `https://anthropic.com/document/claude-opus-5-5-system-card` | ok (HTTP 200, serves `fc1b4471…`) |
 | anthropic/claude-fable-5-1 | canonical pointer | `https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card` | ok (HTTP 200, serves `0339e6a7…`) |
-| anthropic/claude-fable-5-1 | canonical pointer | `https://www.anthropic.com/document/claude-fable-5-1-mythos-5-1-system-card` | ok (HTTP 200, serves `0339e6a7…`) |
+| anthropic/claude-fable-5-1 | canonical pointer | `https://anthropic.com/document/claude-fable-5-1-mythos-5-1-system-card` | ok (HTTP 200, serves `0339e6a7…`) |
 | anthropic/risk-report-2026-08 | canonical pointer | `https://anthropic.com/aug-2026-risk-report` | ok (HTTP 200, serves `f61d49fa…`) |
-| anthropic/risk-report-2026-08 | canonical pointer | `https://www.anthropic.com/document/aug-2026-risk-report` | ok (HTTP 200, serves `f61d49fa…`) |
+| anthropic/risk-report-2026-08 | canonical pointer | `https://anthropic.com/document/aug-2026-risk-report` | ok (HTTP 200, serves `f61d49fa…`) |
 | anthropic/claude-opus-5 | canonical pointer | `https://anthropic.com/claude-opus-5-system-card` | ok (HTTP 200, serves `ceaf5c7f…`) |
-| anthropic/claude-opus-5 | canonical pointer | `https://www.anthropic.com/document/claude-opus-5-system-card` | ok (HTTP 200, serves `ceaf5c7f…`) |
+| anthropic/claude-opus-5 | canonical pointer | `https://anthropic.com/document/claude-opus-5-system-card` | ok (HTTP 200, serves `ceaf5c7f…`) |
 | anthropic/claude-opus-5 | earlier print (July 24, 2026 first print) | `https://assets.claude.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf` | ok (HTTP 200, 15981937 bytes) |
 | anthropic/claude-opus-5 | earlier print (July 24, 2026 reprint) | `https://assets.claude.com/b514064af1408018e64b1ad24e7d5e75850b4ffd.pdf` | ok (HTTP 200, 15994568 bytes) |
 | anthropic/claude-fable-5 | canonical pointer | `https://anthropic.com/claude-fable-5-mythos-5-system-card` | ok (HTTP 200, serves `57a52ea7…`) |
-| anthropic/claude-fable-5 | canonical pointer | `https://www.anthropic.com/document/claude-fable-5-mythos-5-system-card` | ok (HTTP 200, serves `57a52ea7…`) |
+| anthropic/claude-fable-5 | canonical pointer | `https://anthropic.com/document/claude-fable-5-mythos-5-system-card` | ok (HTTP 200, serves `57a52ea7…`) |
 | anthropic/claude-fable-5 | canonical pointer | `https://anthropic.com/claude-mythos-5-system-card` | ok (HTTP 200, serves `57a52ea7…`) |
-| anthropic/claude-fable-5 | canonical pointer | `https://www.anthropic.com/document/claude-mythos-5-system-card` | ok (HTTP 200, serves `57a52ea7…`) |
+| anthropic/claude-fable-5 | canonical pointer | `https://anthropic.com/document/claude-mythos-5-system-card` | ok (HTTP 200, serves `57a52ea7…`) |
 | anthropic/claude-fable-5 | earlier print (June 9, 2026 first print) | `https://assets.claude.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf` | ok (HTTP 200, 27001265 bytes) |
 | anthropic/claude-fable-5 | earlier print (June 11, 2026 revision) | `https://assets.claude.com/2f9323abbcc4abe219577539efe19a623c9ca2bd.pdf` | ok (HTTP 200, 26957495 bytes) |
 
@@ -334,7 +334,7 @@ Grouped by print (CDN hash) or URL. A print is matched by its hash alone, so the
 | anthropic/risk-report-2026-08 | 182 | Claude Fable 5 & Claude Mythos 5 System Card | canonical-url | anthropic/claude-fable-5 |
 | anthropic/risk-report-2026-08 | 182 | Claude Fable 5 & Claude Mythos 5 System Card | canonical-url | anthropic/claude-fable-5 |
 | anthropic/risk-report-2026-08 | 183 | Claude Opus 5 System Card | canonical-url | anthropic/claude-opus-5 |
-| anthropic/risk-report-2026-08 | 186 | Claude Fable 5 & Claude Mythos 5 System Card | prior-revision (June 9, 2026 first print) | anthropic/claude-fable-5 |
+| anthropic/risk-report-2026-08 | fn | Claude Fable 5 & Claude Mythos 5 System Card | prior-revision (June 9, 2026 first print) | anthropic/claude-fable-5 |
 | anthropic/claude-opus-5 | 29 | Claude Fable 5 & Claude Mythos 5 System Card | prior-revision (June 9, 2026 first print) | anthropic/claude-fable-5 |
 | anthropic/claude-opus-5 | 33 | Claude Fable 5 System Card | canonical-url | anthropic/claude-fable-5 |
 | anthropic/claude-opus-5 | 34 | Claude Fable 5 System Card | canonical-url | anthropic/claude-fable-5 |

@@ -252,7 +252,8 @@ const rail = toc
   // Reflow-dependent, so it re-runs with the sidenote layout.
   const pagemarks = [...document.querySelectorAll('a.pagemark')];
   function layoutPagemarks() {
-    if (!pagemarks.length || getComputedStyle(pagemarks[0]).display === 'none') return;
+    // narrow screens keep the anchors (scroll targets) but hide their labels
+    if (!pagemarks.length || getComputedStyle(pagemarks[0]).visibility === 'hidden') return;
     for (const a of pagemarks) {
       a.style.transform = '';
       // a marker standing alone between blocks already labels the block

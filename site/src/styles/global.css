@@ -87,7 +87,9 @@ a:hover { text-decoration-color: var(--accent); }
 :is(.article, .sidenote) a.xdoc-src {
   margin-left: 0.12em;
   font: 0.72em var(--mono);
-  color: var(--ink-faint);
+  /* --ink-soft, not --ink-faint: the arrow is a control and needs contrast
+     (5.3:1 on paper in light mode, 6.6:1 in dark; --ink-faint is 2.8:1) */
+  color: var(--ink-soft);
   text-decoration: none;
   vertical-align: 0.35em;
   user-select: none;
@@ -610,9 +612,16 @@ a:hover { text-decoration-color: var(--accent); }
 .pagemark:hover { color: var(--accent); }
 /* Page markers need the centered text column to have a left gutter; that
    holds from 920px up (medium tier). Below 920px (narrow tier) the column
-   fills the viewport with no gutter, so the markers drop out. They stay
-   visible continuously from there through the sidebar tier (>=1208px). */
-@media (max-width: 919px) { .pagemark { display: none; } }
+   fills the viewport with no gutter, so the labels drop out — but the anchor
+   keeps a zero-width layout box, because a link from another archived
+   document opens #p-N and a display:none target cannot be scrolled to
+   (D80). visibility:hidden also keeps it out of the tab order and the
+   accessibility tree, as display:none did. */
+@media (max-width: 919px) {
+  .pagemark { visibility: hidden; pointer-events: none; left: 0; width: 0; }
+}
+/* a page opened at its marker clears the sticky masthead, like a heading */
+.pagemark { scroll-margin-top: 4rem; }
 
 /* a marker that sits alone between blocks collapses its host paragraph
    (tagged in the renderer; a CSS :only-child test would wrongly match prose

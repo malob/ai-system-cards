@@ -12,9 +12,12 @@ import {
   MATCH_KINDS,
   auditArchiveLinks,
   buildArchiveIndex,
+  cardRoute,
   collectArticleLinks,
   contentHash,
   diffArchiveLinkRows,
+  diffLinkProjections,
+  originalLinkProjection,
   elementIds,
   expectedArchiveLinkRows,
   observedArchiveLinkRows,
@@ -60,6 +63,11 @@ test('URL keys fold scheme, www, trailing slash and anthropic.com /document only
     'https://WWW.Anthropic.com/document/card-a-system-card#page=3',
   ]) assert.equal(urlKey(href), key, href);
   assert.equal(urlKey('https://example.com/document/x'), 'example.com/document/x');
+  // only anthropic.com's verified equivalences fold; ports and other hosts stay literal
+  assert.equal(urlKey('https://anthropic.com:8443/card-a-system-card'), 'anthropic.com:8443/card-a-system-card');
+  assert.equal(urlKey('https://www.storage.example/b/x.pdf'), 'www.storage.example/b/x.pdf');
+  assert.equal(urlKey('https://storage.example/b/x/'), 'storage.example/b/x/');
+  assert.equal(urlKey('https://anthropic.com/card%2Da'), 'anthropic.com/card-a');
   assert.equal(urlKey('https://trust.anthropic.com/resources?s=1&name=x'), 'trust.anthropic.com/resources?s=1&name=x');
   assert.equal(urlKey('#p-3'), null);
   assert.equal(urlKey('/ai-system-cards/anthropic/card-a/'), null);
@@ -73,6 +81,13 @@ test('content hashes come only from the content-addressed CDN path', () => {
   assert.equal(contentHash(`https://cdn.sanity.io/files/4zrzovbb/website/${SHA_A}.pdf`), SHA_A);
   assert.equal(contentHash(`https://cdn.sanity.io/images/4zrzovbb/website/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://cdn.sanity.io/files/4zrzovbb/website/x/${SHA_A}.pdf`), null);
+  // only each host's established PDF form, on the default port
+  assert.equal(contentHash(`https://cdn.sanity.io/files/4zrzovbb/website/${SHA_A}.jpg`), null);
+  assert.equal(contentHash(`https://assets.claude.com/${SHA_A}.pdf/unrelated.html`), null);
+  assert.equal(contentHash(`https://assets.claude.com/${SHA_A}/Card.pdf`), null);
+  assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A}`), null);
+  assert.equal(contentHash(`https://assets.claude.com:8443/${SHA_A}.pdf`), null);
+  assert.equal(contentHash(`https://assets.claude.com/%61${SHA_A.slice(1)}.pdf`), SHA_A);
   assert.equal(contentHash(`https://example.com/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://www-cdn.anthropic.com/x/${SHA_A}.pdf`), null);
   assert.equal(contentHash(`https://www-cdn.anthropic.com/${SHA_A.slice(1)}.pdf`), null);
@@ -84,6 +99,7 @@ test('PDF page fragments open the integer page a viewer would open', () => {
   assert.equal(pdfPage('https://x.test/a.pdf#zoom=100&page=7'), 7);
   assert.equal(pdfPage('https://x.test/a.pdf#nameddest=intro'), null);
   assert.equal(pdfPage('https://x.test/a.pdf#page=0'), null);
+  assert.equal(pdfPage('https://x.test/a.pdf#page=%38%33'), 83);
   assert.equal(pdfPage('https://x.test/a.pdf'), null);
 });
 
@@ -117,7 +133,9 @@ test('links resolve by exact print, prior print, pointer or source URL; unknown 
 });
 
 test('the index fails closed on ambiguous or malformed claims', () => {
-  const doc = (id, extra = {}) => ({ id, title: id, sha1: SHA_A, pages: [], ...extra });
+  const doc = (id, extra = {}) => ({
+    id, title: id, sha1: SHA_A, sourceUrl: `https://files.example/${id}.pdf`, pages: [], ...extra,
+  });
   assert.throws(() => buildArchiveIndex([doc('a/x'), doc('a/y')]), /claimed by a\/x and a\/y/);
   assert.throws(() => buildArchiveIndex([
     doc('a/x', { canonicalUrls: ['https://anthropic.com/p'] }),
@@ -143,6 +161,14 @@ test('the index fails closed on ambiguous or malformed claims', () => {
   assert.doesNotThrow(() => buildArchiveIndex([
     doc('a/x', { sourceUrl: 'https://storage.googleapis.com/b/x.pdf' }),
   ]), 'a storage URL is its own identity');
+  // identity claims must agree with the archived bytes
+  assert.throws(() => buildArchiveIndex([doc('a/x', { sourceUrl: undefined })]), /source_url/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { sourceUrl: `https://assets.claude.com/${SHA_B}.pdf`, canonicalUrls: [] }),
+  ]), /names print c{40} but the archived bytes are a{40}/);
+  assert.throws(() => buildArchiveIndex([
+    doc('a/x', { canonicalUrls: [`https://assets.claude.com/${SHA_B}.pdf`] }),
+  ]), /CDN file/);
 });
 
 const FIXTURE_MARKDOWN = [
@@ -239,6 +265,43 @@ test('the archive-link audit accepts real targets and rejects every broken shape
   assert.deepEqual(kinds('<p><a href="/ai-system-cards/anthropic/card-a/#p-3">stray</a></p>'), [
     'unclassified-card-route-link',
   ]);
+  for (const stray of [
+    '/ai-system-cards/anthropic/card-a',
+    '/ai-system-cards/anthropic/card-a/?x=1',
+    'https://malob.github.io/ai-system-cards/anthropic/card-a/',
+  ]) {
+    assert.deepEqual(
+      auditArchiveLinks(`<p><a href="${stray}">stray</a></p>`, {
+        index, base: BASE, targetIds: () => null, origin: 'https://malob.github.io',
+      }).findings.map(({ kind }) => kind),
+      ['unclassified-card-route-link'],
+      stray,
+    );
+  }
+  // a companion or archive link of any other shape is a finding: static checks
+  // cannot otherwise tell a visible companion from a hidden one
+  const companion = /<a href="https:\/\/anthropic\.com\/card-a-system-card" class="xdoc-src"/;
+  assert.deepEqual(kinds(html.replace(companion, (m) => `${m} hidden`)), ['original-link-shape']);
+  assert.deepEqual(kinds(html.replace(companion, (m) => m.replace('class="xdoc-src"', 'class="xdoc-src" style="display:none"'))), [
+    'original-link-shape',
+  ]);
+  assert.deepEqual(kinds(html.replace(/(class="xdoc-src"[^>]*>)(<\/a>)/, '$1text$2')), ['original-link-shape']);
+  assert.deepEqual(kinds(html.replace(/aria-label="Original:[^"]*"/, 'aria-label=" "')), ['original-link-shape']);
+  assert.deepEqual(kinds(html.replace('class="xdoc" title=', 'class="xdoc" aria-hidden="true" title=')), [
+    'archive-link-shape',
+  ]);
+});
+
+test('card routes are recognised in every same-site form', () => {
+  assert.deepEqual(cardRoute(`${BASE}anthropic/card-a/#p-3`, BASE), { id: 'anthropic/card-a', fragment: 'p-3', exact: true });
+  assert.deepEqual(cardRoute(`${BASE}anthropic/card-a/`, BASE), { id: 'anthropic/card-a', fragment: null, exact: true });
+  assert.equal(cardRoute(`${BASE}anthropic/card-a`, BASE).exact, false);
+  assert.equal(cardRoute(`${BASE}anthropic/card-a/?q=1`, BASE).exact, false);
+  assert.equal(cardRoute(`https://malob.github.io${BASE}anthropic/card-a/`, BASE), null, 'no origin given');
+  assert.equal(cardRoute(`https://malob.github.io${BASE}anthropic/card-a/`, BASE, 'https://malob.github.io').exact, false);
+  assert.equal(cardRoute(`${BASE}cards/anthropic/card-a/source.pdf#page=3`, BASE), null);
+  assert.equal(cardRoute('https://example.com/ai-system-cards/anthropic/card-a/', BASE), null);
+  assert.equal(cardRoute('#p-3', BASE), null);
 });
 
 test('expected and observed rows agree on the fixture and diff what moved', async () => {
@@ -262,6 +325,41 @@ test('expected and observed rows agree on the fixture and diff what moved', asyn
   // a citation that stopped resolving (e.g. its card was re-onboarded) is a missing row
   const { missing: dropped } = diffArchiveLinkRows(expected, observedArchiveLinkRows('anthropic/citing', plain, BASE));
   assert.equal(dropped.length, 3);
+});
+
+test('a destination moved to another citation fails the occurrence projection (Codex review)', async () => {
+  // Opus 5.6 p.2: exchange the destinations of "August 2026 Risk Report" (an
+  // archive link) and "December 2026 AI R&D Risk Update" (external), moving the
+  // archive link and its companion together and keeping all visible text.
+  const index = archiveIndex();
+  const markdown = siteMarkdown('anthropic', 'claude-opus-5-6', `${BASE}cards/anthropic/claude-opus-5-6`);
+  const { html: plain } = await renderCard(markdown);
+  const { html } = await renderCard(markdown, { archiveLinks: { index, base: BASE } });
+  const pair = /<a href="[^"]+" class="xdoc"[^>]*>August 2026 Risk Report<\/a><a [^>]*class="xdoc-src"[^>]*><\/a>/.exec(html)[0];
+  const december = '<a href="https://www.anthropic.com/dec-2026-aird-risk-update">December 2026 AI R&#x26;D Risk Update</a>';
+  assert.ok(html.includes(december));
+  const swapped = html
+    .replace(december, '\u0000')
+    .replace(pair, '<a href="https://www.anthropic.com/dec-2026-aird-risk-update">August 2026 Risk Report</a>')
+    .replace('\u0000', pair.replace('>August 2026 Risk Report<', '>December 2026 AI R&#x26;D Risk Update<'));
+
+  // every per-link and aggregate check still passes…
+  const ids = (id) => new Map([[`p-${id}`, 1]]);
+  assert.deepEqual(auditArchiveLinks(swapped, { index, base: BASE, targetIds: () => ids(0) }).findings, []);
+  assert.deepEqual(
+    diffArchiveLinkRows(
+      observedArchiveLinkRows('x', html, BASE),
+      observedArchiveLinkRows('x', swapped, BASE),
+    ),
+    { missing: [], unexpected: [] },
+  );
+  // …but the citation-bound projection does not
+  assert.equal(diffLinkProjections(originalLinkProjection(plain), originalLinkProjection(html)), null);
+  const moved = diffLinkProjections(originalLinkProjection(plain), originalLinkProjection(swapped));
+  assert.deepEqual(
+    [moved.expected.text, moved.expected.href, moved.actual.href],
+    ['August 2026 Risk Report', 'https://www.anthropic.com/aug-2026-risk-report', 'https://www.anthropic.com/dec-2026-aird-risk-update'],
+  );
 });
 
 // Page anchors from a URL that names "whatever is current" (a pointer, a
@@ -300,7 +398,7 @@ test('every card re-points its links to hosted documents onto real archived page
   // a moved anchor or a citation that stopped resolving all change it
   const expectation = loadArchiveLinkExpectation();
   const current = archiveLinkExpectation(new Map([...rendered].map(([id, { plain }]) => [id, plain])));
-  assert.deepEqual(staleDocumentFindings(expectation), [], `archived bytes changed; run: ${ARCHIVE_LINKS_UPDATE}`);
+  assert.deepEqual(staleDocumentFindings(expectation), [], `archived documents or their identities changed; review, then run: ${ARCHIVE_LINKS_UPDATE}`);
   assert.deepEqual(
     diffArchiveLinkRows(expectation.links, current.links),
     { missing: [], unexpected: [] },
@@ -308,16 +406,27 @@ test('every card re-points its links to hosted documents onto real archived page
   );
 
   const sha = new Map(archiveDocuments().map(({ id, sha1 }) => [id, sha1.slice(0, 12)]));
+  const targetIdCache = new Map();
+  const targetIds = (target) => {
+    if (!targetIdCache.has(target)) {
+      targetIdCache.set(target, rendered.has(target) ? elementIds(rendered.get(target).html) : null);
+    }
+    return targetIdCache.get(target);
+  };
   const totals = { archiveLinks: 0, pageAnchored: 0, priorRevision: 0 };
   const mutableAnchors = [];
   for (const [id, { plain, html }] of rendered) {
-    const { findings, stats } = auditArchiveLinks(html, {
-      index,
-      base: BASE,
-      targetIds: (target) => (rendered.has(target) ? elementIds(rendered.get(target).html) : null),
-    });
+    const { findings, stats } = auditArchiveLinks(html, { index, base: BASE, targetIds });
     assert.deepEqual(findings, [], `${id}: ${JSON.stringify(findings, null, 2)}`);
     for (const key of Object.keys(totals)) totals[key] += stats[key];
+
+    // every link projects back onto its own citation: same text, position and
+    // original URL, so no destination is attached to the wrong citation
+    assert.equal(
+      diffLinkProjections(originalLinkProjection(plain), originalLinkProjection(html)),
+      null,
+      `${id}: a re-pointed link no longer matches its own citation`,
+    );
 
     // the rewrite is exactly the set of hosted-document links, in order
     const hosted = collectArticleLinks(plain)
@@ -361,4 +470,27 @@ test('every card re-points its links to hosted documents onto real archived page
   assert.ok(totals.pageAnchored > 0, 'the corpus must exercise page anchors');
   assert.ok(totals.priorRevision > 0, 'the corpus must exercise earlier prints');
   t.diagnostic(`audited ${JSON.stringify(totals)}`);
+});
+
+test('the stylesheet keeps page markers scrollable and the companion visible', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  // every rule whose selector names .pagemark, at any width: a display:none
+  // target cannot be scrolled to, so links to #p-N would open the page top
+  // (Codex review: the narrow tier hid them that way)
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, selector]) => /\.pagemark\b/.test(selector))
+    .map(([, selector, body]) => ({ selector: selector.trim(), body }));
+  assert.ok(rules.length > 0);
+  for (const { selector, body } of rules) {
+    assert.doesNotMatch(body, /display\s*:\s*none/, `${selector} hides page markers from fragment navigation`);
+  }
+  assert.ok(rules.some(({ body }) => /scroll-margin-top/.test(body)), 'page markers clear the sticky masthead');
+  // the companion's arrow is CSS-only, so its rules are the only thing that
+  // makes it visible; it keeps --ink-soft contrast, not --ink-faint (2.8:1)
+  assert.match(css, /a\.xdoc-src::after\s*\{\s*content:\s*"↗"/);
+  const companion = /:is\(\.article, \.sidenote\) a\.xdoc-src\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(companion, /color:\s*var\(--ink-soft\)/);
+  assert.doesNotMatch(companion, /display\s*:\s*none|visibility\s*:\s*hidden/);
 });

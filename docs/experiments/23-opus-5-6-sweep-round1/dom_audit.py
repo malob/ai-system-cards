@@ -25,7 +25,7 @@ AUDIT = r"""() => {
   const col = R(article);
   // page labels are CSS-generated (::before) on zero-size anchors: measure the label box
   const labels = [...document.querySelectorAll('.pagemark')]
-    .filter(e => getComputedStyle(e).display !== 'none')
+    .filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden')
     .map(e => ({id: e.id, r: R(e)}))
     .sort((a, b) => a.r.top - b.r.top);
   const labelOverlaps = [];

@@ -2307,3 +2307,20 @@ pointer/storage anchors name the target print's SHA-1 prefix. Each path was
 simulated and fails with a message naming the fix (experiment 24). Remaining
 unguarded: a mistyped pointer (the onboarding live check catches it) and a
 new publisher's URL forms (onboarding inspects its inventory).
+
+**Addendum 2 (2026-12-21): independent review.** The owner asked for a second
+model's review; Codex CLI (`gpt-6.3-astra`, xhigh, read-only) found eight
+issues and four minor ones, all confirmed and fixed (table in experiment 24):
+phone-width page anchors were `display:none` and could not be scrolled to (now
+hidden but laid out, with a scroll margin); a destination moved to another
+citation passed every check (every link is now bound to its own citation by an
+ordered projection against a render without re-pointing, in the tests and the
+built audit); `--check-live` checked reconstructed URLs and never failed (now
+exact, failing, and it detects undeclared pointers; `known_upstream_drift`
+records Argon's known drift); the expectation now tracks each card's full
+identity set and `--update` refuses removals without `--accept-removals`;
+identity claims must agree with the bytes; URL matching uses each host's
+established forms; companions have an enforced shape and 5.3:1 contrast;
+onboarding runs the inventory at step 6. The strict mutation suite (the
+renderer changed) replayed byte-identically against the committed baselines
+for eight cards; Fable 5's run was still in progress at this commit.

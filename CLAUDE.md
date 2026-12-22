@@ -318,14 +318,7 @@ table task and not a mandate to automate editorial decisions.
    (every `anthropic.com/<doc-slug>` that redirects to these bytes; required for a
    CDN-hosted source, `[]` if none) and, when other cards cite an earlier print, its
    SHA-1 under `prior_revisions`: links between archived documents open the
-   archive's pages from these facts and the bytes' SHA-1 (D80). Then run
-   `cd site && node scripts/archive-link-inventory.mjs --check-live --update`: it
-   verifies every pointer live and rewrites `site/archive-links.json`, the tracked
-   expectation the site tests and built audit enforce — review its diff (new
-   citations of this card, this card's citations of others) and commit it with the
-   card. Re-onboarding a revision (D66) changes the card's SHA-1: `--update` refuses
-   until the old SHA-1 is in `prior_revisions`, and a hand-reviewed page anchor into
-   the card (`REVIEWED_MUTABLE_PAGE_ANCHORS`) must be re-checked.
+   archive's pages from these facts and the bytes' SHA-1 (D80; step 6 checks them).
 2. **Census the signals** (pymupdf probe over all pages: text colors, fill colors,
    fonts, per-page counts) and author `style-manifest.yaml`: every recurring hex gets a
    role from the fixed vocabulary (D39) — verify ambiguous ones against page renders,
@@ -375,6 +368,19 @@ table task and not a mandate to automate editorial decisions.
    in `pipeline/`, never instances. After every fix, regenerate and gate the target
    plus every non-target certified document; inspect every diff, and require non-target
    byte identity unless a PDF-verified canon improvement was explicitly approved.
+   Once the canon is final, run `cd site && node scripts/archive-link-inventory.mjs
+   --check-live --update --out <scratch dir>` (D80). The live check must pass: every
+   declared pointer serves these bytes, and no undeclared pointer serves an archived
+   print. `--update` rewrites `site/archive-links.json`, the tracked expectation the
+   site tests and built audit enforce; review what it prints (`+` new citations of
+   and by this card, `-` anything removed) and the `inventory.md` table of document
+   links the archive does not host (a citation of this card in an unfamiliar URL form
+   belongs in its identities), then commit the file with the card. Re-onboarding a
+   revision (D66) changes a CDN card's SHA-1: `--update` refuses until the old SHA-1
+   is in `prior_revisions`, refuses any removed identity or citation without
+   `--accept-removals`, and a hand-reviewed page anchor into the card
+   (`REVIEWED_MUTABLE_PAGE_ANCHORS` in `archive-links.test.js`) must be re-checked
+   against the new page.
 7. Run the pinned corpus-wide `pipeline/verify_release.py`; it owns all card gates,
    artifact freshness, seams, site tests, and the clean build. If verifier/renderer
    code, source authority, or document canon changed, run the strict 8-trial, seed-5

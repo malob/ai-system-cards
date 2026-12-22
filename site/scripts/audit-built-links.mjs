@@ -6,10 +6,16 @@ import { auditPageHtml } from '../src/lib/article-dom.js';
 import {
   auditArchiveLinks,
   diffArchiveLinkRows,
+  diffLinkProjections,
   elementIds,
   observedArchiveLinkRows,
+  originalLinkProjection,
 } from '../src/lib/archive-links.js';
-import { loadArchiveLinkExpectation, staleDocumentFindings } from '../src/lib/archive-link-expectations.js';
+import {
+  loadArchiveLinkExpectation,
+  renderPlainCards,
+  staleDocumentFindings,
+} from '../src/lib/archive-link-expectations.js';
 import { listCardIds } from '../src/lib/card-inventory.js';
 import { archiveIndex } from '../src/lib/cards.js';
 import {
@@ -23,6 +29,7 @@ const SITE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // configured base moves, the final-DOM authority audit must be updated with it
 // instead of silently accepting whatever URL the renderer happened to emit.
 const SITE_BASE = '/ai-system-cards';
+const SITE_ORIGIN = 'https://malob.github.io';
 const cardIds = listCardIds();
 const failures = [];
 let ids = 0;
@@ -39,6 +46,11 @@ const index = archiveIndex();
 const expectation = loadArchiveLinkExpectation();
 const staleDocuments = staleDocumentFindings(expectation);
 if (staleDocuments.length) failures.push({ archiveLinkExpectation: staleDocuments });
+// Each card rendered without re-pointing: every built link must project back
+// onto its own citation (same text, position and original URL), so a
+// destination attached to the wrong citation fails even when every target
+// exists and every URL count matches.
+const plainArticles = await renderPlainCards({ assetBaseFor: (id) => `${SITE_BASE}/cards/${id}` });
 const builtIds = new Map();
 // IDs of a built card page, or null when the route was not built: links
 // between archived documents must land on a real route and, when they name a
@@ -97,7 +109,13 @@ for (const cardId of cardIds) {
     index,
     base: `${SITE_BASE}/`,
     targetIds: builtTargetIds,
+    origin: SITE_ORIGIN,
   });
+  const projectionDiff = diffLinkProjections(
+    originalLinkProjection(plainArticles.get(cardId)),
+    originalLinkProjection(html),
+  );
+  if (projectionDiff) archive.findings.push({ kind: 'archive-link-moved-citation', ...projectionDiff });
   archiveLinks += archive.stats.archiveLinks;
   archivePageAnchors += archive.stats.pageAnchored;
   const rowDiff = diffArchiveLinkRows(

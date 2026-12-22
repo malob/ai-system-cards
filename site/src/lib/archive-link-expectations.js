@@ -1,5 +1,6 @@
 // The tracked expectation for links between archived documents (D80):
-// site/archive-links.json. It records every archived document's SHA-1 and,
+// site/archive-links.json. It records every archived document's identities —
+// its bytes' SHA-1, source URL, publisher pointers and earlier prints — and,
 // for every citing card, each original URL that opens an archived page, the
 // page it opens, how it was identified, and how often it is cited. The site
 // tests and the built-page audit require the renderer's output to equal it,
@@ -18,15 +19,37 @@ export const ARCHIVE_LINKS_PATH = join(dirname(fileURLToPath(import.meta.url)), 
 export const ARCHIVE_LINKS_SCHEMA = 1;
 export const ARCHIVE_LINKS_UPDATE = 'cd site && node scripts/archive-link-inventory.mjs --update';
 
-/** Every card's article rendered without re-pointing: the canonical links. */
-export async function renderPlainCards() {
+/**
+ * Every card's article rendered without re-pointing: the canonical links.
+ * `assetBaseFor(id)` must match the page being compared when page-marker and
+ * figure hrefs matter (the built audit passes the deployed asset base).
+ */
+export async function renderPlainCards({ assetBaseFor = (id) => `/cards/${id}` } = {}) {
   const plain = new Map();
   for (const { vendor, slug, meta } of listCards()) {
     const id = `${vendor}/${slug}`;
-    const { html } = await renderCard(siteMarkdown(vendor, slug, `/cards/${id}`), { chips: meta.chips ?? {} });
+    const { html } = await renderCard(siteMarkdown(vendor, slug, assetBaseFor(id)), { chips: meta.chips ?? {} });
     plain.set(id, html);
   }
   return plain;
+}
+
+/**
+ * Every archived document's identities, as the expectation records them.
+ * Removing any of them (a pointer, an earlier print, the bytes a re-onboarding
+ * replaced) changes this, so it is reviewed even when no current citation
+ * uses it — a future card's citation would otherwise stay external silently.
+ */
+export function documentIdentities() {
+  return archiveDocuments()
+    .map(({ id, sha1, sourceUrl, canonicalUrls, priorRevisions }) => ({
+      id,
+      sha1,
+      sourceUrl,
+      canonicalUrls: [...(canonicalUrls ?? [])].sort(),
+      priorRevisions: priorRevisions.map((prior) => prior.sha1).sort(),
+    }))
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
 /** The expectation the current cards imply. `plain` maps card id → plain article HTML. */
@@ -34,9 +57,7 @@ export function archiveLinkExpectation(plain) {
   const index = archiveIndex();
   return {
     schema: ARCHIVE_LINKS_SCHEMA,
-    documents: archiveDocuments()
-      .map(({ id, sha1 }) => ({ id, sha1 }))
-      .sort((a, b) => (a.id < b.id ? -1 : 1)),
+    documents: documentIdentities(),
     links: sortArchiveLinkRows(
       [...plain].flatMap(([id, html]) => expectedArchiveLinkRows(id, html, index)),
     ),
@@ -60,13 +81,17 @@ export function writeArchiveLinkExpectation(expectation, path = ARCHIVE_LINKS_PA
   writeFileSync(path, `${JSON.stringify(expectation, null, 2)}\n`);
 }
 
-/** Findings when the archived documents' bytes differ from the expectation's. */
+/** Findings when the archived documents' identities differ from the expectation's. */
 export function staleDocumentFindings(expectation) {
-  const want = JSON.stringify(expectation.documents);
-  const have = JSON.stringify(
-    archiveDocuments().map(({ id, sha1 }) => ({ id, sha1 })).sort((a, b) => (a.id < b.id ? -1 : 1)),
-  );
-  return want === have
-    ? []
-    : [{ kind: 'archive-link-expectation-stale-documents', expected: expectation.documents, update: ARCHIVE_LINKS_UPDATE }];
+  const current = documentIdentities();
+  const key = (doc) => JSON.stringify(doc);
+  const have = new Set(current.map(key));
+  const want = new Set(expectation.documents.map(key));
+  const changed = [
+    ...expectation.documents.filter((doc) => !have.has(key(doc))).map((doc) => ({ recorded: doc })),
+    ...current.filter((doc) => !want.has(key(doc))).map((doc) => ({ current: doc })),
+  ];
+  return changed.length
+    ? [{ kind: 'archive-link-expectation-stale-documents', changed, update: ARCHIVE_LINKS_UPDATE }]
+    : [];
 }

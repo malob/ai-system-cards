@@ -13,15 +13,15 @@ import { visit, SKIP } from 'unist-util-visit';
 
 // Publisher CDNs that address a file by the SHA-1 of its bytes, with the same
 // keys on all three (Anthropic's website CMS is Sanity, whose file IDs are
-// content hashes; experiment 24 checked one archived print on each):
-// www-cdn.anthropic.com/<sha1>/<name>.pdf and /<sha1>.pdf, assets.claude.com/
-// <sha1>.pdf (the 2026 CDN), cdn.sanity.io/files/<project>/<dataset>/<sha1>.pdf.
-// A hash identifies one exact print: the strongest identity a link can carry.
-const CDN_HASH_PATH = /^\/([0-9a-f]{40})(?:\.pdf)?(?:\/|$)/;
+// content hashes; experiment 24 checked one archived print on each). Only each
+// host's established PDF form counts: www-cdn.anthropic.com/<sha1>.pdf and
+// /<sha1>/<name>.pdf, assets.claude.com/<sha1>.pdf (the 2026 CDN), and
+// cdn.sanity.io/files/<project>/<dataset>/<sha1>.pdf, on the default port. A
+// hash identifies one exact print: the strongest identity a link can carry.
 export const CONTENT_ADDRESSED_PATHS = new Map([
-  ['www-cdn.anthropic.com', CDN_HASH_PATH],
-  ['assets.claude.com', CDN_HASH_PATH],
-  ['cdn.sanity.io', /^\/files\/[^/]+\/[^/]+\/([0-9a-f]{40})\.[a-z0-9]+$/],
+  ['www-cdn.anthropic.com', /^\/([0-9a-f]{40})(?:\.pdf|\/[^/]+\.pdf)$/],
+  ['assets.claude.com', /^\/([0-9a-f]{40})\.pdf$/],
+  ['cdn.sanity.io', /^\/files\/[^/]+\/[^/]+\/([0-9a-f]{40})\.pdf$/],
 ]);
 const SHA1 = /^[0-9a-f]{40}$/;
 
@@ -48,6 +48,9 @@ function httpUrl(href) {
   }
 }
 
+// decodeURI leaves reserved characters (%2F, %23, %3F…) encoded, so decoding
+// can normalize an escaped hex digit or slug letter but never invent a path
+// segment, query or fragment.
 function safeDecode(value) {
   try {
     return decodeURI(value);
@@ -56,27 +59,45 @@ function safeDecode(value) {
   }
 }
 
+function safeDecodeComponent(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 /**
- * Scheme-, `www.`- and trailing-slash-insensitive key for a document URL; the
- * fragment is dropped and the query kept. anthropic.com serves every document
- * pointer both as /<doc-slug> and as /document/<doc-slug> (verified by
- * redirect for every archived Anthropic document, experiment 24), so the
- * /document segment is folded on that host only.
+ * Key for a document URL: scheme-insensitive, host lowercased with any
+ * non-default port kept, path percent-normalized, query kept, fragment dropped.
+ * Only anthropic.com's own equivalences are folded — it serves each document
+ * pointer as /<doc-slug> and /document/<doc-slug>, with or without `www.` and
+ * a trailing slash (verified by redirect for every archived Anthropic
+ * document, experiment 24). Other hosts are taken literally.
  */
 export function urlKey(href) {
   const url = httpUrl(href);
   if (!url) return null;
-  const host = url.hostname.toLowerCase().replace(/^www\./, '');
-  let path = safeDecode(url.pathname).replace(/\/+$/, '');
-  if (host === 'anthropic.com') path = path.replace(/^\/document(?=\/)/, '');
+  let host = url.host.toLowerCase();
+  let path = safeDecode(url.pathname);
+  if (host === 'anthropic.com' || host === 'www.anthropic.com') {
+    host = 'anthropic.com';
+    path = path.replace(/\/+$/, '').replace(/^\/document(?=\/)/, '');
+  }
   return `${host}${path}${url.search}`;
 }
 
 /** The exact print a content-addressed CDN URL names, or null. */
 export function contentHash(href) {
   const url = httpUrl(href);
-  const path = url && CONTENT_ADDRESSED_PATHS.get(url.hostname.toLowerCase());
-  return path?.exec(url.pathname)?.[1] ?? null;
+  if (!url || url.port) return null;
+  const path = CONTENT_ADDRESSED_PATHS.get(url.hostname.toLowerCase());
+  return path?.exec(safeDecode(url.pathname))?.[1] ?? null;
+}
+
+function contentAddressedHost(href) {
+  const url = httpUrl(href);
+  return Boolean(url && CONTENT_ADDRESSED_PATHS.has(url.hostname.toLowerCase()));
 }
 
 /**
@@ -87,7 +108,7 @@ export function contentHash(href) {
 export function pdfPage(href) {
   const hash = httpUrl(href)?.hash ?? '';
   for (const param of hash.replace(/^#/, '').split('&')) {
-    const match = /^page=(\d+(?:\.\d+)?)$/i.exec(param);
+    const match = /^page=(\d+(?:\.\d+)?)$/i.exec(safeDecodeComponent(param));
     if (match) {
       const page = Math.trunc(Number(match[1]));
       return page >= 1 ? page : null;
@@ -122,6 +143,14 @@ export function buildArchiveIndex(documents) {
     if (typeof raw.sha1 !== 'string' || !SHA1.test(raw.sha1)) {
       throw new TypeError(`${raw.id}: sha1 must be 40 lowercase hex digits`);
     }
+    if (!httpUrl(raw.sourceUrl)) {
+      throw new TypeError(`${raw.id}: source_url must be an http(s) URL: ${raw.sourceUrl}`);
+    }
+    // A CDN source_url names one print; it must be the archived one.
+    const sourceHash = contentHash(raw.sourceUrl);
+    if (sourceHash && sourceHash !== raw.sha1) {
+      throw new Error(`${raw.id}: source_url names print ${sourceHash} but the archived bytes are ${raw.sha1}`);
+    }
     const document = Object.freeze({
       id: raw.id,
       title: String(raw.title ?? raw.id),
@@ -151,12 +180,20 @@ export function buildArchiveIndex(documents) {
         + 'document (anthropic.com/<doc-slug>), or [] if it has none',
       );
     }
+    for (const href of raw.canonicalUrls ?? []) {
+      if (contentAddressedHost(href)) {
+        throw new Error(
+          `${raw.id}: canonical_urls lists a CDN file (${href}); a pointer is the publisher's `
+          + 'redirect, and an earlier print belongs under prior_revisions',
+        );
+      }
+    }
     const urls = [
       ...(raw.canonicalUrls ?? []).map((href) => [href, MATCH_KINDS.POINTER]),
-      ...(raw.sourceUrl === undefined || raw.sourceUrl === null ? [] : [[raw.sourceUrl, MATCH_KINDS.SOURCE]]),
+      [raw.sourceUrl, MATCH_KINDS.SOURCE],
     ];
     for (const [href, kind] of urls) {
-      if (contentHash(href)) continue; // a CDN URL is identified by its hash above
+      if (sourceHash && href === raw.sourceUrl) continue; // identified by its hash above
       const key = urlKey(href);
       if (!key) throw new TypeError(`${raw.id}: ${kind} must be an http(s) URL: ${href}`);
       claim(byUrl, key, { document, kind }, 'URL');
@@ -293,9 +330,13 @@ export function collectArticleLinks(html) {
   if (!root) throw new Error('no <article class="article"> in page');
   const links = [];
   let page = null;
-  const walk = (node, parent) => {
+  const walk = (node, parent, inFootnotes) => {
+    const attrs = node.tagName ? attrsOf(node) : {};
+    // the renderer relocates footnote definitions to the end, after the last
+    // page marker: their links have no source page of their own here
+    const footnotes = inFootnotes || (node.tagName === 'section'
+      && (Object.hasOwn(attrs, 'data-footnotes') || tokens(node).includes('footnotes')));
     if (node.tagName === 'a') {
-      const attrs = attrsOf(node);
       const classes = tokens(node);
       if (classes.includes('pagemark')) page = Number(/^p-(\d+)$/.exec(attrs.id ?? '')?.[1]) || page;
       links.push({
@@ -304,13 +345,14 @@ export function collectArticleLinks(html) {
         href: attrs.href ?? null,
         classes,
         text: textOf(node).replace(/\s+/g, ' ').trim(),
-        page,
+        page: footnotes ? null : page,
+        footnote: footnotes,
         attrs,
       });
     }
-    for (const child of node.childNodes ?? []) walk(child, node);
+    for (const child of node.childNodes ?? []) walk(child, node, footnotes);
   };
-  walk(root, null);
+  walk(root, null, false);
   return links;
 }
 
@@ -323,24 +365,79 @@ function nextElementSibling(node, parent) {
   return null;
 }
 
+const SITE_PLACEHOLDER_ORIGIN = 'https://archive-site.invalid';
+
+/**
+ * The card a site link opens, or null: `{ id, fragment, exact }`. Relative,
+ * path-absolute and (given `origin`) absolute same-site forms all count, with
+ * or without the trailing slash or a query, so no route into a card can hide
+ * from the audit; `exact` is true only for the renderer's own canonical form.
+ */
+export function cardRoute(href, base, origin = null) {
+  if (typeof href !== 'string' || !href.trim()) return null;
+  let url;
+  try {
+    url = new URL(href, SITE_PLACEHOLDER_ORIGIN);
+  } catch {
+    return null;
+  }
+  if (url.origin !== SITE_PLACEHOLDER_ORIGIN && url.origin !== origin) return null;
+  const path = safeDecode(url.pathname);
+  if (!path.startsWith(base)) return null;
+  const match = /^([^/]+\/[^/]+)\/?$/.exec(path.slice(base.length));
+  if (!match) return null;
+  const fragment = url.hash ? safeDecodeComponent(url.hash.slice(1)) : null;
+  return {
+    id: match[1],
+    fragment,
+    exact: href === `${base}${match[1]}/${fragment === null ? '' : `#${fragment}`}`,
+  };
+}
+
+const ARCHIVE_LINK_ATTRIBUTES = ['class', 'data-archive-match', 'href', 'title'].join(',');
+const COMPANION_ATTRIBUTES = ['aria-label', 'class', 'data-pagefind-ignore', 'href', 'title'].join(',');
+
+// The exact shapes the renderer emits. Anything else — a hidden, styled,
+// relabelled or text-bearing variant — is a finding, because static checks
+// cannot otherwise tell a visible companion from one a browser never shows.
+function shapeProblem(node, kind) {
+  const attrs = attrsOf(node);
+  const names = Object.keys(attrs).sort().join(',');
+  if (kind === 'archive') {
+    if (names !== ARCHIVE_LINK_ATTRIBUTES) return `attributes ${names}`;
+    if (attrs.class !== ARCHIVE_LINK_CLASS) return `class ${attrs.class}`;
+    if (!attrs.title.trim()) return 'empty title';
+    return null;
+  }
+  if (names !== COMPANION_ATTRIBUTES) return `attributes ${names}`;
+  if (attrs.class !== ORIGINAL_LINK_CLASS) return `class ${attrs.class}`;
+  if ((node.childNodes ?? []).length) return 'content';
+  if (!attrs['aria-label'].trim()) return 'empty accessible name';
+  if (!httpUrl(attrs.href)) return 'non-http original';
+  return null;
+}
+
 /**
  * Audit re-pointed links in rendered HTML. `targetIds(id)` returns the element
  * IDs of the archived document's own page (a Map of id → occurrence count, or
  * null when that page does not exist), so a link is accepted only when its
  * route exists and its page marker exists exactly once there. Also fails a
  * link to a hosted document that was left external, a companion without its
- * archive link, and any other link into a card route.
+ * archive link, a link or companion of any other shape, and any other link
+ * into a card route. Binding each archive link to its own citation (text and
+ * position) is `originalLinkProjection`'s job.
  */
-export function auditArchiveLinks(html, { index, base, targetIds }) {
+export function auditArchiveLinks(html, { index, base, targetIds, origin = null }) {
   const findings = [];
   const stats = { archiveLinks: 0, pageAnchored: 0, priorRevision: 0 };
-  const routePattern = new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^/#?]+/[^/#?]+)/(?:#(.*))?$`);
   for (const link of collectArticleLinks(html)) {
     const { href, classes } = link;
     const at = { page: link.page, text: link.text, href };
     if (classes.includes(ARCHIVE_LINK_CLASS)) {
       stats.archiveLinks += 1;
-      const route = routePattern.exec(href ?? '');
+      const shape = shapeProblem(link.node, 'archive');
+      if (shape) findings.push({ kind: 'archive-link-shape', problem: shape, ...at });
+      const route = cardRoute(href, base, origin);
       const companion = nextElementSibling(link.node, link.parent);
       const original = companion?.tagName === 'a' && tokens(companion).includes(ORIGINAL_LINK_CLASS)
         ? attrsOf(companion).href
@@ -366,34 +463,74 @@ export function auditArchiveLinks(html, { index, base, targetIds }) {
       }
       if (expected.page) stats.pageAnchored += 1;
       if (expected.kind === MATCH_KINDS.PRIOR) stats.priorRevision += 1;
-      const ids = targetIds(route[1]);
+      const ids = targetIds(route.id);
       if (!ids) {
-        findings.push({ kind: 'archive-link-missing-route', route: route[1], ...at });
-      } else if (route[2] !== undefined && ids.get(route[2]) !== 1) {
+        findings.push({ kind: 'archive-link-missing-route', route: route.id, ...at });
+      } else if (route.fragment !== null && ids.get(route.fragment) !== 1) {
         findings.push({
           kind: 'archive-link-missing-target',
-          route: route[1],
-          targetId: route[2],
-          count: ids.get(route[2]) ?? 0,
+          route: route.id,
+          targetId: route.fragment,
+          count: ids.get(route.fragment) ?? 0,
           ...at,
         });
       }
       continue;
     }
     if (classes.includes(ORIGINAL_LINK_CLASS)) {
-      const previous = link.parent?.childNodes?.[link.parent.childNodes.indexOf(link.node) - 1];
+      const shape = shapeProblem(link.node, 'companion');
+      if (shape) findings.push({ kind: 'original-link-shape', problem: shape, ...at });
+      const siblings = link.parent?.childNodes ?? [];
+      const previous = siblings[siblings.indexOf(link.node) - 1];
       if (!(previous?.tagName === 'a' && tokens(previous).includes(ARCHIVE_LINK_CLASS))) {
         findings.push({ kind: 'orphan-original-link', ...at });
       }
       continue;
     }
-    if (routePattern.test(href ?? '')) {
+    if (cardRoute(href, base, origin)) {
       findings.push({ kind: 'unclassified-card-route-link', ...at });
     } else if (resolveArchiveLink(href, index)) {
       findings.push({ kind: 'hosted-document-left-external', target: resolveArchiveLink(href, index).id, ...at });
     }
   }
   return { findings, stats };
+}
+
+/**
+ * The article's links as the canonical Markdown authored them, in document
+ * order: each <a> with its text, classes and href, where an archive link
+ * reports its companion's original href and the companion is folded away.
+ * Equal projections of a page rendered with and without re-pointing bind every
+ * archive link to its own citation — its text, its position among all links,
+ * and its original URL — so a destination moved to another citation fails.
+ */
+export function originalLinkProjection(html) {
+  const projection = [];
+  for (const link of collectArticleLinks(html)) {
+    if (link.classes.includes(ORIGINAL_LINK_CLASS)) continue;
+    let { href } = link;
+    if (link.classes.includes(ARCHIVE_LINK_CLASS)) {
+      const companion = nextElementSibling(link.node, link.parent);
+      href = companion && tokens(companion).includes(ORIGINAL_LINK_CLASS) ? attrsOf(companion).href ?? null : null;
+    }
+    projection.push({
+      text: link.text,
+      href,
+      classes: link.classes.filter((name) => name !== ARCHIVE_LINK_CLASS).join(' '),
+    });
+  }
+  return projection;
+}
+
+/** The first position where two link projections differ, or null. */
+export function diffLinkProjections(expected, actual) {
+  const length = Math.max(expected.length, actual.length);
+  for (let i = 0; i < length; i += 1) {
+    if (JSON.stringify(expected[i]) !== JSON.stringify(actual[i])) {
+      return { index: i, expected: expected[i] ?? null, actual: actual[i] ?? null, lengths: [expected.length, actual.length] };
+    }
+  }
+  return null;
 }
 
 /** Element-ID occurrence counts of a complete page or fragment. */
@@ -458,16 +595,15 @@ export function expectedArchiveLinkRows(source, plainHtml, index) {
 
 /** Rows a rendered or built page actually carries: each archive link and its companion. */
 export function observedArchiveLinkRows(source, html, base) {
-  const routePattern = new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^/#?]+/[^/#?]+)/(?:#(.*))?$`);
   const entries = [];
   for (const link of collectArticleLinks(html)) {
     if (!link.classes.includes(ARCHIVE_LINK_CLASS)) continue;
     const companion = nextElementSibling(link.node, link.parent);
-    const route = routePattern.exec(link.href ?? '');
+    const route = cardRoute(link.href, base);
     entries.push({
       original: companion && tokens(companion).includes(ORIGINAL_LINK_CLASS) ? attrsOf(companion).href ?? null : null,
-      target: route?.[1] ?? null,
-      anchor: route?.[2] ?? null,
+      target: route?.id ?? null,
+      anchor: route?.fragment ?? null,
       match: link.attrs['data-archive-match'] ?? null,
     });
   }
