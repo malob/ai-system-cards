@@ -1,0 +1,65 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-22 signal census (pymupdf span/fill/
+# stroke probe over all 81 pages) + page-render inspection of every ambiguous
+# signal (pp.13, 14, 16, 18, 35, 50, 54).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE: the fifth Google DeepMind report in the gemini-4-argon template, but
+# printed from a browser (Chrome, Skia/PDF m160) rather than exported by the
+# Google Docs renderer: no PDF outline and no table, paragraph, list or heading
+# tags, so `heading_source: outline` and `tagged_tables` cannot apply and
+# typography and geometry carry the structure.
+
+card: google-deepmind/gemini-helium
+status: >-
+  roles seeded mechanically 2026-12-22; verified against page renders; closure
+  rule applies to anything not listed
+
+text_colors:
+  "#101010": {role: body}
+  "#000000": {role: body}
+  "#1155cc": {role: link}
+  "#666666": {role: heading}   # 12pt numbered H5 heads + 11pt italic H6 heads
+  "#1a73e8": {role: table-header-text}   # blue header text in #e8f0fe bands;
+                                         # also the 16pt H3 heads (size-detected)
+  "#434343": {role: body, note: heading-tier}   # 14pt H4 heads (size-detected)
+  "#202124": {role: body, note: paste-artifact}   # 7 pages
+  # cover / TOC-page chrome (pages excluded from conversion)
+  "#212226": {role: page-furniture}   # cover title p.1
+  "#b2bbc5": {role: page-furniture}   # cover subtitle p.1
+  "#45474d": {role: page-furniture}   # 'Gemini Helium — Safety & Security Report' p.2 (TOC page)
+
+fills:
+  "#e8f0fe": {role: table-header-fill, exclude: true}   # light-blue header bands
+                                                        # (pp.13, 35, 50, 54)
+  "#f1f3f4": {role: page-furniture, exclude: true}   # tint of the bordered CCL
+                                                     # definition boxes (pp.16, 18)
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Heading tiers (D16 grammar): the Google Docs default heading styles, as on
+# gemini-4-neon. With no outline to check against, the tier-styled lines are
+# cross-checked with the contents page (p.2), which lists the first two levels.
+headings:
+  - {size: 22, color: "#101010", level: 2}               # '1. Introduction'
+  - {size: 16, color: "#1a73e8", level: 3}               # '2.1 Model Training'
+  - {size: 14, color: "#434343", level: 4}               # '2.4.1 Monitoring and Prevention'
+  - {size: 12, color: "#666666", level: 5}               # '3.2.1.1 Overview'
+  - {size: 11, color: "#666666", italic: true, level: 6} # 'Cyber Agentic Evaluations'
+
+# No smart-chip vocabulary in this document. meta.yaml chips: {}
+
+document:
+  toc_pages: [2]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer (printed = PDF page - 1), excluded
+  # internal links follow the PDF destination, never the anchor text (D70)
+  link_text_resolution: geometry
+  # the gemini-4-argon template knobs that need no tags (D70-D71): deliberate
+  # in-cell returns, header rows from the #e8f0fe band, cell styling from each
+  # cell's own span run
+  cell_fit_breaks: true
+  header_rows_by_fill: true
+  cell_run_restyle: true

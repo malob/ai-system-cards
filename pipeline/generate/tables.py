@@ -56,6 +56,8 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             entries = [synth]
     if TAGGED_TABLES and oracle_page is not None:
         entries = _reconcile_tag_tables(entries, oracle_page)
+    if str(page_no) in cache and (oracle_page or {}).get("browser_print"):
+        entries = _add_drawn_boxes(entries, oracle_page)
     if oracle_page is not None and not TAGGED_TABLES:
         # on a fully ruled table the drawn grid settles each cell's READING
         # ORDER where docling scrambled it (alignment-risk-update-claude-
@@ -180,6 +182,51 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
                 entry["tag_rows"] = ends
         out.append(entry)
     return out
+
+
+def _add_drawn_boxes(entries: list, oracle_page: dict) -> list:
+    """A bordered ONE-column box docling skipped, as the one-column table the
+    ordinary exporter's tags make of it (the CCL definition boxes, gemini-
+    helium pp.16, 18): two vertical rules, closed by full-width horizontal
+    rules at top and bottom, inner full-width rules cutting rows. Lines a
+    paragraph gap apart are separate paragraphs."""
+    import html as _h
+    out = list(entries)
+    vr = sorted(oracle_page.get("vrules", []), key=lambda r: r[0])
+    for i, left in enumerate(vr):
+        side = [r for r in vr[i + 1:] if abs(r[1] - left[1]) <= 2 and abs(r[3] - left[3]) <= 2]
+        if len(side) != 1:      # one partner exactly: more rules are columns
+            continue
+        x0, x1, y0, y1 = left[0], side[0][0], left[1], left[3]
+        if any(e["bbox"][1] < y1 and y0 < e["bbox"][3] for e in out):
+            continue
+        ys = sorted({r[1] for r in oracle_page.get("hrules", [])
+                     if r[0] <= x0 + 2 and r[2] >= x1 - 2 and y0 - 2 <= r[1] <= y1 + 2})
+        if len(ys) < 2 or ys[0] > y0 + 2 or ys[-1] < y1 - 2:
+            continue
+        rows = []
+        for a, b in zip(ys, ys[1:]):
+            lines = _line_lists(sorted(
+                (s for s in _table_spans(oracle_page, [x0, a, x1, b])
+                 if s["text"].strip() and s.get("zone") == "body"),
+                key=lambda s: (s["bbox"][1], s["bbox"][0])))
+            if not lines:
+                continue
+            paras, bottom = [], None
+            for ln in lines:
+                top = min(s["bbox"][1] for s in ln)
+                height = max(s["bbox"][3] for s in ln) - top
+                if bottom is None or top - bottom > 0.45 * height:
+                    paras.append([])
+                paras[-1].append("".join(s["text"] for s in ln).strip())
+                bottom = max(s["bbox"][3] for s in ln)
+            rows.append("<tr><td>" + "<br><br>".join(
+                _h.escape(_join_wrapped(p), quote=False) for p in paras) + "</td></tr>")
+        if rows:
+            out.append({"bbox": [x0, ys[0], x1, ys[-1]],
+                        "html": "<table><tbody>" + "".join(rows) + "</tbody></table>",
+                        "grid_ordered": True})
+    return sorted(out, key=lambda e: e["bbox"][1])
 
 
 def _grid_adds_empty_cells(doc_html: str, grid_html: str, ref_digits: str = "") -> bool:
@@ -1938,6 +1985,12 @@ def _x_columns(oracle_page: dict, bbox: list) -> list[list]:
         cx = (s["bbox"][0] + s["bbox"][2]) / 2
         key = next((k for k in by_cx if abs(k - cx) <= 3), None)
         by_cx.setdefault(cx if key is None else key, []).append(s)
+    # ...and RIGHT-ALIGNED cells on a right edge ('Rated' / 'thoughts' /
+    # '(N)', gemini-helium Table 3.2 p.35)
+    by_x1: dict[float, list] = {}
+    for s in spans:
+        key = next((k for k in by_x1 if abs(k - s["bbox"][2]) <= 1), None)
+        by_x1.setdefault(s["bbox"][2] if key is None else key, []).append(s)
     # the drawn vertical rules of a fully ruled table (the grid synthesis's
     # own test) mark its true column starts
     vr = None
@@ -1946,7 +1999,8 @@ def _x_columns(oracle_page: dict, bbox: list) -> list[list]:
                      if bbox[0] - 4 <= r[0] <= bbox[2] + 4})
     return ([sorted(c, key=lambda s: s["bbox"][1]) for c in by_x.values()]
             + _column_regions(spans, vr)
-            + [sorted(c, key=lambda s: s["bbox"][1]) for c in by_cx.values() if len(c) > 1])
+            + [sorted(c, key=lambda s: s["bbox"][1])
+               for group in (by_cx, by_x1) for c in group.values() if len(c) > 1])
 
 
 def _unique_col_run(sq: str, cols: list[list]) -> list | None:
@@ -3251,6 +3305,18 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
                     subs[k] = b2
         cell_x2 = max(s["bbox"][2] for s in srcs)
         right = min([e for e in edges if e > cell_x2 + 2], default=bbox[2]) - 6
+        # the next column's TEXT can start far right of its border (centred
+        # numbers): a drawn border, less the cell's own padding, is the limit
+        # a line really wraps at (gemini-helium Table 5.1 p.50, 'hidden
+        # health' / 'scenario')
+        limit = right - 12
+        cell_x0 = min(s["bbox"][0] for s in srcs)
+        mid = (srcs[0]["bbox"][1] + srcs[0]["bbox"][3]) / 2
+        ruled = [r[0] for r in oracle_page.get("vrules", []) if r[1] - 2 <= mid <= r[3] + 2]
+        lefts = [x for x in ruled if x <= cell_x0 + 1]
+        rights = [x for x in ruled if x >= cell_x2 - 1]
+        if lefts and rights:
+            limit = min(limit, min(rights) - min(8, cell_x0 - max(lefts)))
         breaks = {}
         for k in range(1, len(srcs)):
             a, b = srcs[k - 1], srcs[k]
@@ -3276,7 +3342,7 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
             word = b["text"].strip().split(" ")[0]
             w = ((b["bbox"][2] - b["bbox"][0]) * len(word)
                  / max(1, len(b["text"].rstrip())))
-            fits = bool(word) and a["bbox"][2] + 0.25 * line_h + w <= right - 12
+            fits = bool(word) and a["bbox"][2] + 0.25 * line_h + w <= limit
             if is_lead or fits:
                 breaks[k - 1] = "<br>"
         # ITALIC runs (D42's in-cell italics live in restyle's segmentation,

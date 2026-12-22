@@ -18,6 +18,7 @@ from pathlib import Path
 import fitz
 
 import norm
+import pdftext
 
 BOLD, ITALIC, SUPER = 16, 2, 1
 BODY_SIZE = 11.0  # this card's body font size
@@ -137,7 +138,7 @@ def extract_page(page) -> dict:
     image_rects = _image_rects(page)
     spans = []
     line_id = 0
-    for blk_id, blk in enumerate(page.get_text("dict")["blocks"]):
+    for blk_id, blk in enumerate(pdftext.page_dict(page)["blocks"]):
         if blk["type"] != 0:
             continue
         for line in blk["lines"]:
@@ -276,7 +277,7 @@ def extract_page(page) -> dict:
     links = {"uri": [], "goto": []}
     seen_uris = {}
     for l in page.get_links():
-        anchor = page.get_text(clip=fitz.Rect(l["from"])).strip().replace("\n", " ")
+        anchor = pdftext.clip_text(page, l["from"]).strip().replace("\n", " ")
         if l["kind"] == fitz.LINK_URI:
             # a line-wrapped URL yields multiple annotations for ONE logical
             # link — merge same-URI annotations on a page
@@ -349,7 +350,7 @@ def extract_page(page) -> dict:
             boxes.append({"color": col, "bbox": [round(v, 1) for v in r]})
         elif 6 < r.height < 30 and 9 < r.width < 250:  # 9pt: tiny '[…]' placeholder pills count
             # narrow rect = inline pill (chip / placeholder / code span)
-            t = page.get_text(clip=r).strip().replace("\n", " ")
+            t = pdftext.clip_text(page, r).strip().replace("\n", " ")
             if t:
                 pills.append({"color": col, "text": t, "bbox": [round(v, 1) for v in r]})
         elif r.height <= 2.5 and 8 <= r.width <= 250:
@@ -506,6 +507,11 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
             pages[pno - 1].setdefault("outline", []).append(
                 {"title": title, "level": lvl,
                  "y": round(to.y, 1) if to is not None else None})
+    # additive `browser_print` key: the exporter wrote no table, paragraph or
+    # heading tags, so the generator reads those from what the page draws
+    if pdftext.browser_print(doc):
+        for p in pages:
+            p["browser_print"] = True
     _mark_unflagged_refs(pages)
     # ADJACENT refs: two markers set back to back ('CyScenarioBench⁷⁸',
     # gemini-4-argon p.34) arrive as ONE superscript span '78'. Where the

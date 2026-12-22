@@ -583,7 +583,13 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 # eval' finding continued as '6/10 safety-evaluation…')
                 n_cells = len(tables.re.findall(r"<t[hd][ >]", _tbl_rows(blk["html"])[0]))
                 forced = (len(tables.re.findall(r"<tr>", out[-1]["html"])), [None] * n_cells)
-            if forced is not None and not tables.TAGGED_TABLES:
+            elif (blk.get("browser_print")
+                    and _sparse_continuation(out[-1]["html"], blk["html"])):
+                # no tags at all: the shape is the only record of a cut row
+                # (gemini-helium Table 3.1 pp.13→14)
+                n_cells = len(tables.re.findall(r"<t[hd][ >]", _tbl_rows(blk["html"])[0]))
+                forced = (len(tables.re.findall(r"<tr>", out[-1]["html"])), [None] * n_cells)
+            if forced is not None and not (tables.TAGGED_TABLES or blk.get("browser_print")):
                 # outside the tagged-table template the seam heuristics stay
                 # authoritative; the tags only rescue a cut row they leave
                 # unmerged (aird-risk-update-2026-12 pp.43→44, whose

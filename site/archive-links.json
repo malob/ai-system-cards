@@ -170,6 +170,13 @@
       "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
       "canonicalUrls": [],
       "priorRevisions": []
+    },
+    {
+      "id": "google-deepmind/gemini-helium",
+      "sha1": "276a4852c1c29b9b89883df5ad44e42b31043f15",
+      "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
+      "canonicalUrls": [],
+      "priorRevisions": []
     }
   ],
   "links": [
@@ -788,6 +795,38 @@
       "anchor": "p-203",
       "match": "source-url",
       "count": 1
+    },
+    {
+      "source": "google-deepmind/gemini-helium",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-carbon",
+      "anchor": null,
+      "match": "source-url",
+      "count": 3
+    },
+    {
+      "source": "google-deepmind/gemini-helium",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-hydrogen",
+      "anchor": null,
+      "match": "source-url",
+      "count": 3
+    },
+    {
+      "source": "google-deepmind/gemini-helium",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-neon",
+      "anchor": null,
+      "match": "source-url",
+      "count": 5
+    },
+    {
+      "source": "google-deepmind/gemini-helium",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "anchor": null,
+      "match": "source-url",
+      "count": 9
     }
   ]
 }

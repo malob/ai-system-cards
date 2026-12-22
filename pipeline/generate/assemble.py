@@ -677,7 +677,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
     # table blocks slotted by their top y-coordinate
     table_blocks = [{"type": "table_html", "html": t["html"], "page": pno,
                      "bbox": t["bbox"], "parts": [(t["bbox"], pno)],
-                     "_y": t["bbox"][1], "tag_rows": t.get("tag_rows")}
+                     "_y": t["bbox"][1], "tag_rows": t.get("tag_rows"),
+                     "browser_print": page.get("browser_print")}
                     for t in page_tables]
 
     blocks = []

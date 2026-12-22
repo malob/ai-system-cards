@@ -36,6 +36,8 @@ try:  # PyMuPDF 1.24+
 except ImportError:  # pragma: no cover - compatibility with the repo's v1 env
     import fitz  # type: ignore[no-redef]
 
+import pdftext
+
 
 SUPER = 1
 OBSERVER_SCHEMA_VERSION = 1
@@ -469,7 +471,7 @@ def observe_canonical(sections_text: Iterable[tuple[str, str]]) -> CanonicalObse
 
 def _page_lines(page: Any, page_number: int) -> list[RawLine]:
     lines: list[RawLine] = []
-    for block in page.get_text("dict")["blocks"]:
+    for block in pdftext.page_dict(page)["blocks"]:
         if block.get("type") != 0:
             continue
         for source_line in block.get("lines", []):

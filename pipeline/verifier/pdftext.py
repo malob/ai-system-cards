@@ -1,0 +1,105 @@
+"""Page text as printed, whichever program wrote the PDF.
+
+Google Docs exports a PDF in two ways. Its own renderer writes ordinary text.
+Printing the document from a browser (producer 'Skia/PDF' with a browser as
+creator; gemini-helium) brackets every text run in U+200B and drops the space
+between two runs: 'Gemini' U+200B U+200B 'Helium', with the space left only as
+a gap on the page. There the gap is the evidence, and it is unambiguous: 697
+of gemini-helium's 704 bare run boundaries measure 0.16–0.39 em, and the other
+seven, all footnote numerals, measure zero.
+
+It also leaves off the space the ordinary renderer writes at the end of a
+line, which is how the generator tells a wrap between words from one inside a
+word ('out-of-' / 'model'); a line ending in anything but a hyphen or a slash
+gets it back.
+
+Every reader of page text goes through here, so a word boundary means the same
+thing to the generator and to each gate. A PDF from the ordinary renderer is
+passed through untouched.
+"""
+
+import pymupdf as fitz
+
+ZWSP = "\u200b"
+GAP_EM = 0.1
+
+
+def browser_print(doc) -> bool:
+    """The PDF is a browser's print of a Google Doc."""
+    meta = doc.metadata or {}
+    return ("Mozilla/" in (meta.get("creator") or "")
+            and (meta.get("producer") or "").startswith("Skia/PDF")
+            and "Google Docs Renderer" not in (meta.get("producer") or ""))
+
+
+def _union(boxes) -> tuple:
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def printed_line(line: dict) -> dict | None:
+    """A rawdict line with its run brackets removed and the spaces between
+    runs restored; None when nothing visible is on it. A restored space takes
+    the width of its gap."""
+    spans, prev = [], None      # prev: (char, its span, a bracket followed it)
+    for span in line["spans"]:
+        chars = []
+        for c in span["chars"]:
+            if c["c"] == ZWSP:
+                if prev:
+                    prev = (prev[0], prev[1], True)
+                continue
+            if prev and prev[2] and not (prev[0]["c"].isspace() or c["c"].isspace()):
+                a, b = prev[0]["bbox"], c["bbox"]
+                if b[0] - a[2] > GAP_EM * prev[1]["size"]:
+                    home = chars if chars else spans[-1]["chars"]
+                    home.append({**prev[0], "c": " ", "bbox": (a[2], a[1], b[0], a[3])})
+            chars.append(c)
+            prev = (c, span, False)
+        if chars:
+            spans.append({**span, "chars": chars})
+    if not spans:
+        return None
+    last = spans[-1]["chars"][-1]
+    if not (last["c"].isspace() or last["c"] in "-\u2010/"):
+        x1 = last["bbox"][2]
+        spans[-1]["chars"].append({**last, "c": " ", "bbox": (x1, last["bbox"][1], x1, last["bbox"][3])})
+    for s in spans:
+        s["bbox"] = _union([c["bbox"] for c in s["chars"]])
+        s["text"] = "".join(c["c"] for c in s["chars"])
+    return {**line, "spans": spans, "bbox": _union([s["bbox"] for s in spans])}
+
+
+def _printed(page) -> dict:
+    raw = page.get_text("rawdict")
+    blocks = []
+    for block in raw["blocks"]:
+        if block.get("type") == 0:
+            lines = [ln for ln in map(printed_line, block["lines"]) if ln]
+            if not lines:
+                continue
+            block = {**block, "lines": lines, "bbox": _union([ln["bbox"] for ln in lines])}
+        blocks.append(block)
+    return {**raw, "blocks": blocks}
+
+
+def page_dict(page) -> dict:
+    """`page.get_text("dict")`, with the text as printed."""
+    return _printed(page) if browser_print(page.parent) else page.get_text("dict")
+
+
+def clip_text(page, rect) -> str:
+    """The text inside `rect`, one line per printed line."""
+    if not browser_print(page.parent):
+        return page.get_text(clip=rect)
+    rect = fitz.Rect(rect)
+    out = []
+    for block in _printed(page)["blocks"]:
+        for line in block.get("lines", []):
+            text = "".join(
+                c["c"] for s in line["spans"] for c in s["chars"]
+                if rect.x0 <= (c["bbox"][0] + c["bbox"][2]) / 2 <= rect.x1
+                and rect.y0 <= (c["bbox"][1] + c["bbox"][3]) / 2 <= rect.y1)
+            if text.strip():
+                out.append(text)
+    return "\n".join(out)

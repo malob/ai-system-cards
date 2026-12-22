@@ -1,0 +1,3137 @@
+{
+  "assets": [
+    {
+      "disposition": "excluded-cover",
+      "duplicate_of": null,
+      "file_sha256": "b54c6d30f624a600ff6cb3461499f4679dea8ee1e69630e976d8d0f67e0e431e",
+      "filename": "p001-1.png",
+      "has_alpha": true,
+      "height": 485,
+      "logical_path": "figures/p001-1.png",
+      "reason_sha256": "03a9df10de28c4605c049347fbf0ad83bb7ee204a52bbc67f30cb056c3ab9cf4",
+      "source": {
+        "asset_sample_md5": "aaa62a9309765a85a11cb289b5937860",
+        "bbox": [
+          411.75,
+          76.5,
+          489.0,
+          99.75
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 1,
+        "raw_sample_md5": "ca50592e00e86d9353f8a4cd7ee29e9e",
+        "xref": 6
+      },
+      "width": 1600
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "0452c895a2997814e411ca260ba626a0e87756c64e2b73a9f7fb56e1ec04c517",
+      "filename": "p021-1.png",
+      "has_alpha": false,
+      "height": 946,
+      "logical_path": "figures/p021-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "827a43343c87d13221226dbc4ef7242c",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          312.0
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 21,
+        "raw_sample_md5": "827a43343c87d13221226dbc4ef7242c",
+        "xref": 146
+      },
+      "width": 1785
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "6b17cf8fc9cb7bd7423d2666e3613920bf71fe4e95d664624ba4215bc5828242",
+      "filename": "p024-1.png",
+      "has_alpha": false,
+      "height": 1159,
+      "logical_path": "figures/p024-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "84643595fe4c21049750d3a4dfa8fee4",
+        "bbox": [
+          73.5,
+          73.5,
+          523.5,
+          356.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 24,
+        "raw_sample_md5": "84643595fe4c21049750d3a4dfa8fee4",
+        "xref": 155
+      },
+      "width": 1844
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "bf6e789d561689e45d9d39805bfec21d16a9d65d0b68d0f9fbf27e5ca1945d12",
+      "filename": "p025-1.png",
+      "has_alpha": false,
+      "height": 1284,
+      "logical_path": "figures/p025-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "5e83c17e53364702b0ed6fc1269266cf",
+        "bbox": [
+          73.5,
+          99.3378,
+          523.5,
+          388.0878
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 25,
+        "raw_sample_md5": "5e83c17e53364702b0ed6fc1269266cf",
+        "xref": 158
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "8a3d1d7edf280f36aa3e4b8565a65bd84788bb2bb7b447b77c87e62dd40b845d",
+      "filename": "p028-1.png",
+      "has_alpha": true,
+      "height": 1074,
+      "logical_path": "figures/p028-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "77cc649b599b405a6428a323ca0e49d6",
+        "bbox": [
+          78.375,
+          292.9984,
+          528.375,
+          534.4984
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 28,
+        "raw_sample_md5": "0480a26fcca55005f50fce288d19651d",
+        "xref": 165
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "9474bfc172b7d3222923b421d384b2b581acb3ca05a5357f8f9dddb054f694ce",
+      "filename": "p029-1.png",
+      "has_alpha": true,
+      "height": 959,
+      "logical_path": "figures/p029-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "98b02b4fa63f5e674bf249e24a727f21",
+        "bbox": [
+          78.75,
+          341.067,
+          528.0,
+          557.067
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 29,
+        "raw_sample_md5": "558df0c5f96576e7f6a645bca3770cee",
+        "xref": 170
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "b36763e16e16992233b956c9022d9db3c4c80a96d6cebde7896193f744c10714",
+      "filename": "p030-1.png",
+      "has_alpha": true,
+      "height": 1055,
+      "logical_path": "figures/p030-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "2ea4436b662dc45a23caf719a5c7e7ea",
+        "bbox": [
+          78.375,
+          204.3646,
+          528.375,
+          442.1146
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 30,
+        "raw_sample_md5": "3a7bcd3261a2c8cf6ed53fc6ec6c2581",
+        "xref": 176
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "a86fda8903476434f99aebba1be83514aaca8356c49210ef7fa02774516e22bd",
+      "filename": "p032-1.png",
+      "has_alpha": true,
+      "height": 887,
+      "logical_path": "figures/p032-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "ce7e710c94df440d24e3218a729b320b",
+        "bbox": [
+          81.375,
+          73.5,
+          530.625,
+          273.0
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 32,
+        "raw_sample_md5": "85367153cdb721adddd26829c1d9e84d",
+        "xref": 185
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "dd78ba4db81e8b6676b638857d476799decea6160e2af5273590db4823f12fa9",
+      "filename": "p034-1.png",
+      "has_alpha": true,
+      "height": 950,
+      "logical_path": "figures/p034-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "bc09bf92abd1f70fa11d7c973e99655d",
+        "bbox": [
+          78.75,
+          73.5,
+          528.0,
+          287.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 34,
+        "raw_sample_md5": "3c44eb7c050f44ef0378e0008a2895b8",
+        "xref": 200
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "a5bbac3e7a7475d76722ebbe153261e19012c441bb59e1e4296aa0a22da0a4ad",
+      "filename": "p036-1.png",
+      "has_alpha": true,
+      "height": 986,
+      "logical_path": "figures/p036-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "91da894c79e755fa7df58fb37dd268ad",
+        "bbox": [
+          78.375,
+          73.5,
+          528.375,
+          295.5
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 36,
+        "raw_sample_md5": "ed7194cac2dbd6fc6550bf513a5c3663",
+        "xref": 209
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "a273358e703203aee83f74140934d52d919742bb6515710fa8f68db736b83cad",
+      "filename": "p040-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p040-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "67ad243b8e2553261b0d97191b80f91c",
+        "bbox": [
+          73.5,
+          73.5,
+          541.5,
+          302.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 40,
+        "raw_sample_md5": "67ad243b8e2553261b0d97191b80f91c",
+        "xref": 224
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "64226396ea9f036924014e9c73fad73c00b5f90215b2ea80348b952013fb84f5",
+      "filename": "p041-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p041-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "39cc256390bf5de93172d8e1ccd4eb31",
+        "bbox": [
+          81.0,
+          206.3646,
+          531.0,
+          426.1146
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 41,
+        "raw_sample_md5": "39cc256390bf5de93172d8e1ccd4eb31",
+        "xref": 228
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "7f459dee2920a589d740543bc3674cca69571e0c7a4f6656d708ea5f68d613ec",
+      "filename": "p041-2.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p041-2.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "0534d8a31a0d83822edd91199b2081af",
+        "bbox": [
+          73.5,
+          467.6808,
+          541.5,
+          696.4308
+        ],
+        "draw_index": 2,
+        "has_soft_mask": false,
+        "pdf_page": 41,
+        "raw_sample_md5": "0534d8a31a0d83822edd91199b2081af",
+        "xref": 229
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "65129daed1c8edac6f255a62c2121277fb9e2975208b9555dfad9ef3efe65b2c",
+      "filename": "p043-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p043-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "bd5de0149e29968136cc66962bf3bc58",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          293.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 43,
+        "raw_sample_md5": "bd5de0149e29968136cc66962bf3bc58",
+        "xref": 238
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "d1aa710d263e5e736f6290641ac34f107b2bee5bc869b963042bc6c97784cbde",
+      "filename": "p043-2.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p043-2.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "6fa6f0c4055cde5ce2e3d9e2390440ad",
+        "bbox": [
+          73.5,
+          330.8162,
+          541.5,
+          559.5662
+        ],
+        "draw_index": 2,
+        "has_soft_mask": false,
+        "pdf_page": 43,
+        "raw_sample_md5": "6fa6f0c4055cde5ce2e3d9e2390440ad",
+        "xref": 239
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "4bed1b279987d589fa342a831054c516455f924e473acc30c0a5c2dbd09cf6cc",
+      "filename": "p044-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p044-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "c362d840381b1abdb48daee0626aaedb",
+        "bbox": [
+          81.0,
+          347.2292,
+          531.0,
+          566.9792
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 44,
+        "raw_sample_md5": "c362d840381b1abdb48daee0626aaedb",
+        "xref": 242
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "ccdaa206c5ce460c17024f15db0bc99aa76c654a5e439977efa96b0f3ee518d6",
+      "filename": "p045-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p045-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "2dcfd7946bb03c4fd8705db79150ea72",
+        "bbox": [
+          73.5,
+          73.5,
+          541.5,
+          302.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 45,
+        "raw_sample_md5": "2dcfd7946bb03c4fd8705db79150ea72",
+        "xref": 245
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "13c7d82c4e572022968802d0e3cd4ef31dba02ce77089b305eb760c143081ea4",
+      "filename": "p046-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p046-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "746f4f6210c2c545da9cf4a58e7ccee0",
+        "bbox": [
+          73.5,
+          412.7426,
+          523.5,
+          647.4926
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 46,
+        "raw_sample_md5": "746f4f6210c2c545da9cf4a58e7ccee0",
+        "xref": 248
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "712c3b15c03255efa8c127ffed202042cf18f6531a9cdc004e471d3818e21d2e",
+      "filename": "p049-1.png",
+      "has_alpha": false,
+      "height": 943,
+      "logical_path": "figures/p049-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "8aca78e58da3f4500c898bbec405385f",
+        "bbox": [
+          73.5,
+          73.5,
+          533.25,
+          290.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 49,
+        "raw_sample_md5": "8aca78e58da3f4500c898bbec405385f",
+        "xref": 256
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "0e6c838fecab4f07ebbb1601bf61b5b02674d2d3f6743179f7b1665858cea098",
+      "filename": "p049-2.png",
+      "has_alpha": false,
+      "height": 848,
+      "logical_path": "figures/p049-2.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "7cfe54b63a5e4555c87ce273fde33946",
+        "bbox": [
+          73.5,
+          334.7996,
+          533.25,
+          529.7996
+        ],
+        "draw_index": 2,
+        "has_soft_mask": false,
+        "pdf_page": 49,
+        "raw_sample_md5": "7cfe54b63a5e4555c87ce273fde33946",
+        "xref": 257
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "226e89bd5d9e690ea8e67636fbe1913401a6e6a8d42f031f2fd33397c49c3762",
+      "filename": "p050-1.png",
+      "has_alpha": false,
+      "height": 943,
+      "logical_path": "figures/p050-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "ea9047fa111f70800772fa48f24fb0b5",
+        "bbox": [
+          73.5,
+          73.5,
+          533.25,
+          290.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 50,
+        "raw_sample_md5": "ea9047fa111f70800772fa48f24fb0b5",
+        "xref": 261
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "d9ac5e144baad6f1c425a860796b38c7c6fdb06ff2ef95d7005a5eab0bce0ed3",
+      "filename": "p051-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p051-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "469885296d10ef240e95fe9e8670a9c0",
+        "bbox": [
+          73.5,
+          441.455,
+          523.5,
+          676.205
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 51,
+        "raw_sample_md5": "469885296d10ef240e95fe9e8670a9c0",
+        "xref": 264
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "77bdc1f6fadf9b0805d1bd87855c52c19b60f4bbfbce0c4447d89c4335b34c4c",
+      "filename": "p053-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p053-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "315d13bcd68b8fe08255fb0ab98e617d",
+        "bbox": [
+          73.5,
+          240.5218,
+          523.5,
+          475.2718
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 53,
+        "raw_sample_md5": "315d13bcd68b8fe08255fb0ab98e617d",
+        "xref": 271
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "ab8100a9961d939dd7584ddcf0347541747f468cd2ffe0c7498647977cf4f631",
+      "filename": "p055-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p055-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "24789d2499a35293e179f3ac8ca07997",
+        "bbox": [
+          81.0,
+          296.3914,
+          531.0,
+          531.1414
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 55,
+        "raw_sample_md5": "24789d2499a35293e179f3ac8ca07997",
+        "xref": 276
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "4353fddab983c8e32d224080bc680b81039e029f3e0d80d80bee36cc561daf5f",
+      "filename": "p056-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p056-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "6376b78596cb900a3c6ea5e8682822d2",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          308.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 56,
+        "raw_sample_md5": "6376b78596cb900a3c6ea5e8682822d2",
+        "xref": 279
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "cf55e52dfb9d4b1baa3cbefea9db0667cc411fa5563cbddbcfbb255139bd0dbb",
+      "filename": "p057-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p057-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "c109fdbd075432eee8b188f30fef4396",
+        "bbox": [
+          73.5,
+          115.1756,
+          523.5,
+          349.9256
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 57,
+        "raw_sample_md5": "c109fdbd075432eee8b188f30fef4396",
+        "xref": 282
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "b5793f503b2a12a78ff8697abb8964c2106dcdce33e03e5e04c581da8e9c6118",
+      "filename": "p058-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p058-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "709c3fcd2b4f6056a4538af608f2aea6",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          308.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 58,
+        "raw_sample_md5": "709c3fcd2b4f6056a4538af608f2aea6",
+        "xref": 285
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "f98d1aee3e256316f6c7bdfb8e046b48fceba7d79c4ec10376e0ef02c37b1952",
+      "filename": "p059-1.png",
+      "has_alpha": false,
+      "height": 848,
+      "logical_path": "figures/p059-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "0403365d30b4c037e9283d0c293bc960",
+        "bbox": [
+          73.5,
+          73.5,
+          540.75,
+          271.5
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 59,
+        "raw_sample_md5": "0403365d30b4c037e9283d0c293bc960",
+        "xref": 288
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "ee86a22ccd24f97f1317b05350bc638453f48e8c708dd7df2f79c9bd280ed780",
+      "filename": "p060-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p060-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "236db1f4d507c69c6d8c5be8d19ea9f3",
+        "bbox": [
+          81.0,
+          342.2292,
+          531.0,
+          576.9792
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 60,
+        "raw_sample_md5": "236db1f4d507c69c6d8c5be8d19ea9f3",
+        "xref": 291
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "69089d18875abe1ceaac0cd07ae7ba3ef5612075ea3be03dd4d8d4e01c9d159f",
+      "filename": "p061-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p061-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "7273169419314feec418036eb22440ab",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          308.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 61,
+        "raw_sample_md5": "7273169419314feec418036eb22440ab",
+        "xref": 294
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "8e05c67a4a9ab77093669f8e2809e3e06120b633320f4086a950c9d99fb5b96c",
+      "filename": "p062-1.png",
+      "has_alpha": false,
+      "height": 980,
+      "logical_path": "figures/p062-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "6d7b79504a15381f75259eb1fc493509",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          294.0
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 62,
+        "raw_sample_md5": "6d7b79504a15381f75259eb1fc493509",
+        "xref": 300
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "ed14a73717d571cadd348e495781ae79a3261d50e247799a770b9158006dbd5f",
+      "filename": "p062-2.png",
+      "has_alpha": false,
+      "height": 980,
+      "logical_path": "figures/p062-2.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "ff93087cecc33c3e4e51c5901346e17e",
+        "bbox": [
+          81.0,
+          356.6587,
+          531.0,
+          577.1587
+        ],
+        "draw_index": 2,
+        "has_soft_mask": false,
+        "pdf_page": 62,
+        "raw_sample_md5": "ff93087cecc33c3e4e51c5901346e17e",
+        "xref": 301
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "186ffe78c7ab676d9bac477b59baf8e6764441c7248f8394256a8f3bbe03a7df",
+      "filename": "p063-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p063-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "36d95c1854468d15f331cf55ffba9248",
+        "bbox": [
+          81.0,
+          356.7476,
+          531.0,
+          591.4976
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 63,
+        "raw_sample_md5": "36d95c1854468d15f331cf55ffba9248",
+        "xref": 304
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "b93279db5569710f93010237452d07ade7fdfa89f7ea0797aa66cd5c3b97e2b6",
+      "filename": "p064-1.png",
+      "has_alpha": false,
+      "height": 1043,
+      "logical_path": "figures/p064-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "bbfc65c12d8a2256dcee1a68531849e0",
+        "bbox": [
+          81.0,
+          208.3646,
+          531.0,
+          443.1146
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 64,
+        "raw_sample_md5": "bbfc65c12d8a2256dcee1a68531849e0",
+        "xref": 309
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "5edc2efe56cc947c598544410f08f96cbfb39412a61a3860a8ae913ec58ce4aa",
+      "filename": "p066-1.png",
+      "has_alpha": false,
+      "height": 943,
+      "logical_path": "figures/p066-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "cabd6bb7e804d7db9dbc494c3c090c44",
+        "bbox": [
+          73.5,
+          73.5,
+          533.25,
+          290.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 66,
+        "raw_sample_md5": "cabd6bb7e804d7db9dbc494c3c090c44",
+        "xref": 316
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "89d8cdbb5cf68e4d90b1ade903961cdc24f48547c2589230e80caf305f355b4c",
+      "filename": "p066-2.png",
+      "has_alpha": false,
+      "height": 943,
+      "logical_path": "figures/p066-2.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "720b764984d2ccb7bb30c1d527f71004",
+        "bbox": [
+          73.5,
+          327.6539,
+          533.25,
+          544.4039
+        ],
+        "draw_index": 2,
+        "has_soft_mask": false,
+        "pdf_page": 66,
+        "raw_sample_md5": "720b764984d2ccb7bb30c1d527f71004",
+        "xref": 317
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "64032dbceafbe70068bba238e6963cfb91846ca2cf459386d59ca44e2d89dc53",
+      "filename": "p067-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p067-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "002ee04fac5a2239769d06915bda6d79",
+        "bbox": [
+          81.0,
+          403.5804,
+          531.0,
+          623.3304
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 67,
+        "raw_sample_md5": "002ee04fac5a2239769d06915bda6d79",
+        "xref": 320
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "0bc887532bdc102493d8270f037e5823c816f55b30aff09c97f1312011a796c5",
+      "filename": "p069-1.png",
+      "has_alpha": true,
+      "height": 839,
+      "logical_path": "figures/p069-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "032b51f19a4a26e1bfae7e39324e8af6",
+        "bbox": [
+          73.5,
+          436.0938,
+          541.5,
+          632.5938
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 69,
+        "raw_sample_md5": "6efa75bf6cf8d4017a41728d55aa2aa7",
+        "xref": 330
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "b5aedac10b72b06f89430ab13165103e9573418fcbd3eec1a66b4fc981e6cc47",
+      "filename": "p070-1.png",
+      "has_alpha": false,
+      "height": 824,
+      "logical_path": "figures/p070-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "f048554942ff71a324a7a85441a1be78",
+        "bbox": [
+          73.5,
+          73.5,
+          541.5,
+          266.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 70,
+        "raw_sample_md5": "f048554942ff71a324a7a85441a1be78",
+        "xref": 334
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "4990e6e9386f4c931fdb82b420bb9690943fb1befb9725f659cb816e4c15c7d8",
+      "filename": "p070-2.png",
+      "has_alpha": false,
+      "height": 798,
+      "logical_path": "figures/p070-2.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "9e1acfc609395d948c495a859bfc6ab5",
+        "bbox": [
+          73.5,
+          308.7996,
+          541.5,
+          495.5496
+        ],
+        "draw_index": 2,
+        "has_soft_mask": false,
+        "pdf_page": 70,
+        "raw_sample_md5": "9e1acfc609395d948c495a859bfc6ab5",
+        "xref": 335
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "30fcccbc19877c1f2034b93e40c4611d3ce21d6eac85771d0331a21a5209cac2",
+      "filename": "p071-1.png",
+      "has_alpha": true,
+      "height": 839,
+      "logical_path": "figures/p071-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "d35f4442d6c46fabc00ac6f646e5926f",
+        "bbox": [
+          73.5,
+          73.5,
+          541.5,
+          270.0
+        ],
+        "draw_index": 1,
+        "has_soft_mask": true,
+        "pdf_page": 71,
+        "raw_sample_md5": "bf8b99c82db311063a25094d80edef03",
+        "xref": 338
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "2fdfd45366bfea7cfca2bd1a43248e250c610de87c04051f20c53deecfc669c1",
+      "filename": "p073-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p073-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "a10f2ab785321b850f1dbee8573622df",
+        "bbox": [
+          73.5,
+          115.1756,
+          523.5,
+          334.9256
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 73,
+        "raw_sample_md5": "a10f2ab785321b850f1dbee8573622df",
+        "xref": 353
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "a6589de780841c8c636609bab899253dd66f09e4a11de1d0042b32b6d791a7d3",
+      "filename": "p074-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p074-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "1b8f6f6544a8189722f3d2cd9a521914",
+        "bbox": [
+          73.5,
+          73.5,
+          523.5,
+          293.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 74,
+        "raw_sample_md5": "1b8f6f6544a8189722f3d2cd9a521914",
+        "xref": 357
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "ad8101423713585c4b34f4d25c63ebc3dd51c818bb9eefd37f359e9ad5b23bf3",
+      "filename": "p075-1.png",
+      "has_alpha": false,
+      "height": 978,
+      "logical_path": "figures/p075-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "643b372844bbffcea89d4c3d0d768ef6",
+        "bbox": [
+          73.5,
+          73.5,
+          523.5,
+          293.25
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 75,
+        "raw_sample_md5": "643b372844bbffcea89d4c3d0d768ef6",
+        "xref": 361
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "7d386272aa622bb4202402c4f282124d5a36b816e7c51f884d5225a9b5222008",
+      "filename": "p076-1.png",
+      "has_alpha": false,
+      "height": 1716,
+      "logical_path": "figures/p076-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "739104c3f227441f7a5fe96363d1352f",
+        "bbox": [
+          73.5,
+          73.5,
+          523.5,
+          459.75
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 76,
+        "raw_sample_md5": "739104c3f227441f7a5fe96363d1352f",
+        "xref": 370
+      },
+      "width": 1999
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "df064a7fe675dda1bcd83c7d96ff3029ab3a40dd42e24d91fc16a3beec9a68f3",
+      "filename": "p078-1.png",
+      "has_alpha": false,
+      "height": 1125,
+      "logical_path": "figures/p078-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "6f40bb67405b049567248b98035870d0",
+        "bbox": [
+          73.5,
+          89.3378,
+          523.5,
+          342.8378
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 78,
+        "raw_sample_md5": "6f40bb67405b049567248b98035870d0",
+        "xref": 376
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "90e6eb1baefbe5f6c41771550c1729d07049038282b7ad137a266d216411faa8",
+      "filename": "p079-1.png",
+      "has_alpha": false,
+      "height": 1125,
+      "logical_path": "figures/p079-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "0682b072db8906ced48adba34852b1b1",
+        "bbox": [
+          81.0,
+          73.5,
+          531.0,
+          327.0
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 79,
+        "raw_sample_md5": "0682b072db8906ced48adba34852b1b1",
+        "xref": 380
+      },
+      "width": 2000
+    },
+    {
+      "disposition": "required-output",
+      "duplicate_of": null,
+      "file_sha256": "3ec80d5948167597cb69fc576b05f655b042228fca179d63aa9fbb907e0b04e8",
+      "filename": "p080-1.png",
+      "has_alpha": false,
+      "height": 1125,
+      "logical_path": "figures/p080-1.png",
+      "reason_sha256": null,
+      "source": {
+        "asset_sample_md5": "d305ea2e360a648614712bc1282c6f1d",
+        "bbox": [
+          73.5,
+          271.7158,
+          541.5,
+          534.9658
+        ],
+        "draw_index": 1,
+        "has_soft_mask": false,
+        "pdf_page": 80,
+        "raw_sample_md5": "d305ea2e360a648614712bc1282c6f1d",
+        "xref": 384
+      },
+      "width": 2000
+    }
+  ],
+  "card_id": "google-deepmind/gemini-helium",
+  "events": [
+    {
+      "anchor": "p-3",
+      "kind": "page",
+      "pdf_page": 3
+    },
+    {
+      "anchor": "p-4",
+      "kind": "page",
+      "pdf_page": 4
+    },
+    {
+      "anchor": "p-5",
+      "kind": "page",
+      "pdf_page": 5
+    },
+    {
+      "anchor": "p-6",
+      "kind": "page",
+      "pdf_page": 6
+    },
+    {
+      "anchor": "p-7",
+      "kind": "page",
+      "pdf_page": 7
+    },
+    {
+      "anchor": "p-8",
+      "kind": "page",
+      "pdf_page": 8
+    },
+    {
+      "anchor": "p-9",
+      "kind": "page",
+      "pdf_page": 9
+    },
+    {
+      "anchor": "p-10",
+      "kind": "page",
+      "pdf_page": 10
+    },
+    {
+      "anchor": "p-11",
+      "kind": "page",
+      "pdf_page": 11
+    },
+    {
+      "anchor": "p-12",
+      "kind": "page",
+      "pdf_page": 12
+    },
+    {
+      "anchor": "p-13",
+      "kind": "page",
+      "pdf_page": 13
+    },
+    {
+      "anchor": "p-14",
+      "kind": "page",
+      "pdf_page": 14
+    },
+    {
+      "anchor": "p-15",
+      "kind": "page",
+      "pdf_page": 15
+    },
+    {
+      "anchor": "p-16",
+      "kind": "page",
+      "pdf_page": 16
+    },
+    {
+      "anchor": "p-17",
+      "kind": "page",
+      "pdf_page": 17
+    },
+    {
+      "anchor": "p-18",
+      "kind": "page",
+      "pdf_page": 18
+    },
+    {
+      "anchor": "p-19",
+      "kind": "page",
+      "pdf_page": 19
+    },
+    {
+      "anchor": "p-20",
+      "kind": "page",
+      "pdf_page": 20
+    },
+    {
+      "anchor": "p-21",
+      "kind": "page",
+      "pdf_page": 21
+    },
+    {
+      "asset_sha256": "0452c895a2997814e411ca260ba626a0e87756c64e2b73a9f7fb56e1ec04c517",
+      "draw_index": 1,
+      "filename": "p021-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p021-1.png",
+      "pdf_page": 21
+    },
+    {
+      "anchor": "p-22",
+      "kind": "page",
+      "pdf_page": 22
+    },
+    {
+      "anchor": "p-23",
+      "kind": "page",
+      "pdf_page": 23
+    },
+    {
+      "anchor": "p-24",
+      "kind": "page",
+      "pdf_page": 24
+    },
+    {
+      "asset_sha256": "6b17cf8fc9cb7bd7423d2666e3613920bf71fe4e95d664624ba4215bc5828242",
+      "draw_index": 1,
+      "filename": "p024-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p024-1.png",
+      "pdf_page": 24
+    },
+    {
+      "anchor": "p-25",
+      "kind": "page",
+      "pdf_page": 25
+    },
+    {
+      "asset_sha256": "bf6e789d561689e45d9d39805bfec21d16a9d65d0b68d0f9fbf27e5ca1945d12",
+      "draw_index": 1,
+      "filename": "p025-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p025-1.png",
+      "pdf_page": 25
+    },
+    {
+      "anchor": "p-26",
+      "kind": "page",
+      "pdf_page": 26
+    },
+    {
+      "anchor": "p-27",
+      "kind": "page",
+      "pdf_page": 27
+    },
+    {
+      "anchor": "p-28",
+      "kind": "page",
+      "pdf_page": 28
+    },
+    {
+      "asset_sha256": "8a3d1d7edf280f36aa3e4b8565a65bd84788bb2bb7b447b77c87e62dd40b845d",
+      "draw_index": 1,
+      "filename": "p028-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p028-1.png",
+      "pdf_page": 28
+    },
+    {
+      "anchor": "p-29",
+      "kind": "page",
+      "pdf_page": 29
+    },
+    {
+      "asset_sha256": "9474bfc172b7d3222923b421d384b2b581acb3ca05a5357f8f9dddb054f694ce",
+      "draw_index": 1,
+      "filename": "p029-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p029-1.png",
+      "pdf_page": 29
+    },
+    {
+      "anchor": "p-30",
+      "kind": "page",
+      "pdf_page": 30
+    },
+    {
+      "asset_sha256": "b36763e16e16992233b956c9022d9db3c4c80a96d6cebde7896193f744c10714",
+      "draw_index": 1,
+      "filename": "p030-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p030-1.png",
+      "pdf_page": 30
+    },
+    {
+      "anchor": "p-31",
+      "kind": "page",
+      "pdf_page": 31
+    },
+    {
+      "anchor": "p-32",
+      "kind": "page",
+      "pdf_page": 32
+    },
+    {
+      "asset_sha256": "a86fda8903476434f99aebba1be83514aaca8356c49210ef7fa02774516e22bd",
+      "draw_index": 1,
+      "filename": "p032-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p032-1.png",
+      "pdf_page": 32
+    },
+    {
+      "anchor": "p-33",
+      "kind": "page",
+      "pdf_page": 33
+    },
+    {
+      "anchor": "p-34",
+      "kind": "page",
+      "pdf_page": 34
+    },
+    {
+      "asset_sha256": "dd78ba4db81e8b6676b638857d476799decea6160e2af5273590db4823f12fa9",
+      "draw_index": 1,
+      "filename": "p034-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p034-1.png",
+      "pdf_page": 34
+    },
+    {
+      "anchor": "p-35",
+      "kind": "page",
+      "pdf_page": 35
+    },
+    {
+      "anchor": "p-36",
+      "kind": "page",
+      "pdf_page": 36
+    },
+    {
+      "asset_sha256": "a5bbac3e7a7475d76722ebbe153261e19012c441bb59e1e4296aa0a22da0a4ad",
+      "draw_index": 1,
+      "filename": "p036-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p036-1.png",
+      "pdf_page": 36
+    },
+    {
+      "anchor": "p-37",
+      "kind": "page",
+      "pdf_page": 37
+    },
+    {
+      "anchor": "p-38",
+      "kind": "page",
+      "pdf_page": 38
+    },
+    {
+      "anchor": "p-39",
+      "kind": "page",
+      "pdf_page": 39
+    },
+    {
+      "anchor": "p-40",
+      "kind": "page",
+      "pdf_page": 40
+    },
+    {
+      "asset_sha256": "a273358e703203aee83f74140934d52d919742bb6515710fa8f68db736b83cad",
+      "draw_index": 1,
+      "filename": "p040-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p040-1.png",
+      "pdf_page": 40
+    },
+    {
+      "anchor": "p-41",
+      "kind": "page",
+      "pdf_page": 41
+    },
+    {
+      "asset_sha256": "64226396ea9f036924014e9c73fad73c00b5f90215b2ea80348b952013fb84f5",
+      "draw_index": 1,
+      "filename": "p041-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p041-1.png",
+      "pdf_page": 41
+    },
+    {
+      "asset_sha256": "7f459dee2920a589d740543bc3674cca69571e0c7a4f6656d708ea5f68d613ec",
+      "draw_index": 2,
+      "filename": "p041-2.png",
+      "kind": "figure",
+      "logical_src": "figures/p041-2.png",
+      "pdf_page": 41
+    },
+    {
+      "anchor": "p-42",
+      "kind": "page",
+      "pdf_page": 42
+    },
+    {
+      "anchor": "p-43",
+      "kind": "page",
+      "pdf_page": 43
+    },
+    {
+      "asset_sha256": "65129daed1c8edac6f255a62c2121277fb9e2975208b9555dfad9ef3efe65b2c",
+      "draw_index": 1,
+      "filename": "p043-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p043-1.png",
+      "pdf_page": 43
+    },
+    {
+      "asset_sha256": "d1aa710d263e5e736f6290641ac34f107b2bee5bc869b963042bc6c97784cbde",
+      "draw_index": 2,
+      "filename": "p043-2.png",
+      "kind": "figure",
+      "logical_src": "figures/p043-2.png",
+      "pdf_page": 43
+    },
+    {
+      "anchor": "p-44",
+      "kind": "page",
+      "pdf_page": 44
+    },
+    {
+      "asset_sha256": "4bed1b279987d589fa342a831054c516455f924e473acc30c0a5c2dbd09cf6cc",
+      "draw_index": 1,
+      "filename": "p044-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p044-1.png",
+      "pdf_page": 44
+    },
+    {
+      "anchor": "p-45",
+      "kind": "page",
+      "pdf_page": 45
+    },
+    {
+      "asset_sha256": "ccdaa206c5ce460c17024f15db0bc99aa76c654a5e439977efa96b0f3ee518d6",
+      "draw_index": 1,
+      "filename": "p045-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p045-1.png",
+      "pdf_page": 45
+    },
+    {
+      "anchor": "p-46",
+      "kind": "page",
+      "pdf_page": 46
+    },
+    {
+      "asset_sha256": "13c7d82c4e572022968802d0e3cd4ef31dba02ce77089b305eb760c143081ea4",
+      "draw_index": 1,
+      "filename": "p046-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p046-1.png",
+      "pdf_page": 46
+    },
+    {
+      "anchor": "p-47",
+      "kind": "page",
+      "pdf_page": 47
+    },
+    {
+      "anchor": "p-48",
+      "kind": "page",
+      "pdf_page": 48
+    },
+    {
+      "anchor": "p-49",
+      "kind": "page",
+      "pdf_page": 49
+    },
+    {
+      "asset_sha256": "712c3b15c03255efa8c127ffed202042cf18f6531a9cdc004e471d3818e21d2e",
+      "draw_index": 1,
+      "filename": "p049-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p049-1.png",
+      "pdf_page": 49
+    },
+    {
+      "asset_sha256": "0e6c838fecab4f07ebbb1601bf61b5b02674d2d3f6743179f7b1665858cea098",
+      "draw_index": 2,
+      "filename": "p049-2.png",
+      "kind": "figure",
+      "logical_src": "figures/p049-2.png",
+      "pdf_page": 49
+    },
+    {
+      "anchor": "p-50",
+      "kind": "page",
+      "pdf_page": 50
+    },
+    {
+      "asset_sha256": "226e89bd5d9e690ea8e67636fbe1913401a6e6a8d42f031f2fd33397c49c3762",
+      "draw_index": 1,
+      "filename": "p050-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p050-1.png",
+      "pdf_page": 50
+    },
+    {
+      "anchor": "p-51",
+      "kind": "page",
+      "pdf_page": 51
+    },
+    {
+      "asset_sha256": "d9ac5e144baad6f1c425a860796b38c7c6fdb06ff2ef95d7005a5eab0bce0ed3",
+      "draw_index": 1,
+      "filename": "p051-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p051-1.png",
+      "pdf_page": 51
+    },
+    {
+      "anchor": "p-52",
+      "kind": "page",
+      "pdf_page": 52
+    },
+    {
+      "anchor": "p-53",
+      "kind": "page",
+      "pdf_page": 53
+    },
+    {
+      "asset_sha256": "77bdc1f6fadf9b0805d1bd87855c52c19b60f4bbfbce0c4447d89c4335b34c4c",
+      "draw_index": 1,
+      "filename": "p053-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p053-1.png",
+      "pdf_page": 53
+    },
+    {
+      "anchor": "p-54",
+      "kind": "page",
+      "pdf_page": 54
+    },
+    {
+      "anchor": "p-55",
+      "kind": "page",
+      "pdf_page": 55
+    },
+    {
+      "asset_sha256": "ab8100a9961d939dd7584ddcf0347541747f468cd2ffe0c7498647977cf4f631",
+      "draw_index": 1,
+      "filename": "p055-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p055-1.png",
+      "pdf_page": 55
+    },
+    {
+      "anchor": "p-56",
+      "kind": "page",
+      "pdf_page": 56
+    },
+    {
+      "asset_sha256": "4353fddab983c8e32d224080bc680b81039e029f3e0d80d80bee36cc561daf5f",
+      "draw_index": 1,
+      "filename": "p056-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p056-1.png",
+      "pdf_page": 56
+    },
+    {
+      "anchor": "p-57",
+      "kind": "page",
+      "pdf_page": 57
+    },
+    {
+      "asset_sha256": "cf55e52dfb9d4b1baa3cbefea9db0667cc411fa5563cbddbcfbb255139bd0dbb",
+      "draw_index": 1,
+      "filename": "p057-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p057-1.png",
+      "pdf_page": 57
+    },
+    {
+      "anchor": "p-58",
+      "kind": "page",
+      "pdf_page": 58
+    },
+    {
+      "asset_sha256": "b5793f503b2a12a78ff8697abb8964c2106dcdce33e03e5e04c581da8e9c6118",
+      "draw_index": 1,
+      "filename": "p058-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p058-1.png",
+      "pdf_page": 58
+    },
+    {
+      "anchor": "p-59",
+      "kind": "page",
+      "pdf_page": 59
+    },
+    {
+      "asset_sha256": "f98d1aee3e256316f6c7bdfb8e046b48fceba7d79c4ec10376e0ef02c37b1952",
+      "draw_index": 1,
+      "filename": "p059-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p059-1.png",
+      "pdf_page": 59
+    },
+    {
+      "anchor": "p-60",
+      "kind": "page",
+      "pdf_page": 60
+    },
+    {
+      "asset_sha256": "ee86a22ccd24f97f1317b05350bc638453f48e8c708dd7df2f79c9bd280ed780",
+      "draw_index": 1,
+      "filename": "p060-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p060-1.png",
+      "pdf_page": 60
+    },
+    {
+      "anchor": "p-61",
+      "kind": "page",
+      "pdf_page": 61
+    },
+    {
+      "asset_sha256": "69089d18875abe1ceaac0cd07ae7ba3ef5612075ea3be03dd4d8d4e01c9d159f",
+      "draw_index": 1,
+      "filename": "p061-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p061-1.png",
+      "pdf_page": 61
+    },
+    {
+      "anchor": "p-62",
+      "kind": "page",
+      "pdf_page": 62
+    },
+    {
+      "asset_sha256": "8e05c67a4a9ab77093669f8e2809e3e06120b633320f4086a950c9d99fb5b96c",
+      "draw_index": 1,
+      "filename": "p062-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p062-1.png",
+      "pdf_page": 62
+    },
+    {
+      "asset_sha256": "ed14a73717d571cadd348e495781ae79a3261d50e247799a770b9158006dbd5f",
+      "draw_index": 2,
+      "filename": "p062-2.png",
+      "kind": "figure",
+      "logical_src": "figures/p062-2.png",
+      "pdf_page": 62
+    },
+    {
+      "anchor": "p-63",
+      "kind": "page",
+      "pdf_page": 63
+    },
+    {
+      "asset_sha256": "186ffe78c7ab676d9bac477b59baf8e6764441c7248f8394256a8f3bbe03a7df",
+      "draw_index": 1,
+      "filename": "p063-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p063-1.png",
+      "pdf_page": 63
+    },
+    {
+      "anchor": "p-64",
+      "kind": "page",
+      "pdf_page": 64
+    },
+    {
+      "asset_sha256": "b93279db5569710f93010237452d07ade7fdfa89f7ea0797aa66cd5c3b97e2b6",
+      "draw_index": 1,
+      "filename": "p064-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p064-1.png",
+      "pdf_page": 64
+    },
+    {
+      "anchor": "p-65",
+      "kind": "page",
+      "pdf_page": 65
+    },
+    {
+      "anchor": "p-66",
+      "kind": "page",
+      "pdf_page": 66
+    },
+    {
+      "asset_sha256": "5edc2efe56cc947c598544410f08f96cbfb39412a61a3860a8ae913ec58ce4aa",
+      "draw_index": 1,
+      "filename": "p066-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p066-1.png",
+      "pdf_page": 66
+    },
+    {
+      "asset_sha256": "89d8cdbb5cf68e4d90b1ade903961cdc24f48547c2589230e80caf305f355b4c",
+      "draw_index": 2,
+      "filename": "p066-2.png",
+      "kind": "figure",
+      "logical_src": "figures/p066-2.png",
+      "pdf_page": 66
+    },
+    {
+      "anchor": "p-67",
+      "kind": "page",
+      "pdf_page": 67
+    },
+    {
+      "asset_sha256": "64032dbceafbe70068bba238e6963cfb91846ca2cf459386d59ca44e2d89dc53",
+      "draw_index": 1,
+      "filename": "p067-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p067-1.png",
+      "pdf_page": 67
+    },
+    {
+      "anchor": "p-68",
+      "kind": "page",
+      "pdf_page": 68
+    },
+    {
+      "anchor": "p-69",
+      "kind": "page",
+      "pdf_page": 69
+    },
+    {
+      "asset_sha256": "0bc887532bdc102493d8270f037e5823c816f55b30aff09c97f1312011a796c5",
+      "draw_index": 1,
+      "filename": "p069-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p069-1.png",
+      "pdf_page": 69
+    },
+    {
+      "anchor": "p-70",
+      "kind": "page",
+      "pdf_page": 70
+    },
+    {
+      "asset_sha256": "b5aedac10b72b06f89430ab13165103e9573418fcbd3eec1a66b4fc981e6cc47",
+      "draw_index": 1,
+      "filename": "p070-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p070-1.png",
+      "pdf_page": 70
+    },
+    {
+      "asset_sha256": "4990e6e9386f4c931fdb82b420bb9690943fb1befb9725f659cb816e4c15c7d8",
+      "draw_index": 2,
+      "filename": "p070-2.png",
+      "kind": "figure",
+      "logical_src": "figures/p070-2.png",
+      "pdf_page": 70
+    },
+    {
+      "anchor": "p-71",
+      "kind": "page",
+      "pdf_page": 71
+    },
+    {
+      "asset_sha256": "30fcccbc19877c1f2034b93e40c4611d3ce21d6eac85771d0331a21a5209cac2",
+      "draw_index": 1,
+      "filename": "p071-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p071-1.png",
+      "pdf_page": 71
+    },
+    {
+      "anchor": "p-72",
+      "kind": "page",
+      "pdf_page": 72
+    },
+    {
+      "anchor": "p-73",
+      "kind": "page",
+      "pdf_page": 73
+    },
+    {
+      "asset_sha256": "2fdfd45366bfea7cfca2bd1a43248e250c610de87c04051f20c53deecfc669c1",
+      "draw_index": 1,
+      "filename": "p073-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p073-1.png",
+      "pdf_page": 73
+    },
+    {
+      "anchor": "p-74",
+      "kind": "page",
+      "pdf_page": 74
+    },
+    {
+      "asset_sha256": "a6589de780841c8c636609bab899253dd66f09e4a11de1d0042b32b6d791a7d3",
+      "draw_index": 1,
+      "filename": "p074-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p074-1.png",
+      "pdf_page": 74
+    },
+    {
+      "anchor": "p-75",
+      "kind": "page",
+      "pdf_page": 75
+    },
+    {
+      "asset_sha256": "ad8101423713585c4b34f4d25c63ebc3dd51c818bb9eefd37f359e9ad5b23bf3",
+      "draw_index": 1,
+      "filename": "p075-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p075-1.png",
+      "pdf_page": 75
+    },
+    {
+      "anchor": "p-76",
+      "kind": "page",
+      "pdf_page": 76
+    },
+    {
+      "asset_sha256": "7d386272aa622bb4202402c4f282124d5a36b816e7c51f884d5225a9b5222008",
+      "draw_index": 1,
+      "filename": "p076-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p076-1.png",
+      "pdf_page": 76
+    },
+    {
+      "anchor": "p-77",
+      "kind": "page",
+      "pdf_page": 77
+    },
+    {
+      "anchor": "p-78",
+      "kind": "page",
+      "pdf_page": 78
+    },
+    {
+      "asset_sha256": "df064a7fe675dda1bcd83c7d96ff3029ab3a40dd42e24d91fc16a3beec9a68f3",
+      "draw_index": 1,
+      "filename": "p078-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p078-1.png",
+      "pdf_page": 78
+    },
+    {
+      "anchor": "p-79",
+      "kind": "page",
+      "pdf_page": 79
+    },
+    {
+      "asset_sha256": "90e6eb1baefbe5f6c41771550c1729d07049038282b7ad137a266d216411faa8",
+      "draw_index": 1,
+      "filename": "p079-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p079-1.png",
+      "pdf_page": 79
+    },
+    {
+      "anchor": "p-80",
+      "kind": "page",
+      "pdf_page": 80
+    },
+    {
+      "asset_sha256": "3ec80d5948167597cb69fc576b05f655b042228fca179d63aa9fbb907e0b04e8",
+      "draw_index": 1,
+      "filename": "p080-1.png",
+      "kind": "figure",
+      "logical_src": "figures/p080-1.png",
+      "pdf_page": 80
+    },
+    {
+      "anchor": "p-81",
+      "kind": "page",
+      "pdf_page": 81
+    }
+  ],
+  "inputs": {
+    "canonical_sections": {
+      "digest_method": "l2.sections_sha256.v1",
+      "sha256": "6303588d6f2432afd4757651ea451037becf930d926c86025554a5b2a6df5ced"
+    },
+    "figures_map": {
+      "file": "extracted/figures-map.json",
+      "sha256": "2a3cab13040525269de868c71eeecc5ccc455daff8c93baa4e23725e847010bf"
+    },
+    "inventory": {
+      "file": "source-inventory.json",
+      "sha256": "0a57a577843f9a6abdc907f9f021b9664362f81c89f18b83ffe00a5fb5ef5c70"
+    }
+  },
+  "observer_schema_version": 2,
+  "pages": [
+    {
+      "disposition": "cover",
+      "pdf_page": 1,
+      "reason_sha256": "03a9df10de28c4605c049347fbf0ad83bb7ee204a52bbc67f30cb056c3ab9cf4",
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 1,
+        "raster_count": 1,
+        "text_chars": 55,
+        "uri_links": 0,
+        "word_count": 7
+      }
+    },
+    {
+      "disposition": "toc",
+      "pdf_page": 2,
+      "reason_sha256": "e3d5e3390dd172a380d3c8e3401fa1c395b9acab5350e181036a1b40a1a61947",
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 31,
+        "page": 2,
+        "raster_count": 0,
+        "text_chars": 4513,
+        "uri_links": 0,
+        "word_count": 39
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 3,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 10,
+        "internal_links": 1,
+        "page": 3,
+        "raster_count": 0,
+        "text_chars": 2462,
+        "uri_links": 8,
+        "word_count": 375
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 4,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 4,
+        "internal_links": 3,
+        "page": 4,
+        "raster_count": 0,
+        "text_chars": 2614,
+        "uri_links": 0,
+        "word_count": 385
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 5,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 5,
+        "internal_links": 1,
+        "page": 5,
+        "raster_count": 0,
+        "text_chars": 2745,
+        "uri_links": 3,
+        "word_count": 398
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 6,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 5,
+        "internal_links": 2,
+        "page": 6,
+        "raster_count": 0,
+        "text_chars": 106,
+        "uri_links": 1,
+        "word_count": 11
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 7,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 7,
+        "raster_count": 0,
+        "text_chars": 2110,
+        "uri_links": 0,
+        "word_count": 317
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 8,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 8,
+        "raster_count": 0,
+        "text_chars": 2204,
+        "uri_links": 1,
+        "word_count": 363
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 9,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 9,
+        "raster_count": 0,
+        "text_chars": 2283,
+        "uri_links": 2,
+        "word_count": 352
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 10,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 10,
+        "raster_count": 0,
+        "text_chars": 612,
+        "uri_links": 2,
+        "word_count": 93
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 11,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 6,
+        "internal_links": 0,
+        "page": 11,
+        "raster_count": 0,
+        "text_chars": 2432,
+        "uri_links": 5,
+        "word_count": 427
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 12,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 7,
+        "internal_links": 0,
+        "page": 12,
+        "raster_count": 0,
+        "text_chars": 2634,
+        "uri_links": 5,
+        "word_count": 460
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 13,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 21,
+        "internal_links": 6,
+        "page": 13,
+        "raster_count": 0,
+        "text_chars": 2153,
+        "uri_links": 0,
+        "word_count": 341
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 14,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 16,
+        "internal_links": 7,
+        "page": 14,
+        "raster_count": 0,
+        "text_chars": 1988,
+        "uri_links": 0,
+        "word_count": 305
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 15,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 1,
+        "page": 15,
+        "raster_count": 0,
+        "text_chars": 309,
+        "uri_links": 0,
+        "word_count": 45
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 16,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 8,
+        "internal_links": 1,
+        "page": 16,
+        "raster_count": 0,
+        "text_chars": 2078,
+        "uri_links": 1,
+        "word_count": 323
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 17,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 2,
+        "page": 17,
+        "raster_count": 0,
+        "text_chars": 1274,
+        "uri_links": 0,
+        "word_count": 198
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 18,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 9,
+        "internal_links": 1,
+        "page": 18,
+        "raster_count": 0,
+        "text_chars": 2152,
+        "uri_links": 2,
+        "word_count": 349
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 19,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 2,
+        "page": 19,
+        "raster_count": 0,
+        "text_chars": 456,
+        "uri_links": 0,
+        "word_count": 75
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 20,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 20,
+        "raster_count": 0,
+        "text_chars": 1797,
+        "uri_links": 0,
+        "word_count": 263
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 21,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 21,
+        "raster_count": 1,
+        "text_chars": 1207,
+        "uri_links": 0,
+        "word_count": 158
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 22,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 22,
+        "raster_count": 0,
+        "text_chars": 1996,
+        "uri_links": 2,
+        "word_count": 276
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 23,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 23,
+        "raster_count": 0,
+        "text_chars": 1709,
+        "uri_links": 0,
+        "word_count": 257
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 24,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 24,
+        "raster_count": 1,
+        "text_chars": 770,
+        "uri_links": 0,
+        "word_count": 113
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 25,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 25,
+        "raster_count": 1,
+        "text_chars": 1141,
+        "uri_links": 0,
+        "word_count": 182
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 26,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 26,
+        "raster_count": 0,
+        "text_chars": 2223,
+        "uri_links": 0,
+        "word_count": 350
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 27,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 27,
+        "raster_count": 0,
+        "text_chars": 531,
+        "uri_links": 0,
+        "word_count": 84
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 28,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 28,
+        "raster_count": 1,
+        "text_chars": 875,
+        "uri_links": 1,
+        "word_count": 128
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 29,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 4,
+        "internal_links": 1,
+        "page": 29,
+        "raster_count": 1,
+        "text_chars": 1428,
+        "uri_links": 1,
+        "word_count": 225
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 30,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 4,
+        "internal_links": 0,
+        "page": 30,
+        "raster_count": 1,
+        "text_chars": 1378,
+        "uri_links": 2,
+        "word_count": 216
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 31,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 31,
+        "raster_count": 0,
+        "text_chars": 1884,
+        "uri_links": 1,
+        "word_count": 312
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 32,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 8,
+        "internal_links": 0,
+        "page": 32,
+        "raster_count": 1,
+        "text_chars": 1462,
+        "uri_links": 7,
+        "word_count": 217
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 33,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 4,
+        "internal_links": 0,
+        "page": 33,
+        "raster_count": 0,
+        "text_chars": 2296,
+        "uri_links": 2,
+        "word_count": 363
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 34,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 34,
+        "raster_count": 1,
+        "text_chars": 1408,
+        "uri_links": 1,
+        "word_count": 222
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 35,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 26,
+        "internal_links": 0,
+        "page": 35,
+        "raster_count": 0,
+        "text_chars": 1512,
+        "uri_links": 2,
+        "word_count": 232
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 36,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 36,
+        "raster_count": 1,
+        "text_chars": 428,
+        "uri_links": 0,
+        "word_count": 70
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 37,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 37,
+        "raster_count": 0,
+        "text_chars": 2212,
+        "uri_links": 2,
+        "word_count": 341
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 38,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 2,
+        "page": 38,
+        "raster_count": 0,
+        "text_chars": 1984,
+        "uri_links": 0,
+        "word_count": 303
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 39,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 39,
+        "raster_count": 0,
+        "text_chars": 1549,
+        "uri_links": 1,
+        "word_count": 247
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 40,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 1,
+        "page": 40,
+        "raster_count": 1,
+        "text_chars": 1220,
+        "uri_links": 0,
+        "word_count": 176
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 41,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 2,
+        "page": 41,
+        "raster_count": 2,
+        "text_chars": 563,
+        "uri_links": 0,
+        "word_count": 70
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 42,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 2,
+        "page": 42,
+        "raster_count": 0,
+        "text_chars": 1432,
+        "uri_links": 0,
+        "word_count": 211
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 43,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 43,
+        "raster_count": 2,
+        "text_chars": 327,
+        "uri_links": 0,
+        "word_count": 42
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 44,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 44,
+        "raster_count": 1,
+        "text_chars": 977,
+        "uri_links": 0,
+        "word_count": 128
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 45,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 45,
+        "raster_count": 1,
+        "text_chars": 1069,
+        "uri_links": 0,
+        "word_count": 166
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 46,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 46,
+        "raster_count": 1,
+        "text_chars": 1090,
+        "uri_links": 0,
+        "word_count": 156
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 47,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 1,
+        "page": 47,
+        "raster_count": 0,
+        "text_chars": 2374,
+        "uri_links": 0,
+        "word_count": 316
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 48,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 48,
+        "raster_count": 0,
+        "text_chars": 1472,
+        "uri_links": 0,
+        "word_count": 205
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 49,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 49,
+        "raster_count": 2,
+        "text_chars": 124,
+        "uri_links": 0,
+        "word_count": 13
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 50,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 24,
+        "internal_links": 0,
+        "page": 50,
+        "raster_count": 1,
+        "text_chars": 775,
+        "uri_links": 0,
+        "word_count": 108
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 51,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 51,
+        "raster_count": 1,
+        "text_chars": 1412,
+        "uri_links": 0,
+        "word_count": 207
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 52,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 2,
+        "page": 52,
+        "raster_count": 0,
+        "text_chars": 2263,
+        "uri_links": 0,
+        "word_count": 313
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 53,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 53,
+        "raster_count": 1,
+        "text_chars": 1107,
+        "uri_links": 0,
+        "word_count": 157
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 54,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 12,
+        "internal_links": 0,
+        "page": 54,
+        "raster_count": 0,
+        "text_chars": 1994,
+        "uri_links": 0,
+        "word_count": 276
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 55,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 55,
+        "raster_count": 1,
+        "text_chars": 856,
+        "uri_links": 0,
+        "word_count": 118
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 56,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 56,
+        "raster_count": 1,
+        "text_chars": 1202,
+        "uri_links": 0,
+        "word_count": 175
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 57,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 57,
+        "raster_count": 1,
+        "text_chars": 1254,
+        "uri_links": 0,
+        "word_count": 213
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 58,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 58,
+        "raster_count": 1,
+        "text_chars": 1139,
+        "uri_links": 0,
+        "word_count": 152
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 59,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 59,
+        "raster_count": 1,
+        "text_chars": 1519,
+        "uri_links": 0,
+        "word_count": 203
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 60,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 60,
+        "raster_count": 1,
+        "text_chars": 1250,
+        "uri_links": 0,
+        "word_count": 173
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 61,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 4,
+        "internal_links": 0,
+        "page": 61,
+        "raster_count": 1,
+        "text_chars": 1350,
+        "uri_links": 3,
+        "word_count": 208
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 62,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 62,
+        "raster_count": 2,
+        "text_chars": 130,
+        "uri_links": 0,
+        "word_count": 10
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 63,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 3,
+        "internal_links": 0,
+        "page": 63,
+        "raster_count": 1,
+        "text_chars": 1056,
+        "uri_links": 2,
+        "word_count": 156
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 64,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 64,
+        "raster_count": 1,
+        "text_chars": 1381,
+        "uri_links": 1,
+        "word_count": 209
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 65,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 65,
+        "raster_count": 0,
+        "text_chars": 1712,
+        "uri_links": 1,
+        "word_count": 213
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 66,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 66,
+        "raster_count": 2,
+        "text_chars": 409,
+        "uri_links": 0,
+        "word_count": 59
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 67,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 67,
+        "raster_count": 1,
+        "text_chars": 1276,
+        "uri_links": 0,
+        "word_count": 214
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 68,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 6,
+        "internal_links": 0,
+        "page": 68,
+        "raster_count": 0,
+        "text_chars": 2271,
+        "uri_links": 5,
+        "word_count": 331
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 69,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 69,
+        "raster_count": 1,
+        "text_chars": 1649,
+        "uri_links": 0,
+        "word_count": 238
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 70,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 70,
+        "raster_count": 2,
+        "text_chars": 204,
+        "uri_links": 0,
+        "word_count": 22
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 71,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 71,
+        "raster_count": 1,
+        "text_chars": 1641,
+        "uri_links": 0,
+        "word_count": 232
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 72,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 11,
+        "internal_links": 3,
+        "page": 72,
+        "raster_count": 0,
+        "text_chars": 1659,
+        "uri_links": 6,
+        "word_count": 241
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 73,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 73,
+        "raster_count": 1,
+        "text_chars": 1222,
+        "uri_links": 1,
+        "word_count": 177
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 74,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 74,
+        "raster_count": 1,
+        "text_chars": 832,
+        "uri_links": 1,
+        "word_count": 130
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 75,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 7,
+        "internal_links": 0,
+        "page": 75,
+        "raster_count": 1,
+        "text_chars": 843,
+        "uri_links": 6,
+        "word_count": 128
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 76,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 76,
+        "raster_count": 1,
+        "text_chars": 675,
+        "uri_links": 0,
+        "word_count": 107
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 77,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 77,
+        "raster_count": 0,
+        "text_chars": 2047,
+        "uri_links": 1,
+        "word_count": 313
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 78,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 78,
+        "raster_count": 1,
+        "text_chars": 643,
+        "uri_links": 1,
+        "word_count": 88
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 79,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 79,
+        "raster_count": 1,
+        "text_chars": 1299,
+        "uri_links": 1,
+        "word_count": 202
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 80,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 1,
+        "internal_links": 0,
+        "page": 80,
+        "raster_count": 1,
+        "text_chars": 983,
+        "uri_links": 0,
+        "word_count": 150
+      }
+    },
+    {
+      "disposition": "content",
+      "pdf_page": 81,
+      "reason_sha256": null,
+      "source_observation": {
+        "drawing_count": 2,
+        "internal_links": 0,
+        "page": 81,
+        "raster_count": 0,
+        "text_chars": 942,
+        "uri_links": 1,
+        "word_count": 155
+      }
+    }
+  ],
+  "pymupdf_version": "1.28.2",
+  "schema_version": 1,
+  "source": {
+    "file": "source.pdf",
+    "page_count": 81,
+    "sha256": "6bd88ff92a30bf3fa3431c02d311520052568a8b6f00d4f2ac493634ca492f8d"
+  },
+  "source_flags": []
+}
