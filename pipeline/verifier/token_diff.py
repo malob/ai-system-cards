@@ -20,12 +20,18 @@ best clipped run reaches ``2 * BLOCK - 1``, every run of that length or more
 has been compared and the tie-break is applied to all of them. When it does
 not, the window is searched by difflib's own loop. No heuristic is involved,
 and ``test_token_diff.py`` replays the equality against difflib.
+
+Text that keeps repeating itself has a long run for every pair of repeats. If
+the runs together outgrow the two texts ``MAX_OVERLAP`` times over, they are
+dropped and every window takes difflib's loop: then no faster than difflib, but
+no hungrier either.
 """
 
 import difflib
 from bisect import bisect_left
 
 BLOCK = 16
+MAX_OVERLAP = 4    # the archive's cards stay below 1
 
 
 def difflib_matcher(a, b) -> difflib.SequenceMatcher:
@@ -37,14 +43,26 @@ class TokenMatcher(difflib.SequenceMatcher):
     """``difflib.SequenceMatcher(None, a, b, autojunk=False)``, faster."""
 
     def __init__(self, a, b, block: int = BLOCK):
+        self._block, self._floor = block, 2 * block - 1
         super().__init__(None, a, b, autojunk=False)
-        self._floor = 2 * block - 1
-        self._runs = self._long_runs(block)
 
-    def _long_runs(self, block: int) -> list[tuple[int, int, int]]:
+    # difflib lets a matcher be reused with new sequences; the runs found for
+    # the old ones must go
+    def set_seq1(self, a):
+        super().set_seq1(a)
+        self._runs = None
+
+    def set_seq2(self, b):
+        super().set_seq2(b)
+        self._runs = None
+
+    def _long_runs(self) -> list[tuple[int, int, int]]:
         """Every maximal common run holding an aligned block of ``a``, as
-        ``(length, start in a, start in b)``, longest first."""
+        ``(length, start in a, start in b)``, longest first; or none at all if
+        they outgrow the texts (``MAX_OVERLAP``)."""
+        block = self._block
         a, b, positions = self.a, self.b, self.b2j
+        room = MAX_OVERLAP * (len(a) + len(b))
         runs = []
         covered: dict[int, int] = {}   # diagonal (j - i) -> end in a of its last run
         for start in range(0, len(a) - block + 1, block):
@@ -65,6 +83,9 @@ class TokenMatcher(difflib.SequenceMatcher):
                     hi += 1
                 covered[shift] = hi
                 runs.append((hi - lo, lo, lo + shift))
+                room -= hi - lo
+                if room < 0:
+                    return []
         runs.sort(key=lambda run: -run[0])
         return runs
 
@@ -73,6 +94,8 @@ class TokenMatcher(difflib.SequenceMatcher):
         bhi = len(self.b) if bhi is None else bhi
         best = (0, -alo, -blo)     # (length, -i, -j): the maximum is difflib's choice
         if ahi - alo >= self._floor and bhi - blo >= self._floor:
+            if self._runs is None:
+                self._runs = self._long_runs()
             for length, i, j in self._runs:
                 if length < best[0]:
                     break

@@ -306,20 +306,23 @@ others:
 # Repeat for every document in the regression scope.
 env CARD=anthropic/claude-fable-5 python3 pipeline/audit_table_seams.py
 
-# The mutation suite on every certified document, one after another (about 7 minutes).
-for b in docs/experiments/05-mutation-testing/results-{anthropic,google-deepmind}-*.json; do
+# The mutation suite on every certified document, one after another (about 7
+# minutes). Stops, and exits nonzero, at the first card that fails.
+( for b in docs/experiments/05-mutation-testing/results-{anthropic,google-deepmind}-*.json; do
   env CARD="$(jq -r .card_id "$b")" uv run --python 3.12 --with pymupdf==1.28.2 \
     python pipeline/verifier/mutate.py --per-class 8 --seed 5 \
-    --baseline "$b" --json "/tmp/mutation-$(basename "$b" | sed 's/^results-//')" || break
-done
+    --baseline "$b" --json "/tmp/mutation-$(basename "$b" | sed 's/^results-//')" || exit 1
+done )
 ```
 
 Each run uses up to 8 worker processes, so run cards one at a time (D83;
 10–70 s per card on the owner's machine). `--jobs N` changes
 that, never the results. `--reference` re-reads the PDF and uses difflib itself
-on every trial; after a change to `mutate.py`, `token_diff.py` or
-`calibrate.SourceFacts`, both must write the same file. Nothing may regenerate
-a card's sections or oracle cache during its run.
+on every trial; after a change to `token_diff.py` or `calibrate.SourceFacts`,
+both must write the same file. It shares the scheduling, so after a change to
+how `mutate.py` runs trials, compare against the previous code instead
+(`docs/experiments/26-mutation-suite-speed/{trace_run,compare}.py`). A run fails
+if any of the card's files, its sections included, changes while it is going.
 
 Build and serve the site:
 

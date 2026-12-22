@@ -6,12 +6,14 @@ subprocesses on the smallest card.
 
 import json
 import os
+import pickle
 import random
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).parent
 REPO = HERE.parents[1]
@@ -22,35 +24,35 @@ import mutate  # noqa: E402
 CARD = "anthropic/aird-risk-update-2026-12"
 SITE_INSTALLED = (REPO / "site/node_modules").is_dir()
 
+# Starts with no oracle cache, as a fresh checkout does.
 SHARED_FACTS_CHECK = """
-import json, sys, tempfile
+import copy, json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, "pipeline/verifier")
 import calibrate, mutate
 
-pdf = calibrate.CARD / "source.pdf"
-def read_facts():
-    calibrate.l2_links._load_source_cached.cache_clear()
-    calibrate.raw_footnotes._observe_cached.cache_clear()
-    return calibrate.SourceFacts(
-        calibrate.oracle.extract(pdf, cache=calibrate.cardcfg.ORACLE_CACHE),
-        calibrate.l2_links.load_source(pdf), calibrate.raw_footnotes.observe(pdf))
-
 files = {p.name: p.read_text() for p in sorted(mutate.SECTIONS.glob("*.md"))}
-facts = read_facts()
 trials = [None] + [trial for kind in mutate.CLASSES
                    for trial in mutate.plan_trials(kind, files, per_class=1, seed=5) or []]
-found = []
-for trial in trials:
-    with tempfile.TemporaryDirectory() as tmp:
-        for name, text in {**files, **({trial.file: trial.text} if trial else {})}.items():
-            (Path(tmp) / name).write_text(text)
-        plain, shared = (calibrate.collect_flags(
-            tmp, prevalidated_source_inventory_flags=(), source_facts=source)
-            for source in (None, facts))
-    assert plain == shared, trial
-    found.append(len(plain))
-assert facts == read_facts(), "a gate modified the shared source facts"
+pdf = calibrate.CARD / "source.pdf"
+with tempfile.TemporaryDirectory() as cache:
+    calibrate.cardcfg.ORACLE_CACHE = Path(cache) / "oracle.json"
+    pages = mutate.read_oracle_pages()
+    assert pages == json.loads(calibrate.cardcfg.ORACLE_CACHE.read_text())
+    facts = calibrate.SourceFacts(
+        pages, calibrate.l2_links.load_source(pdf), calibrate.raw_footnotes.observe(pdf))
+    before = copy.deepcopy(facts)
+    found = []
+    for trial in trials:
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in {**files, **({trial.file: trial.text} if trial else {})}.items():
+                (Path(tmp) / name).write_text(text)
+            plain, shared = (calibrate.collect_flags(
+                tmp, prevalidated_source_inventory_flags=(), source_facts=source)
+                for source in (None, facts))
+        assert plain == shared, trial
+        found.append(len(plain))
+assert facts == before, "a gate modified the shared source facts"
 print(json.dumps(found))
 """
 
@@ -94,6 +96,59 @@ class TrialPlanTests(unittest.TestCase):
     def test_a_class_with_no_site_is_not_applicable_rather_than_empty(self):
         self.assertIsNone(
             mutate.plan_trials("flatten-chip", self.FILES, per_class=8, seed=5))
+
+
+class RunInputTests(unittest.TestCase):
+    """Every process must read the same card (Codex review, experiment 26)."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.card = Path(directory.name) / "card"
+        (self.card / "extracted/pages").mkdir(parents=True)
+        (self.card / "style-manifest.yaml").write_text("toc_pages: [2]\n")
+        cache = Path(directory.name) / "oracle.json"
+        cache.write_text("[]")
+        for target, name, value in (
+                (mutate.calibrate, "CARD", self.card),
+                (mutate.calibrate.cardcfg, "ORACLE_CACHE", cache)):
+            patcher = mock.patch.object(target, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.cache = cache
+        self.inputs = mutate.card_inputs_sha256()
+
+    def test_an_edited_added_or_removed_file_is_a_different_card(self):
+        manifest = self.card / "style-manifest.yaml"
+        for change in (lambda: manifest.write_text("toc_pages: []\n"),
+                       lambda: (self.card / "accepted.json").write_text("{}"),
+                       manifest.unlink,
+                       lambda: self.cache.write_text("[{}]")):
+            before = mutate.card_inputs_sha256()
+            mutate.require_same_inputs(before)
+            change()
+            with self.assertRaises(mutate.RunInputError):
+                mutate.require_same_inputs(before)
+
+    def test_page_renders_and_hidden_files_are_not_inputs(self):
+        (self.card / "extracted/pages/p-001.png").write_bytes(b"render")
+        (self.card / ".DS_Store").write_bytes(b"finder")
+        mutate.require_same_inputs(self.inputs)
+
+    def test_a_worker_that_starts_after_an_edit_runs_nothing(self):
+        (self.card / "style-manifest.yaml").write_text("toc_pages: []\n")
+        with mock.patch.object(mutate, "_exit_with_parent"), \
+                mock.patch.object(mutate, "TrialLane") as lane:
+            mutate._prepare_pool_lane({}, None, False, self.inputs)
+            with self.assertRaises(mutate.RunInputError):
+                mutate._pool_lane_flags(None)
+            with self.assertRaises(mutate.RunInputError):
+                mutate._source_inventory_flags(self.inputs)
+        lane.assert_not_called()
+
+    def test_the_error_survives_the_trip_from_a_worker(self):
+        error = pickle.loads(pickle.dumps(mutate.RunInputError("changed")))
+        self.assertEqual(str(error), "changed")
 
 
 @unittest.skipUnless(SITE_INSTALLED, "needs the site's packages (pnpm install)")

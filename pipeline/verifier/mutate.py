@@ -1076,6 +1076,36 @@ def baseline_regressions(results: dict, expected: dict) -> list[str]:
     return problems
 
 
+class RunInputError(RuntimeError):
+    """The card's files changed while the run was reading them."""
+
+
+def card_inputs_sha256() -> str:
+    """One digest over every card file a run may read, and the oracle cache."""
+    card, cache = calibrate.CARD, calibrate.cardcfg.ORACLE_CACHE
+    renders = card / "extracted/pages"      # large, regenerable, never read here
+    digest = hashlib.sha256()
+    for path in [cache, *sorted(card.rglob("*"))]:
+        if (path.is_file() and not path.name.startswith(".")
+                and renders not in path.parents):
+            content = hashlib.sha256(path.read_bytes()).hexdigest()
+            digest.update(f"{path.name if path == cache else path.relative_to(card)}"
+                          f"\0{content}\n".encode())
+    return digest.hexdigest()
+
+
+def require_same_inputs(expected: str) -> None:
+    """Fail unless the card's files are what they were when the run began.
+
+    Every process reads the card's configuration for itself, so without this an
+    edit during the first seconds could gate some trials by the old rules and
+    some by the new.
+    """
+    if card_inputs_sha256() != expected:
+        raise RunInputError(
+            f"files under {calibrate.CARD} changed during the run; run it again")
+
+
 class Trial(NamedTuple):
     """One seeded defect: the section it lands in and that section's new text."""
     kind: str
@@ -1154,15 +1184,21 @@ def _exit_with_parent() -> None:
 
 def _prepare_pool_lane(files: dict[str, str],
                        source_facts: calibrate.SourceFacts | None,
-                       reference: bool) -> None:
+                       reference: bool, inputs: str) -> None:
     global _pool_lane
     _exit_with_parent()
     if reference:
         invariants = calibrate.invariants
         invariants.token_matcher = invariants.token_diff.difflib_matcher
-    # started by the first trial, so that a renderer that cannot start is that
+
+    # called by the first trial, so that a renderer that cannot start is that
     # trial's error rather than an unexplained broken pool
-    _pool_lane = functools.cache(lambda: TrialLane(files, source_facts))
+    @functools.cache
+    def lane() -> TrialLane:
+        require_same_inputs(inputs)
+        return TrialLane(files, source_facts)
+
+    _pool_lane = lane
 
 
 def _pool_lane_flags(trial: Trial | None) -> list[dict]:
@@ -1182,12 +1218,28 @@ def _process_pool(jobs: int, initializer: Callable = _exit_with_parent,
         pool.shutdown(cancel_futures=True)
 
 
-def _source_inventory_flags() -> list[dict]:
+def _source_inventory_flags(inputs: str) -> list[dict]:
+    require_same_inputs(inputs)
     return calibrate._source_inventory_report().flags
 
 
+def read_oracle_pages() -> list[dict]:
+    """The extracted page facts exactly as every cached gate run sees them.
+
+    On a fresh checkout the first ``extract`` returns them before their trip
+    through the cache's JSON (footnote numbers still integers), and writes the
+    cache. Doing that here, before any worker starts, also keeps workers from
+    reading a cache another is still writing.
+    """
+    for _ in range(2):
+        pages = calibrate.oracle.extract(
+            calibrate.CARD / "source.pdf", cache=calibrate.cardcfg.ORACLE_CACHE)
+    return pages
+
+
 @contextmanager
-def trial_runner(files: dict[str, str], *, jobs: int, reference: bool = False
+def trial_runner(files: dict[str, str], oracle_pages: list[dict], inputs: str, *,
+                 jobs: int, reference: bool = False
                  ) -> Iterator[tuple[Callable, Callable]]:
     """Yield ``(submit, inventory)``: ``submit(trial)()`` waits for one trial's
     findings, ``inventory()`` for the source inventory's, which no trial can
@@ -1197,18 +1249,16 @@ def trial_runner(files: dict[str, str], *, jobs: int, reference: bool = False
     with _process_pool(min(jobs, 3)) as readers:
         # The slowest reading, the inventory's pixel hashing, finishes while
         # the first trials run.
-        inventory = readers.submit(_source_inventory_flags)
+        inventory = readers.submit(_source_inventory_flags, inputs)
         if not reference:
             l2_source = readers.submit(calibrate.l2_links.load_source, source_pdf)
             footnotes = readers.submit(calibrate.raw_footnotes.observe, source_pdf)
             facts = calibrate.SourceFacts(
-                calibrate.oracle.extract(source_pdf, cache=calibrate.cardcfg.ORACLE_CACHE),
-                l2_source.result(), footnotes.result())
-        with _process_pool(jobs, _prepare_pool_lane, files, facts, reference) as pool:
+                oracle_pages, l2_source.result(), footnotes.result())
+        with _process_pool(
+                jobs, _prepare_pool_lane, files, facts, reference, inputs) as pool:
             yield lambda trial: pool.submit(_pool_lane_flags, trial).result, inventory.result
-    if facts and {facts.l2_source.sha256, facts.footnotes.source_sha256} != {
-            calibrate.l2_links._sha256(source_pdf)}:
-        raise MutationBaselineError("source.pdf changed during the run", 2)
+    require_same_inputs(inputs)
 
 
 def main():
@@ -1248,14 +1298,16 @@ def main():
         except MutationBaselineError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             raise SystemExit(exc.exit_code) from exc
+    oracle_pages = read_oracle_pages()
+    inputs = card_inputs_sha256()       # before anything else is read
     files = {p.name: p.read_text() for p in sorted(SECTIONS.glob("*.md"))}
     accepted_path = calibrate.CARD / "accepted.json"
     plans = {
         kind: plan_trials(kind, files, per_class=args.per_class, seed=args.seed)
         for kind in CLASSES if not args.classes or kind in args.classes
     }
-    with trial_runner(files, jobs=args.jobs, reference=args.reference) as (
-            submit, inventory):
+    with trial_runner(files, oracle_pages, inputs, jobs=args.jobs,
+                      reference=args.reference) as (submit, inventory):
         baseline_run = submit(None)
         runs = {kind: [(trial, submit(trial)) for trial in plan or []]
                 for kind, plan in plans.items()}
@@ -1347,6 +1399,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (SourceProjectionError, MutationBaselineError) as exc:
+    except (SourceProjectionError, MutationBaselineError, RunInputError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         raise SystemExit(getattr(exc, "exit_code", 2)) from exc

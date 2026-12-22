@@ -5,6 +5,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -33,9 +34,13 @@ def edited(tokens: list[str], rng: random.Random, edits: int) -> list[str]:
 class TokenMatcherTests(unittest.TestCase):
     def assert_same(self, a, b, block):
         expected = token_diff.difflib_matcher(a, b)
-        actual = token_diff.TokenMatcher(a, b, block)
-        self.assertEqual(actual.get_opcodes(), expected.get_opcodes())
-        self.assertEqual(actual.get_matching_blocks(), expected.get_matching_blocks())
+        # short repetitive texts reach the cap; without it they test the runs
+        for overlap in (token_diff.MAX_OVERLAP, float("inf")):
+            with mock.patch.object(token_diff, "MAX_OVERLAP", overlap):
+                actual = token_diff.TokenMatcher(a, b, block)
+                self.assertEqual(actual.get_opcodes(), expected.get_opcodes())
+                self.assertEqual(
+                    actual.get_matching_blocks(), expected.get_matching_blocks())
 
     def test_small_alphabets_where_every_tie_break_matters(self):
         rng = random.Random(1)
@@ -62,6 +67,8 @@ class TokenMatcherTests(unittest.TestCase):
             a = [rng.choice("abc") for _ in range(200)]
             b = edited(a, rng, 6)
             fast = token_diff.TokenMatcher(a, b, 3)
+            with mock.patch.object(token_diff, "MAX_OVERLAP", float("inf")):
+                fast.find_longest_match()     # finds and keeps the runs
             plain = token_diff.difflib_matcher(a, b)
             for _ in range(60):
                 alo, ahi = sorted(rng.sample(range(len(a) + 1), 2))
@@ -80,6 +87,30 @@ class TokenMatcherTests(unittest.TestCase):
             a = prose[start:start + 3000]
             with self.subTest(case=case):
                 self.assert_same(a, edited(a, rng, rng.randrange(1, 5)), token_diff.BLOCK)
+
+    def test_endlessly_repeating_text_keeps_no_index_and_stays_exact(self):
+        # Codex review, experiment 26: one run per pair of repeats, 15n^2 of them
+        for repeats in (8, 24):
+            text = (["0"] * 31 + ["1"]) * repeats
+            matcher = token_diff.TokenMatcher(text, list(text))
+            self.assertEqual(matcher.get_opcodes(),
+                             [("equal", 0, len(text), 0, len(text))])
+            self.assertLessEqual(
+                sum(length for length, _, _ in matcher._runs),
+                token_diff.MAX_OVERLAP * 2 * len(text))
+            self.assert_same(text, edited(text, random.Random(repeats), 3),
+                             token_diff.BLOCK)
+
+    def test_a_reused_matcher_forgets_the_old_sequences(self):
+        fast = token_diff.TokenMatcher(["x"] * 40, ["x"] * 40)
+        plain = token_diff.difflib_matcher(["x"] * 40, ["x"] * 40)
+        self.assertEqual(fast.get_opcodes(), plain.get_opcodes())
+        for name, sequences in (("set_seq2", (["y"] * 40,)), ("set_seq1", (["y"] * 50,)),
+                                ("set_seqs", (["x"] * 33, ["z"] + ["x"] * 33))):
+            with self.subTest(method=name):
+                getattr(fast, name)(*sequences)
+                getattr(plain, name)(*sequences)
+                self.assertEqual(fast.get_opcodes(), plain.get_opcodes())
 
     def test_empty_and_disjoint_streams(self):
         for a, b in (([], []), (["x"], []), ([], ["x"]), (["x"] * 40, ["y"] * 40)):
