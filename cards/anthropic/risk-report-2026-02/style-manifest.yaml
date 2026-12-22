@@ -70,11 +70,8 @@ chips:
 
 document:
   toc_pages: [3, 4, 5, 6]     # site generates its own TOC; excluded (p.2 is the change log — content)
-  # heading membership from the PDF outline (D70): p.2's 'Change log' is set
-  # in the 14pt Poppins heading face but the publisher never bookmarked it
-  # (p.2's outline entries are two blank-titled paragraphs); every other
-  # heading-styled line is bookmarked, so this decides only that line
-  heading_source: outline
+  # p.2's 'Change log' is set in the 14pt heading face but never bookmarked;
+  # it is a heading (L2's front_matter_titles, D81)
   page_number_footer: bottom-right bare integer, excluded
   # NOT carried over from risk-report-2026-08:
   # - link_text_resolution: extended — this print's 111 internal links are

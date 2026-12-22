@@ -75,10 +75,8 @@ chips:
 document:
   toc_pages: [3, 4]     # site generates its own TOC; excluded
   page_number_footer: bottom-right bare integer, excluded   # added by the April 10 print
-  # p.2's 'Changelog' is set in the heading face but never bookmarked; every
-  # other heading-styled line is, so this decides only that line (as in
-  # risk-report-2026-02)
-  heading_source: outline
+  # p.2's 'Changelog' is set in the 16pt heading face but never bookmarked;
+  # it is a heading (L2's front_matter_titles, D81)
   # fill-geometry cell merges (D63, adopted for every certified Anthropic
   # card): one drawn fill under a non-empty cell that also covers an empty
   # neighbour proves colspan/rowspan. Same table grammar; every fill here is

@@ -90,6 +90,8 @@ Core, run every regen:
 | `verifier/oracle.py` | legacy structured PyMuPDF observations (the historical "oracle") |
 | `generate/assemble.py` | oracle facts → typed blocks |
 | `generate/tables.py` | table reconstruction (docling structure + oracle geometry) |
+| `generate/tagtree.py` | the PDF's structure tree: cell paragraphs, nested lists, soft returns; lines a page cut misfiled |
+| `generate/cellstruct.py` | stitched table cells take their paragraphs, lists, italics and page labels from the tags (D81) |
 | `generate/serialize.py` | typed blocks → `sections/*.md` |
 | `generate/run.py` | orchestrates assemble → `sections/` |
 | `verifier/{invariants,mdproj,norm}.py` | canonical gates · md→facts projection · production text normalization |
@@ -165,10 +167,10 @@ uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 All fourteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 The five risk documents' exact acceptances are seam classes only (aird Table 5.A
 pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
-their typed minors and the batch's certified-baseline moves are in docs/state.md
-(D79 addenda). The figures below describe the nine published cards.
-Fable has 20 exact accepted T1 majors: 3 historical owner-adjudicated visual-order
-findings and 17 maintainer/source-adjudicated table-order findings under broad owner
+every card's current typed minors are in docs/state.md. The figures below describe
+the nine published cards.
+Fable has 18 exact accepted T1 majors (20 until D79's chip-order fix): historical
+owner-adjudicated visual-order findings and maintainer/source-adjudicated table-order findings under broad owner
 authorization. Opus has 4 maintainer/source-adjudicated exact T1 findings; Risk has 1; Fable 5.1 has 5
 (the pp.159–160 seam attribution of a table row cut mid-cell, and the p.210 code-box
 label 'None' stream-order class, D62); Opus 5.5 has 2 (the same p.226 code-box
@@ -181,19 +183,15 @@ cut row, the Argon pp.184–185 class, D76); Opus 5.6 has 1 (p.219, Table 8.1.A'
 two-row header, the D40 seam class, D78).
 The 22 new findings were exposed by removing blanket table demotion, not by changing
 card content. A new finding on the same page is not covered, and a stale acceptance
-makes a full `WORKTREE` gate fail. Typed minor baselines are fable-5 `L1 34` / `T1 21`;
+makes a full `WORKTREE` gate fail. Typed minor baselines are fable-5 `L1 34` / `T1 8`;
 opus-5 `T1 4`; risk-report-2026-08 `FN1 1` (declared orphan-ref source defect,
-D45) / `T1 5` / `TB2 1` (seam-cell advisor); claude-fable-5-1 `T1 3` (three repeated-header drops of its seven-page appendix table);
-claude-opus-5-5 `T1 3` (the same class, pp.223–225); gemini-4-argon `T1 7` (page-seam
-displacements) / `TB2 7` (seam-cell advisors; D76 put three tagged seam markers inside
-cut cells); claude-fable-5-2 `T1 3` (the repeated-header class, pp.256–258); and
-gemini-4-carbon `T1 1` (a stitched cut row's seam attribution) / `TB2 3`; and
-claude-opus-5-6 `T1 6` (four 'o' sub-bullet glyphs, a stitched cut row's seam
-attribution, a blocklist URL wrapped at its hyphen) / `TB2 1`. The opus/risk T1 counts fell from 9/21
-when D62's projection classes removed phantom-space and bullet-glyph false minors;
-fable/opus fell again (27/8 → 24/7) when D67's projection restored escaped backticks,
-and again (24/7 → 21/4) when D71's projection kept literal '<' in code spans and
-escapes and literal '|' outside pipe tables.
+D45) / `T1 4`; claude-fable-5-1, claude-opus-5-5 and claude-fable-5-2 `T1 3` each
+(repeated-header drops of their multi-page appendix tables); gemini-4-argon `T1 7`
+(page-seam displacements) / `TB2 3` (seam-cell advisors); gemini-4-carbon `T1 2`;
+and claude-opus-5-6 `T1 6` (four 'o' sub-bullet glyphs, a stitched cut row's seam
+attribution, a blocklist URL wrapped at its hyphen) / `TB2 1`. The counts have only
+fallen as projection and seam-attribution classes removed false minors (D62, D67,
+D71, D79, D81).
 L2 is clean at 109 Fable, 54 Opus, 66 Fable 5.1 (67 authored occurrences), 84
 Opus 5.5, 23 Gemini 4 Argon, 96 Fable 5.2, 36 Gemini 4 Carbon and 130 Opus 5.6 authored destinations, plus
 121 Risk Report logical destinations over 123 authored occurrences; source expectations cover all
@@ -241,8 +239,9 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
 all fourteen documents. Each non-target's `sections/` must remain byte-identical (`git
-diff`) unless an owner-approved, PDF-verified fidelity improvement intentionally moves
-its canon. This regression net has repeatedly caught real cross-document damage.
+diff`) unless a PDF-verified fidelity improvement intentionally moves its canon: the
+owner approves those in general (D81) — check every moved hunk against the PDF, revert
+any that is not better, and report them before a deploy. This regression net has repeatedly caught real cross-document damage.
 
 After regeneration, run the seam audit for each regenerated document. If verifier
 code/inputs or document canon changed, run the seeded mutation suite for the target
@@ -355,7 +354,9 @@ table task and not a mandate to automate editorial decisions.
    whose successor's first word would have fit) are default behaviour (D77). A
    paragraph cut by a page break where the outgoing line ends a sentence is joined when
    the PDF's own tags say it is one paragraph (D78); a box holding many paragraphs across
-   a page cut needs `bubble_page_continuation: true` (the risk report, opus-5-6).
+   a page cut needs `bubble_page_continuation: true` (the risk report, opus-5-6). On every
+   tagged card, whatever its knobs, stitched table cells take their inner structure from the
+   tags (D81).
 3. Extract candidate observations: oracle (auto-cached per-document on first run), page renders
    (`pdftoppm -png -r 150 source.pdf extracted/pages/p`), figures (`pdfimages -p -png`
    + `extract_figures.py` — note the `-p`), docling tables (`tables.py <pages>` with

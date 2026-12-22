@@ -398,6 +398,12 @@ def st_structure(sections, oracle_pages, page_range, toc_pages, table_pages=froz
 
     has_outline = any(o.get("title", "").strip()
                       for p in oracle_pages for o in p.get("outline", []))
+    # a heading-styled title on a page BEFORE the first bookmark is owed a
+    # heading too: the publisher's change log, set as a heading but never
+    # bookmarked (risk-report-2026-02 p.2; L2's front_matter_titles)
+    first_mark = min((i for i, p in enumerate(oracle_pages, 1) if i > 1
+                      and any(o.get("title", "").strip() for o in p.get("outline", []))),
+                     default=0)
     flags = []
     for pno in page_range:
         if pno in toc_pages or pno in table_pages or pno > len(oracle_pages):
@@ -476,7 +482,7 @@ def st_structure(sections, oracle_pages, page_range, toc_pages, table_pages=froz
         # a heading-STYLED line the PDF never bookmarked cannot be a markdown
         # heading (L2 binds every heading to an outline entry): with an
         # outline present, only bookmarked groups are owed one
-        # (risk-report-2026-02 p.2 'Change log', set in the heading face)
+        # — past the front matter
         undigit = lambda t: re.sub(r"\d", "", norm.squash(t, calibration=True))
         page_marks = ({undigit(o["title"]) for o in oracle_pages[pno - 1].get("outline", [])}
                       if has_outline else None)
@@ -484,7 +490,8 @@ def st_structure(sections, oracle_pages, page_range, toc_pages, table_pages=froz
             gsq = norm.squash(g["text"], calibration=True)
             if len(gsq) < 4:
                 continue
-            if page_marks is not None and undigit(g["text"]) not in page_marks:
+            if (page_marks is not None and undigit(g["text"]) not in page_marks
+                    and pno >= first_mark):
                 continue
             # exact match only: prefix tolerance let split headings pass
             # (mutation testing, split-heading 0/6)

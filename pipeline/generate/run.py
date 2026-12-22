@@ -531,8 +531,12 @@ def _tag_continues(prev: dict, blk: dict) -> bool:
     if not isinstance(a, tuple) or b is None:
         return False
     nxt = (_TAG_SEQ.get(blk["page"]) or [None])[0]
-    if a in (b, nxt):
+    if b == a:
         return True
+    if nxt == a:
+        # above the lines the page does tag with it, not below them
+        own = [lb[1] for lb, o in _tag_lines(blk["page"]) if o == a]
+        return bool(own) and blk["lines"][0]["bbox"][1] < min(own)
     if b != "UNTAGGED":
         return False
     return (nxt is not None and len(nxt) == len(a) and nxt[:-1] == a[:-1]

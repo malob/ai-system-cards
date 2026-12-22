@@ -2,7 +2,7 @@
 
 <!-- p.2 -->
 
-**Changelog**
+## Changelog
 
 **April 10th, 2026**
 

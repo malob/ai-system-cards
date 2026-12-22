@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE.parent / "generate"))
 
 import assemble  # noqa: E402
 import cellstruct as cs  # noqa: E402
+import l2_links  # noqa: E402
 import raw_footnotes as rf  # noqa: E402
 import run  # noqa: E402
 import serialize  # noqa: E402
@@ -196,6 +197,36 @@ class IndentedParagraphReferenceTests(unittest.TestCase):
         self.assertEqual([], self._refs("- item\n\nParagraph.\n\n    code[^3]\n"))
 
 
+class FrontMatterTitleTests(unittest.TestCase):
+    """risk-report-2026-02 p.2 'Change log': the heading face, no bookmark."""
+
+    @staticmethod
+    def _source(pages, outline):
+        line = lambda t, size, y: l2_links.SourceLine(t, (72.0, y, 200.0, y + size), size, False)
+        class Item:
+            def __init__(self, page, title):
+                self.page, self.title = page, title
+        class Source:
+            pass
+        src = Source()
+        src.lines = [[line(*l) for l in p] for p in pages]
+        src.outline = [Item(*o) for o in outline]
+        return src
+
+    def test_a_heading_sized_title_before_the_first_bookmark_counts(self):
+        src = self._source([[("Report", 30.0, 100)], [("Change log", 14.0, 72), ("July 8", 11.0, 100)],
+                            [("1 Introduction", 16.0, 72)]], [(1, "Report"), (2, " "), (3, "1 Introduction")])
+        self.assertEqual({(2, l2_links.heading_key("Change log"))}, l2_links.front_matter_titles(src))
+
+    def test_body_text_and_later_pages_do_not(self):
+        body = self._source([[], [("Contents", 11.0, 72)], [("1 Introduction", 16.0, 72)]],
+                            [(3, "1 Introduction")])
+        self.assertEqual(set(), l2_links.front_matter_titles(body))
+        later = self._source([[], [("Changelog", 16.0, 72)], [("Loose title", 16.0, 72)]],
+                             [(2, "Changelog")])
+        self.assertEqual(set(), l2_links.front_matter_titles(later))
+
+
 class PageCutParagraphTests(unittest.TestCase):
     """run._tag_continues on hand-made tag facts (line owners per page)."""
 
@@ -204,7 +235,9 @@ class PageCutParagraphTests(unittest.TestCase):
     def _continues(self, prev_owner, top_owner, seq):
         box = [72, 72, 500, 86]
         old = dict(run._TAG_LINES), dict(run._TAG_SEQ)
-        run._TAG_LINES.update({1: [(box, prev_owner)], 2: [(box, top_owner)]})
+        below = [72, 104, 500, 118]
+        run._TAG_LINES.update({1: [(box, prev_owner)],
+                               2: [(box, top_owner), (below, seq[0])]})
         run._TAG_SEQ.update({1: [prev_owner], 2: seq})
         try:
             return run._tag_continues({"page": 1, "lines": [{"bbox": box}]},

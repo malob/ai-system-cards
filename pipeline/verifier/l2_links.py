@@ -536,6 +536,26 @@ def _coord_distance(raw_y: float | None, height: float,
     return min(abs(raw_y - bbox[1]), abs((height - raw_y) - bbox[1]))
 
 
+FRONT_TITLE_SIZE = 13.5   # above body (11) and gray subsection (13) type
+
+
+def front_matter_titles(source: SourceModel) -> set[tuple[int, str]]:
+    """(page, key) of a heading-sized title OPENING a page that comes before
+    the document's first bookmark: a change log the publisher set in the
+    heading face but never bookmarked (risk-report-2026-02 p.2 'Change log',
+    alignment-risk-update-claude-mythos-preview p.2 'Changelog'). The page
+    prints it as a heading, so Markdown may carry one; past the first bookmark
+    the outline stays the only heading authority."""
+    first = min((i.page for i in source.outline
+                 if i.page > 1 and len(text_key(i.title)) >= 3), default=0)
+    titles = set()
+    for page in range(2, first):
+        lines = [l for l in _reading_order(source.lines[page - 1]) if text_key(l.text)]
+        if lines and lines[0].size >= FRONT_TITLE_SIZE:
+            titles.add((page, heading_key(lines[0].text)))
+    return titles
+
+
 def accept_headings(source: SourceModel, parsed: ParsedMarkdown) -> tuple[list[Heading], list[dict]]:
     """Build source-first heading identities, then bind Markdown headings.
 
@@ -566,6 +586,7 @@ def accept_headings(source: SourceModel, parsed: ParsedMarkdown) -> tuple[list[H
             item.page, None, item.ordinal, item.path, bbox,
         ))
 
+    front_matter = front_matter_titles(source)
     source_by_key: dict[tuple[int, str], list[int]] = {}
     for index, heading in enumerate(source_headings):
         source_by_key.setdefault((heading.page, heading_key(heading.title)), []).append(index)
@@ -579,8 +600,9 @@ def accept_headings(source: SourceModel, parsed: ParsedMarkdown) -> tuple[list[H
         use = source_use.get(key, 0)
         source_use[key] = use + 1
         if use >= len(choices):
-            flags.append(_l2_flag(md.page, "heading-outline-unmatched",
-                                  heading=md.title, file=md.file))
+            if (md.page, heading_key(md.title)) not in front_matter:
+                flags.append(_l2_flag(md.page, "heading-outline-unmatched",
+                                      heading=md.title, file=md.file))
             candidates = (_heading_bbox_candidates(source.lines[md.page - 1], md.title)
                           if 0 < md.page <= len(source.lines) else [])
             markdown_only.append(Heading(
