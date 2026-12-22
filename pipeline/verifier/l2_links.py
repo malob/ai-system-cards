@@ -158,6 +158,7 @@ class MarkdownHeading:
     title: str
     page: int
     slug: str = ""
+    printed_title: str = ""   # title with its footnote refs as printed digits
 
 
 @dataclass(frozen=True)
@@ -441,9 +442,13 @@ def parse_markdown(sections_text: Iterable[tuple[str, str]]) -> ParsedMarkdown:
                 continue
             if event.group("heading"):
                 title = _plain(event.group("heading_text"))
+                # the PDF bookmark prints a heading's footnote ref as digits
+                # ('4 CB24 weapons…'); keep that form to bind the outline
+                printed = _plain(re.sub(r"\[\^(\d+)\]", r"\1", event.group("heading_text")))
                 headings.append(MarkdownHeading(
                     f"{filename}:h{heading_ordinal}", filename, heading_ordinal,
                     len(event.group("hashes")), title, page,
+                    printed_title=printed if printed != title else "",
                 ))
                 heading_ordinal += 1
                 continue
@@ -478,8 +483,28 @@ def _bbox_union(lines: Iterable[SourceLine]) -> tuple[float, float, float, float
     )
 
 
+def _reading_order(lines: tuple[SourceLine, ...]) -> tuple[SourceLine, ...]:
+    """Lines sharing a ROW read left to right: a heading line carrying a
+    raised footnote ref starts a point higher than the heading's first line,
+    so PyMuPDF lists it first ('24 weapons threat model 1…' before '4 CB',
+    risk-report-2026-02 p.64). Other lines keep their order."""
+    out = list(lines)
+    i = 0
+    while i < len(out) - 1:
+        a, b = out[i], out[i + 1]
+        overlap = min(a.bbox[3], b.bbox[3]) - max(a.bbox[1], b.bbox[1])
+        small = min(a.bbox[3] - a.bbox[1], b.bbox[3] - b.bbox[1])
+        if small > 0 and overlap >= 0.5 * small and b.bbox[2] <= a.bbox[0] + 1:
+            out[i], out[i + 1] = b, a
+            i = max(0, i - 1)
+            continue
+        i += 1
+    return tuple(out)
+
+
 def _heading_bbox_candidates(lines: tuple[SourceLine, ...], title: str) -> list[tuple]:
     target = heading_key(title)
+    lines = _reading_order(lines)
     candidates = []
     for start in range(len(lines)):
         combined = ""
@@ -542,6 +567,8 @@ def accept_headings(source: SourceModel, parsed: ParsedMarkdown) -> tuple[list[H
     markdown_only = []
     for md in parsed.headings:
         key = (md.page, heading_key(md.title))
+        if md.printed_title and not source_by_key.get(key):
+            key = (md.page, heading_key(md.printed_title))
         choices = source_by_key.get(key, [])
         use = source_use.get(key, 0)
         source_use[key] = use + 1

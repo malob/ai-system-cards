@@ -612,6 +612,24 @@ def _bottom_small_region(
     return (start, end) if start < end else None
 
 
+def _raised_beside(span: RawSpan, spans: tuple[RawSpan, ...] | list[RawSpan]) -> bool:
+    """A numeric span PyMuPDF left unflagged but drawn as a superscript: at
+    most 0.7x the size of an abutting span on its line and sitting clearly
+    above that span's baseline ('4 CB²⁴ weapons threat model 1', risk-report-
+    2026-02 p.64: 9.6pt digits on a 16pt heading)."""
+    x0, y0, x1, y1 = span.bbox
+    for other in spans:
+        if other is span or not other.text.strip():
+            continue
+        ox0, oy0, ox1, oy1 = other.bbox
+        if (span.size <= 0.7 * other.size
+                and min(y1, oy1) - max(y0, oy0) > 0
+                and (abs(ox0 - x1) <= 2 or abs(x0 - ox1) <= 2)
+                and y1 <= oy1 - 0.25 * (oy1 - oy0)):
+            return True
+    return False
+
+
 @lru_cache(maxsize=8)
 def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
     source_pdf = Path(source_path)
@@ -622,11 +640,13 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
 
     page_data: list[tuple[list[RawLine], float, float | None]] = []
     references: list[RawReference] = []
+    unflagged: list[RawReference] = []
     with fitz.open(stream=source_bytes, filetype="pdf") as document:
         for page_index, page in enumerate(document):
             page_number = page_index + 1
             lines = _page_lines(page, page_number)
-            page_data.append((lines, float(page.rect.height), _separator_y(page)))
+            separator = _separator_y(page)
+            page_data.append((lines, float(page.rect.height), separator))
 
             for line in lines:
                 for span in line.spans:
@@ -642,6 +662,10 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
                         references.append(
                             RawReference(int(text), page_number, span.bbox)
                         )
+                    elif (_NUMERIC.fullmatch(text)
+                          and (separator is None or span.bbox[3] < separator)
+                          and _raised_beside(span, line.spans)):
+                        unflagged.append(RawReference(int(text), page_number, span.bbox))
 
     # Infer the document's body size once. A long footnote can dominate a
     # single page (risk report pp.50/117), so per-page modal size mistakes the
@@ -748,6 +772,9 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
     defined: dict[int, set[int]] = defaultdict(set)
     for definition in definitions:
         defined[definition.marker_page].add(definition.number)
+    # a raised ref PyMuPDF did not flag (on a heading line) counts only where
+    # its page defines that note
+    references.extend(r for r in unflagged if r.number in defined[r.page])
     split_references: list[RawReference] = []
     for reference in references:
         digits = str(reference.number)

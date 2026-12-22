@@ -820,7 +820,13 @@ def main():
         # end regardless, so lift them out before stitching
         for bl in blocks:
             if bl["type"] == "heading":
-                htext = " ".join(l["text"] for l in bl["lines"]).strip()
+                # a footnote ref in a heading is not part of its anchor
+                # ('4 CB²⁴ weapons…' → '#4-cb-weapons…', risk-report-2026-02
+                # p.64; the renderer holds refs out of heading ids)
+                htext = " ".join(
+                    "".join(sp["text"] for _, _, sp in l["segs"] if sp.get("zone") != "fnref")
+                    if l.get("segs") else l["text"]
+                    for l in bl["lines"]).strip()
                 heading_anchors.append((bl["page"],
                                         bl["lines"][0]["bbox"][1],
                                         slugify(htext)))

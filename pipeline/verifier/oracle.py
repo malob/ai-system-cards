@@ -480,6 +480,29 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
             pages[pno - 1].setdefault("outline", []).append(
                 {"title": title, "level": lvl,
                  "y": round(to.y, 1) if to is not None else None})
+    # UNFLAGGED superscript refs: PyMuPDF sets no superscript flag on a ref
+    # raised on a HEADING line ('4 CB²⁴ weapons threat model 1', risk-report-
+    # 2026-02 p.64: 9.6pt digits on a 16pt line). Geometry decides: digits
+    # the page defines as a note, at most 0.7x the size of a same-line
+    # neighbour and sitting clearly above its baseline.
+    for p in pages:
+        page_defs = {str(n) for n in p["footnotes"] if str(n) != "cont"}
+        if not page_defs:
+            continue
+        for s in p["spans"]:
+            t = s["text"].strip()
+            if s["zone"] != "body" or t not in page_defs:
+                continue
+            x0, y0, x1, y1 = s["bbox"]
+            for o in p["spans"]:
+                ob = o["bbox"]
+                if (o is not s and o["zone"] == "body" and o["text"].strip()
+                        and s["size"] <= 0.7 * o["size"]
+                        and min(y1, ob[3]) - max(y0, ob[1]) > 0
+                        and (abs(ob[0] - x1) <= 2 or abs(x0 - ob[2]) <= 2)
+                        and y1 <= ob[3] - 0.25 * (ob[3] - ob[1])):
+                    s["zone"] = "fnref"
+                    break
     # ADJACENT refs: two markers set back to back ('CyScenarioBench⁷⁸',
     # gemini-4-argon p.34) arrive as ONE superscript span '78'. Where the
     # page defines no such note but defines both consecutive halves, the

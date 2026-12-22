@@ -409,7 +409,13 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
         # quote depth: True = 1; a quote nested in a quoted report = 2
         q = "> " * (2 if blk.get("quote") == 2 else 1) if blk.get("quote") else ""
         if t == "heading":
-            text, _ = block_text_and_marks(blk, page, chips)
+            text, hmarks = block_text_and_marks(blk, page, chips)
+            # a footnote ref set in a HEADING ('4 CB²⁴ weapons threat model
+            # 1', risk-report-2026-02 p.64) is a ref, not heading text; the
+            # renderer keeps it out of the anchor slug and the TOC title
+            for kind, a, b, data in sorted(hmarks, key=lambda m: -m[1]):
+                if kind == "fnref":
+                    text = text[:a].rstrip() + f"[^{data}]" + text[b:]
             # invisibles poison the renderer's anchor slugs (p.146 class)
             text = re.sub("[​‌‍﻿­]", "", text)
             out.append("#" * blk["level"] + " " + text.strip() + "\n")

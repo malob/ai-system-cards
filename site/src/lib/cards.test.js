@@ -97,3 +97,11 @@ test('a chip inside a raw table cell takes the card registry color, like a prose
   assert.equal((html.match(/class="chip chip-green"/g) ?? []).length, 2);
   assert.match(html, /<span class="chip chip-gray">Unknown<\/span>/);
 });
+
+test('a footnote reference in a heading stays out of its anchor id and TOC title', async () => {
+  const md = '## 4 CB[^24] weapons threat model 1\n\nText.\n\n[^24]: “CB” stands for “chemical and biological.”\n';
+  const { html, toc } = await renderCard(md);
+  assert.match(html, /<h2 id="4-cb-weapons-threat-model-1"/);
+  assert.equal(toc[0].title, 'CB weapons threat model 1');
+  assert.match(html, /<h2[^>]*>[\s\S]*CB[\s\S]*fn-24[\s\S]*weapons/);
+});

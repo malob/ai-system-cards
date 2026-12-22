@@ -392,6 +392,38 @@ function rehypeTableChips(chips = {}) {
   };
 }
 
+// A footnote reference set in a heading ('4 CB²⁴ weapons threat model 1',
+// risk-report-2026-02 p.64) is not part of the heading's name: it is held out
+// while anchor ids and TOC titles are computed, then put back.
+function isFootnoteRefSup(node) {
+  return node?.type === 'element' && node.tagName === 'sup'
+    && (node.children ?? []).some((c) => c.type === 'element'
+      && Object.hasOwn(c.properties ?? {}, 'dataFootnoteRef'));
+}
+
+function rehypeHoldHeadingFootnoteRefs(held) {
+  return (tree) => {
+    visit(tree, 'element', (node) => {
+      if (!/^h[1-6]$/.test(node.tagName)) return;
+      node.children = node.children.map((child) => {
+        if (!isFootnoteRefSup(child)) return child;
+        const placeholder = { type: 'element', tagName: 'span', properties: {}, children: [] };
+        held.set(placeholder, child);
+        return placeholder;
+      });
+    });
+  };
+}
+
+function rehypeRestoreHeadingFootnoteRefs(held) {
+  return (tree) => {
+    visit(tree, 'element', (node, index, parent) => {
+      if (!parent || !held.has(node)) return;
+      parent.children[index] = held.get(node);
+    });
+  };
+}
+
 function rehypeArticle(opts = {}) {
   return (tree) => {
     // A pagemark in its own paragraph directly before a heading floats far
@@ -610,6 +642,7 @@ function textOf(node) {
 export async function renderCard(markdown, opts = {}) {
   const toc = [];
   const chips = opts.chips ?? {};
+  const heldRefs = new Map();
 
   const collectToc = () => (tree) => {
     visit(tree, 'element', (node) => {
@@ -671,8 +704,10 @@ export async function renderCard(markdown, opts = {}) {
     .use(remarkRehype, { allowDangerousHtml: true, footnoteLabel: 'Footnotes' })
     .use(rehypeRaw)
     .use(rehypeTableChips, chips)
+    .use(rehypeHoldHeadingFootnoteRefs, heldRefs)
     .use(rehypeSlug)
     .use(collectToc)
+    .use(rehypeRestoreHeadingFootnoteRefs, heldRefs)
     .use(rehypeArticle, opts)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(markdown);
