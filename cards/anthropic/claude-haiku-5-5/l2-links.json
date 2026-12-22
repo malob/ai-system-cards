@@ -493,7 +493,7 @@
       "text": "Appendix 9.1"
     }
   ],
-  "canonical_sections_sha256": "298a9a1cfec81aff960d95db7ab62efc5e8cc0a8e92b71d4982353e6e1eb5835",
+  "canonical_sections_sha256": "add105f309cec8bb16fb043b684848cdba23756922f01be24736c4ca0f2cbb7c",
   "card_id": "anthropic/claude-haiku-5-5",
   "exclusions": [
     {
@@ -1864,9 +1864,9 @@
     "03-cyber.md": "48be5ae461640d97a4ca15428abdfccd147853d5e0df149f627d693cb8644d8c",
     "04-safeguards-harmlessness.md": "dc0f5772c4d9e6c2aab1dc6d4d228260279598a266ae5271dfe89fe2ac538dcf",
     "05-agentic-safety.md": "98fe8416272a5965b423d1a730e206f11083a3bb0daaed0fe0ea0474dacc42f0",
-    "06-alignment.md": "b132e3b4b27e6cba5e30d689e1155284e1314cfdef80bcbba081081a424be7a3",
+    "06-alignment.md": "f4c73683aa166b1ab73e0c9605368a702f0d795798e5794fa2851291e8b9fe46",
     "07-model-welfare.md": "84ea3c4d5af923eaee262e0540b91ae1bed0aa334b23ddf61273493d7557c65f",
-    "08-capabilities.md": "42f6b0e6e69a0d3bd292c2995eabad2292a6d2b3dad90e261a4f784e197cd9f7",
+    "08-capabilities.md": "00d5c34ed00920d9d8d5802d5c2bb61126974bd69c66539d5399b12ce1b2ccb2",
     "09-appendix.md": "c1a4ced7daf9ee041f39ee30e40a0f3d85cb165ea2f5bc5916e2a0636a646d8e"
   },
   "source_pdf": "source.pdf",

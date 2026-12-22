@@ -277,7 +277,7 @@
       "text": "Section 6.1"
     }
   ],
-  "canonical_sections_sha256": "5a2828d0d37710600793ab2b53b495dc905132c1b55c2e0d149c6a7e4709c921",
+  "canonical_sections_sha256": "fbe1b5c134ec13aa48627f9cf86ae5360570634c977566b34f43237166f55937",
   "card_id": "google-deepmind/gemini-4-argon",
   "exclusions": [
     {
@@ -1328,7 +1328,7 @@
     "02-mitigations.md": "f419af65c2ac67b19512dcb004357a981e331a48a925a9838d497d9d9438ccc6",
     "03a-frontier-safety-misuse.md": "ac4166848f5363531b48e59dcb3b9a42be7206f62f68e75191f6dd962cc52dd7",
     "03b-manipulation-safeguards.md": "996b37f948b4b872e569511ea87804da701a354c5df2b888b0c067d14a25e877",
-    "03c-loss-of-control.md": "9e1ef3f37a168adc2e1a3e4f312414af0950a27f700ccb6ee3d23db0bfcde5a8",
+    "03c-loss-of-control.md": "332334c11578d3758d4c7ac3c54593be1eb3218ee347fd62a200e416d928c549",
     "03d-alignment-assessment.md": "0e7aceb9cc68a13a63245360f631c02fc8f18491eaf6d3edf3dcc0f4b1c22b3b",
     "03e-cot-transparency.md": "184db57daa3819990dcb34693711925636c9e6d58ffc0875c8771f678a5107c4",
     "03f-evaluation-awareness.md": "d8c94e06831a085b99e17d653000fad11709de9b268bbb3761d8d2ebcaad4d33",
