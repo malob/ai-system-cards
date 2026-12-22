@@ -8,7 +8,8 @@ does a browser's print of a Google Doc still convert faithfully?
 56–81) and one linter on `rulebook.md`, which sent them first to word spacing,
 paragraph and list boundaries, and type styles, the things now inferred rather
 than read. Also the layout audit at three widths and browser shots of all six
-tables and boxes against the page renders.
+tables and boxes against the page renders. Because the export path is new, the
+orchestrator also scrolled the whole rendered page (83 screens at 1340px, D69).
 
 **Result:** 79 pages, no defects. Every page's words were compared by script as
 well as read: with the PDF's own characters throughout, and on pp.56–81 also
