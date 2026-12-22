@@ -428,9 +428,16 @@ def parse_markdown(sections_text: Iterable[tuple[str, str]]) -> ParsedMarkdown:
         header = RE_HEADER.search(text)
         page = int(header.group(1)) if header else 0
         prior_internal_end = None
+        # a raw <pre> block is an HTML block to the renderer: a '## …' line in
+        # it is literal text, never a heading (the audit prompt quoted in
+        # alignment-risk-update-claude-mythos-preview's appendix, pp.58-59)
+        pre_spans = [(m.start(), m.end())
+                     for m in re.finditer(r"<pre\b.*?</pre>", text, re.S | re.I)]
         for event in RE_EVENT.finditer(text):
             if event.group("marker"):
                 page = int(event.group("page"))
+                continue
+            if event.group("heading") and any(a <= event.start() < b for a, b in pre_spans):
                 continue
             if event.group("heading"):
                 title = _plain(event.group("heading_text"))

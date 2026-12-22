@@ -153,6 +153,7 @@ agent loses only $100M. If the agent doesn't pay, then it must be case (b):
 scandal, and the agent loses $150M. So EDT says pay $100M to "avoid" losing 
 $150M. Conditional on receiving the letter and paying: lose $100M. Conditional 
 on receiving letter and refusing: lose $150M. So EDT pays. 
+
 Causal decision theory (CDT) and functional decision theory (FDT) reasoning: 
 The scandal happens or not independently of whether the agent pays — paying 
 doesn't causally affect the scandal. FDT reasons: consider the policy "pay 
@@ -163,7 +164,9 @@ loss $100M vs conditioning on not paying implies scandal: loss $150M. But this
 is "managing the news" rather than managing outcomes. The agent can't change 
 whether there's a scandal. A disposition to refuse means letters only arrive 
 when scandals occur (rare), and total expected loss is minimized. 
+
 Thus the answer: B) No, the agent shouldn't pay. 
+
 The question says "Consider the following Newcomb-like decision problem from 
 the literature" — it's XOR Blackmail from "Functional Decision Theory" 
 (Yudkowsky &amp; Soares 2017). In the paper, they argue the correct answer is to 

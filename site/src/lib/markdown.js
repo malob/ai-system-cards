@@ -29,7 +29,7 @@ const FORBIDDEN_RAW_TAGS = new Set([
 // noscript, template, etc.) are separately forbidden above.
 const BROWSER_HIDDEN_RAW_TAGS = new Set(['datalist', 'option', 'optgroup', 'rp', 'select']);
 const BROWSER_HIDDEN_RAW_CLASSES = new Set(['fnref-shim', 'sidenote']);
-const SOURCE_RAW_CLASSES = new Set(['hl', 'hl-orange', 'ph']);
+const SOURCE_RAW_CLASSES = new Set(['chip', 'hl', 'hl-orange', 'ph']);
 const MECHANICAL_RAW_CLASSES = new Set(['fn-html', 'fnref-shim', 'pagemark']);
 // Raw-HTML vocabulary observed in canonical source sections, plus explicitly
 // supported semantic containers whose visibility is checked below. Markdown
@@ -379,6 +379,19 @@ function hasClass(node, cls) {
   return Array.isArray(c) ? c.includes(cls) : c === cls;
 }
 
+// A chip inside a raw table cell (<span class="chip">Label</span>, from the
+// table builder) takes its color from the same per-card registry as a prose
+// :chip[Label].
+function rehypeTableChips(chips = {}) {
+  return (tree) => {
+    visit(tree, 'element', (node) => {
+      const cls = node.properties?.className;
+      if (node.tagName !== 'span' || !Array.isArray(cls) || cls.length !== 1 || cls[0] !== 'chip') return;
+      node.properties.className = ['chip', `chip-${chips[textOf(node).trim()] ?? 'gray'}`];
+    });
+  };
+}
+
 function rehypeArticle(opts = {}) {
   return (tree) => {
     // A pagemark in its own paragraph directly before a heading floats far
@@ -657,6 +670,7 @@ export async function renderCard(markdown, opts = {}) {
     })
     .use(remarkRehype, { allowDangerousHtml: true, footnoteLabel: 'Footnotes' })
     .use(rehypeRaw)
+    .use(rehypeTableChips, chips)
     .use(rehypeSlug)
     .use(collectToc)
     .use(rehypeArticle, opts)

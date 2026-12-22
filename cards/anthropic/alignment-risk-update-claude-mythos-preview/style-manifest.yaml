@@ -1,0 +1,90 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-21 signal census (pymupdf span/fill/
+# stroke probe over all 59 pages) + page-render inspection of every
+# ambiguous signal (pp.1-3, 5, 26-27, 32-34, 45-47, 58-59).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the August 2026 Risk Report (the template): the same Google Docs
+# grammar — Lora body, Poppins headings numbered by depth (H1 SemiBold 16,
+# H2 Medium 14, H3 Medium 13 gray, H4 Lora-Bold 11 black), #dedcd1 row-label
+# tints, #141413 dark header row, #d9ead3 '[…]' placeholder pills, ●/1.
+# lists, 144pt footnote separators — plus two signals the August report lacks:
+#  - Fable 5's dropdown CHIPS ('Moderate' / 'Weak' in Table 6.A pp.45-46;
+#    'Moderate Mitigating Factor' / 'Weak Mitigating Factor' opening each §8
+#    pathway paragraph pp.47-55), same fills and label colours as fable-5;
+#  - a standalone #f3f3f3 box set entirely in Courier New (the §11.1 audit
+#    prompt pp.58-59, literal '## …' / '**…**' markdown, indented '- ' lines,
+#    three '[…]' placeholder pills): a verbatim monospace block, so
+#    code-block-bg — NOT transcript-container (no turn labels, no prose; a
+#    transcript bubble would lose the indentation and line structure). Its
+#    border is a #e2decf stroke; the box continues across the p.58/59 cut,
+#    which the canon keeps as one fence per page joined by the renderer (D65).
+# No page-number footer (no text below y=725 on any page). No raster figures
+# beyond the p.1 cover wordmark. #e2decf is ALSO the stroke of the §5.4.2
+# blockquote's left bar (pp.26-27) — a stroke, not a fill; strokes are not
+# roles here.
+
+card: anthropic/alignment-risk-update-claude-mythos-preview
+status: >-
+  roles seeded mechanically 2026-12-21; verified against page renders
+  (pp.1-3, 5, 26-27, 32-34, 45-47, 58-59); closure rule applies to anything
+  not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 84 spans / 37 pages
+  "#666666": {role: heading}   # 21 spans / 18 pages — gray H3 headings (Poppins-Medium 13)
+  "#ffffff": {role: table-header-text}         # header text on #000000 (pp.32-33)
+                                               # and #141413 (p.45) header fills
+  # chip label text colors are contrast pairs of the pill fills; mapped via chips
+  "#11734b": {role: chip-text}                 # 'Moderate…' labels, 22 spans / 9 pages
+  "#215a6c": {role: chip-text}                 # 'Weak…' labels, 20 spans / 10 pages
+
+fills:
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 '[…]' pills inside the
+                                                        # §11.1 prompt box pp.58-59
+  "#f3f3f3": {role: code-block-bg}   # §11.1 Courier New audit-prompt box pp.58-59
+  "#141413": {role: table-header-fill, exclude: true}   # Table 6.A header row p.45
+  "#000000": {role: table-header-fill, exclude: true}   # Table 5.5.2.2.A/B header rows
+                                                        # pp.32-33 (the only black fills)
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # §2 Overview row-label tint p.5
+  "#e2decf": {role: table-cell-bg, exclude: true}       # Table 6.A row-label tint pp.45-46
+  # the chips' dropdown-arrow triangles (2-3pt drawn shapes in the label
+  # colour, one per chip — 22 green, 20 blue); decoration, not text
+  "#11734b": {role: page-furniture, exclude: true}
+  "#215a6c": {role: page-furniture, exclude: true}
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Chip vocabulary: label ↔ pill fill hex (registry color names live in meta.yaml
+# `chips:`; this maps them to the source hexes found by census/probe). Labels
+# verified by pill-text tally: 11 'Moderate' + 11 'Moderate Mitigating Factor'
+# on #d4edbc, 10 'Weak' + 10 'Weak Mitigating Factor' on #c6dbe1.
+chips:
+  Moderate:                     "#d4edbc"
+  Moderate Mitigating Factor:   "#d4edbc"
+  Weak:                         "#c6dbe1"
+  Weak Mitigating Factor:       "#c6dbe1"
+
+document:
+  toc_pages: [2, 3]     # site generates its own TOC; excluded
+  page_number_footer: none
+  # fill-geometry cell merges (D63, adopted for every certified Anthropic
+  # card): one drawn fill under a non-empty cell that also covers an empty
+  # neighbour proves colspan/rowspan. Same table grammar; every fill here is
+  # one cell wide (p.5, pp.32-33, pp.45-46 probed), so it proves no merge
+  # today but keeps the family default.
+  merge_cells_by_fill: true
+  # NOT carried from the August report:
+  # - link_text_resolution: extended — August's goto dest coordinates were
+  #   sloppy (Claim 6/7 swapped, 'Appendix 6.4' landing on 6.3). Here all 29
+  #   body /GoTo links land 2-21pt above their named heading on the right
+  #   page, every 'Section N' anchor names its geometric target, and the doc
+  #   has no 'Claim N' / 'Appendix N' anchors. Default resolution suffices
+  #   (one stray linked comma, p.27 'pathways,' → §8, resolves by geometry).
+  # - bubble_page_continuation — it merges TURN blocks only; this document
+  #   has no transcript-container or turn fills (its one multi-page box is a
+  #   code box, see above).

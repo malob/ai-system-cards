@@ -1141,7 +1141,14 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                      for b in page.get("boxes", [])
                      if b["color"] in TURN_FILLS
                      and 6 < (b["bbox"][3] - b["bbox"][1]) < MIN_BOX_H]
-    links = page["links"]["uri"] + page["links"]["goto"]
+    # a sub-3pt internal link whose anchor holds no letter or digit is the
+    # publisher's mechanical sliver (the comma after 'pathways',
+    # alignment-risk-update-claude-mythos-preview p.27) — L2's source side
+    # sets the same shape aside (l2_links.blank_source_disposition)
+    links = page["links"]["uri"] + [
+        lk for lk in page["links"]["goto"]
+        if any(ch.isalnum() for ch in (lk.get("anchor") or ""))
+        or max((r[2] - r[0] for r in (lk.get("rects") or [])), default=99) >= 3.0]
 
     def _full_span_hit(l, s):
         sx0, sy0, sx1, sy1 = s["bbox"]

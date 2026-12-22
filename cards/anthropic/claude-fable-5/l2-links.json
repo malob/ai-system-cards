@@ -1309,7 +1309,7 @@
       "text": "6.2.5"
     }
   ],
-  "canonical_sections_sha256": "6ff2bc3d20f855c05486399eae872df288f4a0abcd0710f3bd71f94995c6345c",
+  "canonical_sections_sha256": "a4388bc3f98be629ca9267a7aa3c572d02ac934b78134d2ca4bcfb736ad09dda",
   "card_id": "anthropic/claude-fable-5",
   "exclusions": [
     {
@@ -4383,10 +4383,10 @@
     "06a-alignment-intro-behavioral.md": "fea2734d2f08a5d73aea481d0c2fd8545ac48b10f03e4dbcb5bf330b1e050db5",
     "06b-alignment-audit-external.md": "74c8326f1be58ec643a47e971dee5ccfee73912cc3ab7f9db0de739082ebd1fd",
     "06c-targeted-evaluations-1.md": "a66c079e9a3a49abd5e4cd067294f92419b52efa84d1f1d71bbc78fef802b97b",
-    "06d-targeted-evaluations-2.md": "e3d27ae4e8d51bc4e65e4c60c905fa5fa392b905118d999a86b9b5909a841cb5",
+    "06d-targeted-evaluations-2.md": "28878afce533d0d58a784c382b75d41425164eaa0351e613c23a4fb81e5a4854",
     "06e-whitebox-analyses.md": "05421287516170ef00ed97a710310980c6f6b01aa33af9f69d1af09cf7cf2c20",
     "06f-reliability-1.md": "51639d1a0bd3ef801103b0200eb17ea133a583f396e183365a3ad47fba6cea32",
-    "06g-reliability-2.md": "6200d0a2fc8b2371fb6d69d2043db3ae6d0af8439c564e9c7a945c628f4f5209",
+    "06g-reliability-2.md": "dcea95bb5b3fddc3b379fa22500ea3e4de830d523e13f600204e7796ff2d45a4",
     "07a-model-welfare-1.md": "2501b54b063e07793357f8b918a00e59ee339bfd4fcd21f58dabfdcf6e0291a2",
     "07b-model-welfare-2.md": "eaaa072a1be9d985a95946b623b0a65bd51016f32dc40b0887cc420f527314f0",
     "08a-capabilities-1.md": "ad31269b94091981aba849a81c79f9b651c49bf09f69e5ceda244d78e4a78aac",

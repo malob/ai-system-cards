@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 2,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "849004a134a9ac7fe6e5a04205b00837f243ee06047524f5ebff2591bddb5ea4",
+  "page_exclusions": [
+    {
+      "page": 1,
+      "kind": "cover",
+      "reason": "reviewed PDF title and artwork cover; no archive body content",
+      "observation": {
+        "page": 1,
+        "word_count": 10,
+        "text_chars": 63,
+        "internal_links": 0,
+        "uri_links": 1,
+        "drawing_count": 2,
+        "raster_count": 1
+      }
+    },
+    {
+      "page": 2,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 2,
+        "word_count": 197,
+        "text_chars": 1212,
+        "internal_links": 38,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 3,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 3,
+        "word_count": 148,
+        "text_chars": 846,
+        "internal_links": 21,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    }
+  ],
+  "figure_exclusions": []
+}

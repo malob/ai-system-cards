@@ -56,6 +56,21 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             entries = [synth]
     if TAGGED_TABLES and oracle_page is not None:
         entries = _reconcile_tag_tables(entries, oracle_page)
+    if oracle_page is not None and not TAGGED_TABLES:
+        # on a fully ruled table the drawn grid settles each cell's READING
+        # ORDER where docling scrambled it (alignment-risk-update-claude-
+        # mythos-preview Table 6.A pp.45-46: chip labels read mid-line, which
+        # the restyler then split into extra cells)
+        fixed = []
+        for t in entries:
+            if not t.get("from_grid"):
+                synth = _synthesize_ruled_table(oracle_page, t["bbox"])
+                if synth:
+                    html, confirmed = _reorder_from_grid(t["html"], synth["html"])
+                    if confirmed:
+                        t = {**t, "html": html or t["html"], "grid_ordered": True}
+            fixed.append(t)
+        entries = fixed
     for t in entries:
         t = {**t, "html": _demote_data_th(t["html"])}
         t = {**t, "html": _promote_split_rowspan(t["html"])}
@@ -84,7 +99,12 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             # rotation never applies (gemini-4-carbon p.61 — the rotation
             # rebuild re-segmented '98.9', drawn as per-glyph spans, into
             # five cells)
-            if not t.get("from_tags"):
+            # likewise a table whose every cell the drawn grid confirmed
+            # (alignment-risk-update-claude-mythos-preview: the rotation
+            # rebuild split Table 6.A's 'Moderate ▾ Likely lack of propensity'
+            # by left edge, and p.32's 'Misaligned Model Organisms from
+            # Treutlein 2026 (conversation)' at its link)
+            if not (t.get("from_tags") or t.get("grid_ordered")):
                 html = _repair_rotation(html, t["bbox"], oracle_page)
             # AFTER rotation: the pp.78/80 label-cell split (an extra cell
             # per row) is produced by the earlier repairs, not raw docling
@@ -149,36 +169,92 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
     return out
 
 
-def _synthesize_ruled_table(oracle_page: dict) -> dict | None:
-    """A table built from the page's drawn grid alone, for a reviewed table
-    page docling returned nothing for. Only an unambiguous grid qualifies:
-    3+ vertical rules that each span the whole region, horizontal rules at
-    its top and bottom spanning its full width (inner full-width rules split
-    rows), and every visible span of the region inside exactly one cell. A
-    single-column box (two vertical rules) never qualifies."""
+def _reorder_from_grid(doc_html: str, grid_html: str) -> tuple[str | None, bool]:
+    """Docling's table with the drawn grid's shape (rows x columns, no merged
+    cells) whose cells hold the RIGHT characters in the WRONG order — docling
+    read a chip label into the middle of its line ('Likely lack of Moderate
+    propensity' for 'Moderate ▾ Likely lack of propensity', alignment-risk-
+    update-claude-mythos-preview Table 6.A). Those cells take the grid's
+    reading order; docling's th/td structure and every other cell stay.
+    Every cell must hold its drawn cell's characters: the grid then confirms
+    docling's whole column assignment, so the column-rotation repair is
+    skipped after it. Returns (reordered HTML or None, confirmed)."""
     import html as _h
-    hr, vr = oracle_page.get("hrules", []), oracle_page.get("vrules", [])
+    if "colspan" in doc_html or "rowspan" in doc_html:
+        return None, False
+    rx = r"<(t[hd])([^>]*)>(.*?)</t[hd]>"
+    d_rows = re.findall(r"<tr>.*?</tr>", doc_html, re.S)
+    g_rows = [re.findall(rx, r, re.S) for r in re.findall(r"<tr>.*?</tr>", grid_html, re.S)]
+    if len(d_rows) != len(g_rows):
+        return None, False
+    fold = lambda x: _cell_sq(_h.unescape(re.sub(r"<[^>]+>", " ", x)))
+    out, changed, confirmed = [], False, True
+    for dr, gr in zip(d_rows, g_rows):
+        dc = re.findall(rx, dr, re.S)
+        if len(dc) != len(gr):
+            return None, False
+        cells = []
+        for (tg, a, c), (_, _, gc) in zip(dc, gr):
+            fd, fg = fold(c), fold(gc)
+            confirmed = confirmed and sorted(fd) == sorted(fg)
+            if fd != fg and sorted(fd) == sorted(fg) and "<" not in c:
+                c, changed = gc, True
+            cells.append(f"<{tg}{a}>{c}</{tg}>")
+        out.append("<tr>" + "".join(cells) + "</tr>")
+    if not confirmed:
+        return None, False
+    if not changed:
+        return None, True
+    return "<table><tbody>" + "".join(out) + "</tbody></table>", True
+
+
+def _synthesize_ruled_table(oracle_page: dict, region: list | None = None) -> dict | None:
+    """A table built from the drawn grid alone — of the whole page (a
+    reviewed table page docling returned nothing for) or of one table's
+    `region` (docling's rows came out ragged). Only an unambiguous grid
+    qualifies: 3+ vertical rules that each span the whole region, horizontal
+    rules at its top and bottom spanning its full width (inner full-width
+    rules split rows), and every visible span of the region inside exactly
+    one cell. A single-column box (two vertical rules) never qualifies."""
+    import html as _h
+
+    def _in(r):
+        return (region is None
+                or (region[0] - 4 <= min(r[0], r[2]) and max(r[0], r[2]) <= region[2] + 4
+                    and region[1] - 4 <= min(r[1], r[3]) and max(r[1], r[3]) <= region[3] + 4))
+    hr = [r for r in oracle_page.get("hrules", []) if _in(r)]
+    vr = [r for r in oracle_page.get("vrules", []) if _in(r)]
     if len(vr) < 3 or len(hr) < 2:
         return None
-    y0 = min(r[1] for r in vr)
-    y1 = max(r[3] for r in vr)
-    if y1 - y0 < 100:
+
+    def merged(segs, pos, lo, hi):
+        """{line position: merged [lo, hi] intervals} — Google Docs draws a
+        cell border per cell, so one grid line is many collinear segments."""
+        lines: dict = {}
+        for r in sorted(segs, key=lambda r: (r[pos], r[lo])):
+            key = next((k for k in lines if abs(k - r[pos]) <= 1.5), r[pos])
+            ivs = lines.setdefault(key, [])
+            a, b = sorted((r[lo], r[hi]))
+            if ivs and a <= ivs[-1][1] + 2:
+                ivs[-1][1] = max(ivs[-1][1], b)
+            else:
+                ivs.append([a, b])
+        return lines
+
+    vlines = merged(vr, 0, 1, 3)
+    y0 = min(iv[0] for ivs in vlines.values() for iv in ivs)
+    y1 = max(iv[1] for ivs in vlines.values() for iv in ivs)
+    if y1 - y0 < 40:
         return None
-    full_v = sorted({round(r[0], 1) for r in vr
-                     if r[1] <= y0 + 2 and r[3] >= y1 - 2})
-    xs: list = []
-    for x in full_v:
-        if not xs or x - xs[-1] > 1.5:
-            xs.append(x)
+    xs = sorted(x for x, ivs in vlines.items()
+                if any(iv[0] <= y0 + 2 and iv[1] >= y1 - 2 for iv in ivs))
     if len(xs) < 3:
         return None
     x0, x1 = xs[0], xs[-1]
-    full_h = sorted({round(r[1], 1) for r in hr
-                     if r[0] <= x0 + 2 and r[2] >= x1 - 2 and y0 - 2 <= r[1] <= y1 + 2})
-    ys: list = []
-    for y in full_h:
-        if not ys or y - ys[-1] > 1.5:
-            ys.append(y)
+    hlines = merged(hr, 1, 0, 2)
+    ys = sorted(y for y, ivs in hlines.items()
+                if y0 - 2 <= y <= y1 + 2
+                and any(iv[0] <= x0 + 2 and iv[1] >= x1 - 2 for iv in ivs))
     if len(ys) < 2 or ys[0] > y0 + 2 or ys[-1] < y1 - 2:
         return None
     bbox = [x0, ys[0], x1, ys[-1]]
@@ -198,7 +274,7 @@ def _synthesize_ruled_table(oracle_page: dict) -> dict | None:
     rows = []
     for ri in range(len(ys) - 1):
         rows.append("<tr>" + "".join(
-            f"<td>{_h.escape(_spans_text(cells.get((ri, ci), [])), quote=False)}</td>"
+            f"<td>{_h.escape(re.sub(r'  +', ' ', _spans_text(cells.get((ri, ci), []))), quote=False)}</td>"
             for ci in range(len(xs) - 1)) + "</tr>")
     return {"bbox": bbox, "html": "<table><tbody>" + "".join(rows) + "</tbody></table>",
             "from_grid": True}
@@ -284,6 +360,24 @@ def _highlight_fills() -> dict:
 
 
 HIGHLIGHT_FILLS = _highlight_fills()
+
+
+def _chip_fills() -> set:
+    """Pill fill hexes of the manifest's smart-chip vocabulary (`chips:`
+    label → hex): a pill of one of these colours inside a table cell is a
+    chip ('Moderate' / 'Weak' rating chips in alignment-risk-update-claude-
+    mythos-preview Table 6.A; 'ASL-3' in risk-report-2026-02 pp.67-68)."""
+    try:
+        mtext = (cardcfg.CARD / "style-manifest.yaml").read_text()
+    except OSError:
+        return set()
+    m = re.search(r"^chips:\n((?:  .+\n)+)", mtext, re.M)
+    if not m:
+        return set()
+    return {mm.group(1) for mm in re.finditer(r':\s+"(#[0-9a-f]{6})"', m.group(1))}
+
+
+CHIP_FILLS = _chip_fills()
 
 
 def _header_fill_hexes() -> set:
@@ -1725,7 +1819,13 @@ def merge_continuation_rows(html: str, forced: tuple | None = None) -> str:
         if (prev_tags and len(tags) == len(prev_tags) and tags
                 and (force and any(plain)
                      or ((not plain[0] or first_continues or first_lead_empty)
-                         and any(plain if first_lead_empty else plain[1:])
+                         # a first cell flowing mid-sentence needs no other
+                         # content: the cut can leave every other cell empty
+                         # (alignment-risk-update-claude-mythos-preview Table
+                         # 5.5.2.2.B pp.33→34 '…where Mythos Preview' |
+                         # 'succeeded at the side objective (n=69)' | | )
+                         and (first_continues
+                              or any(plain if first_lead_empty else plain[1:]))
                          # a FIRST cell flowing mid-sentence across the seam
                          # is itself the proof of a cut row, whatever the
                          # other cells open with (opus-5-6 Table 2.3.7.A
@@ -1755,11 +1855,21 @@ def merge_continuation_rows(html: str, forced: tuple | None = None) -> str:
             flows = list(forced[1]) if force else []
             if force and len(flows) != len(tags):
                 flows = flows[-len(tags):] if len(flows) > len(tags) else [None] * len(tags)
-            for ci_, ((pg, pa, pc), (_, _, cc)) in enumerate(zip(prev_tags, tags)):
+            for ci_, ((pg, pa, pc), (cg, _, cc)) in enumerate(zip(prev_tags, tags)):
                 if not _cell_sq(cc):
                     cells.append((pg, pa, pc))
                     continue
                 cur = cc.strip()
+                # a header-tagged continuation renders bold through <th>; it
+                # keeps that weight when it joins an all-bold label cell
+                # (Table 6.A pp.45-46 '<b>Targeted undermining of</b>' |
+                # th 'safety-relevant R&D')
+                if (cg == "th" and pg == "td" and "<b>" not in cur
+                        and re.fullmatch(r"(?:<p>)?<b>[^<]*</b>(?:</p>)?", pc.strip())):
+                    cur = f"<b>{cur}</b>"
+                # a continuation OPENING WITH A CHIP starts the next rated
+                # item, as a chip opening a line does inside a cell
+                chip_led = cur.startswith('<span class="chip">')
                 prev_c = pc.rstrip()
                 cur_plain = _visible(cur)
                 prev_plain = _visible(prev_c)
@@ -1771,6 +1881,12 @@ def merge_continuation_rows(html: str, forced: tuple | None = None) -> str:
                                       r"[.!?:;\u2026\"\u201d')\]]$", prev_plain)))
                 if force and flows[ci_] is not None:
                     seam_flows = flows[ci_]   # the tags' own P identity
+                if chip_led and not force:
+                    a2 = prev_c if prev_c.endswith("</p>") else f"<p>{prev_c}</p>"
+                    b2 = cur if cur.startswith("<p>") else f"<p>{cur}</p>"
+                    cells.append((pg, pa, a2[:-4] + seam_marker + "<br>" + b2[3:]))
+                    seam_marker = ""
+                    continue
                 if force:
                     # a tagged cut row: one cell, its lines as printed — a
                     # paragraph boundary is a line break, as elsewhere in the
@@ -2464,6 +2580,15 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 return HIGHLIGHT_FILLS[f["color"]]
         return None
 
+    def chip_of(s) -> bool:
+        """The span sits in a chip pill (its centre inside a chip-colour pill)."""
+        if not CHIP_FILLS:
+            return False
+        cx, cy = (s["bbox"][0] + s["bbox"][2]) / 2, (s["bbox"][1] + s["bbox"][3]) / 2
+        return any(p.get("color") in CHIP_FILLS
+                   and p["bbox"][0] <= cx <= p["bbox"][2] and p["bbox"][1] <= cy <= p["bbox"][3]
+                   for p in oracle_page.get("pills", []))
+
     def underlined(s):
         sb = s["bbox"]
         # LINKED text is underlined by link styling, never a word underline
@@ -2490,6 +2615,8 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 return True
         return False
 
+    chip_pills = [p["bbox"] for p in oracle_page.get("pills", [])
+                  if CHIP_FILLS and p.get("color") in CHIP_FILLS]
     spans_xy = _row_spans_xy(oracle_page, bbox)
     # column left edges (x0 clusters with >=3 members), for the stacked-line
     # reflow test: a cell's usable width runs to the NEXT column's edge
@@ -2524,6 +2651,17 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 sb = s["bbox"]
                 if any(min(sb[2], m["bbox"][2]) - max(sb[0], m["bbox"][0]) > 0
                        and -1 <= sb[1] - m["bbox"][3] < 9 for m in chosen):
+                    chosen.append(s)
+                    grew = True
+                # the text a chip pill introduces starts AT the pill's right
+                # edge on its line (Table 6.A 'Moderate ▾' | 'Limited trust
+                # in overall'): it belongs to the chip's cell even where no
+                # line above overlaps it
+                elif any(abs(sb[0] - pr[2]) <= 1.5 and pr[1] - 1 <= (sb[1] + sb[3]) / 2 <= pr[3] + 1
+                         for pr in chip_pills
+                         if any(pr[0] <= (m["bbox"][0] + m["bbox"][2]) / 2 <= pr[2]
+                                and pr[1] <= (m["bbox"][1] + m["bbox"][3]) / 2 <= pr[3]
+                                for m in chosen)):
                     chosen.append(s)
                     grew = True
         # pool: squash key -> span instances in x-order (cells consume L->R)
@@ -2637,6 +2775,10 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 lead_size = (cell_insts[0] if cell_insts else inst).get("size", 0)
                 if styleable and inst.get("size", 0) <= lead_size - 1.5:
                     wraps.append(("<small>", "</small>"))
+                # a chip pill's label is a chip, outermost (the renderer colours
+                # it from the label, as it does a prose :chip[…])
+                if styleable and chip_of(inst):
+                    wraps.append(('<span class="chip">', "</span>"))
                 st, en = raw_idx[sq_pos], raw_idx[sq_pos + len(k) - 1] + 1
                 sq_pos += len(k)
                 # emit the SPAN's text, not docling's: restores characters
@@ -2670,6 +2812,11 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                             line_h = prev_inst["bbox"][3] - prev_inst["bbox"][1]
                             if line_gap > 0.6 * line_h:
                                 blank_breaks.append(len(pieces))
+                            # a CHIP opening a line starts the next rated item
+                            # ('Moderate ▾ Likely lack of propensity' over
+                            # 'Weak ▾ Elicitation specific…', Table 6.A)
+                            elif chip_of(inst):
+                                tier_breaks.append(len(pieces))
                             # a FONT-SIZE DROP at the line boundary is an
                             # unambiguous tier change — wraps never resize
                             # mid-cell ('Voter Suppression scenario' 11pt |

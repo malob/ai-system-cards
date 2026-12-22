@@ -82,3 +82,18 @@ test('every discovered card and section export repairs raw table footnote syntax
   }
   assert.ok(repaired > 0, 'corpus exercises portable table-footnote repair');
 });
+
+test('a chip inside a raw table cell takes the card registry color, like a prose chip', async () => {
+  const md = [
+    ':chip[Moderate] prose',
+    '',
+    '<table><tbody>',
+    '<tr><td><span class="chip">Moderate</span> Likely lack of propensity</td>'
+      + '<td><span class="chip">Unknown</span> x</td></tr>',
+    '</tbody></table>',
+    '',
+  ].join('\n');
+  const { html } = await renderCard(md, { chips: { Moderate: 'green' } });
+  assert.equal((html.match(/class="chip chip-green"/g) ?? []).length, 2);
+  assert.match(html, /<span class="chip chip-gray">Unknown<\/span>/);
+});

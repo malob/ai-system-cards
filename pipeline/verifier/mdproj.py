@@ -160,6 +160,16 @@ def _table_to_text(m: re.Match, sec: "Section", page: int) -> str:
         # footnote reference; [11](#fn) is the calibration-era form.
         for digit in re.findall(r"\[\^?(\d+)\]", sm.group("body")):
             sec.fn_refs.append((int(digit), sup_page))
+    # chips in cells (tables._restyle_cells wraps a chip pill's label in
+    # <span class="chip">): S2 counts them per page like prose :chip[…]
+    chip_page = page
+    chip_event = re.compile(
+        r"XQPAGEQX(?P<page>\d+)XQX|<span class=\"chip\">(?P<body>[^<]*)</span>", re.S)
+    for cm in chip_event.finditer(t):
+        if cm.group("page"):
+            chip_page = int(cm.group("page"))
+            continue
+        sec.chips.append((_strip_sentinels(cm.group("body")), chip_page))
     t = RE_SUP.sub(" ", t)
     # an in-cell NUMBERED list (<ol>, tables._cell_lists): the browser draws
     # each item's 'N.' — the PDF's printed marker — so project it as text
@@ -196,6 +206,16 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
             sec.table_pages.add(int(sm.group(1)))
         return _table_to_text(m, sec, pg(m))
     seg = RE_TABLE.sub(table, seg)
+
+    # a raw <pre> block is an HTML block: the renderer parses no markdown in
+    # it, so its '##', '- ', '1.', '**…**' and backticks are literal text
+    # (alignment-risk-update-claude-mythos-preview pp.58-59, an audit prompt
+    # written in markdown). Each line start is guarded (\x08, removed at the
+    # end) and the emphasis characters ride as the escaped-literal sentinels.
+    def pre_literal(m):
+        body = m.group(0).replace("*", "\x03").replace("`", "\x04")
+        return re.sub(r"(?m)^", "\x08", body)
+    seg = re.sub(r"<pre>.*?</pre>", pre_literal, seg, flags=re.S)
 
     def figskip(m):
         # v1's declared-exclusion convention for deliberately omitted figures
@@ -352,7 +372,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
     # block starts (ST2): first chars of every markdown block (blank-line
     # separated), for detecting paragraph-starts that are continuations;
     # ZWNJ-prefixed lines are consumed items, not paragraph starts
-    for m in re.finditer(r"(?:^|\n\n)[ \t]*([^\s#:>|!\[<\x05‌-][^\n]{0,79})", seg):
+    for m in re.finditer(r"(?:^|\n\n)[ \t]*([^\s#:>|!\[<\x05\x08‌-][^\n]{0,79})", seg):
         sec.block_starts.append((m.group(1)[:80], pg(m)))
     # code fences: the delimiter vanishes, but an INFO STRING is projected —
     # it carries the PDF's code-box language chrome ('None', pp.191-193 D42)
@@ -366,7 +386,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
     # source backslash that precedes ASCII punctuation ('\\"' -> '\\\\"'),
     # and the projection must read it back as the one source character
     seg = re.sub(r"\\([\\*_\[\]()#`~.!|+-])", r"\1", seg)
-    return seg
+    return seg.replace("\x08", "")
 
 
 SENTINEL = "XQPAGEQX{n}XQX"

@@ -407,8 +407,26 @@ def page_body_text(p: dict) -> str:
                    and abs(s["bbox"][1] - b[1]) < 4
                    and 6 <= s["bbox"][0] - b[2] <= 16 for s in p["spans"])
 
+    pills = [pl["bbox"] for pl in p.get("pills", [])]
+
+    def _in_pill(s):
+        cx, cy = (s["bbox"][0] + s["bbox"][2]) / 2, (s["bbox"][1] + s["bbox"][3]) / 2
+        return any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] for b in pills)
+
+    ordered = [spans for _, spans in sorted(lines.items())]
+    # a smart chip's label is DRAWN after the text it introduces but printed
+    # to its left on the same row ('Weak ▾ Elicitation specific…', alignment-
+    # risk-update-claude-mythos-preview pp.45-55): a pill-only line that
+    # follows a same-row line starting to its right reads first, as printed
+    if pills:
+        for i in range(1, len(ordered)):
+            a, b = ordered[i - 1], ordered[i]
+            if (all(_in_pill(sp) for sp in b)
+                    and abs(a[0]["bbox"][1] - b[0]["bbox"][1]) < 2
+                    and max(sp["bbox"][2] for sp in b) <= a[0]["bbox"][0] + 2):
+                ordered[i - 1], ordered[i] = b, a
     rendered, mono_flags = [], []
-    for _, spans in sorted(lines.items()):
+    for spans in ordered:
         if _hyphen_bullet(spans):
             continue
         buf = norm.guard_inline_hyphens(spans[0]["text"])

@@ -1,0 +1,45 @@
+title: "Alignment Risk Update: Claude Mythos Preview"
+slug: alignment-risk-update-claude-mythos-preview
+vendor: Anthropic
+# document type shown in the page eyebrow and OG image (defaults to
+# "System Card" when absent — the archive's founding document type)
+doc_type: Risk Update
+models:
+  - Claude Mythos Preview
+release_date: 2026-04-07
+source_url: https://assets.claude.com/79c2d46d997783b9d2fb3241de43218158e5f25c.pdf
+# No canonical anthropic.com pointer found: www.anthropic.com/transparency (the
+# Claude Mythos Preview entry and the Claude Opus 4.7 entry) links this asset
+# URL directly, and the obvious anthropic.com/<slug> guesses
+# (claude-mythos-preview-alignment-risk-update, -risk-update, …) redirect to
+# /document/<slug> pages that 404. Cover-dated "April 7, 2026"; the PDF title
+# metadata reads "Alignment Risk Update: Claude Mythos Preview (Redacted)" (the
+# public redacted edition; the cover prints no "(Redacted)"). 59 pages,
+# Skia/PDF m148 Google Docs Renderer, tagged. SHA-256 849004a1…bddb5ea4 (the
+# asset path is its SHA-1, 79c2d46d…5f25c), 1,069,922 bytes, fetched
+# 2026-12-21 — a changed hash at the transparency link is the revision signal.
+source_pages: 59
+# docling pin: the table cache (gitignored) was built 2026-12-21 with docling
+# 2.124.0 on the reviewed table-page set (pp.5, 32-34, 45-46 — every page
+# drawing black non-separator rules; pp.29-30's lone black rules are 144pt
+# footnote separators set higher on the page, and the pp.58-59 box is stroked
+# #e2decf, not black); rebuild with `--with docling==2.124.0` on that set (D66).
+description: >-
+  Anthropic’s Alignment Risk Update for Claude Mythos Preview (public redacted
+  edition), published under version 3 of the Responsible Scaling Policy. It
+  examines whether Claude Mythos Preview poses a significant risk of
+  autonomous actions that contribute to later significantly harmful outcomes,
+  weighing evidence from training monitoring, capability evaluations, the
+  alignment assessment, and internal monitoring and security across six
+  concrete risk pathways, from sandbagging on safety research to
+  self-exfiltration and rogue internal deployment.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+# The signal census found the dropdown chips Fable 5 uses for the same
+# assessment grammar: short labels in Table 6.A (pp.45-46) and the full
+# 'Mitigating Factor' labels opening each §8 pathway paragraph (pp.47-55).
+chips:
+  Moderate: green
+  Weak: blue
+  Moderate Mitigating Factor: green
+  Weak Mitigating Factor: blue

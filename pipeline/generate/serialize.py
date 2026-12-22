@@ -294,7 +294,15 @@ def _pre_html(blk, page, chips) -> str:
     line (fences can't carry styling; positions stay line-local)."""
     import html as _h
     rows = []
-    for l in blk["lines"]:
+    for i, l in enumerate(blk["lines"]):
+        # a BLANK line where consecutive lines sit a full line-height apart,
+        # as _code_raw does for fences (the audit prompt box in alignment-
+        # risk-update-claude-mythos-preview's appendix, pp.58-59)
+        if i:
+            prev = blk["lines"][i - 1]
+            h = prev["bbox"][3] - prev["bbox"][1]
+            if l["bbox"][1] - prev["bbox"][3] > 0.6 * h:
+                rows.append("")
         lb = {**blk, "lines": [l], "code_lines": None, "page_break": None, "breaks": []}
         tt, mm = block_text_and_marks(lb, page, chips)
         mm = [m for m in mm if m[0] in ("bold", "placeholder")]
