@@ -3,14 +3,15 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-21. **Eight cards LIVE; the ninth converged,
-awaiting the owner.** The owner handed over the **Claude Opus 5.6 & Claude
-Sonnet 5.6** system card (`anthropic/claude-opus-5-6`, 276pp, published
-2026-12-21; source pointer and SHA in `meta.yaml`) with “onboard it”. Done in
-one session (D78 + addendum, experiment 23): gate clean, two sweep rounds
-converged, visual pass clean of majors, mutation baseline generated, fast
-release gate green with nine cards. Nothing pushed; the last deploy is
-`88eac6d` (2026-11-11).
+**Last updated:** 2026-12-21. **Nine cards LIVE.** The owner handed over the
+**Claude Opus 5.6 & Claude Sonnet 5.6** system card (`anthropic/claude-opus-5-6`,
+276pp, published 2026-12-21; source pointer and SHA in `meta.yaml`) with
+“onboard it”. Done in one session (D78 + addenda, experiment 23); after a
+follow-up (the p.189 nested quote, Table 8.1.A's width) the owner approved the
+four certified hunks and asked to publish. Pushed 2026-12-21: `53192b1`, Pages
+run 50936040330 green (nine card gates, clean build, deploy), live pages
+verified. The hosted mutation run for that push (50936040187) was still
+running at the time of writing; all nine local runs matched their baselines.
 
 ## Open owner decisions
 
