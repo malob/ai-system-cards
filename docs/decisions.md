@@ -2377,9 +2377,12 @@ so `%2C` → `%252C` is a different URL.
 companion to the publisher's original; links to an earlier print open the
 current revision's page at its beginning (no page anchor); page anchors
 through pointers and storage URLs are trusted under the reviewed list. The
-arrow was too small to see or tap: it now renders at the text's size on the
-baseline with a padded, hit-tested tap area (about 20 × 22 px and up;
-measured at 390, 768 and 1100 px with no overlap between arrows). The
+arrow was too small to see or tap, and the "↗" character — absent from the
+reading font — fell back to a thin system-symbol arrow that looked out of
+place. The companion is now the standard external-link icon (a box with an
+arrow leaving it), an SVG mask in the link's colour at 0.8em on the baseline,
+with a padded, hit-tested tap area (about 17 × 21 px and up; measured at 390,
+768 and 1100 px with no overlap between icons). The
 Markdown exports keep the publisher's URLs in the text (the document as
 published) and gain a short "Linked documents also in this archive" block
 listing only the archived documents that document — or that section — links

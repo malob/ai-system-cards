@@ -10,7 +10,7 @@ At 1338px (page labels on, sidenotes off), 1680px (sidenotes on) and 375px
 sidenote/page-label and sidenote/body overlaps; horizontal page scroll;
 elements wider than the text column outside a scroll wrapper; broken images.
 Links to other archived documents (D80): every visible original-link companion
-(sidenote clones included) must draw its CSS arrow, have a box and take
+(sidenote clones included) must draw its CSS icon, have a box and take
 keyboard focus; and following the page's first page-anchored citation must
 land with the target page marker below the sticky masthead, in the upper half
 of the viewport — at every width, including the narrow tier where the marker
@@ -64,8 +64,9 @@ AUDIT = r"""() => {
     .filter(c => c.parentElement && c.parentElement.getClientRects().length > 0);
   const compProblems = comps.filter(c => {
     const s = getComputedStyle(c), r = R(c);
+    const icon = getComputedStyle(c, '::after');
     return s.display === 'none' || s.visibility === 'hidden' || r.width === 0 || r.height === 0
-      || getComputedStyle(c, '::after').content !== '"↗"';
+      || !/svg/.test(icon.maskImage || icon.webkitMaskImage || '') || parseFloat(icon.width) < 8;
   }).map(c => (c.closest('.sidenote') ? 'sidenote ' : '') + c.getAttribute('href'));
   const y = window.scrollY;
   const unfocusable = comps.filter(c => { c.focus({preventScroll: true}); return document.activeElement !== c; })

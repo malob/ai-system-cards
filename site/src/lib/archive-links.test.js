@@ -602,11 +602,17 @@ test('the stylesheet keeps page markers scrollable and the companion visible', a
   // makes it visible: none may hide it, and it keeps --ink-soft contrast
   // (--ink-faint is 2.8:1). The rendered visual pass (dom_audit.py) checks the
   // computed result in a browser, sidenote clones included.
-  assert.match(css, /a\.xdoc-src::after\s*\{\s*content:\s*"↗"/);
+  // the icon: an SVG mask in the link's colour, text-sized (owner: the "↗"
+  // character fell back to a thin system-font arrow)
+  const icon = /a\.xdoc-src::after\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(icon, /content:\s*""/);
+  assert.match(icon, /(^|[^-])mask:\s*url\("data:image\/svg\+xml,/);
+  assert.match(icon, /background-color:\s*currentColor/);
+  assert.match(icon, /width:\s*0\.[6-9]\d*em/);
   for (const { selectors, body } of rules.filter(({ selectors }) => selectors.some((s) => /xdoc-src/.test(s)))) {
     assert.doesNotMatch(
       body,
-      /display\s*:\s*none|visibility\s*:\s*hidden|content\s*:\s*(none|"")|opacity\s*:\s*0(?![.\d])|font-size\s*:\s*0(?![.\d])/,
+      /display\s*:\s*none|visibility\s*:\s*hidden|content\s*:\s*none|opacity\s*:\s*0(?![.\d])|font-size\s*:\s*0(?![.\d])|(^|[^-])(width|height)\s*:\s*0(?![.\d])/,
       `${selectors.join(', ')} hides the original-link companion`,
     );
   }

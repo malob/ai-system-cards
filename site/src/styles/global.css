@@ -79,14 +79,14 @@ a:hover { text-decoration-color: var(--accent); }
 .article a[href^="http"] { text-decoration-style: solid; }
 /* A citation of another document this archive hosts opens the archive's page
    (D80): dashed — it stays in the archive but leaves this document. The empty
-   companion link after it opens the publisher's original; its arrow is
+   companion link after it opens the publisher's original; its icon is
    CSS-generated, like the heading anchors' "#", so no text enters the
    article (selection, copy, search). Sidenotes clone footnotes outside
    .article, so they carry the same treatment. */
 :is(.article, .sidenote) a.xdoc { text-decoration-style: dashed; }
 :is(.article, .sidenote) a.xdoc-src {
-  /* the arrow at the text's own size, on the baseline (owner: the superscript
-     0.72em version was too small to see or tap) */
+  /* text-sized and on the baseline (owner: the 0.72em superscript arrow was
+     too small to see or tap) */
   margin-left: 0.08em;
   /* --ink-soft, not --ink-faint: the arrow is a control and needs contrast
      (5.3:1 on paper in light mode, 6.6:1 in dark; --ink-faint is 2.8:1) */
@@ -104,7 +104,20 @@ a:hover { text-decoration-color: var(--accent); }
   user-select: none;
   -webkit-user-select: none;
 }
-:is(.article, .sidenote) a.xdoc-src::after { content: "↗"; }
+/* the external-link icon (a box with an arrow leaving it), drawn as an SVG
+   mask in the link's colour: the "↗" character is not in the reading font,
+   so it fell back to a thin system-symbol arrow that looked out of place
+   (owner). The SVG looks the same everywhere and scales with the text. */
+:is(.article, .sidenote) a.xdoc-src::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 :is(.article, .sidenote) a.xdoc-src:hover { color: var(--accent); }
 
 /* --- masthead ------------------------------------------------------------ */

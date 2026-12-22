@@ -17,7 +17,7 @@ running at the time of writing; all nine local runs matched their baselines.
 
 - **Links between archived documents (D80, experiment 24; branch
   `claude/determined-saha-666287`, unmerged, unpushed).** Owner approved the
-  behavior (dashed link + text-size ↗ to the original; earlier prints open the
+  behavior (dashed link + an external-link icon to the original; earlier prints open the
   card's beginning; pointer/storage page anchors trusted under review; exports
   keep publisher URLs plus a per-document lookup). Reviewed in four rounds by
   Codex (gpt-6.3-astra), final verdict approve; mutation suite byte-identical

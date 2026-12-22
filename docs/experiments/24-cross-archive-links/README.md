@@ -253,9 +253,11 @@ round's code, fixed and replayed with mocked fetch:
 link + ↗ companion, earlier prints opening the card's beginning, and trusted
 pointer/storage anchors. Two changes followed:
 
-- **The arrow** was too small (0.72em, raised): it is now the text's own
-  size on the baseline, with padding that makes a tap area of about 20 × 22 px
-  and up, a negative right margin so following text keeps its place, and
+- **The arrow** was too small (0.72em, raised), and the "↗" character is not
+  in the reading font, so it fell back to a thin system-symbol arrow. It is now
+  the standard external-link icon (a box with an arrow leaving it), an SVG mask
+  in the link's colour at 0.8em on the baseline, with padding that makes a tap
+  area of about 17 × 21 px and up, a negative right margin so following text keeps its place, and
   `position: relative` so the arrow wins hit-testing over that text. Vertical
   padding stays at 0.1em: at 0.3em two arrows on adjacent lines overlapped at
   390 px. Hit-tested at 390, 768 and 1100 px (every arrow, four points each);
