@@ -4,6 +4,7 @@ import test from 'node:test';
 import { inspectArticleHtml } from './article-dom.js';
 import {
   ARCHIVE_LINKS_UPDATE,
+  archiveLookupMarkdown,
   archiveLinkExpectation,
   canonicalExternalLinks,
   diffExternalLinks,
@@ -32,6 +33,9 @@ import {
   archiveDocuments,
   archiveIndex,
   listCards,
+  portableMarkdown,
+  portableSectionMarkdown,
+  sectionGroups,
   siteMarkdown,
   siteMarkdownFromText,
   stitchedMarkdown,
@@ -608,4 +612,55 @@ test('the stylesheet keeps page markers scrollable and the companion visible', a
   }
   const companion = /:is\(\.article, \.sidenote\) a\.xdoc-src\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
   assert.match(companion, /color:\s*var\(--ink-soft\)/);
+  // text-sized and tappable (owner: the 0.72em superscript was too small)
+  assert.doesNotMatch(companion, /font(-size)?\s*:[^;]*\b0?\.\d+em|vertical-align/);
+  assert.match(companion, /padding:/);
+});
+
+test('each Markdown export lists exactly the archived documents its own text links to', () => {
+  // the exports keep the publisher's URLs (they are the document as
+  // published); a lookup names the archive's Markdown version of each linked
+  // document this archive hosts — never the whole archive
+  const siteRoot = 'https://example.test/ai-system-cards/';
+  const expectation = loadArchiveLinkExpectation();
+  const routes = new Set(listCards().map(({ vendor, slug }) => `${vendor}/${slug}`));
+  const sectionRoutes = new Set(listCards().flatMap(({ vendor, slug }) => sectionGroups(vendor, slug)
+    .map((g) => `${vendor}/${slug}/${g.slug}.md`)));
+  const listed = (block) => [...block.matchAll(/\]\(https:\/\/example\.test\/ai-system-cards\/([^)]+)\)/g)].map((m) => m[1]);
+  let withLookup = 0;
+  for (const { vendor, slug } of listCards()) {
+    const id = `${vendor}/${slug}`;
+    const block = archiveLookupMarkdown(stitchedMarkdown(vendor, slug), { siteRoot });
+    const cited = [...new Set(expectation.links.filter(({ source }) => source === id).map(({ target }) => target))].sort();
+    const named = listed(block).filter((path) => path.endsWith('/card.md')).map((path) => path.slice(0, -'/card.md'.length)).sort();
+    assert.deepEqual(named, cited, `${id}: the lookup names exactly the archived documents it links to`);
+    for (const path of listed(block)) {
+      assert.ok(path.endsWith('/card.md') ? routes.has(path.slice(0, -'/card.md'.length)) : sectionRoutes.has(path), `${id}: ${path} is a real export`);
+    }
+    if (block) withLookup += 1;
+    else assert.equal(cited.length, 0);
+
+    // the export's own text is untouched: the lookup is an inserted block
+    const urls = { cardUrl: `${siteRoot}${id}/`, htmlUrl: `${siteRoot}${id}/` };
+    const assetBase = `${siteRoot}cards/${id}`;
+    assert.equal(
+      portableMarkdown(vendor, slug, assetBase, { ...urls, archiveLookup: block }).replace(block ? `${block}\n\n` : '', ''),
+      portableMarkdown(vendor, slug, assetBase, urls),
+    );
+
+    // a section's lookup covers only that section's links
+    for (const group of sectionGroups(vendor, slug)) {
+      const sectionBlock = archiveLookupMarkdown(group.md, { siteRoot, scope: 'section' });
+      for (const path of listed(sectionBlock).filter((p) => p.endsWith('/card.md'))) {
+        assert.ok(named.includes(path.slice(0, -'/card.md'.length)), `${id}/${group.slug}: ${path}`);
+      }
+      if (sectionBlock) assert.match(sectionBlock, /^## Linked documents also in this archive\n\nThis section links/);
+      assert.equal(
+        portableSectionMarkdown(vendor, slug, group, assetBase, { ...urls, archiveLookup: sectionBlock })
+          .replace(sectionBlock ? `${sectionBlock}\n\n` : '', ''),
+        portableSectionMarkdown(vendor, slug, group, assetBase, urls),
+      );
+    }
+  }
+  assert.ok(withLookup > 0);
 });

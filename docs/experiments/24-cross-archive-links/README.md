@@ -249,6 +249,27 @@ round's code, fixed and replayed with mocked fetch:
 | a failed download (429) was hashed as if it were the PDF | identity only from a successful download; otherwise "download failed", not excusable | HEAD 405 / GET 200 / download 429 on the February pointer fails; no write |
 | the lane's `encodeURI(decodeURI(…))` folded `%2C` and `%252C` | exact comparison; Markdown destinations get CommonMark's href normalization (re-implemented), raw-HTML hrefs none | fixture: `%252C` fails; 14 cards still exact |
 
+**Owner decisions and the last changes.** The owner adopted the dashed
+link + ↗ companion, earlier prints opening the card's beginning, and trusted
+pointer/storage anchors. Two changes followed:
+
+- **The arrow** was too small (0.72em, raised): it is now the text's own
+  size on the baseline, with padding that makes a tap area of about 20 × 22 px
+  and up, a negative right margin so following text keeps its place, and
+  `position: relative` so the arrow wins hit-testing over that text. Vertical
+  padding stays at 0.1em: at 0.3em two arrows on adjacent lines overlapped at
+  390 px. Hit-tested at 390, 768 and 1100 px (every arrow, four points each);
+  `dom_audit.py` measures the glyph, not its invisible tap padding, for column
+  overflow. A static test keeps it text-sized and padded.
+- **The Markdown exports** keep the publisher's URLs in the text and gain a
+  "Linked documents also in this archive" block after the header: only the
+  archived documents that document (or that section, in a section file) links
+  to, each with the archive's `card.md`, the URL forms it is linked by, and —
+  for a page-specific link — the section file holding that page; earlier
+  prints are labelled. A test requires each block to name exactly the
+  documents in the committed expectation for that card, to point only at real
+  exports, and to leave the export's own text byte-identical.
+
 **Conclusion.** The rewrite is a presentation-layer projection with its own
 closed audit: canonical Markdown and every source-bound gate are unchanged,
 and new cards join automatically (bytes) or with one recorded fact (their

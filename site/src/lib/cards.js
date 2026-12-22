@@ -303,6 +303,8 @@ export function portableMarkdown(vendor, slug, absoluteAssetBase, urls = {}) {
   );
   return [
     ...exportHeader(meta, links, `Complete ${(meta.doc_type ?? 'system card').toLowerCase()}.`),
+    // documents this text links to that the archive also hosts (D80)
+    ...(urls.archiveLookup ? [urls.archiveLookup, ''] : []),
     '## Contents (each section is a standalone markdown file)',
     '',
     ...toc,
@@ -328,6 +330,7 @@ export function portableSectionMarkdown(vendor, slug, group, absoluteAssetBase, 
     (group.pages ? ` (pp. ${group.pages[0]}–${group.pages[1]} of the PDF).` : '.');
   return [
     ...exportHeader(meta, links, note),
+    ...(urls.archiveLookup ? [urls.archiveLookup, ''] : []),
     portableBody(group.md, absoluteAssetBase),
     '',
   ].join('\n');

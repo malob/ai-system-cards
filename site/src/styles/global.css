@@ -85,13 +85,22 @@ a:hover { text-decoration-color: var(--accent); }
    .article, so they carry the same treatment. */
 :is(.article, .sidenote) a.xdoc { text-decoration-style: dashed; }
 :is(.article, .sidenote) a.xdoc-src {
-  margin-left: 0.12em;
-  font: 0.72em var(--mono);
+  /* the arrow at the text's own size, on the baseline (owner: the superscript
+     0.72em version was too small to see or tap) */
+  margin-left: 0.08em;
   /* --ink-soft, not --ink-faint: the arrow is a control and needs contrast
      (5.3:1 on paper in light mode, 6.6:1 in dark; --ink-faint is 2.8:1) */
   color: var(--ink-soft);
   text-decoration: none;
-  vertical-align: 0.35em;
+  /* a tap target bigger than the glyph (about 20 x 22 px and up): padding
+     grows the hit area, the negative right margin keeps the following text
+     where it was, and position:relative puts the arrow above that text for
+     hit-testing so the overlap belongs to it. Vertical padding stays small:
+     the reading font's line box is already tall, and more would overlap an
+     arrow on the next line (measured at 390, 768 and 1100 px, D80). */
+  position: relative;
+  padding: 0.1em 0.45em 0.1em 0.05em;
+  margin-right: -0.45em;
   user-select: none;
   -webkit-user-select: none;
 }

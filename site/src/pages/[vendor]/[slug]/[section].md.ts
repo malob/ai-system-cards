@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { archiveLookupMarkdown } from '../../../lib/archive-link-expectations.js';
 import { listCards, sectionGroups, portableSectionMarkdown } from '../../../lib/cards.js';
 
 // One markdown file per TOP-LEVEL section (owner-requested): the cards are
@@ -24,6 +25,7 @@ export const GET: APIRoute = ({ props, site }) => {
   const md = portableSectionMarkdown(vendor, slug, group, `${origin}${base}/cards/${vendor}/${slug}`, {
     cardUrl: `${origin}${base}/${vendor}/${slug}/`,
     htmlUrl: `${origin}${base}/${vendor}/${slug}/`,
+    archiveLookup: archiveLookupMarkdown(group.md, { siteRoot: `${origin}${base}/`, scope: 'section' }),
   });
   return new Response(md, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },

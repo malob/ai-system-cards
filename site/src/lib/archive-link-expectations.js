@@ -18,8 +18,13 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 
-import { expectedArchiveLinkRows, originalLinkProjection, sortArchiveLinkRows } from './archive-links.js';
-import { archiveDocuments, archiveIndex, listCards, siteMarkdown } from './cards.js';
+import {
+  expectedArchiveLinkRows,
+  originalLinkProjection,
+  resolveArchiveLink,
+  sortArchiveLinkRows,
+} from './archive-links.js';
+import { archiveDocuments, archiveIndex, listCards, sectionGroups, siteMarkdown } from './cards.js';
 import { renderCard } from './markdown.js';
 
 export const ARCHIVE_LINKS_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'archive-links.json');
@@ -263,4 +268,64 @@ export function diffExternalLinks(canonical, rendered) {
     if (note) return note;
   }
   return null;
+}
+
+// --- the Markdown exports' lookup ---------------------------------------------
+//
+// The exports (card.md, one .md per section) are the document as published, so
+// their links keep the publisher's URLs. For a reader or agent working from
+// the export, a short block lists the documents THIS text links to that the
+// archive also hosts, with the archive's Markdown version of each (and, for a
+// page-specific link, the section file holding that page) — never the whole
+// archive.
+
+/**
+ * The lookup block for one document or section's canonical Markdown, or ''
+ * when it links to nothing the archive hosts. `siteRoot` is the absolute site
+ * URL ending in '/'; `scope` is 'document' or 'section'.
+ */
+export function archiveLookupMarkdown(markdown, { siteRoot, scope = 'document' }) {
+  const index = archiveIndex();
+  const { body, footnotes } = canonicalExternalLinks(markdown);
+  const cited = new Map();
+  for (const { href } of [...body, ...Object.values(footnotes).flat()]) {
+    const target = resolveArchiveLink(href, index);
+    if (!target) continue;
+    const entry = cited.get(target.id) ?? { title: target.title, forms: new Map(), pages: new Set(), prior: new Map() };
+    entry.forms.set(href, (entry.forms.get(href) ?? 0) + 1);
+    if (target.page) entry.pages.add(target.page);
+    if (target.priorLabel) entry.prior.set(target.priorLabel, (entry.prior.get(target.priorLabel) ?? 0) + 1);
+    cited.set(target.id, entry);
+  }
+  if (!cited.size) return '';
+  const subject = scope === 'section' ? 'This section' : 'This document';
+  const lines = [
+    '## Linked documents also in this archive',
+    '',
+    `${subject} links to the publisher’s originals of these documents, which this archive also hosts.`
+      + ' The links in the text are left as published; the archive’s Markdown versions are listed here.',
+    '',
+  ];
+  for (const [id, entry] of cited) {
+    const forms = [...entry.forms].map(([href, n]) => `\`${href}\`${n > 1 ? ` (${n}×)` : ''}`).join(', ');
+    const notes = [];
+    if (entry.pages.size) {
+      const [vendor, slug] = id.split('/');
+      const groups = sectionGroups(vendor, slug);
+      for (const page of [...entry.pages].sort((a, b) => a - b)) {
+        const group = groups.find((g) => g.pages && page >= g.pages[0] && page <= g.pages[1]);
+        notes.push(group
+          ? `page ${page} is in [${group.title}](${siteRoot}${id}/${group.slug}.md)`
+          : `page ${page}`);
+      }
+    }
+    const total = [...entry.forms.values()].reduce((sum, n) => sum + n, 0);
+    for (const [label, n] of entry.prior) {
+      notes.push(`${n === total ? 'an' : `${n} of these name an`} earlier print (${label}); `
+        + 'the archive holds the current revision');
+    }
+    lines.push(`- **${entry.title}**: [Markdown](${siteRoot}${id}/card.md). Linked here as ${forms}`
+      + `${notes.length ? `; ${notes.join('; ')}` : ''}.`);
+  }
+  return lines.join('\n');
 }

@@ -48,9 +48,12 @@ AUDIT = r"""() => {
   const blocks = [...article.querySelectorAll('p, li, .table-wrap, pre, figure, aside, blockquote, h2, h3, h4, h5, h6')]
     .filter(e => vis(e) && !e.closest('.sidenote')).map(R);
   for (const s of sns) if (blocks.some(b => ov(s.r, b))) snBody.push(s.id);
+  // an original-link companion's right padding is an invisible tap area that
+  // may reach a few px into the page margin at a line end: measure its glyph
+  const right = e => R(e).right - (e.matches('a.xdoc-src') ? parseFloat(getComputedStyle(e).paddingRight) : 0);
   const wide = [...article.querySelectorAll('*')]
     .filter(e => vis(e) && !e.closest('.table-wrap, pre, .sidenote, .pagemark, .katex')
-                 && !e.matches('.sidenote, .pagemark') && R(e).right > col.right + 2)
+                 && !e.matches('.sidenote, .pagemark') && right(e) > col.right + 2)
     .map(e => e.tagName + '.' + (e.className || '') + ': ' + (e.textContent || '').trim().slice(0, 50))
     .slice(0, 20);
   // original-link companions whose container is shown (sidenote clones exist

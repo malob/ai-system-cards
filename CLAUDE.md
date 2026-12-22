@@ -70,7 +70,10 @@ fidelity is reproducible and checkable. Four stages:
    route attention. Every scope is explicit and mutation-tested.
 4. **Render** (`site/`): Astro stitches `sections/*.md`, makes page markers into PDF
    deep links, footnotes into sidenotes, per-page OG images, md exports (`card.md`,
-   one `.md` per top-level section, `llms.txt` index — all with provenance headers);
+   one `.md` per top-level section, `llms.txt` index — all with provenance headers
+   and, when the text links to other archived documents, a lookup of their
+   archive Markdown; the text keeps the publisher's URLs, D80); links to other
+   archived documents open the archive's pages, with a ↗ to the original (D80);
    Pagefind search. No typographic rewriting: quotes print exactly as the PDF
    prints them, curly or straight (D73).
 

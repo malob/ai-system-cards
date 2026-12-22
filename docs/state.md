@@ -16,18 +16,16 @@ running at the time of writing; all nine local runs matched their baselines.
 ## Open owner decisions
 
 - **Links between archived documents (D80, experiment 24; branch
-  `claude/determined-saha-666287`, unmerged, unpushed).** 218 links in 7 cards
-  now open the archive's pages (4 at a page), each with a ↗ companion to the
-  publisher's original. Owner to decide: adopt the behavior and look; earlier
-  prints open the current revision's top; pointer/source-URL page anchors
-  trusted under a reviewed list; Markdown exports keep canonical targets.
-  Reviewed in four rounds by Codex (gpt-6.3-astra); all must-fix findings fixed,
-  residuals recorded in D80; mutation suite byte-identical on all nine
-  baselines. The live check found the December Alignment Risk Update's
-  pointer now serves `b0793686…`, not the `3199356b…` archived on `main`. Merging it with the risk-document
-  batch: give each new card's `meta.yaml` its `canonical_urls`, run
-  `archive-link-inventory.mjs --check-live --update`, and renumber D80 /
-  experiment 24 if taken.
+  `claude/determined-saha-666287`, unmerged, unpushed).** Owner approved the
+  behavior (dashed link + text-size ↗ to the original; earlier prints open the
+  card's beginning; pointer/storage page anchors trusted under review; exports
+  keep publisher URLs plus a per-document lookup). Reviewed in four rounds by
+  Codex (gpt-6.3-astra), final verdict approve; mutation suite byte-identical
+  on all nine baselines. Left: merging with the risk-document batch on `main`
+  (each new card's `canonical_urls`, then `archive-link-inventory.mjs
+  --check-live --update`; renumber D80 / experiment 24 if taken). The live
+  check found the December Alignment Risk Update's pointer now serves
+  `b0793686…`, not the `3199356b…` archived on `main`.
 
 Resolved 2026-12-21: the owner approved the four certified hunks
 (fable-5 ×2, fable-5-1, gemini-4-argon — tag-proven paragraph joins) and

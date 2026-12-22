@@ -2285,11 +2285,11 @@ source URL, 36 earlier print), 4 at a page. Onboarding now records
 `canonical_urls` (and `prior_revisions` when a cited print predates the
 archived one) in `meta.yaml`.
 
-**Owner decisions pending:** adopt the behavior and its look (dashed link + ↗
-companion, versus a tooltip only); earlier prints open the current revision's
-top (versus staying external); trust pointer/source-URL page anchors under
-review (versus exact prints only); exports keep canonical targets (versus
-absolute archive URLs). Numbering: written on a branch while the risk-document
+**Owner decisions pending (resolved below, "Owner decisions"):** adopt the
+behavior and its look (dashed link + ↗ companion, versus a tooltip only);
+earlier prints open the current revision's top (versus staying external);
+trust pointer/source-URL page anchors under review (versus exact prints only);
+exports keep canonical targets (versus absolute archive URLs). Numbering: written on a branch while the risk-document
 batch (D79) was in flight on main; renumber D80 / experiment 24 at merge if
 those are taken.
 
@@ -2372,3 +2372,16 @@ comes only from a successful download (a 429 page is not hashed as the PDF);
 and the canonical lane compares URLs exactly, applying CommonMark's own href
 normalization (re-implemented, not imported) to Markdown destinations only,
 so `%2C` → `%252C` is a different URL.
+
+**Owner decisions (2026-12-21).** Adopted: the dashed link with a ↗
+companion to the publisher's original; links to an earlier print open the
+current revision's page at its beginning (no page anchor); page anchors
+through pointers and storage URLs are trusted under the reviewed list. The
+arrow was too small to see or tap: it now renders at the text's size on the
+baseline with a padded, hit-tested tap area (about 20 × 22 px and up;
+measured at 390, 768 and 1100 px with no overlap between arrows). The
+Markdown exports keep the publisher's URLs in the text (the document as
+published) and gain a short "Linked documents also in this archive" block
+listing only the archived documents that document — or that section — links
+to, with the archive's Markdown version of each and, for a page-specific
+link, the section file holding that page.
