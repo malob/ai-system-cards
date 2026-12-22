@@ -103,6 +103,7 @@ Core, run every regen:
 | `verifier/source_inventory.py` | PDF-first page/raster authority (P2/F3) + deterministic final-DOM artifact |
 | `verifier/raw_footnotes.py` | zoning-independent numeric footnote occurrence/body authority (RF1) |
 | `verifier/{dangling_footnotes,critical_tokens}.py` | output footnote closure · consequence-aware T1/FN1 atoms |
+| `verifier/token_diff.py` | T1's token matcher: difflib's exact answer, faster (D83) |
 | `verifier/calibrate.py` | run the gates (sections vs oracle) |
 | `site/src/lib/{l2-artifact,article-dom,source-projection}.js` | strict artifacts · serialized/final DOM link/page/figure/asset audits |
 | `site/src/lib/markdown.js` | production renderer + authored-raw-HTML V1 policy |
@@ -304,11 +305,21 @@ others:
 ```sh
 # Repeat for every document in the regression scope.
 env CARD=anthropic/claude-fable-5 python3 pipeline/audit_table_seams.py
-env CARD=anthropic/claude-fable-5 uv run --python 3.12 --with pymupdf==1.28.2 \
-  python pipeline/verifier/mutate.py --per-class 8 --seed 5 \
-  --baseline docs/experiments/05-mutation-testing/results-anthropic-claude-fable-5.json \
-  --json /tmp/mutation-anthropic-claude-fable-5.json
+
+# The mutation suite on every certified document, one after another (about 7 minutes).
+for b in docs/experiments/05-mutation-testing/results-{anthropic,google-deepmind}-*.json; do
+  env CARD="$(jq -r .card_id "$b")" uv run --python 3.12 --with pymupdf==1.28.2 \
+    python pipeline/verifier/mutate.py --per-class 8 --seed 5 \
+    --baseline "$b" --json "/tmp/mutation-$(basename "$b" | sed 's/^results-//')" || break
+done
 ```
+
+Each run uses up to 8 worker processes, so run cards one at a time (D83;
+10–70 s per card on the owner's machine). `--jobs N` changes
+that, never the results. `--reference` re-reads the PDF and uses difflib itself
+on every trial; after a change to `mutate.py`, `token_diff.py` or
+`calibrate.SourceFacts`, both must write the same file. Nothing may regenerate
+a card's sections or oracle cache during its run.
 
 Build and serve the site:
 

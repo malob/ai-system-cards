@@ -12,11 +12,11 @@ local main and waits for the owner's word to publish.
 
 Publish Gemini Helium. Standing rule (D81): clear inaccuracies get fixed without asking, ripples
 into published cards included, after checking each against its PDF; pushing
-needs a word. In flight elsewhere: the mutation suite made about 13 times faster
-(branch `mutation-suite-speed`, experiment 26, D83); the owner asked for a Codex
-review and approved the merge once that is satisfactory. Unpushed besides
-Helium: the Neon, Hydrogen and Helium rows in `.github/workflows/mutations.yml`,
-in commits of their own, which need the SSH key; the `gh` sign-in has no `workflow` scope. A push while a deploy is running cancels that
+needs a word. The mutation suite is about 13 times faster (D83, experiment 26;
+reviewed by Codex at the owner's request, then merged). Unpushed besides Helium:
+that work, and the Neon, Hydrogen and Helium rows in
+`.github/workflows/mutations.yml`, in a commit of their own because pushing that
+file needs the SSH key; the `gh` sign-in has no `workflow` scope. A push while a deploy is running cancels that
 deploy: the later one carries both.
 
 ## Risk documents (D79, D81; experiment 25)
@@ -153,6 +153,11 @@ fewer than eight trials where a card has fewer eligible sites.
 - **Visual-pass capture speed:** `shoot.py` full-page clips take ~25 s per
   construct on a 264-page card (experiment 21 made it resumable); element
   screenshots would be the fix.
+- **Mutation-suite speed:** done (D83, experiment 26): about 7 minutes for all
+  15 cards locally, 10–70 s each. The hosted time is unmeasured; after the first hosted run,
+  lower the 45-minute limit in `.github/workflows/mutations.yml`. A further
+  speed-up of every ordinary gate run (not decoding images that L2 and RF1
+  discard) is measured there and needs a decision.
 - **Scoped, not built:** label-less box roles; 'Appendix 9.1'-style L2
   precision; ruled single-cell boxes as tables (docling sees none; experiment
   13's grid discovery found them as one-cell controls).

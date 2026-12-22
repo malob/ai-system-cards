@@ -60,3 +60,7 @@ decision, a re-acceptance pass, and regenerated baselines. Independent of the
 diff, the trial loop is serial: a process pool with one Node worker per
 process is the semantics-free speedup (6 performance cores here), and the
 hosted job could shard classes the same way.
+
+**Superseded 2026-12-22 (D83).** Experiment 26 made T1's diff about 150 times
+faster and still exactly difflib's, by speeding up difflib's own longest-run
+search instead of trimming its input, and added the process pool.

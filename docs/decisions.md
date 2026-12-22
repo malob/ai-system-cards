@@ -2591,6 +2591,43 @@ is visible text read right after the image. Canonical sections and Markdown
 exports are unchanged. The built-page audit, which required an empty `alt`,
 now requires these sourced words. 950 of 950 images are named.
 
+## D83 — the mutation suite runs in parallel, with an exact faster diff (2026-12-22)
+
+The mutation suite was the slowest step before publishing, and the owner asked
+whether it had to be. Profiled (experiment 26): on `claude-fable-5` 73% of
+every trial was T1's `difflib` comparison of the whole document, 16% the
+render, 10% every other gate; and trials ran one at a time.
+
+- **T1 uses `token_diff.TokenMatcher`**, in the release gate and the suite
+  alike. It is `difflib.SequenceMatcher` with one step replaced: the longest
+  common run is found by looking up 16-word blocks, which must find every run
+  of 31 words or more, and difflib's own search handles windows with none that
+  long. Same opcodes, so same findings and fingerprints; about 150 times
+  faster. This supersedes experiment 17's conclusion that a faster T1 needs a
+  different algorithm and new baselines.
+- **Trials run in worker processes**, up to 8, each with its own renderer.
+  They are chosen up front with the same random draws, so the worker count
+  cannot change a result.
+- **The PDF is read once per suite run** (`calibrate.SourceFacts`) and must be
+  unchanged at the end. Ordinary gates still read it afresh every time.
+- **`mutate.py --reference`** re-reads the PDF and runs difflib itself on every
+  trial. After a change to `mutate.py`, `token_diff.py` or `SourceFacts`, both
+  paths must write the same file.
+- The renderer tries its leading-title pattern only where it could match. The
+  built site is byte-identical.
+
+Every trial still runs every gate in full over the whole mutated card: no
+trial, class or gate was cut, and per-section caching was turned down to keep
+that true. All 15 cards (2,799 trials) give the committed baselines exactly,
+and each trial's complete finding list equals the old code's. Time for all 15,
+one after another: about 95 minutes → about 7. No baseline was re-recorded.
+
+Left alone: CI still runs every card on a relevant change (skipping unchanged
+cards saves little waiting and could silently skip a check). L2 and RF1 decode
+images they discard; not asking for them gives identical facts on 14 cards
+checked and saves up to 10 s per gate, but changes what a gate observes, so it
+needs its own decision.
+
 ## D84 — fifteenth card: Gemini 4 Neon; every table row fills its grid (2026-12-22)
 
 Google DeepMind's Gemini 4 Neon Safety & Security Report (74pp, published
