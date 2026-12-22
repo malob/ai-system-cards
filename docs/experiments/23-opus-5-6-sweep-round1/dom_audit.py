@@ -130,5 +130,16 @@ if __name__ == "__main__":
     text = json.dumps(res, indent=1)
     if len(sys.argv) > 2:
         open(sys.argv[2], "w").write(text + "\n")
+    problems = []
     for w, r in res.items():
         print(w, {k: (len(v) if isinstance(v, list) else v) for k, v in r.items() if k != "citation"})
+        for k in ("labelOverlaps", "snOverlaps", "snLabel", "snBody", "wide", "broken", "compProblems", "unfocusable"):
+            if r.get(k):
+                problems.append(f"{w}px {k}: {len(r[k])}")
+        if r.get("hScroll"):
+            problems.append(f"{w}px horizontal scroll")
+        if r.get("landing") and not r["landing"].get("ok"):
+            problems.append(f"{w}px citation landing: {r['landing']}")
+    if problems:
+        print("PROBLEMS:", *problems, sep="\n  ")
+        sys.exit(1)

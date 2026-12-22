@@ -16,11 +16,12 @@ source_url: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety
 # bytes; compare the live object's generation/hash to detect a later revision.
 # Google re-uploaded the report 2026-10-20; this archive still holds the
 # 2026-10-15 upload. Excuses exactly that drift in the live link check
-# (archive-link-inventory.mjs --check-live, D80): the storage object answering
-# 200 at this generation. Any other failure still fails. Remove it when the
-# re-onboarding queued in docs/state.md lands.
+# (archive-link-inventory.mjs --check-live, D80): these archived bytes, with
+# the storage object answering 200 at this generation. Any other failure still
+# fails. Remove it when the re-onboarding queued in docs/state.md lands.
 known_upstream_drift:
   generation: "1792503303995793"
+  archived_sha1: bc63c1f3da19279bfe1005c8b2b02983da577706
   reason: 2026-10-20 re-upload not yet re-onboarded (docs/state.md queue)
 source_pages: 217
 description: >-

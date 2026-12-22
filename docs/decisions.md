@@ -2341,3 +2341,23 @@ target-derived strings; and the rendered visual pass's `dom_audit.py` checks
 companions and citation landing in a browser. The re-onboarding rule follows
 the old source: a replaced CDN print must be kept in `prior_revisions`; a
 storage object has no per-print URL.
+
+**Addendum 4 (2026-12-21): third review round.** Codex found two remaining
+silent paths, both reproduced against the risk documents on `main`, and both
+fixed: the live check now probes every distinct URL form any card cites
+(41 checks on the current corpus, 12 of them cited forms no declared pointer
+covers) against the print it should open, and treats a PDF of unknown
+identity as inconclusive; and the canonical lane compares links in order (body
+in document order, each footnote's links under its label, table-only footnote
+references counted), so two identically labelled citations exchanged before
+rendering fail — exact on all 14 cards (the nine here and the five on `main`).
+Also: HEAD falls back to GET; earlier prints are probed whatever the current
+host; Argon's excuse is bound to its archived SHA-1 as well as its storage
+generation; `--accept-inconclusive` for a known dead unrelated link; the
+update summary reports identity, count and representation changes together;
+each earlier print keeps its own pointers in the expectation; `dom_audit.py`
+exits 1 on problems and step 9 names which cards to run it on. Accepted
+residuals: a URL form nobody cites yet is unverified until it is cited; the
+browser checks run in the visual pass, not CI; a new Markdown serialization
+the canonical lane does not read fails visibly (false failure) until it gets a
+fixture.

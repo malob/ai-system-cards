@@ -10,10 +10,15 @@
         "https://anthropic.com/claude-mythos-5-system-card"
       ],
       "priorRevisions": [
-        "2f9323abbcc4abe219577539efe19a623c9ca2bd",
-        "d00db56fa754a1b115b6dd7cb2e3c342ee809620"
-      ],
-      "priorPointers": []
+        {
+          "sha1": "2f9323abbcc4abe219577539efe19a623c9ca2bd",
+          "pointers": []
+        },
+        {
+          "sha1": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+          "pointers": []
+        }
+      ]
     },
     {
       "id": "anthropic/claude-fable-5-1",
@@ -22,8 +27,7 @@
       "canonicalUrls": [
         "https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card"
       ],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     },
     {
       "id": "anthropic/claude-fable-5-2",
@@ -32,8 +36,7 @@
       "canonicalUrls": [
         "https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
       ],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     },
     {
       "id": "anthropic/claude-opus-5",
@@ -43,10 +46,15 @@
         "https://anthropic.com/claude-opus-5-system-card"
       ],
       "priorRevisions": [
-        "b514064af1408018e64b1ad24e7d5e75850b4ffd",
-        "c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48"
-      ],
-      "priorPointers": []
+        {
+          "sha1": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+          "pointers": []
+        },
+        {
+          "sha1": "c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48",
+          "pointers": []
+        }
+      ]
     },
     {
       "id": "anthropic/claude-opus-5-5",
@@ -55,8 +63,7 @@
       "canonicalUrls": [
         "https://anthropic.com/claude-opus-5-5-system-card"
       ],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     },
     {
       "id": "anthropic/claude-opus-5-6",
@@ -65,8 +72,7 @@
       "canonicalUrls": [
         "https://anthropic.com/claude-opus-5-6-sonnet-5-6-system-card"
       ],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     },
     {
       "id": "anthropic/risk-report-2026-08",
@@ -75,24 +81,21 @@
       "canonicalUrls": [
         "https://anthropic.com/aug-2026-risk-report"
       ],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     },
     {
       "id": "google-deepmind/gemini-4-argon",
       "sha1": "bc63c1f3da19279bfe1005c8b2b02983da577706",
       "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
       "canonicalUrls": [],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     },
     {
       "id": "google-deepmind/gemini-4-carbon",
       "sha1": "c9f5cf98942e1c56874cb4ff98eefceab5242f27",
       "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
       "canonicalUrls": [],
-      "priorRevisions": [],
-      "priorPointers": []
+      "priorRevisions": []
     }
   ],
   "links": [

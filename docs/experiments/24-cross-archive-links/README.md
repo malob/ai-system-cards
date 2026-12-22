@@ -121,7 +121,7 @@ PDF's own link targets) and without weakening any gate?
   - A page with no marker on the target (an excluded cover, out of range)
     opens the card top.
 - **Checks.**
-  - `site/src/lib/archive-links.test.js` (13 tests at the end; 8 in the first
+  - `site/src/lib/archive-links.test.js` (14 tests at the end; 8 in the first
     cut): URL keys, content hashes,
     page fragments, resolution of every identity kind, fail-closed index
     claims (two cards or two roles claiming one URL or print), renderer output
@@ -206,6 +206,36 @@ scrolls smoothly (the site sets `scroll-behavior: smooth`), settling about
 two seconds after load at 64–68px below the top. It does not land wrong, and
 the audit now waits for the scroll to settle. Fable 5.2, Carbon and the Risk
 Report pass at all three widths.
+
+**Third review round (Codex, verifying `dcf60d2..7aae4c2`, with the five
+risk documents on `main` simulated in).** Two remaining silent paths, both
+fixed:
+
+| finding | fix | evidence |
+| --- | --- | --- |
+| the live check probed only declared pointers and their twins; 82 of 218 cited occurrences used other forms (all 36 earlier-print companions among them), and an undeclared pointer serving a PDF directly passed | every distinct cited URL form is probed against the print it should open (41 checks today, 12 of them cited forms beyond the declared ones); a PDF without CDN key or storage MD5 is inconclusive unless `--fetch-sources` compares its bytes | mocked fetch: a cited `www.anthropic.com/aug-2026-risk-report` serving another print → failure; an undeclared Opus 4.7 pointer answering 200 with a PDF → inconclusive failure; `--update` refuses |
+| the canonical lane compared a multiset, so two links both labelled "here" exchanged before rendering passed (December AI R&D update on `main`) | ordered comparison: body links in document order, each referenced footnote's links under its label (references inside raw-HTML tables count) | exact on all 14 cards; fixtures for a same-text exchange, a different-text exchange and a footnote-link change |
+
+Also fixed from the same report: inline-HTML anchors, reference links and
+non-ASCII destinations no longer raise false failures (fixture); HEAD falls
+back to GET; earlier prints are probed whatever the card's current host;
+Argon's excuse also requires the archived SHA-1 it was recorded with;
+`--accept-inconclusive` for a known dead link to an unarchived document; the
+update summary reports identity changes and both count and representation
+changes; the expectation keeps each earlier print's pointers with it;
+`dom_audit.py` exits 1 on problems and CLAUDE.md step 9 says to run it on the
+card under review and on each card citing it with a page anchor.
+
+The live check also surfaced a real upstream change: the December 2026
+Alignment Risk Update's pointer now serves `b0793686…` in every form, while
+the risk-document batch on `main` archived `3199356b…` earlier the same day.
+Declaring that pointer would fail the live check until the card follows the
+pointer (D66), which is the intended outcome.
+
+Accepted residuals: a URL form nobody cites yet is unverified until a citation
+appears (then the next live check probes it); the browser checks run in the
+rendered visual pass, not CI; a Markdown link serialization the canonical
+lane does not read fails visibly until it gets a fixture.
 
 **Conclusion.** The rewrite is a presentation-layer projection with its own
 closed audit: canonical Markdown and every source-bound gate are unchanged,

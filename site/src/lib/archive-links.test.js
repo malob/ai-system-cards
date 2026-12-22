@@ -399,26 +399,55 @@ test('a destination moved to another citation fails the occurrence lanes (Codex 
     ['Card A System Card', 'https://anthropic.com/card-a-system-card', 'https://www.anthropic.com/dec-update'],
   );
   assert.equal(diffExternalLinks(canonicalExternalLinks(markdown), renderedExternalLinks(html)), null);
-  assert.deepEqual(diffExternalLinks(canonicalExternalLinks(markdown), renderedExternalLinks(swapped)).missing, [
-    { text: 'Card A System Card', href: 'https://anthropic.com/card-a-system-card' },
-    { text: 'December update', href: 'https://www.anthropic.com/dec-update' },
-  ]);
+  assert.deepEqual(diffExternalLinks(canonicalExternalLinks(markdown), renderedExternalLinks(swapped)), {
+    where: 'body',
+    index: 0,
+    canonical: { text: 'Card A System Card', href: 'https://anthropic.com/card-a-system-card' },
+    rendered: { text: 'Card A System Card', href: 'https://www.anthropic.com/dec-update' },
+    lengths: [2, 2],
+  });
 });
 
 test('the canonical-Markdown lane catches URLs exchanged before rendering', async () => {
   // a defect in the site's own Markdown preparation would feed both renders
   // the same wrong input; only the canonical sections can catch it
   const canonical = 'See [Alpha](https://a.example/one) and [Beta](https://b.example/two).\n\n'
-    + '- <!-- p.3 -->[Gamma](https://c.example/three) opens a list item\n\n'
-    + '<table><tbody><tr><td><a href="https://d.example/four"><b>Delta</b></a></td></tr></tbody></table>';
+    + 'Details [here](https://c.example/three).\n\n'
+    + '- <!-- p.3 -->[Gamma](https://d.example/four) opens a list item\n\n'
+    + '<table><tbody><tr><td><a href="https://e.example/five"><b>Delta</b></a>[^1]</td></tr></tbody></table>\n\n'
+    + 'More [here](https://f.example/six).\n\n'
+    + '[^1]: A table-only footnote citing [Epsilon](https://g.example/seven).';
   const render = async (markdown) => (await renderCard(siteMarkdownFromText(markdown, '/cards/v/s'))).html;
-  const html = await render(canonical);
+  const exchange = (markdown, a, b) => markdown.replace(a, '\u0000').replace(b, a).replace('\u0000', b);
+  assert.equal(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(await render(canonical))), null);
+
+  // different texts
+  const differentText = await render(exchange(canonical, 'https://a.example/one', 'https://b.example/two'));
+  assert.equal(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(differentText)).index, 0);
+  // identical texts ("here" twice: an unordered comparison cannot see this,
+  // Codex review round 3 on the December AI R&D update)
+  const sameText = await render(exchange(canonical, 'https://c.example/three', 'https://f.example/six'));
+  assert.deepEqual(
+    diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(sameText)),
+    {
+      where: 'body', index: 2, lengths: [6, 6],
+      canonical: { text: 'here', href: 'https://c.example/three' },
+      rendered: { text: 'here', href: 'https://f.example/six' },
+    },
+  );
+  // a footnote's own links are compared under its label
+  const noteMoved = await render(canonical.replace('https://g.example/seven', 'https://h.example/eight'));
+  assert.equal(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(noteMoved)).where, 'footnote 1');
+});
+
+test('the canonical-Markdown lane reads every link serialization the renderer accepts', async () => {
+  // equivalent forms must not raise false failures (Codex review round 3)
+  const canonical = 'An inline <a href="https://a.example/x">anchor <i>here</i></a>, '
+    + 'a [reference][ref], and a [Unicode path](https://b.example/é/[1]).\n\n'
+    + '[ref]: https://c.example/ref';
+  const { html } = await renderCard(siteMarkdownFromText(canonical, '/cards/v/s'));
+  assert.deepEqual(canonicalExternalLinks(canonical).body.map(({ text }) => text), ['anchor here', 'reference', 'Unicode path']);
   assert.equal(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(html)), null);
-  const exchanged = await render(canonical
-    .replace('https://a.example/one', 'https://TMP')
-    .replace('https://b.example/two', 'https://a.example/one')
-    .replace('https://TMP', 'https://b.example/two'));
-  assert.ok(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(exchanged)));
 });
 
 // Page anchors from a URL that names "whatever is current" (a pointer, a

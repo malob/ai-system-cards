@@ -55,8 +55,9 @@ export function documentIdentities() {
       sha1,
       sourceUrl,
       canonicalUrls: [...(canonicalUrls ?? [])].sort(),
-      priorRevisions: priorRevisions.map((prior) => prior.sha1).sort(),
-      priorPointers: priorRevisions.flatMap((prior) => prior.pointers ?? []).sort(),
+      priorRevisions: priorRevisions
+        .map((prior) => ({ sha1: prior.sha1, pointers: [...(prior.pointers ?? [])].sort() }))
+        .sort((a, b) => (a.sha1 < b.sha1 ? -1 : 1)),
     }))
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 }
@@ -110,50 +111,120 @@ export function staleDocumentFindings(expectation) {
 // Every other check compares the site against another run of the site's own
 // Markdown preparation, so a defect there (two citations' URLs exchanged before
 // rendering) would pass them all. This lane reads the http(s) links straight
-// from the canonical sections — Markdown links and raw-HTML anchors, with their
-// text — and requires the rendered page to carry the same (text, original URL)
-// multiset. Comments are removed first because they are never content (a page
-// marker opening a list item would otherwise make CommonMark read the rest of
-// that line as raw HTML).
+// from the canonical sections — Markdown links, reference links and raw-HTML
+// anchors, with their text — and requires the rendered page to carry them in
+// the same order: body links in document order, and each footnote's links in
+// order under its own label (the renderer relocates definitions to the end and
+// drops unreferenced ones). Comments are removed first because they are never
+// content (a page marker opening a list item would otherwise make CommonMark
+// read the rest of that line as raw HTML). URLs are compared after the same
+// percent-normalization on both sides.
 
 const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+const normalizeHref = (href) => {
+  try {
+    return encodeURI(decodeURI(href));
+  } catch {
+    return href;
+  }
+};
 const mdText = (node) => (node.type === 'text' || node.type === 'inlineCode'
   ? node.value
   : node.type === 'html' ? '' : (node.children ?? []).map(mdText).join(''));
 const htmlText = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(htmlText).join(''));
+const hrefOf = (element) => element.attrs?.find(({ name }) => name === 'href')?.value ?? null;
 
-/** The canonical Markdown's http(s) links as "text\u0000url" keys. */
+function htmlAnchors(value) {
+  const anchors = [];
+  const walk = (element) => {
+    if (element.tagName === 'a' && hrefOf(element)) anchors.push({ text: htmlText(element), href: hrefOf(element) });
+    for (const child of element.childNodes ?? []) walk(child);
+  };
+  walk(parseFragment(value));
+  return anchors;
+}
+
+/** The canonical Markdown's http(s) links: `{ body: [{text, href}], footnotes: { label: [...] } }`. */
 export function canonicalExternalLinks(markdown) {
-  const links = [];
   const tree = unified().use(remarkParse).use(remarkGfm).use(remarkDirective)
     .parse(markdown.replace(/<!--[\s\S]*?-->/g, ''));
-  visit(tree, (node) => {
-    if (node.type === 'link' && /^https?:/i.test(node.url)) links.push(`${normalize(mdText(node))}\u0000${node.url}`);
-    if (node.type !== 'html') return;
-    const walk = (element) => {
-      const href = element.tagName === 'a' ? element.attrs.find(({ name }) => name === 'href')?.value : null;
-      if (href && /^https?:/i.test(href)) links.push(`${normalize(htmlText(element))}\u0000${href}`);
-      for (const child of element.childNodes ?? []) walk(child);
-    };
-    walk(parseFragment(node.value));
+  const definitions = new Map();
+  const referenced = new Set();
+  visit(tree, 'definition', (node) => { definitions.set(node.identifier, node.url); });
+  visit(tree, 'footnoteReference', (node) => { referenced.add(node.identifier); });
+  // a reference inside a raw-HTML table cell is a reference too (CommonMark
+  // does not parse it; the site bridges it with a shim, cards.js)
+  visit(tree, 'html', (node) => {
+    for (const [, label] of node.value.matchAll(/\[\^([^\]\s]+)\]/g)) referenced.add(label.toLowerCase());
   });
+  const links = { body: [], footnotes: {} };
+  const push = (label, text, href) => {
+    if (!/^https?:/i.test(href ?? '')) return;
+    const list = label === null ? links.body : (links.footnotes[label] ??= []);
+    list.push({ text: normalize(text), href: normalizeHref(href) });
+  };
+  const walk = (node, label) => {
+    if (node.type === 'footnoteDefinition') {
+      if (!referenced.has(node.identifier)) return;
+      label = encodeURI(node.identifier.toLowerCase());
+    }
+    if (node.type === 'link') return push(label, mdText(node), node.url);
+    if (node.type === 'linkReference') return push(label, mdText(node), definitions.get(node.identifier));
+    if (node.type === 'html') {
+      for (const { text, href } of htmlAnchors(node.value)) push(label, text, href);
+      return undefined;
+    }
+    const children = node.children ?? [];
+    for (let i = 0; i < children.length; i += 1) {
+      // an inline <a href> arrives as sibling nodes: '<a …>', its phrasing, '</a>'
+      const open = children[i];
+      if (open.type === 'html' && /^<a\s[^>]*>$/i.test(open.value.trim())) {
+        let close = i + 1;
+        while (close < children.length && !(children[close].type === 'html' && /^<\/a\s*>$/i.test(children[close].value.trim()))) {
+          close += 1;
+        }
+        if (close < children.length) {
+          const [anchor] = htmlAnchors(`${open.value}</a>`).concat([{ href: null }]);
+          push(label, children.slice(i + 1, close).map(mdText).join(''), anchor.href);
+          i = close;
+          continue;
+        }
+      }
+      walk(open, label);
+    }
+    return undefined;
+  };
+  walk(tree, null);
   return links;
 }
 
-/** A rendered page's http(s) links, re-pointed ones reported by their original URL. */
+/** A rendered page's http(s) links in the same shape, re-pointed ones by their original URL. */
 export function renderedExternalLinks(html) {
-  return originalLinkProjection(html)
-    .filter(({ href }) => /^https?:/i.test(href ?? ''))
-    .map(({ text, href }) => `${text}\u0000${href}`);
+  const links = { body: [], footnotes: {} };
+  for (const { text, href, footnote } of originalLinkProjection(html)) {
+    if (!/^https?:/i.test(href ?? '')) continue;
+    const list = footnote ? (links.footnotes[footnote] ??= []) : links.body;
+    list.push({ text: normalize(text), href: normalizeHref(href) });
+  }
+  return links;
 }
 
-/** (text, URL) pairs present more often on one side, or null when equal. */
+/** The first difference between canonical and rendered links, or null. */
 export function diffExternalLinks(canonical, rendered) {
-  const counts = (keys) => keys.reduce((map, key) => map.set(key, (map.get(key) ?? 0) + 1), new Map());
-  const [want, have] = [counts(canonical), counts(rendered)];
-  const only = (a, b) => [...a].filter(([key, n]) => (b.get(key) ?? 0) < n)
-    .map(([key]) => { const [text, href] = key.split('\u0000'); return { text, href }; });
-  const missing = only(want, have);
-  const unexpected = only(have, want);
-  return missing.length || unexpected.length ? { missing, unexpected } : null;
+  const first = (want, have, where) => {
+    for (let i = 0; i < Math.max(want.length, have.length); i += 1) {
+      if (JSON.stringify(want[i]) !== JSON.stringify(have[i])) {
+        return { where, index: i, canonical: want[i] ?? null, rendered: have[i] ?? null, lengths: [want.length, have.length] };
+      }
+    }
+    return null;
+  };
+  const body = first(canonical.body, rendered.body, 'body');
+  if (body) return body;
+  const labels = [...new Set([...Object.keys(canonical.footnotes), ...Object.keys(rendered.footnotes)])].sort();
+  for (const label of labels) {
+    const note = first(canonical.footnotes[label] ?? [], rendered.footnotes[label] ?? [], `footnote ${label}`);
+    if (note) return note;
+  }
+  return null;
 }

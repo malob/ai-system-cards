@@ -158,7 +158,7 @@ export function buildArchiveIndex(documents) {
       pages: new Set(raw.pages ?? []),
     });
     byId.set(raw.id, document);
-    claim(byHash, raw.sha1, { document, kind: MATCH_KINDS.EXACT }, 'print');
+    claim(byHash, raw.sha1, { document, kind: MATCH_KINDS.EXACT, print: raw.sha1 }, 'print');
     for (const prior of raw.priorRevisions ?? []) {
       if (typeof prior?.sha1 !== 'string' || !SHA1.test(prior.sha1)) {
         throw new TypeError(`${raw.id}: prior revision sha1 must be 40 lowercase hex digits`);
@@ -166,7 +166,7 @@ export function buildArchiveIndex(documents) {
       if (typeof prior.label !== 'string' || !prior.label.trim()) {
         throw new TypeError(`${raw.id}: prior revision ${prior.sha1} needs a label`);
       }
-      claim(byHash, prior.sha1, { document, kind: MATCH_KINDS.PRIOR, label: prior.label.trim() }, 'print');
+      claim(byHash, prior.sha1, { document, kind: MATCH_KINDS.PRIOR, label: prior.label.trim(), print: prior.sha1 }, 'print');
       // a publisher pointer that still serves this earlier print (an old
       // alias the publisher never moved): citing it means that print
       if (prior.pointers !== undefined && !Array.isArray(prior.pointers)) {
@@ -176,7 +176,7 @@ export function buildArchiveIndex(documents) {
         if (contentAddressedHost(href) || !urlKey(href)) {
           throw new TypeError(`${raw.id}: prior revision pointer must be a publisher URL, not a CDN file: ${href}`);
         }
-        claim(byUrl, urlKey(href), { document, kind: MATCH_KINDS.PRIOR, label: prior.label.trim() }, 'URL');
+        claim(byUrl, urlKey(href), { document, kind: MATCH_KINDS.PRIOR, label: prior.label.trim(), print: prior.sha1 }, 'URL');
       }
     }
     if (raw.canonicalUrls !== undefined && !Array.isArray(raw.canonicalUrls)) {
@@ -208,7 +208,7 @@ export function buildArchiveIndex(documents) {
       if (sourceHash && href === raw.sourceUrl) continue; // identified by its hash above
       const key = urlKey(href);
       if (!key) throw new TypeError(`${raw.id}: ${kind} must be an http(s) URL: ${href}`);
-      claim(byUrl, key, { document, kind }, 'URL');
+      claim(byUrl, key, { document, kind, print: raw.sha1 }, 'URL');
     }
   }
   return Object.freeze({ byHash, byUrl, byId });
@@ -230,6 +230,8 @@ export function resolveArchiveLink(href, index) {
     id: hit.document.id,
     title: hit.document.title,
     kind: hit.kind,
+    // the print this URL names: what a live check must find it serving
+    print: hit.print,
     priorLabel: hit.label ?? null,
     requestedPage: requested,
     page,
@@ -352,12 +354,15 @@ export function collectArticleLinks(html) {
   if (!root) throw new Error('no <article class="article"> in page');
   const links = [];
   let page = null;
-  const walk = (node, parent, inFootnotes) => {
+  const walk = (node, parent, inFootnotes, footnoteLabel) => {
     const attrs = node.tagName ? attrsOf(node) : {};
     // the renderer relocates footnote definitions to the end, after the last
     // page marker: their links have no source page of their own here
     const footnotes = inFootnotes || (node.tagName === 'section'
       && (Object.hasOwn(attrs, 'data-footnotes') || tokens(node).includes('footnotes')));
+    const label = footnotes && node.tagName === 'li' && /^user-content-fn-/.test(attrs.id ?? '')
+      ? attrs.id.slice('user-content-fn-'.length)
+      : footnoteLabel;
     if (node.tagName === 'a') {
       const classes = tokens(node);
       if (classes.includes('pagemark')) page = Number(/^p-(\d+)$/.exec(attrs.id ?? '')?.[1]) || page;
@@ -369,12 +374,13 @@ export function collectArticleLinks(html) {
         text: textOf(node).replace(/\s+/g, ' ').trim(),
         page: footnotes ? null : page,
         footnote: footnotes,
+        footnoteLabel: footnotes ? label ?? null : null,
         attrs,
       });
     }
-    for (const child of node.childNodes ?? []) walk(child, node, footnotes);
+    for (const child of node.childNodes ?? []) walk(child, node, footnotes, label);
   };
-  walk(root, null, false);
+  walk(root, null, false, null);
   return links;
 }
 
@@ -552,6 +558,7 @@ export function originalLinkProjection(html) {
       text: link.text,
       href,
       classes: link.classes.filter((name) => name !== ARCHIVE_LINK_CLASS).join(' '),
+      footnote: link.footnoteLabel,
     });
   }
   return projection;

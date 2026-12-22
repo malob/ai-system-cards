@@ -95,6 +95,7 @@ for (const [id, html] of plain) {
         href: link.href,
         target: target.id,
         match: target.kind,
+        print: target.print,
         priorPrint: target.priorLabel,
         requestedPage: target.requestedPage,
         anchoredPage: target.page,
@@ -125,11 +126,20 @@ for (const [id, html] of plain) {
 
 // --- live verification ----------------------------------------------------------
 
-async function request(url, method = 'HEAD') {
+// HEAD first; a server that refuses HEAD gets a GET (its body read only when
+// bytes are to be compared).
+async function request(url, { body = false } = {}) {
+  const attempt = async (method) => {
+    const response = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(60_000) });
+    let bytes = null;
+    if (method === 'GET' && body) bytes = Buffer.from(await response.arrayBuffer());
+    else await response.body?.cancel();
+    return { status: response.status, url: response.url, headers: response.headers, body: bytes };
+  };
   try {
-    const response = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
-    const body = method === 'GET' ? Buffer.from(await response.arrayBuffer()) : null;
-    return { status: response.status, url: response.url, headers: response.headers, body };
+    let result = await attempt(body ? 'GET' : 'HEAD');
+    if (!body && [403, 405, 501].includes(result.status)) result = await attempt('GET');
+    return result;
   } catch (error) {
     return { status: null, url: null, headers: null, body: null, error: String(error) };
   }
@@ -147,74 +157,94 @@ function pointerForms(pointer) {
   return forms;
 }
 
+const localBytes = new Map();
+function archivedBytes(docId) {
+  if (!localBytes.has(docId)) localBytes.set(docId, readFileSync(join(CARDS_ROOT, ...docId.split('/'), 'source.pdf')));
+  return localBytes.get(docId);
+}
+
+// Which print a URL serves, established the strongest way available: the CDN
+// key it lands on, a storage object's MD5 (archived prints only), or — with
+// --fetch-sources — the SHA-1 of the downloaded bytes. A PDF served any other
+// way is inconclusive rather than assumed.
+async function verifyPrint(url, expected, docId) {
+  const result = await request(url);
+  const generation = result.headers?.get('x-goog-generation') ?? null;
+  const base = { url, status: result.status, generation };
+  if (result.status !== 200) return { ...base, how: result.error ?? `HTTP ${result.status}`, ok: false };
+  const served = contentHash(result.url);
+  if (served) return { ...base, served, how: 'CDN key', ok: served === expected };
+  const md5 = /md5=([^,\s]+)/.exec(result.headers?.get('x-goog-hash') ?? '')?.[1] ?? null;
+  const archived = documents.find((doc) => doc.id === docId);
+  if (md5 && archived?.sha1 === expected) {
+    return { ...base, how: 'storage MD5', ok: md5 === createHash('md5').update(archivedBytes(docId)).digest('base64') };
+  }
+  if (!/pdf/i.test(result.headers?.get('content-type') ?? '')) return { ...base, how: 'not a PDF', ok: false };
+  if (!flag('--fetch-sources')) return { ...base, how: 'PDF of unknown identity (pass --fetch-sources)', ok: false, inconclusive: true };
+  const fetched = await request(url, { body: true });
+  const sha1 = fetched.body ? createHash('sha1').update(fetched.body).digest('hex') : null;
+  return { ...base, served: sha1, how: 'downloaded SHA-1', ok: fetched.status === 200 && sha1 === expected };
+}
+
 const live = [];
 if (checkLive) {
+  const checked = new Set();
+  const check = async (docId, label, url, expected) => {
+    const key = `${url.replace(/#.*$/, '')} ${expected}`;
+    if (checked.has(key)) return;
+    checked.add(key);
+    const doc = documents.find((d) => d.id === docId);
+    const drift = metaById.get(docId)?.known_upstream_drift ?? null;
+    const result = await verifyPrint(url.replace(/#.*$/, ''), expected, docId);
+    // the documented drift excuses only itself: this card's archived bytes,
+    // its storage object answering 200 at the generation recorded with it
+    const excused = !result.ok && drift !== null && result.status === 200
+      && String(drift.generation) === String(result.generation)
+      && drift.archived_sha1 === doc.sha1 && expected === doc.sha1;
+    live.push({ id: docId, check: label, ...result, excused, excuse: excused ? drift.reason : null });
+  };
   for (const doc of documents) {
-    const meta = metaById.get(doc.id);
-    const drift = meta.known_upstream_drift ?? null;
-    const row = (fields) => live.push({ id: doc.id, excused: false, ...fields });
-    const servesPrint = async (check, url, sha1) => {
-      const result = await request(url);
-      const served = result.url ? contentHash(result.url) : null;
-      row({ check, url, status: result.status, served, ok: result.status === 200 && served === sha1 });
-    };
+    await check(doc.id, 'source URL', doc.sourceUrl, doc.sha1);
     for (const pointer of doc.canonicalUrls ?? []) {
-      for (const form of pointerForms(pointer)) await servesPrint('canonical pointer', form, doc.sha1);
+      for (const form of pointerForms(pointer)) await check(doc.id, 'canonical pointer', form, doc.sha1);
     }
-    // earlier prints have per-print URLs only on the content-addressed CDNs
-    for (const prior of contentHash(doc.sourceUrl) ? doc.priorRevisions : []) {
-      await servesPrint(`earlier print (${prior.label})`, `https://assets.claude.com/${prior.sha1}.pdf`, prior.sha1);
+    for (const prior of doc.priorRevisions) {
+      await check(doc.id, `earlier print (${prior.label})`, `https://assets.claude.com/${prior.sha1}.pdf`, prior.sha1);
       for (const pointer of prior.pointers ?? []) {
-        for (const form of pointerForms(pointer)) await servesPrint(`earlier-print pointer (${prior.label})`, form, prior.sha1);
+        for (const form of pointerForms(pointer)) await check(doc.id, `earlier-print pointer (${prior.label})`, form, prior.sha1);
       }
     }
-    if (contentHash(doc.sourceUrl)) {
-      await servesPrint('source URL', doc.sourceUrl, doc.sha1);
-      continue;
-    }
-    const local = readFileSync(join(CARDS_ROOT, ...doc.id.split('/'), 'source.pdf'));
-    const result = await request(doc.sourceUrl);
-    const md5 = /md5=([^,\s]+)/.exec(result.headers?.get('x-goog-hash') ?? '')?.[1] ?? null;
-    const generation = result.headers?.get('x-goog-generation') ?? null;
-    let ok = false;
-    let how = 'no content hash';
-    if (result.status === 200 && md5) {
-      ok = md5 === createHash('md5').update(local).digest('base64');
-      how = 'storage MD5';
-    } else if (result.status === 200 && flag('--fetch-sources')) {
-      const fetched = await request(doc.sourceUrl, 'GET');
-      ok = fetched.status === 200 && createHash('sha1').update(fetched.body ?? '').digest('hex') === doc.sha1;
-      how = 'downloaded SHA-1';
-    }
-    // the documented drift excuses only itself: this storage object, answering
-    // 200, at the generation recorded when the drift was noted
-    const excused = !ok && result.status === 200 && drift !== null
-      && String(drift.generation) === String(generation);
-    live.push({
-      id: doc.id, check: `source URL (${how}${how === 'no content hash' ? '; pass --fetch-sources' : ''})`,
-      url: doc.sourceUrl, status: result.status, generation, ok, excused, excuse: excused ? drift.reason : null,
-    });
   }
+  // every URL form a card actually cites, against the print it should open
+  for (const link of hosted) await check(link.target, `cited form (${link.match})`, link.href, link.print);
+
   // Every cited anthropic.com pointer the index does not resolve, probed in the
   // form it is cited: serving an archived print means an undeclared identity.
   for (const [key, forms] of pointerCitations) {
     for (const form of forms) {
       const result = await request(form);
-      const served = result.url ? contentHash(result.url) : null;
+      let served = result.url ? contentHash(result.url) : null;
+      const pdf = result.status === 200 && /pdf/i.test(result.headers?.get('content-type') ?? '');
+      if (!served && pdf && flag('--fetch-sources')) {
+        const fetched = await request(form, { body: true });
+        served = fetched.body ? createHash('sha1').update(fetched.body).digest('hex') : null;
+      }
       const entry = unhosted.get(key);
       if (entry && served) entry.serves = served;
+      const row = { url: form, status: result.status, served, ok: false, excused: false };
       if (served && archivedPrints.has(served)) {
-        live.push({
-          id: archivedPrints.get(served), check: 'undeclared pointer', url: form, status: result.status,
-          served, ok: false, excused: false,
-        });
+        live.push({ id: archivedPrints.get(served), check: 'undeclared pointer', ...row });
+      } else if (!served && pdf) {
+        live.push({ id: '(unresolved citation)', check: 'pointer serves a PDF of unknown identity (pass --fetch-sources)', inconclusive: true, ...row });
       } else if ((result.status === null || result.status >= 400) && DOCUMENT_LIKE.test(key)) {
-        live.push({
-          id: '(unresolved citation)', check: 'inconclusive document pointer', url: form, status: result.status,
-          served: null, ok: false, excused: false,
-        });
+        live.push({ id: '(unresolved citation)', check: 'inconclusive document pointer', inconclusive: true, ...row });
       }
     }
+  }
+  // an operator may accept inconclusive lookups for one run (a dead link to a
+  // document the archive does not hold); they stay listed
+  if (flag('--accept-inconclusive')) {
+    for (const row of live) if (row.inconclusive && !row.ok) { row.excused = true; row.excuse = '--accept-inconclusive'; }
   }
 }
 const liveFailures = live.filter(({ ok, excused }) => !ok && !excused);
@@ -222,7 +252,7 @@ const liveFailures = live.filter(({ ok, excused }) => !ok && !excused);
 // --- the tracked expectation ----------------------------------------------------
 
 let refused = null;
-const changes = { added: [], count: [], changed: [], removedFromCanon: [], lost: [], problems: [] };
+const changes = { identity: [], added: [], count: [], changed: [], removedFromCanon: [], lost: [], problems: [] };
 if (update) {
   if (liveFailures.length) {
     refused = 'the live check failed (see liveFailures)';
@@ -236,6 +266,22 @@ if (update) {
       + `(${row.match} ×${row.count}) ${row.original}`;
 
     // identities: everything that opened a card must still open that card
+    // (earlier expectations listed prior SHA-1s as strings and their pointers
+    // flat; both shapes are read)
+    const priorShas = (doc) => (doc.priorRevisions ?? []).map((prior) => (typeof prior === 'string' ? prior : prior.sha1));
+    const priorPointers = (doc) => [
+      ...(doc.priorPointers ?? []),
+      ...(doc.priorRevisions ?? []).flatMap((prior) => (typeof prior === 'string' ? [] : prior.pointers ?? [])),
+    ];
+    for (const now of next.documents) {
+      const was = previous.documents.find((doc) => doc.id === now.id);
+      if (!was) changes.identity.push(`${now.id}: new card (${now.sha1.slice(0, 12)}…)`);
+      else if (JSON.stringify(was) !== JSON.stringify(now)) {
+        const fields = ['sha1', 'sourceUrl', 'canonicalUrls', 'priorRevisions']
+          .filter((field) => JSON.stringify(was[field]) !== JSON.stringify(now[field]));
+        changes.identity.push(`${now.id}: ${fields.join(', ') || 'record shape'} changed`);
+      }
+    }
     for (const was of previous.documents) {
       const now = next.documents.find((doc) => doc.id === was.id);
       if (!now) {
@@ -251,12 +297,12 @@ if (update) {
       const urls = [
         ['source_url', was.sourceUrl],
         ...(was.canonicalUrls ?? []).map((href) => ['canonical_urls', href]),
-        ...(was.priorPointers ?? []).map((href) => ['prior_revisions pointer', href]),
+        ...priorPointers(was).map((href) => ['prior_revisions pointer', href]),
       ];
       for (const [field, href] of urls) {
         if (href && opens(href) !== was.id) changes.lost.push(`${was.id}: ${field} ${href} no longer opens it`);
       }
-      for (const sha of was.priorRevisions ?? []) {
+      for (const sha of priorShas(was)) {
         if (index.byHash.get(sha)?.document.id !== was.id) changes.lost.push(`${was.id}: earlier print ${sha} no longer opens it`);
       }
     }
@@ -272,10 +318,11 @@ if (update) {
         else changes.lost.push(`citation no longer opens ${was.target}: ${describe(was)}`);
       } else if (now.target !== was.target) {
         changes.lost.push(`citation now opens ${now.target} instead of ${was.target}: ${describe(was)}`);
-      } else if (now.match !== was.match || now.anchor !== was.anchor) {
-        changes.changed.push(`${describe(was)} → ${now.match}${now.anchor ? ` #${now.anchor}` : ''}`);
-      } else if (now.count !== was.count) {
-        changes.count.push(`${describe(was)} → ×${now.count}`);
+      } else {
+        if (now.match !== was.match || now.anchor !== was.anchor) {
+          changes.changed.push(`${describe(was)} → ${now.match}${now.anchor ? ` #${now.anchor}` : ''}`);
+        }
+        if (now.count !== was.count) changes.count.push(`${describe(was)} → ×${now.count}`);
       }
     }
     for (const [k, now] of after) if (!before.has(k)) changes.added.push(describe(now));
@@ -399,7 +446,7 @@ if (outDir) {
 
 if (update) {
   const sections = [
-    ['+ added', changes.added], ['~ count', changes.count], ['~ changed', changes.changed],
+    ['~ identity', changes.identity], ['+ added', changes.added], ['~ count', changes.count], ['~ changed', changes.changed],
     ['- removed from canon', changes.removedFromCanon], ['! LOST', changes.lost], ['! PROBLEM', changes.problems],
   ];
   for (const [label, items] of sections) for (const item of items) console.log(`${label}: ${item}`);
