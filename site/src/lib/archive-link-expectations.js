@@ -117,17 +117,50 @@ export function staleDocumentFindings(expectation) {
 // order under its own label (the renderer relocates definitions to the end and
 // drops unreferenced ones). Comments are removed first because they are never
 // content (a page marker opening a list item would otherwise make CommonMark
-// read the rest of that line as raw HTML). URLs are compared after the same
-// percent-normalization on both sides.
+// read the rest of that line as raw HTML). URLs are compared exactly: a
+// Markdown destination gets CommonMark's own href normalization (below), a raw
+// HTML href none — what a renderer must emit — so a changed encoding (%2C →
+// %252C) is a different URL, as it is to the server.
 
 const normalize = (value) => value.replace(/\s+/g, ' ').trim();
-const normalizeHref = (href) => {
-  try {
-    return encodeURI(decodeURI(href));
-  } catch {
-    return href;
+
+// CommonMark/micromark's normalizeUri, which every compliant renderer applies
+// to Markdown link destinations: keep existing %XX escapes, percent-encode
+// everything outside the URL-safe ASCII set, replace lone surrogates.
+// Re-implemented (not imported) so this lane does not share code with the
+// renderer it checks.
+const SAFE_ASCII = /[!#$&-;=?-Z_a-z~]/;
+const alphanumeric = (code) => (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+export function commonmarkHref(value) {
+  const out = [];
+  let start = 0;
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    let replace = '';
+    let skip = 0;
+    if (code === 37 && alphanumeric(value.charCodeAt(i + 1)) && alphanumeric(value.charCodeAt(i + 2))) {
+      skip = 2;
+    } else if (code < 128) {
+      if (!SAFE_ASCII.test(String.fromCharCode(code))) replace = String.fromCharCode(code);
+    } else if (code > 55295 && code < 57344) {
+      const next = value.charCodeAt(i + 1);
+      if (code < 56320 && next > 56319 && next < 57344) {
+        replace = String.fromCharCode(code, next);
+        skip = 1;
+      } else {
+        replace = '\uFFFD';
+      }
+    } else {
+      replace = String.fromCharCode(code);
+    }
+    if (replace) {
+      out.push(value.slice(start, i), encodeURIComponent(replace));
+      start = i + skip + 1;
+    }
+    i += skip;
   }
-};
+  return out.join('') + value.slice(start);
+}
 const mdText = (node) => (node.type === 'text' || node.type === 'inlineCode'
   ? node.value
   : node.type === 'html' ? '' : (node.children ?? []).map(mdText).join(''));
@@ -161,15 +194,18 @@ export function canonicalExternalLinks(markdown) {
   const push = (label, text, href) => {
     if (!/^https?:/i.test(href ?? '')) return;
     const list = label === null ? links.body : (links.footnotes[label] ??= []);
-    list.push({ text: normalize(text), href: normalizeHref(href) });
+    list.push({ text: normalize(text), href });
   };
   const walk = (node, label) => {
     if (node.type === 'footnoteDefinition') {
       if (!referenced.has(node.identifier)) return;
       label = encodeURI(node.identifier.toLowerCase());
     }
-    if (node.type === 'link') return push(label, mdText(node), node.url);
-    if (node.type === 'linkReference') return push(label, mdText(node), definitions.get(node.identifier));
+    if (node.type === 'link') return push(label, mdText(node), commonmarkHref(node.url));
+    if (node.type === 'linkReference') {
+      const url = definitions.get(node.identifier);
+      return push(label, mdText(node), url === undefined ? undefined : commonmarkHref(url));
+    }
     if (node.type === 'html') {
       for (const { text, href } of htmlAnchors(node.value)) push(label, text, href);
       return undefined;
@@ -204,7 +240,7 @@ export function renderedExternalLinks(html) {
   for (const { text, href, footnote } of originalLinkProjection(html)) {
     if (!/^https?:/i.test(href ?? '')) continue;
     const list = footnote ? (links.footnotes[footnote] ??= []) : links.body;
-    list.push({ text: normalize(text), href: normalizeHref(href) });
+    list.push({ text: normalize(text), href });
   }
   return links;
 }

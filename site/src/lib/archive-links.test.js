@@ -448,6 +448,13 @@ test('the canonical-Markdown lane reads every link serialization the renderer ac
   const { html } = await renderCard(siteMarkdownFromText(canonical, '/cards/v/s'));
   assert.deepEqual(canonicalExternalLinks(canonical).body.map(({ text }) => text), ['anchor here', 'reference', 'Unicode path']);
   assert.equal(diffExternalLinks(canonicalExternalLinks(canonical), renderedExternalLinks(html)), null);
+  // …and an encoding change is a different URL, not an equivalent one
+  // (Codex review round 4: %2C double-encoded as %252C)
+  const encoded = 'The [Nissenbaum citation](https://n.example/a%2Cb).';
+  const doubled = (await renderCard(siteMarkdownFromText(encoded.replace('%2C', '%252C'), '/cards/v/s'))).html;
+  assert.deepEqual(diffExternalLinks(canonicalExternalLinks(encoded), renderedExternalLinks(doubled)).rendered, {
+    text: 'Nissenbaum citation', href: 'https://n.example/a%252Cb',
+  });
 });
 
 // Page anchors from a URL that names "whatever is current" (a pointer, a

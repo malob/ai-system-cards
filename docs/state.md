@@ -21,7 +21,7 @@ running at the time of writing; all nine local runs matched their baselines.
   publisher's original. Owner to decide: adopt the behavior and look; earlier
   prints open the current revision's top; pointer/source-URL page anchors
   trusted under a reviewed list; Markdown exports keep canonical targets.
-  Reviewed three times by Codex (gpt-6.3-astra); all must-fix findings fixed,
+  Reviewed in four rounds by Codex (gpt-6.3-astra); all must-fix findings fixed,
   residuals recorded in D80; mutation suite byte-identical on all nine
   baselines. The live check found the December Alignment Risk Update's
   pointer now serves `b0793686…`, not the `3199356b…` archived on `main`. Merging it with the risk-document

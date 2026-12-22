@@ -21,7 +21,9 @@
 //               pointer the index does not resolve is probed in the form it is
 //               cited: one that serves an archived print is an undeclared
 //               identity, and a document-like one that cannot be checked
-//               (error, timeout, non-2xx) is inconclusive. Both fail. A card's
+//               (error, timeout, non-2xx) is inconclusive. Both fail
+//               (--accept-inconclusive passes a dead unresolved link for one
+//               run, nothing else). A card's
 //               meta.yaml `known_upstream_drift: { generation, reason }`
 //               excuses exactly one thing: its storage object answering 200
 //               with that recorded generation. Failures exit 1 and block
@@ -182,8 +184,11 @@ async function verifyPrint(url, expected, docId) {
   if (!/pdf/i.test(result.headers?.get('content-type') ?? '')) return { ...base, how: 'not a PDF', ok: false };
   if (!flag('--fetch-sources')) return { ...base, how: 'PDF of unknown identity (pass --fetch-sources)', ok: false, inconclusive: true };
   const fetched = await request(url, { body: true });
-  const sha1 = fetched.body ? createHash('sha1').update(fetched.body).digest('hex') : null;
-  return { ...base, served: sha1, how: 'downloaded SHA-1', ok: fetched.status === 200 && sha1 === expected };
+  if (fetched.status !== 200 || !fetched.body) {
+    return { ...base, how: `download failed (${fetched.error ?? `HTTP ${fetched.status}`})`, ok: false };
+  }
+  const sha1 = createHash('sha1').update(fetched.body).digest('hex');
+  return { ...base, served: sha1, how: 'downloaded SHA-1', ok: sha1 === expected };
 }
 
 const live = [];
@@ -225,26 +230,40 @@ if (checkLive) {
       const result = await request(form);
       let served = result.url ? contentHash(result.url) : null;
       const pdf = result.status === 200 && /pdf/i.test(result.headers?.get('content-type') ?? '');
+      let downloadFailed = false;
       if (!served && pdf && flag('--fetch-sources')) {
+        // identity only from a successful download: a rate-limit or error page
+        // hashed as if it were the PDF would certify nothing
         const fetched = await request(form, { body: true });
-        served = fetched.body ? createHash('sha1').update(fetched.body).digest('hex') : null;
+        if (fetched.status === 200 && fetched.body) served = createHash('sha1').update(fetched.body).digest('hex');
+        else downloadFailed = true;
       }
       const entry = unhosted.get(key);
       if (entry && served) entry.serves = served;
-      const row = { url: form, status: result.status, served, ok: false, excused: false };
+      const row = { url: form, status: result.status, served, ok: false, excused: false, unresolvedPointer: true };
       if (served && archivedPrints.has(served)) {
         live.push({ id: archivedPrints.get(served), check: 'undeclared pointer', ...row });
       } else if (!served && pdf) {
-        live.push({ id: '(unresolved citation)', check: 'pointer serves a PDF of unknown identity (pass --fetch-sources)', inconclusive: true, ...row });
+        const check = downloadFailed
+          ? 'pointer serves a PDF; its download failed'
+          : 'pointer serves a PDF of unknown identity (pass --fetch-sources)';
+        live.push({ id: '(unresolved citation)', check, inconclusive: true, ...row });
       } else if ((result.status === null || result.status >= 400) && DOCUMENT_LIKE.test(key)) {
-        live.push({ id: '(unresolved citation)', check: 'inconclusive document pointer', inconclusive: true, ...row });
+        live.push({ id: '(unresolved citation)', check: 'inconclusive document pointer', inconclusive: true, deadLink: true, ...row });
       }
     }
   }
-  // an operator may accept inconclusive lookups for one run (a dead link to a
-  // document the archive does not hold); they stay listed
+  // an operator may accept, for one run, a dead unresolved pointer (an error
+  // or 4xx/5xx: a link to a document the archive does not hold); it stays
+  // listed. Never a check of an archived document or its citations, and never
+  // a pointer that serves a PDF whose identity could not be established.
   if (flag('--accept-inconclusive')) {
-    for (const row of live) if (row.inconclusive && !row.ok) { row.excused = true; row.excuse = '--accept-inconclusive'; }
+    for (const row of live) {
+      if (row.unresolvedPointer && row.deadLink && !row.ok) {
+        row.excused = true;
+        row.excuse = '--accept-inconclusive';
+      }
+    }
   }
 }
 const liveFailures = live.filter(({ ok, excused }) => !ok && !excused);

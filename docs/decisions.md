@@ -2361,3 +2361,14 @@ residuals: a URL form nobody cites yet is unverified until it is cited; the
 browser checks run in the visual pass, not CI; a new Markdown serialization
 the canonical lane does not read fails visibly (false failure) until it gets a
 fixture.
+
+**Addendum 5 (2026-12-21): fourth review round.** Codex confirmed both
+round-3 must-fixes (all 82 cited occurrences covered; the real "here"
+exchange on `main` caught at body index 30; 1,717 links across 14 cards
+match) and found three regressions in that round's code, each reproduced and
+fixed: `--accept-inconclusive` now excuses only a dead unresolved pointer
+(never an archived document's check or a PDF of unknown identity); identity
+comes only from a successful download (a 429 page is not hashed as the PDF);
+and the canonical lane compares URLs exactly, applying CommonMark's own href
+normalization (re-implemented, not imported) to Markdown destinations only,
+so `%2C` → `%252C` is a different URL.

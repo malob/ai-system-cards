@@ -237,6 +237,18 @@ appears (then the next live check probes it); the browser checks run in the
 rendered visual pass, not CI; a Markdown link serialization the canonical
 lane does not read fails visibly until it gets a fixture.
 
+**Fourth review round (Codex, verifying `7aae4c2..aa03449`).** Both round-3
+must-fixes confirmed resolved (all 82 previously unverified cited occurrences
+covered; the real "here" exchange on `main` caught at body index 30; 1,717
+links and 190 footnotes across 14 cards match). Three regressions in that
+round's code, fixed and replayed with mocked fetch:
+
+| regression | fix | replay |
+| --- | --- | --- |
+| `--accept-inconclusive` also excused a hosted citation serving a PDF of unknown identity | it excuses only a dead unresolved pointer (error or 4xx/5xx) | dead Haiku pointer excused; `www.anthropic.com/aug-2026-risk-report` serving an unidentified PDF still fails; no write |
+| a failed download (429) was hashed as if it were the PDF | identity only from a successful download; otherwise "download failed", not excusable | HEAD 405 / GET 200 / download 429 on the February pointer fails; no write |
+| the lane's `encodeURI(decodeURI(…))` folded `%2C` and `%252C` | exact comparison; Markdown destinations get CommonMark's href normalization (re-implemented), raw-HTML hrefs none | fixture: `%252C` fails; 14 cards still exact |
+
 **Conclusion.** The rewrite is a presentation-layer projection with its own
 closed audit: canonical Markdown and every source-bound gate are unchanged,
 and new cards join automatically (bytes) or with one recorded fact (their

@@ -4275,17 +4275,7 @@
   "update": {
     "refused": null,
     "changes": {
-      "identity": [
-        "anthropic/claude-fable-5: priorRevisions changed",
-        "anthropic/claude-fable-5-1: record shape changed",
-        "anthropic/claude-fable-5-2: record shape changed",
-        "anthropic/claude-opus-5: priorRevisions changed",
-        "anthropic/claude-opus-5-5: record shape changed",
-        "anthropic/claude-opus-5-6: record shape changed",
-        "anthropic/risk-report-2026-08: record shape changed",
-        "google-deepmind/gemini-4-argon: record shape changed",
-        "google-deepmind/gemini-4-carbon: record shape changed"
-      ],
+      "identity": [],
       "added": [],
       "count": [],
       "changed": [],
