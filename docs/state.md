@@ -109,12 +109,13 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Opus 4.6 Sabotage Report | 20 | 160 | 143 | 135 | 138 |
 | February 2026 Risk Report | 21 | 168 | 141 | 133 | 147 |
 
-D79 batch: every certified replay held its baseline exactly on the final
-verifier (the projection, L2, RF1, ST3 and oracle changes moved no mutation
-outcome). The five new baselines are committed with rows in
-`.github/workflows/mutations.yml`; a class may now run fewer than eight
-trials where a card has fewer eligible sites (the December Alignment
-update's split-item: 7).
+D81 batch, on the final code: all 14 pass. Every published card's counts held
+exactly; fable-5, opus-5-5 and the AI R&D update re-sampled some sites because
+their text moved (baselines refreshed), and the two re-onboarded updates and
+February have new baselines. The replay found one verifier gap, now closed: a
+decimal without its zero ('.02%') was not a critical number. A class may run
+fewer than eight trials where a card has fewer eligible sites. Speeding the
+suite up is being explored in its own session (experiment 26).
 
 ## Durable process invariants
 

@@ -931,7 +931,7 @@
     },
     {
      "file": "06-appendix.md",
-     "site": "high odds",
+     "site": "detecting when",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
