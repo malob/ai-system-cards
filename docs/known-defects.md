@@ -17,11 +17,11 @@ Each item was shown as a PDF | site composite
 (`docs/experiments/25-risk-batch-sweep/walkthrough/`). None is implemented yet;
 approved fixes land as one batch of classes.
 
-- **Fix:** A1, A2, B1, B2, B3, B4, B5, B6, B7, B9, C1, C2.
+- **Fix:** A1, A2, B1, B2, B3, B4, B5, B6, B7, B9, C1, C2, C3, C9, C13.
 - **Leave:** B8 (looks fine as it is), C4 (a linked email address is a fine
-  convenience).
+  convenience), C5, C6, C7, C8, C10, C11 (extremely minor).
 - **Dropped, already correct on the site:** C12.
-- **Awaiting an answer:** C3, C5–C11, C13, figure alt text.
+- **Awaiting an answer:** figure alt text.
 
 Rules the owner set along the way: published cards may change when the change
 improves them; and a line that wraps only because the PDF's column is narrow
