@@ -1,0 +1,56 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-21 signal census (pymupdf span/fill/
+# stroke probe over all 81 pages) + page-render inspection of every ambiguous
+# signal (pp.59, 70; the rest by census). The closure rule (verification contract,
+# operating rule 6): any recurring signal NOT mapped here is a conversion flag.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the August 2026 Risk Report: the same template and table vocabulary
+# (dark #141413 header rows, row-label tints), no prompt boxes, no
+# placeholder pills; NEW are three Google Docs dropdown chips ('Confidence:
+# High / Moderate / Low', the §5.6.1 subclaim list pp.59-60) — chips, as in
+# fable-5, mapped below and in meta.yaml.
+
+card: anthropic/alignment-risk-update-2026-12
+status: >-
+  roles seeded mechanically 2026-12-21; verified against page renders
+  (pp.59, 70); closure rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 167 spans / 50 pages
+  "#1254cc": {role: link}                      # one link span p.21 (Fable 5.2 system card)
+  "#666666": {role: heading}   # gray subsection headings, 14 pages
+  "#1d1c1d": {role: body, note: paste-artifact}   # quoted prose pp.37, 60
+  "#ffffff": {role: table-header-text}         # header text on #141413, pp.69-70
+  # chip label text colours are contrast pairs of the pill fills (see chips)
+  "#bfe0f6": {role: chip-text}                 # 'Confidence: High'
+  "#473821": {role: chip-text}                 # 'Confidence: Moderate'
+  "#b10202": {role: chip-text}                 # 'Confidence: Low'
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # header rows, pp.69-70
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint p.69
+  "#e3dfd3": {role: table-cell-bg, exclude: true}       # row-label tint pp.70-71
+  # the chips' dropdown carets are thin shapes in the chip text colour
+  "#bfe0f6": {role: page-furniture, exclude: true}
+  "#473821": {role: page-furniture, exclude: true}
+  "#b10202": {role: page-furniture, exclude: true}
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Chip vocabulary: label ↔ pill fill hex (registry color names live in meta.yaml
+# `chips:`)
+chips:
+  "Confidence: High":     "#0a53a8"
+  "Confidence: Moderate": "#ffe5a0"
+  "Confidence: Low":      "#ffcfc9"
+
+document:
+  toc_pages: [2]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63): one drawn fill under a non-empty cell
+  # that also covers an empty neighbour proves colspan/rowspan (Table 5.7.1.A's
+  # 'Positive rate' header band, p.69)
+  merge_cells_by_fill: true

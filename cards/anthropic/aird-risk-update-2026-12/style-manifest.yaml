@@ -1,0 +1,37 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-21 signal census (pymupdf span/fill/
+# stroke probe over all 49 pages) + page-render inspection of every ambiguous
+# signal (pp.5, 14; the rest by census). The closure rule (verification contract,
+# operating rule 6): any recurring signal NOT mapped here is a conversion flag.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the August 2026 Risk Report: the same template (dark #141413 header
+# rows with light text, #dedcd1 row-label tints, #e2decf left quote rules),
+# no boxes or pills. NEW: a red #ff0000 zero-width space (TimesNewRoman
+# BoldItalic, one per page on pp.2-49) — invisible, carries no text.
+
+card: anthropic/aird-risk-update-2026-12
+status: >-
+  roles seeded mechanically 2026-12-21; verified against page renders
+  (pp.5, 14); closure rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 90 spans / 35 pages
+  "#666666": {role: heading}   # gray subsection headings, 14 pages
+  "#ff0000": {role: body, note: zero-width spaces only — invisible, no text}
+  "#faf9f5": {role: table-header-text}         # header text on #141413
+  "#ffffff": {role: table-header-text}         # header text (and one note ref) on #141413
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # header rows, 6 pages
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint, 13 pages
+  "#ffffff": {role: page-furniture, exclude: true}
+
+document:
+  toc_pages: [2]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63)
+  merge_cells_by_fill: true

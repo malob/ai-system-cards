@@ -44,7 +44,16 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
     - repair column rotation against oracle span geometry (docling TableFormer
       cyclically mis-assigns columns on wide numeric tables, e.g. 4.4.2.A)."""
     out = []
-    entries = _load().get(str(page_no), [])
+    cache = _load()
+    entries = cache.get(str(page_no), [])
+    if (not entries and str(page_no) in cache and oracle_page is not None
+            and not TAGGED_TABLES):
+        # a REVIEWED table page where docling found nothing: a complete drawn
+        # grid of 2+ columns is the table (aird-risk-update-2026-12 pp.47-48,
+        # whole pages of one tall cell continuing a table from p.46)
+        synth = _synthesize_ruled_table(oracle_page)
+        if synth:
+            entries = [synth]
     if TAGGED_TABLES and oracle_page is not None:
         entries = _reconcile_tag_tables(entries, oracle_page)
     for t in entries:
@@ -138,6 +147,61 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
                 entry["tag_rows"] = ends
         out.append(entry)
     return out
+
+
+def _synthesize_ruled_table(oracle_page: dict) -> dict | None:
+    """A table built from the page's drawn grid alone, for a reviewed table
+    page docling returned nothing for. Only an unambiguous grid qualifies:
+    3+ vertical rules that each span the whole region, horizontal rules at
+    its top and bottom spanning its full width (inner full-width rules split
+    rows), and every visible span of the region inside exactly one cell. A
+    single-column box (two vertical rules) never qualifies."""
+    import html as _h
+    hr, vr = oracle_page.get("hrules", []), oracle_page.get("vrules", [])
+    if len(vr) < 3 or len(hr) < 2:
+        return None
+    y0 = min(r[1] for r in vr)
+    y1 = max(r[3] for r in vr)
+    if y1 - y0 < 100:
+        return None
+    full_v = sorted({round(r[0], 1) for r in vr
+                     if r[1] <= y0 + 2 and r[3] >= y1 - 2})
+    xs: list = []
+    for x in full_v:
+        if not xs or x - xs[-1] > 1.5:
+            xs.append(x)
+    if len(xs) < 3:
+        return None
+    x0, x1 = xs[0], xs[-1]
+    full_h = sorted({round(r[1], 1) for r in hr
+                     if r[0] <= x0 + 2 and r[2] >= x1 - 2 and y0 - 2 <= r[1] <= y1 + 2})
+    ys: list = []
+    for y in full_h:
+        if not ys or y - ys[-1] > 1.5:
+            ys.append(y)
+    if len(ys) < 2 or ys[0] > y0 + 2 or ys[-1] < y1 - 2:
+        return None
+    bbox = [x0, ys[0], x1, ys[-1]]
+    spans = [sp for sp in _table_spans(oracle_page, bbox)
+             if _INVISIBLE.sub("", sp["text"]).strip() and sp.get("zone") != "fnref"]
+    if not spans:
+        return None
+    cells: dict = {}
+    for sp in spans:
+        cx = (sp["bbox"][0] + sp["bbox"][2]) / 2
+        cy = (sp["bbox"][1] + sp["bbox"][3]) / 2
+        hit = [(ri, ci) for ri in range(len(ys) - 1) for ci in range(len(xs) - 1)
+               if ys[ri] <= cy <= ys[ri + 1] and xs[ci] <= cx <= xs[ci + 1]]
+        if len(hit) != 1:
+            return None
+        cells.setdefault(hit[0], []).append(sp)
+    rows = []
+    for ri in range(len(ys) - 1):
+        rows.append("<tr>" + "".join(
+            f"<td>{_h.escape(_spans_text(cells.get((ri, ci), [])), quote=False)}</td>"
+            for ci in range(len(xs) - 1)) + "</tr>")
+    return {"bbox": bbox, "html": "<table><tbody>" + "".join(rows) + "</tbody></table>",
+            "from_grid": True}
 
 
 def _lift_regular_sups(html: str, bbox: list, oracle_page: dict) -> str:

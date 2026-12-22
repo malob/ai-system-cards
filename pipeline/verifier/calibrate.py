@@ -70,8 +70,10 @@ def _flags_for(sections, pages, figures_map, limited: bool, only_pages=None,
             chips_block.group(1),
             _re.MULTILINE,
         ):
-            chip_colors[m.group(2)] = m.group(1).strip()
-            registry.add(m.group(1).strip())
+            # a quoted YAML key ('"Confidence: High"') — quotes aren't the label
+            label = m.group(1).strip().strip('"')
+            chip_colors[m.group(2)] = label
+            registry.add(label)
 
     # S1 checks bold runs in every colour the manifest maps to body text
     tc_block = _re.search(r"^text_colors:\n((?:  .*\n|\n)+?)(?=^\S)", mtext, _re.MULTILINE)

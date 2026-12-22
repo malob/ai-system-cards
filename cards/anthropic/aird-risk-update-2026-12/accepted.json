@@ -1,0 +1,39 @@
+{
+  "_comment": "Maintainer/source-adjudicated exact T1 residuals (2026-12-21), checked against the page renders: Table 5.A runs from p.30 to p.31 with its only data row cut by the page break, and the PDF repeats the header row ('Capability or usage threshold | Ambitious industry-wide recommendations') at the top of p.31. The stitched table carries the header once (the D40 seam rule) and holds the cut row as ONE row with the p.31 page marker at the seam of its first cell; the projection attributes the continuation text of both cells to p.30 (the fable-5-1 pp.159-160 / gemini-4-argon pp.184-185 / gemini-4-carbon pp.33-34 seam-attribution class). No canonical content is missing or invented. Full token counts and SHA-256 digests bind every accepted occurrence, and the full WORKTREE gate rejects stale entries; this is not permission to alter canonical content.",
+  "accepted": [
+    {
+      "invariant": "T1",
+      "page": 30,
+      "severity": "major",
+      "detail": {
+        "op": "insert",
+        "missing_from_md": "",
+        "extra_in_md": "or expect double the rate of progress in AI aggregate capabilities compared to both the rate we’d expect and the fastest rate of extended progress we’ve observe",
+        "n_tokens": 125,
+        "missing_n_tokens": 0,
+        "extra_n_tokens": 125,
+        "missing_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "extra_sha256": "a2590b4ea63db1f89e4ed5b123e1abe962a8f8c9a0b2c3833a8337cc6425d46e",
+        "zone": "table"
+      },
+      "fingerprint": "de5b17b38cb17324972b2c94f9e08bdb0f47a81b59c3e23ed63753dcf7b0ab25"
+    },
+    {
+      "invariant": "T1",
+      "page": 31,
+      "severity": "major",
+      "detail": {
+        "op": "delete",
+        "missing_from_md": "Capability or usage threshold Ambitious industry-wide recommendations or expect double the rate of progress in AI aggregate capabilities compared to both the ra",
+        "extra_in_md": "",
+        "n_tokens": 132,
+        "missing_n_tokens": 132,
+        "extra_n_tokens": 0,
+        "missing_sha256": "15ce782269f720eb1d53b14e5bcd8bafd4d730c988cf51d37f3f7cdf4afea67c",
+        "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zone": "table"
+      },
+      "fingerprint": "a89d412e4005789d8841f9168ebfe4c62f0522e9826533528fb47f776d39b821"
+    }
+  ]
+}

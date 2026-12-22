@@ -180,7 +180,9 @@ def manifest_chips() -> dict:
     block = re.search(r"^chips:\n((?:  .+\n)+)", mtext, re.M)
     if not block:   # a card with no smart-chip vocabulary (e.g. claude-opus-5)
         return {}
-    return {m.group(2): m.group(1).strip()
+    # a label holding ': ' must be a quoted YAML key ('"Confidence: High"',
+    # alignment-risk-update-2026-12): the quotes are not part of the label
+    return {m.group(2): m.group(1).strip().strip('"')
             for m in re.finditer(r"^  (.+?):\s+\"(#[0-9a-f]{6})\"", block.group(1), re.M)}
 
 

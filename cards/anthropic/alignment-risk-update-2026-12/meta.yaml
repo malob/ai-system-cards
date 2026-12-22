@@ -1,0 +1,31 @@
+title: "Alignment Risk Update: December 2026"
+slug: alignment-risk-update-2026-12
+vendor: Anthropic
+# document type shown in the page eyebrow and OG image
+doc_type: Risk Update
+models:
+  - Model 7 (unreleased internal model)
+release_date: 2026-12-10
+source_url: https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf
+# The canonical pointer https://www.anthropic.com/dec-2026-alignment-risk-update
+# redirects to this December 10, 2026 print (81 pages, Skia/PDF m161 Google
+# Docs Renderer, SHA-256 3d0bf6b9…62c974), fetched 2026-12-21. One of two
+# updates to the August 2026 Risk Report (anthropic.com/news/risk-report-updates).
+source_pages: 81
+# docling pin: the table cache (gitignored) was built 2026-12-21 with docling
+# 2.124.0 on the reviewed table-page set (pp.69-71, Table 5.7.1.A — the only
+# pages drawing black non-separator rules); rebuild with
+# `--with docling==2.124.0` on that set (D66).
+description: >-
+  Anthropic’s December 2026 update to the alignment section of its August 2026
+  Risk Report. It rates catastrophic risk from misalignment as still “low” but
+  increased, driven by the more capable internal Model 7, and sets out the
+  supporting evidence, limitations and counterarguments, the risk assessment
+  for Model 7’s RL training and staged internal deployment, and planned work.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+# (The three dropdown chips of §5.6.1's subclaim list, p.59-60.)
+chips:
+  "Confidence: High": blue
+  "Confidence: Moderate": yellow
+  "Confidence: Low": red
