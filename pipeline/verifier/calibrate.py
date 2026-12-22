@@ -189,10 +189,6 @@ class SourceFacts:
     l2_source: l2_links.SourceModel
     footnotes: raw_footnotes.RawObservation
 
-    @property
-    def source_sha256(self) -> str:
-        return self.l2_source.sha256
-
 
 def _raw_footnote_flags(sections_text, observation=None) -> list[dict]:
     """Run source-bound footnote authority with optional exact dispositions."""

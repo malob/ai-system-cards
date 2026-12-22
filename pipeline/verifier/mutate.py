@@ -1206,7 +1206,8 @@ def trial_runner(files: dict[str, str], *, jobs: int, reference: bool = False
                 l2_source.result(), footnotes.result())
         with _process_pool(jobs, _prepare_pool_lane, files, facts, reference) as pool:
             yield lambda trial: pool.submit(_pool_lane_flags, trial).result, inventory.result
-    if facts and calibrate.l2_links._sha256(source_pdf) != facts.source_sha256:
+    if facts and {facts.l2_source.sha256, facts.footnotes.source_sha256} != {
+            calibrate.l2_links._sha256(source_pdf)}:
         raise MutationBaselineError("source.pdf changed during the run", 2)
 
 
