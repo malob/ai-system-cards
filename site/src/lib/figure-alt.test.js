@@ -34,3 +34,12 @@ test('a decimal does not end the sentence and long names are cut at a word', () 
   const long = captionName(`Figure 2: ${'word '.repeat(80)}`);
   assert.ok(long.length <= 181 && long.endsWith('word…'));
 });
+
+test('the note left for a reviewed skipped image does not split its figure', async () => {
+  const md = `![](assets/figures/p073-1.png)\n\n<!-- figure p073-2.png skipped: a strip of p073-6 -->\n\n![](assets/figures/p073-4.png)${caption('**[Figure 6.2.7.A] Scores.** Lower is better.')}`;
+  assert.deepEqual(await alts(md),
+    ['[Figure 6.2.7.A] Scores. (image 1 of 2)', '[Figure 6.2.7.A] Scores. (image 2 of 2)']);
+  const { html } = await renderCard(md, {});
+  assert.equal(html.match(/<figure>/g).length, 1);
+  assert.match(html, /p073-1\.png[\s\S]*data-figure="p073-2\.png"[\s\S]*p073-4\.png/);
+});

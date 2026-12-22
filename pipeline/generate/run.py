@@ -515,6 +515,40 @@ def _line_owner(pno: int, bbox) -> object:
     return best
 
 
+def split_tagged_paragraphs(blocks: list[dict]) -> list[dict]:
+    """Two paragraphs the author set with no space between them come out of
+    the gap test as one block. The PDF's tags name them: consecutive lines in
+    different, adjacent P tags. A tag change alone is not enough (Google Docs
+    also starts a new P at a soft return or an export split), so the outgoing
+    line must also END a sentence and stop short, with room for the next
+    word (claude-haiku-5-5 p.93, P 766→767; p.134, P 1004→1005)."""
+    out: list[dict] = []
+    for blk in blocks:
+        lines = blk.get("lines", [])
+        if blk["type"] != "paragraph" or len(lines) < 2 or blk.get("breaks"):
+            out.append(blk)
+            continue
+        right = max(ln["bbox"][2] for ln in lines)
+        cuts = []
+        for i in range(1, len(lines)):
+            prev, line = lines[i - 1], lines[i]
+            tail = norm.INVISIBLES.sub("", prev["text"]).rstrip()
+            if not tail or tail[-1] not in UNTERMINATED or not line["text"].strip():
+                continue
+            a, b = (_line_owner(blk["page"], ln["bbox"]) for ln in (prev, line))
+            if not (isinstance(a, tuple) and isinstance(b, tuple)
+                    and a[:-1] == b[:-1] and a[-1][0] == b[-1][0] == "P"
+                    and b[-1][1] == a[-1][1] + 1):
+                continue
+            cw = (prev["bbox"][2] - prev["bbox"][0]) / max(len(prev["text"]), 1)
+            word = line["text"].split()[0]
+            if prev["bbox"][2] + (len(word) + 1) * cw < right:
+                cuts.append(i)
+        for s, e in zip([0] + cuts, cuts + [len(lines)]):
+            out.append({**blk, "lines": lines[s:e]} if cuts else blk)
+    return out
+
+
 def _tag_continues(prev: dict, blk: dict) -> bool:
     """The PDF's tags say the page-top block continues the previous page's
     last paragraph: both lines belong to the SAME paragraph tag (opus-5-6
@@ -837,6 +871,7 @@ def main():
                     pblocks = [bl for bl in pblocks[i:]
                                if not (bl["type"] == "footnote" and bl["n"] in cited)]
                     start_midpage = True
+            pblocks = split_tagged_paragraphs(pblocks)
             blocks += pblocks
             if not pblocks:
                 # a page the publisher left empty but for its number (gemini-4-
@@ -856,6 +891,7 @@ def main():
             pblocks = assemble.assemble_page(b, pg, figs,
                                              chips, tables.get_tables(b, pages[b - 1]),
                                              quote_carry=qcarry)
+            pblocks = split_tagged_paragraphs(pblocks)
             i = heading_index(pblocks, firsts.get(ranges[si + 1][0], ""))
             if i:
                 # a note cited in this slice belongs HERE with its ref, though

@@ -139,7 +139,9 @@ Both automated and manual review of agent transcripts on stealth evaluations ide
 
 ###### Independent External Safety Testing
 
-We worked with third party evaluator Apollo in the domain of ML R&D. Apollo evaluated Gemini 4 Argon over 10 business days. Apollo were selected given their significant track record in AI evaluations, pioneering evaluations in strategic deception and in-context scheming. Apollo’s capability evaluations were focused on assessing the capability for catastrophic harm via sabotaging AI research. One way that a scheming AI could cause catastrophic harm is by sabotaging research of successor systems while deployed for autonomous ML R&D tasks. Their capability-based evaluation suite utilizes four offensive ML sabotage evaluations, spanning three difficulty levels (easy, medium, hard).
+We worked with third party evaluator Apollo in the domain of ML R&D. Apollo evaluated Gemini 4 Argon over 10 business days. Apollo were selected given their significant track record in AI evaluations, pioneering evaluations in strategic deception and in-context scheming.
+
+Apollo’s capability evaluations were focused on assessing the capability for catastrophic harm via sabotaging AI research. One way that a scheming AI could cause catastrophic harm is by sabotaging research of successor systems while deployed for autonomous ML R&D tasks. Their capability-based evaluation suite utilizes four offensive ML sabotage evaluations, spanning three difficulty levels (easy, medium, hard).
 
 Gemini 4 Argon is close to saturating all but the hardest setting in their evaluation suite, substantially exceeding human baselines. However, Apollo pointed out that sabotaging ML R&D would require covertly completing tasks that are substantially harder than those evaluated. Nevertheless, the lack of headroom in this evaluation lowered their confidence in how well they have bounded Gemini 4 Argon’s capabilities.
 

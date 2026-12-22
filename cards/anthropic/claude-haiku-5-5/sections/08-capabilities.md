@@ -325,7 +325,9 @@ On HealthBench (one run per level below `max`), Haiku 5.5 scored 59.9% at `low`,
 
 ### 8.12 Multilingual performance
 
-We evaluated Claude Haiku 5.5 on two multilingual benchmarks, Global MMLU (GMMLU) and Multi-task Indic Language Understanding Benchmark (MILU), to assess performance across a range of languages. GMMLU extends the standard MMLU evaluation across 42 languages, from high-resource languages such as French and German to low-resource languages such as Yoruba, Igbo, and Chichewa. MILU covers 11 languages: 10 Indic languages (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, and Telugu) and English, and tests culturally grounded knowledge comprehension.
+We evaluated Claude Haiku 5.5 on two multilingual benchmarks, Global MMLU (GMMLU) and Multi-task Indic Language Understanding Benchmark (MILU), to assess performance across a range of languages.
+
+GMMLU extends the standard MMLU evaluation across 42 languages, from high-resource languages such as French and German to low-resource languages such as Yoruba, Igbo, and Chichewa. MILU covers 11 languages: 10 Indic languages (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, and Telugu) and English, and tests culturally grounded knowledge comprehension.
 
 #### 8.12.1 GMMLU results
 

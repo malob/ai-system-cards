@@ -724,7 +724,9 @@ function canonicalFigureImage(node, name, assetBase, ancestors, sourceFigure) {
     && !hasDirectVisibleText(link)
     && attrsOf(card).class === 'figure-card'
     && exactAttributeNames(card, ['class'])
-    && elementChildren(card).every((child) => child.tagName === 'a' && hasClass(child, 'figure-zoom'))
+    // (a reviewed skip's hidden note may sit between panels; canonicalSkip checks it)
+    && elementChildren(card).every((child) => (child.tagName === 'a' && hasClass(child, 'figure-zoom'))
+      || skipCandidate(child))
     && !hasDirectVisibleText(card)
     && exactAttributeNames(figure, [])
     && elementChildren(figure)[0] === card
