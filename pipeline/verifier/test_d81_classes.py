@@ -12,8 +12,10 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "generate"))
+sys.path.insert(0, str(HERE.parent))
 
 import assemble  # noqa: E402
+import audit_table_seams  # noqa: E402
 import cellstruct as cs  # noqa: E402
 import l2_links  # noqa: E402
 import raw_footnotes as rf  # noqa: E402
@@ -64,6 +66,18 @@ class TagStructureTests(unittest.TestCase):
                       _block("p", 1, _line("Subset with human baseline: ", 0, 14, 150),
                              _line("0.732", 0, 28, 30)))
         self.assertEqual("Full evaluation: 0.737<br>Subset with human baseline: 0.732", out)
+
+    def test_a_listed_result_that_wraps_keeps_its_own_line(self):
+        # gemini-4-neon Table 3.2 p.22: a return typed only before 'Argon'
+        block = _block("p", 0, _line("Hydrogen: 0.4%, 1.0%. ", 0, 0, 110),
+                       _line("Carbon: 0.0%, 2.1%.", 0, 14, 100, soft=True),
+                       _line("Argon: 2.4%, 4.0%", 0, 28, 95))
+        self.assertEqual("Hydrogen: 0.4%, 1.0%.<br>Carbon: 0.0%, 2.1%.<br>Argon: 2.4%, 4.0%",
+                         _layout("Hydrogen: 0.4%, 1.0%. Carbon: 0.0%, 2.1%.<br>Argon: 2.4%, 4.0%", block))
+        # one labelled lead whose sentence wraps is not a list
+        lone = _block("p", 0, _line("Prompt: Can you query. ", 0, 0, 110), _line("Note: the rest", 0, 14, 90))
+        self.assertEqual("Prompt: Can you query. Note: the rest",
+                         _layout("Prompt: Can you query. Note: the rest", lone))
 
     def test_an_invented_break_is_removed_and_a_bold_lead_kept(self):
         # risk-report-2026-02 p.57
@@ -128,6 +142,41 @@ class CutRowTests(unittest.TestCase):
         self.assertEqual({0: [("a", "or expect double")], 1: [("b", "employees and contractors")]}, text)
 
 
+class TaggedRowTests(unittest.TestCase):
+    """gemini-4-neon Table 5.1 p.45: a label drawn as two abutting spans."""
+
+    @staticmethod
+    def _page(tagged):
+        rows, spans = [], []
+        labels = ["HealthBench Hard", "High-risk health scenarios", "Language and locale"]
+        for i, label in enumerate(labels):
+            y = 100 + 30 * i
+            cells = [label, f"9{i}.5", f"8{i}.3", f"7{i}.1"]
+            parts = [("High-risk ", 77, 120), ("health scenarios ", 120, 200)] if i == 1 else [(label, 77, 200)]
+            spans += [{"text": t, "bbox": [a, y, b, y + 12], "zone": "body", "size": 9.5,
+                       "bold": False, "color": "#101010"} for t, a, b in parts]
+            spans += [{"text": c, "bbox": [322 + 75 * k, y, 342 + 75 * k, y + 12], "zone": "body",
+                       "size": 9.5, "bold": False, "color": "#101010"} for k, c in enumerate(cells[1:])]
+            rows.append({"tr": i, "cells": [{"tag": "TD", "index": k, "paras": [
+                {"i": 0, "lines": [[77, y, 200, y + 12, c]]}]} for k, c in enumerate(cells)]})
+        return {"spans": spans, "tags": [{"table": 1, "rows": rows}] if tagged else [],
+                "vrules": [], "hrules": [], "fills": [], "boxes": []}
+
+    HTML = "<table><tbody>" + "".join(
+        f"<tr><td>{l}</td><td>9{i}.5</td><td>8{i}.3</td><td>7{i}.1</td></tr>" for i, l in enumerate(
+            ["HealthBench Hard", "High-risk health scenarios", "Language and locale"])) + "</tbody></table>"
+
+    def test_a_row_the_tags_confirm_is_never_rebuilt(self):
+        self.assertEqual(self.HTML, tables._repair_rotation(self.HTML, [70, 90, 520, 180], self._page(True)))
+
+    def test_uneven_rows_are_flagged_and_spans_counted(self):
+        even = ('<table><tr><th rowspan="2">A</th><th colspan="2">B</th></tr>'
+                '<tr><td>1</td><td>2</td></tr></table>')
+        self.assertEqual([3, 3], audit_table_seams.row_widths(even))
+        self.assertEqual([2, 3], audit_table_seams.row_widths(
+            "<table><tr><td>a</td><td>1</td></tr><tr><td>High-risk</td><td>health</td><td>2</td></tr></table>"))
+
+
 class TableLinkTests(unittest.TestCase):
     @staticmethod
     def _page(uri_links, spans):
@@ -156,6 +205,17 @@ class TableLinkTests(unittest.TestCase):
                                    [64, 72, 547, 698], page)
         self.assertEqual('<tr><td>a bug bounty program; than our '
                          '<a href="https://x.test/b">bug bounty</a> participants</td></tr>', out)
+
+    def test_a_one_character_anchor_needs_both_neighbours(self):
+        # gemini-4-neon p.11 'see Sections 2 and 3.2'
+        page = self._page([{"anchor": "2", "uri": "https://x.test/2", "rects": [[497, 100, 503, 114]]}],
+                          [self._span("CCL (see Sections ", 413, 100, 497), self._span("2", 497, 100, 503),
+                           self._span(" and 3.2 for", 503, 100, 560)])
+        out = tables._inject_links("<tr><td>Level 2 risk: CCL (see Sections 2 and 3.2 for</td></tr>",
+                                   [64, 72, 600, 698], page)
+        self.assertIn('Level 2 risk: CCL (see Sections <a href="https://x.test/2">2</a> and 3.2', out)
+        out = tables._inject_links("<tr><td>Level 2 risk only</td></tr>", [64, 72, 600, 698], page)
+        self.assertNotIn("<a ", out)
 
 
 class ItemParagraphTests(unittest.TestCase):

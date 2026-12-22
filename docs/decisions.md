@@ -2590,3 +2590,40 @@ no model-written descriptions for now). The whole caption is not repeated: it
 is visible text read right after the image. Canonical sections and Markdown
 exports are unchanged. The built-page audit, which required an empty `alt`,
 now requires these sourced words. 950 of 950 images are named.
+
+## D84 — fifteenth card: Gemini 4 Neon; every table row fills its grid (2026-12-22)
+
+Google DeepMind's Gemini 4 Neon Safety & Security Report (74pp, published
+2026-11-18; storage generation 1795555938265951, a 2026-11-24 upload). The
+third report in the gemini-4-argon template: Carbon's roles, heading tiers and
+knobs carry over; new are one `#444746` run and 9–9.5pt table type. TOC p.2;
+7 stubs; docling 2.124.0 on nine table pages; inventory 72 pages / 46 figures.
+Gate: 0 unsuppressed majors with 3 exact T1 acceptances (pp.11–12, Table 3.1's
+cut row, the D71 class), T1 1 minor, L2 36/36, seams 0. (D83 is reserved for
+the mutation-suite speed work.)
+
+Classes, each checked across the archive:
+
+- **A row that reads exactly as the PDF's tagged row is never rebuilt.** The
+  column-rotation repair cut 'High-risk health scenarios' (Table 5.1, one label
+  drawn as two abutting spans) into two cells and pushed its scores a column
+  right. Every word was present, so T1 passed it.
+- **S4 in `audit_table_seams.py`: every row fills its table's grid**, colspans
+  and rowspans counted. That row was the only one in 215 tables, so it gates.
+- **One- and two-character link anchors in tables** ('Sections 2 and 3.2') are
+  placed when both row neighbours agree.
+- **A listed result that happens to wrap keeps its own line** when the author
+  typed returns between its siblings (Table 3.2 'Hydrogen: … / Carbon: … /
+  Argon: …').
+- **Header cells promoted by their band** drop inner bold, as other headers do.
+
+Two published cards moved, both improvements: an Argon header row (pp.87–90)
+lost double bold, and Opus 5's two 'Claude Mythos 5' row labels became header
+cells like their siblings.
+
+Sweep (experiment 27): three comparators and a linter, all 72 pages, 0 major.
+Fixed: the Table 3.2 line and Table 3.3's header weight. Left (owner,
+2026-12-22, told of each): italic colons after five bold list leads, a heavier
+rule between Table 5.1's row groups, and two links whose rectangles include the
+full stop. Layout audit clean at three widths; all five tables compared with
+the PDF in the browser.

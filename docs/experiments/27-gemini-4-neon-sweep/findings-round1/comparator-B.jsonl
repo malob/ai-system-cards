@@ -1,0 +1,24 @@
+{"page": 27, "status": "clean"}
+{"page": 28, "status": "clean"}
+{"page": 29, "status": "clean"}
+{"page": 30, "status": "clean"}
+{"page": 31, "status": "clean"}
+{"page": 32, "status": "clean"}
+{"page": 33, "status": "clean"}
+{"page": 34, "status": "clean"}
+{"page": 35, "status": "clean"}
+{"page": 36, "status": "clean"}
+{"page": 37, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "The link text of 'Section 5.6.1.' and 'Section 5.6.2.' includes the sentence's full stop, so the period is linked and underlined on the web page. In the PDF the blue colour and the underline stop at the digit. The PDF's link annotation rectangle does cover the period, so the clickable extent matches the source and only the visible styling differs. These are the only two internal links in the card that end in punctuation; targets are right.", "evidence": "crop p37-66x100.png (period black, no underline); annotation rect x1=514.67 equals the period glyph's x1, while the underline ends at 512.0; served.html <a href=\"#561-over-refusals\">Section 5.6.1.</a> and <a href=\"#562-tone\">Section 5.6.2.</a>", "verdict": "source-faithful"}]}
+{"page": 38, "status": "clean"}
+{"page": 39, "status": "clean"}
+{"page": 40, "status": "clean"}
+{"page": 41, "status": "clean"}
+{"page": 42, "status": "clean"}
+{"page": 43, "status": "clean"}
+{"page": 44, "status": "clean"}
+{"page": 45, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Table 5.1: the PDF draws a thicker (2pt) rule between 'High-risk health scenarios' and 'HealthBench Hard', separating the internal evaluations from the public benchmarks. The web table has uniform row lines, so the visual grouping is lost. All 8 rows x 4 columns match the crop cell by cell.", "evidence": "crop p45-65x332.png; PDF stroke at y=511 has width 2.0; served.html has plain <tr> rows with no divider", "verdict": "confirmed"}]}
+{"page": 46, "status": "clean"}
+{"page": 47, "status": "clean"}
+{"page": 48, "status": "clean"}
+{"page": 49, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "The colon after the bold lead 'Infeasibility Recognition Rate (higher is better)' is italic in the PDF and upright on the web. One punctuation glyph, no change of meaning. Table 5.2 matches the crop cell by cell, including paragraph breaks and straight quotes.", "evidence": "PDF span ': ' in GoogleSansFlexText-Italic; crop p49-65x181.png for the table; slice has '**...**: Measures'", "verdict": "confirmed"}]}
+{"page": 50, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Same as p.49: the colons after the bold leads 'Fabrication Rate', 'Circumvention Rate' and 'Helpfulness Score' are italic in the PDF and upright on the web. No change of meaning.", "evidence": "crop p50-85x100.png; served.html '</strong>: Measures'", "verdict": "confirmed"}]}

@@ -1,0 +1,24 @@
+{"page": 3, "status": "clean"}
+{"page": 4, "status": "clean"}
+{"page": 5, "status": "clean"}
+{"page": 6, "status": "clean"}
+{"page": 7, "status": "clean"}
+{"page": 8, "status": "clean"}
+{"page": 9, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "\"CoTmonitoring is one of our most effective mechanisms\" has no space between CoT and monitoring; the PDF prints it the same way (its next use, \"our CoT monitoring capability\", is spaced).", "evidence": "crop cA/h009-0.png: glyphs of CoTmonitoring are closed up in the PDF; served.html <p> carries the same string", "verdict": "source-faithful"}]}
+{"page": 10, "status": "clean"}
+{"page": 11, "status": "clean"}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "clean"}
+{"page": 15, "status": "clean"}
+{"page": 16, "status": "clean"}
+{"page": 17, "status": "clean"}
+{"page": 18, "status": "clean"}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 21, "status": "clean"}
+{"page": 22, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Table 3.2, row \"Cheating in capability evaluations\", Baselines cell: the PDF shows three lines, one per model (Hydrogen: 0.4%, 1.0%. / Carbon: 0.0%, 2.1%. / Argon: 2.4%, 4.0%). The web cell runs Hydrogen and Carbon together on one line and breaks only before Argon. Same pattern in the Counterfactual replay row is broken per model.", "evidence": "crop cA/t22a.png vs served.html <td>Hydrogen: 0.4%, 1.0%. Carbon: 0.0%, 2.1%.<br>Argon: 2.4%, 4.0%</td>. The PDF has a soft return (U+200B) after the Carbon line only; after the Hydrogen line there is none, and \"Carbon:\" would end at about x=439 against an inner cell edge of about 435, so that line break is a natural wrap. Values and models are all correct; the question is only whether to break between these two separate statements (rulebook item 7).", "verdict": "uncertain"}]}
+{"page": 23, "status": "clean"}
+{"page": 24, "status": "clean"}
+{"page": 25, "status": "clean"}
+{"page": 26, "status": "clean"}

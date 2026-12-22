@@ -27,6 +27,7 @@ _BLOCK = re.compile(r"</?(?:p|ul|ol|li)\b[^>]*>|<br\s*/?>")
 _MARKER = re.compile(r"<!--\s*p\.(\d+)\s*-->")
 _ORDINAL = re.compile(r"\d{1,2}\.")
 GAP = 0.45   # of a line height: a drawn paragraph gap
+_LABELLED = re.compile(r"[A-Z][\w .&-]{0,28}: \S")   # 'Carbon: 0.0%, 2.1%.'
 
 
 def _vis(ch: str) -> bool:
@@ -123,6 +124,17 @@ def _tag_views(cell: dict) -> list:
         width = (b["bbox"][2] - b["bbox"][0]) * (len(word) + 1) / max(1, len(text))
         return _separate(tagtree._visible(a), text, a["bbox"][2] + width <= right)
 
+    # a cell that LISTS labelled results, the author typing a return between
+    # some of them: one that happens to wrap where the return would go is still
+    # its own entry (gemini-4-neon Table 3.2 p.22 'Hydrogen: … / Carbon: … /
+    # Argon: …', a return typed only before the last)
+    typed = [l for b in cell["blocks"] if b["k"] == "p" for i, l in enumerate(b["lines"])
+             if (i == 0 or b["lines"][i - 1]["soft"]) and _LABELLED.match(tagtree._visible(l))]
+
+    def listed(a, b):
+        return (len(typed) >= 2 and bool(_LABELLED.match(tagtree._visible(b)))
+                and tagtree._visible(a)[-1:] in ".;")
+
     for drop in (False, True):
         chars, flags, breaks, seams, unsure = [], [], {}, {}, []
         prev, blank, prev_li, dropped = None, False, False, False
@@ -160,6 +172,8 @@ def _tag_views(cell: dict) -> list:
                 elif li and b["lines"][li - 1]["soft"]:
                     breaks[k] = (("LB" if b["k"] == "li" else "B")
                                  if parted(prev, line) else "either")
+                elif li and b["k"] == "p" and listed(prev, line):
+                    breaks[k] = "B"
                 elif li and tagtree._visible(line)[:1] == "(":
                     # a wrap: a value above its bracketed note may keep the
                     # break its siblings have ('88.0' / '(single-agent)')

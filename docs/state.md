@@ -3,20 +3,16 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-21. **All 14 cards LIVE** (deployed `fc4dac9`): the
-nine earlier cards plus five Anthropic risk documents (D79), links between
-archived documents (D80), and the known-defects batch (D81). Every live page
-was compared byte for byte with the local build after the deploy.
+**Last updated:** 2026-12-22. **15 cards LIVE** once this push deploys: the 14
+of 2026-12-21, with Gemini 4 Argon on Google's 2026-10-20 re-upload and figure
+images named from their captions (D82), plus **Gemini 4 Neon** (D84).
 
 ## Open owner decisions
 
-1. **Deploy D82** (Argon's re-upload and figure alt text), committed on main.
-2. **Next in the queue:** Gemini 4 Neon, Hydrogen and Helium, then Anthropic's
-   2026 system cards, one at a time in the coordinating session.
-
-Standing rule (D81): clear inaccuracies get fixed without asking, ripples into
-published cards included, after checking each against its PDF; pushing needs a
-word.
+None. Standing rule (D81): clear inaccuracies get fixed without asking, ripples
+into published cards included, after checking each against its PDF; pushing
+needs a word. In flight elsewhere: the mutation-suite speed work, in its own
+session and branch (experiment 26, D83).
 
 ## Risk documents (D79, D81; experiment 25)
 
@@ -45,7 +41,6 @@ Not yet in the archive, in proposed order:
 
 1. **Google DeepMind** (the Gemini template), from
    `storage.googleapis.com/deepmind-media/gemini/`:
-   `gemini_4_neon_safety_report.pdf` (74pp, Nov 2026),
    `gemini_4_hydrogen_safety_report.pdf` (78pp, Nov 2026, re-uploaded once),
    `gemini_helium_safety_report.pdf` (81pp, Dec 2026; Chrome-printed, still
    tagged). Shorter Frontier Safety Framework reports also exist for Gemini 3
@@ -76,9 +71,12 @@ sweeps fanned out to agents.
 | gemini-4-argon | 3 T1 (pp.184–185) | T1 6 / TB2 3 | 23/23 | 212/85 | 28/28 |
 | claude-fable-5-2 | 2 T1 (p.259) | T1 3 | 96/96 | 257/132 | 25/25 |
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 2 | 36/36 | 90/48 | 4/4 |
+| gemini-4-neon | 3 T1 (pp.11–12) | T1 1 | 36/36 | 72/46 | 7/7 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 14 cards: 0 unsuppressed majors, seams 0. @@AUDIT@@
+All 15 cards: 0 unsuppressed majors, seams 0 (S4 included). 280 verifier tests,
+67 site tests. Built audit: 5,527 ids, 4,800 fragment links, 2,346 page markers,
+996 figures, 1,012 exact assets, 317 links to archived documents, 0 findings.
 
 ## Mutation evidence
 
@@ -99,6 +97,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Fable 5.2 | 24 | 192 | 177 | 169 | 171 |
 | Gemini 4 Carbon | 24 | 192 | 179 | 171 | 173 |
 | Opus 5.6 | 24 | 192 | 182 | 174 | 175 |
+| Gemini 4 Neon | 24 | 192 | 179 | 170 | 173 |
 | Dec 2026 Alignment Update | 25 | 199 | 191 | 183 | 186 |
 | Dec 2026 AI R&D Update | 24 | 192 | 179 | 172 | 179 |
 | Mythos Preview Alignment Update | 19 | 152 | 134 | 126 | 131 |

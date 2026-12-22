@@ -26,12 +26,13 @@ process rules. `docs/` holds the design notes and decision log.
 ## Where this is headed
 
 The D35 question — one shared pipeline vs per-document pipelines — now has a
-fourteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+fifteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
 **Claude Fable 5.2 & Claude Mythos 5.2** (264pp, D75), Google DeepMind's **Gemini 4
-Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76), and
+Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76),
+**Gemini 4 Neon Safety & Security Report** (74pp, `google-deepmind/gemini-4-neon`, D84), and
 **Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) all convert through the shared pipeline,
 and so do five Anthropic risk documents (D79, committed, awaiting deploy): the December
 2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos
@@ -143,6 +144,9 @@ env CARD=anthropic/claude-fable-5-2 uv run --with pymupdf python pipeline/verifi
 env CARD=google-deepmind/gemini-4-carbon uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=google-deepmind/gemini-4-carbon uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
+env CARD=google-deepmind/gemini-4-neon uv run --with pymupdf python pipeline/generate/run.py --all
+env CARD=google-deepmind/gemini-4-neon uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
@@ -164,7 +168,7 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All fourteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All fifteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 The five risk documents' exact acceptances are seam classes only (aird Table 5.A
 pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
 every card's current typed minors are in docs/state.md. The figures below describe
@@ -238,7 +242,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all fourteen documents. Each non-target's `sections/` must remain byte-identical (`git
+all fifteen documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless a PDF-verified fidelity improvement intentionally moves its canon: the
 owner approves those in general (D81) — check every moved hunk against the PDF, revert
 any that is not better, and report them before a deploy. This regression net has repeatedly caught real cross-document damage.
@@ -422,7 +426,7 @@ table task and not a mandate to automate editorial decisions.
    per-card workflow literal). Then run the two agent sweeps (latest rulebooks: Anthropic system
    cards `docs/experiments/23-opus-5-6-sweep-round1/rulebook.md`; Anthropic risk documents
    `docs/experiments/25-risk-batch-sweep/rulebook.md`; Google DeepMind cards
-   `docs/experiments/22-gemini-4-carbon-sweep-round1/rulebook.md`) to convergence.
+   `docs/experiments/27-gemini-4-neon-sweep/rulebook.md`) to convergence.
 8. Verify the production preview: the hash-bound article-DOM lane must preserve every
    authored link/target and source-bound page/figure event; copied source PDF/PNG bytes
    must be exact; the full page must have a closed, unique fragment graph. Check the

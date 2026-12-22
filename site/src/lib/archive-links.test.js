@@ -471,6 +471,8 @@ const REVIEWED_MUTABLE_PAGE_ANCHORS = [
   // Report"; archived p.203 opens §6 / §6.1 (re-checked 2026-12-21 on the
   // 2026-10-20 re-upload).
   'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon@66e201355a8d#p-203 (source-url)',
+  // Neon §6 cites the same section of the same report (2026-12-22)
+  'google-deepmind/gemini-4-neon -> google-deepmind/gemini-4-argon@66e201355a8d#p-203 (source-url)',
 ];
 
 test('every card re-points its links to hosted documents onto real archived pages', async (t) => {

@@ -649,7 +649,7 @@
       "text": "Section 2.2"
     }
   ],
-  "canonical_sections_sha256": "8d217fa53b5ce6bfac62733ae0f520f9fc2ccc808bdfc267f9d5600153474005",
+  "canonical_sections_sha256": "089e77d57005d8fd491e05b47b73bd879061256aed27db3542e210ccc85a377c",
   "card_id": "anthropic/claude-opus-5",
   "exclusions": [
     {
@@ -2428,7 +2428,7 @@
     "02-rsp-evaluations.md": "522363463b352659c67c757a647222d9673a3b29bbb5901a7108ba7d1c08f42b",
     "03-cyber.md": "f066873f85f7be7bdb3968ab08e0503ecbb624a4a81a473f022d540370ee0887",
     "04-safeguards-harmlessness.md": "bab2fa1d4f97fc30493f75413f49f0a04cc0b50c0d2a36b994fabf3532bcf9b4",
-    "05-agentic-safety.md": "9095b3d93cb1ee96c0d79957d3199c3f41e965a59a39fd5b38f51b9720442b5b",
+    "05-agentic-safety.md": "44fdf535e551232f9f77aa6a7288f11ae359ae7b702ca340b9b8b21af7f68756",
     "06a-alignment-1.md": "524d022f8167fd58a9b354f0150a42bee050a790d8b4cc26ddb4674eb2353276",
     "06b-alignment-2.md": "d9ee0e73ed878af1c8281fb0d2997088c2a24badd71f5459ad81502817022188",
     "07-model-welfare.md": "669bd23a26aa8579d624538796ed1a727314ab566cebd8d417c83af30135308d",

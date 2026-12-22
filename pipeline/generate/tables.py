@@ -901,7 +901,7 @@ def _promote_filled_header_rows(html: str, bbox: list, oracle_page: dict) -> str
         fixed = "<tr>" + "".join(
             f"<th{a}>{c}</th>" if tg == "td" and _cell_sq(c) else f"<{tg}{a}>{c}</{tg}>"
             for tg, a, c in cells) + "</tr>"
-        out = out.replace(r, fixed, 1)
+        out = out.replace(r, _debold_th(fixed), 1)   # the site sets a header's weight
     return out
 
 
@@ -2490,7 +2490,7 @@ def _inject_links(html: str, bbox: list, oracle_page: dict) -> str:
             if _sq(inside) and _sq(inside) in _sq(anchor):
                 anchor = inside
         chars = [c for c in anchor if not c.isspace()]
-        if len(chars) < 3:
+        if not chars:
             continue
         target = l.get("uri") or "DEST:{}:{}".format(
             l.get("dest_page", 0), int(l.get("dest_y", -1)))
@@ -2519,7 +2519,11 @@ def _inject_links(html: str, bbox: list, oracle_page: dict) -> str:
             _, post = _row_ctx(own[-1])
             links.append({"pat": re.compile(sep.join(esc(c) for c in unit)),
                           "target": target, "sq": _sq(unit),
-                          "pre": pre[-10:], "post": post[:10]})
+                          "pre": pre[-10:], "post": post[:10],
+                          # a one- or two-character anchor ('Sections 2 and
+                          # 3.2', gemini-4-neon p.11) names no place by itself:
+                          # both of its row neighbours must agree
+                          "short": len(chars) < 3})
     if not links:
         return html
 
@@ -2555,6 +2559,8 @@ def _inject_links(html: str, bbox: list, oracle_page: dict) -> str:
                 return -(bool(lk["pre"]) and before.endswith(lk["pre"])) \
                     - (bool(lk["post"]) and after.startswith(lk["post"]))
             mm = min(free, key=_occ)
+            if lk["short"] and _occ(mm) > -2:
+                continue
             inners[i] = (inners[i][:mm.start()] + f'<a href="{lk["target"]}">'
                          + mm.group(0) + "</a>" + inners[i][mm.end():])
             break
@@ -3988,6 +3994,12 @@ def _repair_rotation(html: str, bbox: list, oracle_page: dict) -> str:
         if not any("colspan" in a or "rowspan" in a for _, a in tg):
             _counts[len(tg)] += 1
     modal = _counts.most_common(1)[0][0] if _counts else 0
+    # a row that already reads exactly as the PDF's tagged row needs no repair
+    # (gemini-4-neon Table 5.1 p.45: 'High-risk' | 'health scenarios', one
+    # label drawn as two abutting spans, was rebuilt into two cells and pushed
+    # the row's scores a column right)
+    tagged = {tuple(_tag_cell_sq(c) for c in tr["cells"])
+              for t in _page_tags(oracle_page) for tr in t["rows"]}
 
     out = html
     for ri, r in enumerate(rows):
@@ -3995,6 +4007,8 @@ def _repair_rotation(html: str, bbox: list, oracle_page: dict) -> str:
         if len(tags) < 2 or any("colspan" in a or "rowspan" in a for _, a, _ in tags):
             continue
         plain = [_cell_sq(c) for _, _, c in tags]
+        if tuple(_squash(_INVISIBLE.sub("", p)) for p in plain) in tagged:
+            continue
         band = _row_band(plain, spans_xy)
         if band is None:
             # no cell equals, prefixes, or contains a unique span: docling
