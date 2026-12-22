@@ -655,6 +655,62 @@ function rehypeArticle(opts = {}) {
   };
 }
 
+const ALT_MAX = 180;
+
+// A caption's label and first sentence ('Figure 3.19: Evaluation results on …'),
+// the short name an image needs: the caption itself is read right after it.
+export function captionName(text) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  const lead = /^\[?(?:Figure|Table)\b[^\]:]{0,40}[\]:]\s*/.exec(t)?.[0].length ?? 0;
+  const stop = t.slice(lead).search(/[.?!](?=\s+["“([]?[A-Z0-9])/);
+  const name = stop < 0 ? t : t.slice(0, lead + stop + 1);
+  if (name.length <= ALT_MAX) return name;
+  return `${name.slice(0, name.lastIndexOf(' ', ALT_MAX))}…`;
+}
+
+const captionText = (node) => (node.type === 'text' ? node.value
+  : node.tagName === 'sup' ? '' : (node.children ?? []).map(captionText).join(''));
+
+// Every figure image is a zoom link, so it needs a name (an unnamed one is
+// announced as a bare link or a file path). It comes from the caption that
+// follows, across a page marker or a further panel; one without a caption is
+// named by its page. The publisher's words only, nothing described (D82).
+function rehypeFigureAlt() {
+  return (tree) => {
+    const flush = (imgs, caption) => imgs.forEach((img, i) => {
+      const page = Number(/\/p(\d+)-\d+\.png$/.exec(String(img.properties.src))?.[1]);
+      const name = caption ? captionName(caption)
+        : page ? `Figure on page ${page} of the PDF` : '';
+      img.properties.alt = name && imgs.length > 1 && caption
+        ? `${name} (image ${i + 1} of ${imgs.length})` : name;
+    });
+    const images = (node) => (node.tagName === 'img' ? [node]
+      : (node.children ?? []).flatMap(images));
+    visit(tree, (parent) => {
+      if (!parent.children?.some((c) => c.tagName === 'figure')) return;
+      let imgs = [];
+      for (const child of parent.children) {
+        if (child.type === 'comment' || (child.type === 'text' && !child.value.trim())) continue;
+        if (child.tagName === 'figure') {
+          const own = child.children.find((c) => c.tagName === 'figcaption');
+          imgs.push(...images(child));
+          if (own) {
+            flush(imgs, captionText(own));
+            imgs = [];
+          }
+          continue;
+        }
+        const kids = (child.children ?? []).filter((c) => !(c.type === 'text' && !c.value.trim()));
+        if (child.tagName === 'p' && kids.length
+            && kids.every((c) => c.tagName === 'a' && hasClass(c, 'pagemark'))) continue;
+        flush(imgs, hasClass(child, 'caption') ? captionText(child) : '');
+        imgs = [];
+      }
+      flush(imgs, '');
+    });
+  };
+}
+
 const HEADING_RE = /^(\d+(?:\.\d+)*)\s+(.*)$/;
 
 function textOf(node) {
@@ -732,6 +788,7 @@ export async function renderCard(markdown, opts = {}) {
     .use(collectToc)
     .use(rehypeRestoreHeadingFootnoteRefs, heldRefs)
     .use(rehypeArticle, opts)
+    .use(rehypeFigureAlt)
     // links to documents this archive hosts open the archive's page (D80);
     // off unless the caller supplies the archive index and site base
     .use(rehypeArchiveLinks, opts.archiveLinks)

@@ -2569,3 +2569,24 @@ column pushed to its own line stays with its word (fable-5 p.251
 **D80 merged** (owner, 2026-12-21: this session takes over merging it). All 14
 cards record their pointers and earlier prints; 306 links between archived
 documents, 0 live-check failures.
+
+## D82 — Gemini 4 Argon's re-upload; figure images are named from their captions (2026-12-21)
+
+**Argon** follows Google's 2026-10-20 re-upload (D66: storage generation
+1792503303995793; same 217 pages, 204 with identical text). It rewords how
+evaluation awareness is graded (pp.94, 104, 107), corrects p.111 (10% → 8%
+Strong, 11% → 10% Weak) with a new passage on prompted runs, and redraws the
+charts on pp.96, 106 and 110, which only an image comparison shows.
+Configuration only: no pipeline change. Two of its three accepted page-cut
+findings (Table 5.3, pp.184–185) were re-fingerprinted because the cut falls a
+line later. `known_upstream_drift` is gone and Carbon's p.203 anchor was
+re-checked.
+
+**Alt text.** Every figure image is also a zoom link, so an empty `alt` left
+an unnamed link. The renderer now names each image by its caption's label and
+first sentence, adds "(image 2 of 3)" where panels share a caption, and names
+the one captionless figure by its page (owner, 2026-12-21: captions are fine,
+no model-written descriptions for now). The whole caption is not repeated: it
+is visible text read right after the image. Canonical sections and Markdown
+exports are unchanged. The built-page audit, which required an empty `alt`,
+now requires these sourced words. 950 of 950 images are named.

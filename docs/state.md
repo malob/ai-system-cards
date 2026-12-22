@@ -10,11 +10,9 @@ was compared byte for byte with the local build after the deploy.
 
 ## Open owner decisions
 
-1. **What next:** proposed order is the Gemini 4 Argon revision, then Neon,
-   Hydrogen and Helium, then Anthropic's 2026 system cards (Queue below), each
-   in its own session, one at a time.
-2. **Figure alt text** is empty on ~950 figures. Proposal: use each figure's
-   own caption (the document's words) rather than model-written descriptions.
+1. **Deploy D82** (Argon's re-upload and figure alt text), committed on main.
+2. **Next in the queue:** Gemini 4 Neon, Hydrogen and Helium, then Anthropic's
+   2026 system cards, one at a time in the coordinating session.
 
 Standing rule (D81): clear inaccuracies get fixed without asking, ripples into
 published cards included, after checking each against its PDF; pushing needs a
@@ -40,17 +38,13 @@ open on the site is its **Leave** list.
 
 ## Queue (inventory 2026-12-21)
 
-Every published card is current except **gemini-4-argon**: Google re-uploaded
-the report 2026-10-20 (generation 1792503303995793, 17,378,918 bytes; ours is
-the 2026-10-15 upload, 17,297,591 bytes). Re-onboard it as a source revision
-(the D66 procedure), then drop its `meta.yaml` `known_upstream_drift` and
-re-check the Carbon → Argon p.203 anchor (D80). Anthropic's CDN paths are SHA-1 content hashes, so a
-changed hash at the canonical redirect is the revision signal.
+Every published card is current as of 2026-12-21 (the live check passes with no
+exceptions; Argon follows the 2026-10-20 re-upload, D82).
 
 Not yet in the archive, in proposed order:
 
 1. **Google DeepMind** (the Gemini template), from
-   `storage.googleapis.com/deepmind-media/gemini/`: the Argon revision, then
+   `storage.googleapis.com/deepmind-media/gemini/`:
    `gemini_4_neon_safety_report.pdf` (74pp, Nov 2026),
    `gemini_4_hydrogen_safety_report.pdf` (78pp, Nov 2026, re-uploaded once),
    `gemini_helium_safety_report.pdf` (81pp, Dec 2026; Chrome-printed, still
@@ -79,7 +73,7 @@ sweeps fanned out to agents.
 | risk-report-2026-08 | 1 T1 | FN1 1 / T1 4 | 121/121 | 180/14 | 93/92 (p.126 disposition) |
 | claude-fable-5-1 | 5 T1 | T1 3 | 66/66 | 206/103 | 30/30 |
 | claude-opus-5-5 | 2 T1 (p.226) | T1 3 | 84/84 | 223/109 | 32/32 |
-| gemini-4-argon | 3 T1 (pp.184–185) | T1 7 / TB2 3 | 23/23 | 212/85 | 28/28 |
+| gemini-4-argon | 3 T1 (pp.184–185) | T1 6 / TB2 3 | 23/23 | 212/85 | 28/28 |
 | claude-fable-5-2 | 2 T1 (p.259) | T1 3 | 96/96 | 257/132 | 25/25 |
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 2 | 36/36 | 90/48 | 4/4 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |

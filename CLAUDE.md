@@ -186,7 +186,7 @@ card content. A new finding on the same page is not covered, and a stale accepta
 makes a full `WORKTREE` gate fail. Typed minor baselines are fable-5 `L1 34` / `T1 10`;
 opus-5 `T1 4`; risk-report-2026-08 `FN1 1` (declared orphan-ref source defect,
 D45) / `T1 4`; claude-fable-5-1, claude-opus-5-5 and claude-fable-5-2 `T1 3` each
-(repeated-header drops of their multi-page appendix tables); gemini-4-argon `T1 7`
+(repeated-header drops of their multi-page appendix tables); gemini-4-argon `T1 6`
 (page-seam displacements) / `TB2 3` (seam-cell advisors); gemini-4-carbon `T1 2`;
 and claude-opus-5-6 `T1 6` (four 'o' sub-bullet glyphs, a stitched cut row's seam
 attribution, a blocklist URL wrapped at its hyphen) / `TB2 1`. The counts have only

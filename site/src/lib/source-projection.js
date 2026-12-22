@@ -660,6 +660,32 @@ function imageName(src) {
   return match?.[1] ?? null;
 }
 
+// The image's name must be the publisher's own words for THIS image: the
+// opening of the caption that follows its figure (page markers and further
+// panels may stand between), or, where none does, its page (D82). Checked from
+// the final DOM, independently of the renderer that wrote it.
+function figureNameIsSourced(alt, name, ancestors) {
+  const figure = ancestors.at(-3);
+  const siblings = (ancestors.at(-4)?.childNodes ?? []).filter(
+    (child) => child.tagName || (child.value ?? '').trim());
+  const visible = (node) => (node.tagName === 'sup' ? ''
+    : node.childNodes ? node.childNodes.map(visible).join('') : (node.value ?? ''));
+  const markersOnly = (node) => node.tagName === 'p' && elementChildren(node).length > 0
+    && !hasDirectVisibleText(node)
+    && elementChildren(node).every((child) => hasClass(child, 'pagemark'));
+  let caption = null;
+  for (const next of siblings.slice(siblings.indexOf(figure) + 1)) {
+    if (next.tagName === 'figure' || markersOnly(next)) continue;
+    if (hasClass(next, 'caption')) caption = visible(next).replace(/\s+/g, ' ').trim();
+    break;
+  }
+  if (!caption) return alt === `Figure on page ${Number(/^p(\d+)-/.exec(name)?.[1])} of the PDF`;
+  const panel = / \(image (\d+) of (\d+)\)$/.exec(alt);
+  if (panel && !(Number(panel[1]) >= 1 && Number(panel[1]) <= Number(panel[2]))) return false;
+  const words = (panel ? alt.slice(0, panel.index) : alt).replace(/…$/, '');
+  return words.length >= Math.min(8, caption.length) && caption.startsWith(words);
+}
+
 function canonicalFigureImage(node, name, assetBase, ancestors, sourceFigure) {
   if (!name || !FIGURE_NAME.test(name) || isHidden(node, ancestors)) return false;
   const attrs = attrsOf(node);
@@ -667,7 +693,7 @@ function canonicalFigureImage(node, name, assetBase, ancestors, sourceFigure) {
   if (
     !exactAttributeNames(node, ['alt', 'decoding', 'height', 'loading', 'src', 'width'])
     || attrs.src !== src
-    || attrs.alt !== ''
+    || !figureNameIsSourced(attrs.alt ?? '', name, ancestors)
     || attrs.loading !== 'lazy'
     || attrs.decoding !== 'async'
     || !/^\d+$/.test(attrs.width ?? '')

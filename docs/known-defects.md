@@ -23,7 +23,7 @@ was wrong; only the items under **Leave** are still open on the site.
 - **Leave:** B8 (looks fine as it is), C4 (a linked email address is a fine
   convenience), C5, C6, C7, C8, C10, C11 (extremely minor).
 - **Dropped, already correct on the site:** C12.
-- **Awaiting an answer:** figure alt text.
+- **Figure alt text:** done (D82), named from the captions.
 
 Rules the owner set along the way: published cards may change when the change
 improves them; and a line that wraps only because the PDF's column is narrow

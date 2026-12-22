@@ -215,7 +215,8 @@ function figure(name, extra = '') {
   return [
     `<figure${extra}><div class="figure-card">`,
     `<a href="${src}" class="figure-zoom">`,
-    `<img src="${src}" alt="" loading="lazy" decoding="async" width="100" height="50">`,
+    `<img src="${src}" alt="Figure on page ${Number(/^p(\d+)-/.exec(name)[1])} of the PDF"`
+      + ' loading="lazy" decoding="async" width="100" height="50">',
     '</a></div></figure>',
   ].join('');
 }
@@ -360,7 +361,8 @@ test('SVG namespace, hidden ancestors, responsive overrides, and path variants n
     (html) => html.replace(`src="${src}"`, `src="${src}?v=1"`),
     (html) => html.replace(`src="${src}"`, `src="${ASSET_BASE}/figures/./p002-1.png"`),
     (html) => html.replace(`src="${src}"`, `src="${src}" srcset="${src} 1x"`),
-    (html) => html.replace('alt=""', 'alt="not the source raster"'),
+    (html) => html.replace(/alt="[^"]*"/, 'alt="not the source raster"'),
+    (html) => html.replace(/alt="[^"]*"/, 'alt=""'),
     (html) => html.replace('width="100"', 'width="1"'),
     (html) => html.replace('height="50"', 'height="999"'),
     (html) => html.replace(`<img src="${src}"`, `<picture><img src="${src}"`).replace('</a>', '</picture></a>'),
