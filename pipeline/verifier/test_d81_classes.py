@@ -319,5 +319,78 @@ class PageCutParagraphTests(unittest.TestCase):
         self.assertFalse(self._continues(self.P(111), "UNTAGGED", [self.P(114)]))
 
 
+class EmptyPageTests(unittest.TestCase):
+    """gemini-4-hydrogen p.47: a page with nothing but its number."""
+
+    def test_an_empty_page_keeps_its_marker(self):
+        line = {"bbox": [72, 100, 300, 112], "text": "Text.", "segs": [], "spans": []}
+        page = {"spans": [], "links": {"uri": [], "goto": []}, "pills": [], "boxes": [], "fills": [], "rules": []}
+        blocks = [{"type": "page", "page": 2, "lines": []}]
+        md, last = serialize.serialize_blocks(blocks, 1, [page, page, page], {})
+        self.assertEqual("<!-- p.2 -->\n\n", md)
+        self.assertEqual(2, last)
+
+
+class TintedBoxTests(unittest.TestCase):
+    """gemini-4-hydrogen p.14: a one-column definition box tinted like the
+    card's header bands."""
+
+    def setUp(self):
+        self.saved, tables.HEADER_FILLS = tables.HEADER_FILLS, {"#f1f3f4"}
+
+    def tearDown(self):
+        tables.HEADER_FILLS = self.saved
+
+    @staticmethod
+    def _page(*texts):
+        return {"spans": [{"text": t, "bbox": [x, y, x + 60, y + 12], "zone": "body", "size": 10,
+                           "bold": False, "color": "#000000"} for t, x, y in texts],
+                "fills": [{"color": "#f1f3f4", "bbox": [70, 90, 540, 120]}], "tags": [],
+                "vrules": [], "hrules": [], "boxes": []}
+
+    def test_a_one_column_box_has_no_header(self):
+        html = "<table><tbody><tr><td>Definition text</td></tr><tr><td>Second text</td></tr></tbody></table>"
+        page = self._page(("Definition text", 80, 100), ("Second text", 80, 140))
+        self.assertEqual(html, tables._promote_filled_header_rows(html, [70, 90, 540, 160], page))
+
+    def test_a_real_header_band_still_is_one(self):
+        html = ("<table><tbody><tr><td>Evaluation</td><td>Score</td></tr>"
+                "<tr><td>Health</td><td>73.5</td></tr></tbody></table>")
+        page = self._page(("Evaluation", 80, 100), ("Score", 300, 100), ("Health", 80, 140), ("73.5", 300, 140))
+        out = tables._promote_filled_header_rows(html, [70, 90, 540, 160], page)
+        self.assertIn("<tr><th>Evaluation</th><th>Score</th></tr>", out)
+        self.assertIn("<tr><td>Health</td>", out)
+
+
+class WrappedNumberTests(unittest.TestCase):
+    """A line ending 'N.' over one opening with a digit: a split version
+    number only when the first line has no closing space."""
+
+    @staticmethod
+    def _cell(first, second):
+        page = {"spans": [
+            {"text": t, "bbox": [x, y, x + w, y + 12], "zone": "body", "size": 9.5, "bold": b,
+             "italic": False, "color": "#101010", "font": "Lora"}
+            for t, x, y, w, b in (("Model", 77, 80, 60, True), ("Score", 322, 80, 60, True),
+                                  ("Baseline", 77, 100, 60, False), (first, 322, 100, 185, False),
+                                  (second, 322, 112, 70, False), ("Other", 77, 140, 60, False),
+                                  ("7", 322, 140, 8, False))],
+            "tags": [], "vrules": [], "hrules": [], "fills": [], "boxes": [], "rules": [], "pills": [],
+            "links": {"uri": [], "goto": []}}
+        html = ("<table><tbody><tr><th>Model</th><th>Score</th></tr>"
+                f"<tr><td>Baseline</td><td>{first.strip()} {second.strip()}</td></tr>"
+                "<tr><td>Other</td><td>7</td></tr></tbody></table>")
+        out = tables._restyle_cells(html, [70, 75, 520, 160], page)
+        return re.findall(r"<td>(.*?)</td>", out)[1]
+
+    def test_two_results_keep_their_space(self):
+        # gemini-4-hydrogen Table 3.2 p.26
+        self.assertEqual("Argon: 0.49. 3.8 Flash: 4.07", self._cell("Argon: 0.49. ", "3.8 Flash: 4.07 "))
+
+    def test_a_split_version_number_rejoins(self):
+        # claude-fable-5 p.251 'GPT-5.' | '5'
+        self.assertEqual("GPT-5.5", self._cell("GPT-5.", "5 "))
+
+
 if __name__ == "__main__":
     unittest.main()

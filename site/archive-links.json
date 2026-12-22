@@ -158,6 +158,13 @@
       "priorRevisions": []
     },
     {
+      "id": "google-deepmind/gemini-4-hydrogen",
+      "sha1": "be5e36a549663d663ffeff8d7adcf480dcbe72e2",
+      "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
+      "canonicalUrls": [],
+      "priorRevisions": []
+    },
+    {
       "id": "google-deepmind/gemini-4-neon",
       "sha1": "a1d3a9338d89e558346e99071dfd4b49ceeb7157",
       "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf",
@@ -727,12 +734,44 @@
       "count": 1
     },
     {
+      "source": "google-deepmind/gemini-4-hydrogen",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-carbon",
+      "anchor": null,
+      "match": "source-url",
+      "count": 6
+    },
+    {
+      "source": "google-deepmind/gemini-4-hydrogen",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "anchor": null,
+      "match": "source-url",
+      "count": 8
+    },
+    {
+      "source": "google-deepmind/gemini-4-hydrogen",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=203",
+      "target": "google-deepmind/gemini-4-argon",
+      "anchor": "p-203",
+      "match": "source-url",
+      "count": 1
+    },
+    {
       "source": "google-deepmind/gemini-4-neon",
       "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
       "target": "google-deepmind/gemini-4-carbon",
       "anchor": null,
       "match": "source-url",
       "count": 3
+    },
+    {
+      "source": "google-deepmind/gemini-4-neon",
+      "original": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-hydrogen",
+      "anchor": null,
+      "match": "source-url",
+      "count": 8
     },
     {
       "source": "google-deepmind/gemini-4-neon",

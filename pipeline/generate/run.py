@@ -832,6 +832,10 @@ def main():
                                if not (bl["type"] == "footnote" and bl["n"] in cited)]
                     start_midpage = True
             blocks += pblocks
+            if not pblocks:
+                # a page the publisher left empty but for its number (gemini-4-
+                # hydrogen p.47) is still a page: it keeps its marker
+                blocks.append({"type": "page", "page": pno, "lines": []})
             qcarry = next((b.get("quote", False) for b in reversed(pblocks)
                            if b["type"] in ("paragraph", "item")), qcarry)
             qlist = _trailing_quoted_list_x0(pblocks, qlist)

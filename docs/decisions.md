@@ -2627,3 +2627,33 @@ Fixed: the Table 3.2 line and Table 3.3's header weight. Left (owner,
 rule between Table 5.1's row groups, and two links whose rectangles include the
 full stop. Layout audit clean at three widths; all five tables compared with
 the PDF in the browser.
+
+## D85 — sixteenth card: Gemini 4 Hydrogen (2026-12-22)
+
+Google DeepMind's Gemini 4 Hydrogen Safety & Security Report (78pp, published
+2026-11-12; storage generation 1794930101140641, a 2026-11-17 upload). The
+fourth report in the gemini-4-argon template, on Neon's settings; its table
+bands are gray `#f1f3f4` with black type, a tint its CCL definition boxes share.
+TOC p.2; 7 stubs; docling 2.124.0 on nine pages; inventory 76 pages / 42
+figures. Gate: 0 unsuppressed majors with 1 exact T1 acceptance (p.27, Table
+3.2's repeated header, the D40 class), no minors, L2 47/47, seams 0.
+
+Classes, each with no effect on any published card:
+
+- **A one-column box has no header row.** The band rule read the tinted
+  definition boxes (pp.14, 16) as headers, so whole paragraphs rendered in
+  small capitals without their bold leads. The text gates cannot see this; the
+  browser pass, a comparator and the linter each did.
+- **A line ending 'N.' with its closing space is an ordinary wrap**, not a
+  split version number: 'Argon: 0.49. ' / '3.8 Flash: 4.07' (Table 3.2, p.26)
+  had joined as '0.49.3.8'. The archive's one real split ('GPT-5.' / '5',
+  fable-5 p.251) has no such space.
+- **A page printed empty but for its number keeps its marker** (p.47). It is
+  not declared `blank`: the number is text, and P2 refused the claim.
+
+Sweep (experiment 28): three comparators and a linter over all 76 pages; the
+definition boxes were the only defect. Left: the decorative rule that closes
+§4 (not reproduced on any card of this template) and two links whose
+rectangles include the full stop. Publisher inconsistency, kept: Table 5.1 says
+62.1 where Figure 5.1 says 62.0. Neon's eight links to this report now open
+the archive's page.

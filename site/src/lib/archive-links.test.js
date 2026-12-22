@@ -473,6 +473,8 @@ const REVIEWED_MUTABLE_PAGE_ANCHORS = [
   'google-deepmind/gemini-4-carbon -> google-deepmind/gemini-4-argon@66e201355a8d#p-203 (source-url)',
   // Neon §6 cites the same section of the same report (2026-12-22)
   'google-deepmind/gemini-4-neon -> google-deepmind/gemini-4-argon@66e201355a8d#p-203 (source-url)',
+  // Hydrogen §6 likewise (2026-12-22)
+  'google-deepmind/gemini-4-hydrogen -> google-deepmind/gemini-4-argon@66e201355a8d#p-203 (source-url)',
 ];
 
 test('every card re-points its links to hosted documents onto real archived pages', async (t) => {

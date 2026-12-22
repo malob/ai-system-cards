@@ -385,6 +385,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
         if t == "footnote":
             footnotes.append(blk)
             continue
+        if t == "page":          # an empty page: its marker, nothing else
+            marker_if_new(pno)
+            if last_type is not None:
+                out.append("\n")
+            emit_marker(False)
+            continue
         # block separator, decided AGAINST THE PREDECESSOR: consecutive list
         # items stay tight (one blank anywhere makes the whole list loose in
         # CommonMark — every li gains <p> margins and children drift)

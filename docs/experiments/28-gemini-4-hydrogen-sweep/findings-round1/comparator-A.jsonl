@@ -1,0 +1,25 @@
+{"page": 3, "status": "clean"}
+{"page": 4, "status": "clean"}
+{"page": 5, "status": "clean"}
+{"page": 6, "status": "clean"}
+{"page": 7, "status": "clean"}
+{"page": 8, "status": "clean"}
+{"page": 9, "status": "clean"}
+{"page": 10, "status": "clean"}
+{"page": 11, "status": "clean"}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "flagged", "findings": [{"severity": "major", "construct": "table", "desc": "First row of the bordered CCL definition box is emitted as a single <th>, so the whole two-paragraph statement renders as a header band (site CSS: small uppercase mono, weight 600). The PDF sets only the leads 'CBRN Uplift Level 1 CCL Definition' and 'CCL reached?' in bold, with the rest in regular weight and normal case. The bold leads are lost, and the row no longer matches its sibling TCL row, which is a <td> with <b> leads.", "evidence": "crop pipeline/.cache/g4h-sweep1/cA/c014-60x60.png and PDF span fonts vs served.html '<tr><th>CBRN Uplift Level 1 CCL Definition: …'; site/src/styles/global.css rule '.article table tr:not(:has(td:not(:empty))) th' (text-transform: uppercase). Snapshot only: the live sections/03-frontier-safety.md line 63 (regenerated 00:51, after the snapshot) already has <td> with both leads in <b>, which matches the PDF.", "verdict": "confirmed"}]}
+{"page": 15, "status": "clean"}
+{"page": 16, "status": "flagged", "findings": [{"severity": "major", "construct": "table", "desc": "The one-row Cyber CCL definition box is emitted as a single <th>, so the whole statement renders as a header band (small uppercase mono, weight 600). The PDF sets only 'Cyber Uplift Level 1 CCL:' and 'CCL reached?' in bold, with the rest in regular weight and normal case. Same class as p.14.", "evidence": "crop pipeline/.cache/g4h-sweep1/cA/c016-60x60.png and PDF span fonts vs served.html '<tr><th>Cyber Uplift Level 1 CCL: …'. Snapshot only: the live sections/03-frontier-safety.md line 92 already has <td> with both leads in <b>, which matches the PDF.", "verdict": "confirmed"}]}
+{"page": 17, "status": "clean"}
+{"page": 18, "status": "clean"}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 21, "status": "clean"}
+{"page": 22, "status": "clean"}
+{"page": 23, "status": "clean"}
+{"page": 24, "status": "clean"}
+{"page": 25, "status": "clean"}
+{"page": 26, "status": "clean"}
+{"page": 27, "status": "clean"}

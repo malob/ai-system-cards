@@ -883,6 +883,11 @@ def _promote_filled_header_rows(html: str, bbox: list, oracle_page: dict) -> str
     fills = [f["bbox"] for f in oracle_page.get("fills", []) if f.get("color") in HEADER_FILLS]
     if not fills:
         return html
+    # a bordered one-column box has no header: the tint is the box's own
+    # (gemini-4-hydrogen's CCL definitions, pp.14 and 16, whole paragraphs
+    # that rendered in the header's small capitals)
+    if all(len(re.findall(r"<t[hd][ >]", r)) == 1 for r in re.findall(r"<tr>.*?</tr>", html, re.S)):
+        return html
     cols = _x_columns(oracle_page, bbox)
 
     def on_band(s):
@@ -2865,7 +2870,11 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                         # letter-dot is a sentence stack ('h eq.'/'200x...')
                         tail = re.sub(r"<[^>]+>", "", pieces[-1])
                         head = re.sub(r"<[^>]+>", "", seg_text)[:1]
-                        wrap_join = bool(re.search(r"(\d\.|-)$", tail)) and head.isdigit()
+                        # and an ordinary wrap keeps its line's closing space:
+                        # 'Argon: 0.49. ' | '3.8 Flash: 4.07' is two results
+                        # (gemini-4-hydrogen p.26)
+                        wrap_join = (bool(re.search(r"(\d\.|-)$", tail)) and head.isdigit()
+                                     and not prev_inst["text"][-1:].isspace())
                         # a word the column width broke MID-WORD: Google Docs
                         # ends every ordinary wrapped line with its space,
                         # these with a letter ('Self-exfiltratio' | 'n and',

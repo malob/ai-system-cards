@@ -1,0 +1,26 @@
+{"page": 28, "status": "clean"}
+{"page": 29, "status": "clean"}
+{"page": 30, "status": "clean"}
+{"page": 31, "status": "clean"}
+{"page": 32, "status": "clean"}
+{"page": 33, "status": "clean"}
+{"page": 34, "status": "clean"}
+{"page": 35, "status": "clean"}
+{"page": 36, "status": "clean"}
+{"page": 37, "status": "clean"}
+{"page": 38, "status": "clean"}
+{"page": 39, "status": "clean"}
+{"page": 40, "status": "clean"}
+{"page": 41, "status": "clean"}
+{"page": 42, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "Both cross-reference links include the sentence-final period in the link text ('Section 5.6.1.' / 'Section 5.6.2.'), while the PDF shows the period in black, not underlined, right after the blue underlined text. Not a pipeline defect: the PDF's own link annotation covers the period.", "evidence": "crop p42-380x95.png: period is black and un-underlined; annotation rects end at x=517.0 and 443.7, exactly the periods' right edges (link-coloured glyphs end at 514.1 and 440.8). Same two links are emitted the same way on argon, carbon and neon.", "verdict": "source-faithful"}]}
+{"page": 43, "status": "clean"}
+{"page": 44, "status": "clean"}
+{"page": 45, "status": "clean"}
+{"page": 46, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "The gray full-width divider rule that closes section 4 in the PDF, below the Figure 4.8 caption, has no counterpart on the web page. Purely decorative; probably belongs on the by-design list.", "evidence": "p.46 drawing at y=663, 462pt wide, gray 0.533; no <hr> or '---' in any Google DeepMind card's sections. The same rule closes sections on argon p.174, carbon p.57 and Hydrogen p.5 and is dropped there too.", "verdict": "uncertain"}]}
+{"page": 47, "status": "clean"}
+{"page": 48, "status": "clean"}
+{"page": 49, "status": "clean"}
+{"page": 50, "status": "clean"}
+{"page": 51, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Publisher inconsistency, not a conversion defect: Table 5.1 gives Gemini 4 Hydrogen 62.1 for 'Language and locale-specific, with Search', while the Figure 5.1 chart on p.50 labels the same score 62.0. The web page reproduces both exactly.", "evidence": "crop p51-60x325.png shows 62.1; p.50 chart label shows 62.0; served.html <td>62.1</td>. All other Table 5.1 cells match the crop and the Figure 5.1-5.3 labels.", "verdict": "source-faithful"}]}
+{"page": 52, "status": "clean"}
+{"page": 53, "status": "clean"}
