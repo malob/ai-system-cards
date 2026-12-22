@@ -1026,7 +1026,7 @@
     },
     {
      "file": "03d-alignment-assessment.md",
-     "site": "39 -> 30",
+     "site": "18 -> 19",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1050,7 +1050,7 @@
     },
     {
      "file": "03d-alignment-assessment.md",
-     "site": "30.9% -> 30.0%",
+     "site": "0.1% -> 0.2%",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1062,7 +1062,7 @@
     },
     {
      "file": "03d-alignment-assessment.md",
-     "site": "209 -> 200",
+     "site": "4 -> 5",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1906,7 +1906,7 @@
     },
     {
      "file": "03d-alignment-assessment.md",
-     "site": "assets/figures/p107-1.png -> assets/wrong-figures/p107-1.png",
+     "site": "assets/figures/p108-1.png -> assets/wrong-figures/p108-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2108,7 +2108,7 @@
     },
     {
      "file": "03d-alignment-assessment.md",
-     "site": "p107-1.png <-> p110-2.png",
+     "site": "p108-1.png <-> p110-2.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
