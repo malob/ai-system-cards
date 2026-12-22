@@ -6,14 +6,26 @@ doc_type: Risk Update
 models:
   - Model 7 (unreleased internal model)
 release_date: 2026-12-10
-source_url: https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf
+source_url: https://assets.claude.com/b0793686bb10675172ff26efda8398df080efc98.pdf
 # The canonical pointer https://www.anthropic.com/dec-2026-alignment-risk-update
-# redirects to this December 10, 2026 print (81 pages, Skia/PDF m161 Google
-# Docs Renderer, SHA-256 3d0bf6b9…62c974), fetched 2026-12-21. One of two
-# updates to the August 2026 Risk Report (anthropic.com/news/risk-report-updates).
-source_pages: 81
+# redirects to this December 21, 2026 revision (82 pages, changelog on p.2: it
+# credits METR's embedded evaluators; Skia/PDF m162 Google Docs Renderer),
+# fetched 2026-12-21. The December 10 first print (81 pages) was archived the
+# same day and replaced before publication (D66, D81). One of two updates to
+# the August 2026 Risk Report (anthropic.com/news/risk-report-updates).
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-21 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/dec-2026-alignment-risk-update
+# Earlier prints of this document, by SHA-1 (the publisher CDN's path key);
+# links naming one open this archive's page without a page anchor (D80).
+prior_revisions:
+  - sha1: 3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40
+    label: December 10, 2026 first print
+source_pages: 82
 # docling pin: the table cache (gitignored) was built 2026-12-21 with docling
-# 2.124.0 on the reviewed table-page set (pp.69-71, Table 5.7.1.A — the only
+# 2.124.0 on the reviewed table-page set (pp.70-72, Table 5.7.1.A — the only
 # pages drawing black non-separator rules); rebuild with
 # `--with docling==2.124.0` on that set (D66).
 description: >-

@@ -7,22 +7,28 @@ doc_type: Risk Update
 models:
   - Claude Mythos Preview
 release_date: 2026-04-07
-source_url: https://assets.claude.com/79c2d46d997783b9d2fb3241de43218158e5f25c.pdf
-# No canonical anthropic.com pointer found: www.anthropic.com/transparency (the
-# Claude Mythos Preview entry and the Claude Opus 4.7 entry) links this asset
-# URL directly, and the obvious anthropic.com/<slug> guesses
-# (claude-mythos-preview-alignment-risk-update, -risk-update, …) redirect to
-# /document/<slug> pages that 404. Cover-dated "April 7, 2026"; the PDF title
-# metadata reads "Alignment Risk Update: Claude Mythos Preview (Redacted)" (the
-# public redacted edition; the cover prints no "(Redacted)"). 59 pages,
-# Skia/PDF m148 Google Docs Renderer, tagged. SHA-256 849004a1…bddb5ea4 (the
-# asset path is its SHA-1, 79c2d46d…5f25c), 1,069,922 bytes, fetched
-# 2026-12-21 — a changed hash at the transparency link is the revision signal.
-source_pages: 59
+source_url: https://assets.claude.com/3edfc1a7f947aa81841cf88305cb513f184c36ae.pdf
+# The canonical pointer https://www.anthropic.com/claude-mythos-preview-risk-report
+# redirects to this April 10, 2026 revision (61 pages, changelog on p.2, page
+# numbers added; Skia/PDF m148 Google Docs Renderer, tagged), fetched
+# 2026-12-21. The transparency page still links the April 7 first print (59
+# pages), which was archived first and replaced before publication (D66, D81).
+# Cover-dated "April 7, 2026"; the public redacted edition.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-21 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-mythos-preview-risk-report
+# Earlier prints of this document, by SHA-1 (the publisher CDN's path key);
+# links naming one open this archive's page without a page anchor (D80).
+prior_revisions:
+  - sha1: 79c2d46d997783b9d2fb3241de43218158e5f25c
+    label: April 7, 2026 first print
+source_pages: 61
 # docling pin: the table cache (gitignored) was built 2026-12-21 with docling
-# 2.124.0 on the reviewed table-page set (pp.5, 32-34, 45-46 — every page
-# drawing black non-separator rules; pp.29-30's lone black rules are 144pt
-# footnote separators set higher on the page, and the pp.58-59 box is stroked
+# 2.124.0 on the reviewed table-page set (pp.6, 33-35, 47-48 — every page
+# drawing black non-separator rules; pp.30-31's lone black rules are 144pt
+# footnote separators set higher on the page, and the pp.60-61 box is stroked
 # #e2decf, not black); rebuild with `--with docling==2.124.0` on that set (D66).
 description: >-
   Anthropic’s Alignment Risk Update for Claude Mythos Preview (public redacted

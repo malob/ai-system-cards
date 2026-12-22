@@ -5,11 +5,11 @@
       "expected_target_id": "31-specific-pathways",
       "file": "02-overview.md",
       "href": "#31-specific-pathways",
-      "key": "4b56da8f4d2433b66afc/02-overview.md:l0",
+      "key": "e42365b6e831aa97d537/02-overview.md:l0",
       "output_id": "02-overview.md:l0",
       "relocatedFootnote": false,
-      "sourcePage": 5,
-      "source_id": "4b56da8f4d2433b66afc",
+      "sourcePage": 6,
+      "source_id": "e42365b6e831aa97d537",
       "text": "priority pathways"
     },
     {
@@ -17,11 +17,11 @@
       "expected_target_id": "52-training-monitoring",
       "file": "05-evidence.md",
       "href": "#52-training-monitoring",
-      "key": "2baee32a87cfd3a447c2/05-evidence.md:l1",
+      "key": "7a84ecb5e75b76632d88/05-evidence.md:l1",
       "output_id": "05-evidence.md:l1",
       "relocatedFootnote": false,
-      "sourcePage": 10,
-      "source_id": "2baee32a87cfd3a447c2",
+      "sourcePage": 11,
+      "source_id": "7a84ecb5e75b76632d88",
       "text": "Section 5.2"
     },
     {
@@ -29,11 +29,11 @@
       "expected_target_id": "111-details-of-power-seeking-environment-evaluation",
       "file": "05-evidence.md",
       "href": "#111-details-of-power-seeking-environment-evaluation",
-      "key": "0c7c3f72be96f0fc366c/05-evidence.md:l2",
+      "key": "a3366c996f3bc4b6f47f/05-evidence.md:l2",
       "output_id": "05-evidence.md:l2",
       "relocatedFootnote": false,
-      "sourcePage": 12,
-      "source_id": "0c7c3f72be96f0fc366c",
+      "sourcePage": 13,
+      "source_id": "a3366c996f3bc4b6f47f",
       "text": "appendix"
     },
     {
@@ -41,11 +41,11 @@
       "expected_target_id": "532-secret-keeping",
       "file": "05-evidence.md",
       "href": "#532-secret-keeping",
-      "key": "3bff9f8d3236cc1b5305/05-evidence.md:l3",
+      "key": "0ec7f4ef5ab1eed8eb4c/05-evidence.md:l3",
       "output_id": "05-evidence.md:l3",
       "relocatedFootnote": false,
-      "sourcePage": 14,
-      "source_id": "3bff9f8d3236cc1b5305",
+      "sourcePage": 15,
+      "source_id": "0ec7f4ef5ab1eed8eb4c",
       "text": "Section 5.3.2"
     },
     {
@@ -53,11 +53,11 @@
       "expected_target_id": "523-risks-of-contamination-or-goodharting",
       "file": "05-evidence.md",
       "href": "#523-risks-of-contamination-or-goodharting",
-      "key": "426e0af1eee80c4cccdc/05-evidence.md:l4",
+      "key": "d377e8a385b3fc725a84/05-evidence.md:l4",
       "output_id": "05-evidence.md:l4",
       "relocatedFootnote": false,
-      "sourcePage": 17,
-      "source_id": "426e0af1eee80c4cccdc",
+      "sourcePage": 18,
+      "source_id": "d377e8a385b3fc725a84",
       "text": "Section 5.2.3"
     },
     {
@@ -65,11 +65,11 @@
       "expected_target_id": "523-risks-of-contamination-or-goodharting",
       "file": "05-evidence.md",
       "href": "#523-risks-of-contamination-or-goodharting",
-      "key": "caa9f86c382537392cdd/05-evidence.md:l5",
+      "key": "f1db8b34cf259c90ed26/05-evidence.md:l5",
       "output_id": "05-evidence.md:l5",
       "relocatedFootnote": false,
-      "sourcePage": 19,
-      "source_id": "caa9f86c382537392cdd",
+      "sourcePage": 20,
+      "source_id": "f1db8b34cf259c90ed26",
       "text": "above"
     },
     {
@@ -77,11 +77,11 @@
       "expected_target_id": "523-risks-of-contamination-or-goodharting",
       "file": "05-evidence.md",
       "href": "#523-risks-of-contamination-or-goodharting",
-      "key": "ace5d3ac490b6c426970/05-evidence.md:l6",
+      "key": "669c6388d436aebc84cd/05-evidence.md:l6",
       "output_id": "05-evidence.md:l6",
       "relocatedFootnote": false,
-      "sourcePage": 21,
-      "source_id": "ace5d3ac490b6c426970",
+      "sourcePage": 22,
+      "source_id": "669c6388d436aebc84cd",
       "text": "Section 5.2.3"
     },
     {
@@ -89,11 +89,11 @@
       "expected_target_id": "8-risk-pathways",
       "file": "05-evidence.md",
       "href": "#8-risk-pathways",
-      "key": "1b14102b88ed14ace734/05-evidence.md:l7",
+      "key": "7b684a98145ed3089829/05-evidence.md:l7",
       "output_id": "05-evidence.md:l7",
       "relocatedFootnote": false,
-      "sourcePage": 27,
-      "source_id": "1b14102b88ed14ace734",
+      "sourcePage": 28,
+      "source_id": "7b684a98145ed3089829",
       "text": "Section 8"
     },
     {
@@ -101,11 +101,11 @@
       "expected_target_id": "522-training-data-monitoring",
       "file": "05-evidence.md",
       "href": "#522-training-data-monitoring",
-      "key": "842dc4c3c51aed98b3bd/05-evidence.md:l8",
+      "key": "1c3112eae08405638b1a/05-evidence.md:l8",
       "output_id": "05-evidence.md:l8",
       "relocatedFootnote": false,
-      "sourcePage": 35,
-      "source_id": "842dc4c3c51aed98b3bd",
+      "sourcePage": 36,
+      "source_id": "1c3112eae08405638b1a",
       "text": "above"
     },
     {
@@ -113,11 +113,11 @@
       "expected_target_id": "8-risk-pathways",
       "file": "05-evidence.md",
       "href": "#8-risk-pathways",
-      "key": "c20d300c97ddf9cc410e/05-evidence.md:l9",
+      "key": "139538f5ffce3dccf8fa/05-evidence.md:l9",
       "output_id": "05-evidence.md:l9",
       "relocatedFootnote": false,
-      "sourcePage": 35,
-      "source_id": "c20d300c97ddf9cc410e",
+      "sourcePage": 36,
+      "source_id": "139538f5ffce3dccf8fa",
       "text": "below"
     },
     {
@@ -125,11 +125,11 @@
       "expected_target_id": "82-pathway-2-targeted-undermining-of-safety-relevant-rd",
       "file": "05-evidence.md",
       "href": "#82-pathway-2-targeted-undermining-of-safety-relevant-rd",
-      "key": "b360b7033df9a62cd08d/05-evidence.md:l10",
+      "key": "f3f8a969cc12d70a08ab/05-evidence.md:l10",
       "output_id": "05-evidence.md:l10",
       "relocatedFootnote": false,
-      "sourcePage": 36,
-      "source_id": "b360b7033df9a62cd08d",
+      "sourcePage": 37,
+      "source_id": "f3f8a969cc12d70a08ab",
       "text": "below"
     },
     {
@@ -137,11 +137,11 @@
       "expected_target_id": "8-risk-pathways",
       "file": "05-evidence.md",
       "href": "#8-risk-pathways",
-      "key": "62749297e47291fc5832/05-evidence.md:l11",
+      "key": "5c05e8d18a8ffca2edd4/05-evidence.md:l11",
       "output_id": "05-evidence.md:l11",
       "relocatedFootnote": false,
-      "sourcePage": 37,
-      "source_id": "62749297e47291fc5832",
+      "sourcePage": 39,
+      "source_id": "5c05e8d18a8ffca2edd4",
       "text": "Section 8"
     },
     {
@@ -149,11 +149,11 @@
       "expected_target_id": "8-risk-pathways",
       "file": "05-evidence.md",
       "href": "#8-risk-pathways",
-      "key": "8d8b1a368ba7ff603891/05-evidence.md:l12",
+      "key": "fcc239bd4fb0dedda4ec/05-evidence.md:l12",
       "output_id": "05-evidence.md:l12",
       "relocatedFootnote": false,
-      "sourcePage": 40,
-      "source_id": "8d8b1a368ba7ff603891",
+      "sourcePage": 41,
+      "source_id": "fcc239bd4fb0dedda4ec",
       "text": "Section 8"
     },
     {
@@ -161,11 +161,11 @@
       "expected_target_id": "53-relevant-capabilities",
       "file": "06-alignment-risk.md",
       "href": "#53-relevant-capabilities",
-      "key": "99a74f1aed6eb354c68e/06-alignment-risk.md:l13",
+      "key": "ad5c8a21955ee1168481/06-alignment-risk.md:l13",
       "output_id": "06-alignment-risk.md:l13",
       "relocatedFootnote": false,
-      "sourcePage": 43,
-      "source_id": "99a74f1aed6eb354c68e",
+      "sourcePage": 45,
+      "source_id": "ad5c8a21955ee1168481",
       "text": "capabilities evaluations"
     },
     {
@@ -173,11 +173,11 @@
       "expected_target_id": "53-relevant-capabilities",
       "file": "07-monitoring-security-risk.md",
       "href": "#53-relevant-capabilities",
-      "key": "ad572fe168dac38dfff5/07-monitoring-security-risk.md:l14",
+      "key": "d76bc147176ab83c054d/07-monitoring-security-risk.md:l14",
       "output_id": "07-monitoring-security-risk.md:l14",
       "relocatedFootnote": false,
-      "sourcePage": 44,
-      "source_id": "ad572fe168dac38dfff5",
+      "sourcePage": 46,
+      "source_id": "d76bc147176ab83c054d",
       "text": "Section 5.3"
     },
     {
@@ -185,11 +185,11 @@
       "expected_target_id": "53-relevant-capabilities",
       "file": "08-risk-pathways.md",
       "href": "#53-relevant-capabilities",
-      "key": "a5b45cc55d9819042e33/08-risk-pathways.md:l15",
+      "key": "cbcb2904bd8841306633/08-risk-pathways.md:l15",
       "output_id": "08-risk-pathways.md:l15",
       "relocatedFootnote": false,
-      "sourcePage": 48,
-      "source_id": "a5b45cc55d9819042e33",
+      "sourcePage": 50,
+      "source_id": "cbcb2904bd8841306633",
       "text": "Section 5.3"
     },
     {
@@ -197,11 +197,11 @@
       "expected_target_id": "54-alignment-assessment",
       "file": "08-risk-pathways.md",
       "href": "#54-alignment-assessment",
-      "key": "29c75b529c9d18816ad2/08-risk-pathways.md:l16",
+      "key": "f4b95e3262af5a580a20/08-risk-pathways.md:l16",
       "output_id": "08-risk-pathways.md:l16",
       "relocatedFootnote": false,
-      "sourcePage": 48,
-      "source_id": "29c75b529c9d18816ad2",
+      "sourcePage": 50,
+      "source_id": "f4b95e3262af5a580a20",
       "text": "Section 5.4"
     },
     {
@@ -209,11 +209,11 @@
       "expected_target_id": "535-overall-conclusion-about-relevant-capabilities",
       "file": "08-risk-pathways.md",
       "href": "#535-overall-conclusion-about-relevant-capabilities",
-      "key": "7b20d29f988be442eee1/08-risk-pathways.md:l17",
+      "key": "777bc2d7bbc4b5659269/08-risk-pathways.md:l17",
       "output_id": "08-risk-pathways.md:l17",
       "relocatedFootnote": false,
-      "sourcePage": 49,
-      "source_id": "7b20d29f988be442eee1",
+      "sourcePage": 51,
+      "source_id": "777bc2d7bbc4b5659269",
       "text": "Section 5.3.5"
     },
     {
@@ -221,11 +221,11 @@
       "expected_target_id": "553-constraints-on-the-propagation-of-complex-plans-and-of-context-dependent-misalignment",
       "file": "08-risk-pathways.md",
       "href": "#553-constraints-on-the-propagation-of-complex-plans-and-of-context-dependent-misalignment",
-      "key": "579960af43732b11485f/08-risk-pathways.md:l18",
+      "key": "c00d2f6b0cb409418466/08-risk-pathways.md:l18",
       "output_id": "08-risk-pathways.md:l18",
       "relocatedFootnote": false,
-      "sourcePage": 49,
-      "source_id": "579960af43732b11485f",
+      "sourcePage": 51,
+      "source_id": "c00d2f6b0cb409418466",
       "text": "Section 5.5.3"
     },
     {
@@ -233,11 +233,11 @@
       "expected_target_id": "535-overall-conclusion-about-relevant-capabilities",
       "file": "08-risk-pathways.md",
       "href": "#535-overall-conclusion-about-relevant-capabilities",
-      "key": "2c763b35e8a22c0ee935/08-risk-pathways.md:l19",
+      "key": "aad3516c482dd15e22b7/08-risk-pathways.md:l19",
       "output_id": "08-risk-pathways.md:l19",
       "relocatedFootnote": false,
-      "sourcePage": 50,
-      "source_id": "2c763b35e8a22c0ee935",
+      "sourcePage": 52,
+      "source_id": "aad3516c482dd15e22b7",
       "text": "Section 5.3.5"
     },
     {
@@ -245,11 +245,11 @@
       "expected_target_id": "54-alignment-assessment",
       "file": "08-risk-pathways.md",
       "href": "#54-alignment-assessment",
-      "key": "b703ae05ae7d7acce3dd/08-risk-pathways.md:l20",
+      "key": "1b71b833532e6d6c93fa/08-risk-pathways.md:l20",
       "output_id": "08-risk-pathways.md:l20",
       "relocatedFootnote": false,
-      "sourcePage": 51,
-      "source_id": "b703ae05ae7d7acce3dd",
+      "sourcePage": 53,
+      "source_id": "1b71b833532e6d6c93fa",
       "text": "Section 5.4"
     },
     {
@@ -257,11 +257,11 @@
       "expected_target_id": "54-alignment-assessment",
       "file": "08-risk-pathways.md",
       "href": "#54-alignment-assessment",
-      "key": "e02d5fed9d539dc79a3a/08-risk-pathways.md:l21",
+      "key": "f09b6277f362f4a85166/08-risk-pathways.md:l21",
       "output_id": "08-risk-pathways.md:l21",
       "relocatedFootnote": false,
-      "sourcePage": 53,
-      "source_id": "e02d5fed9d539dc79a3a",
+      "sourcePage": 55,
+      "source_id": "f09b6277f362f4a85166",
       "text": "Section 5.4"
     },
     {
@@ -269,11 +269,11 @@
       "expected_target_id": "5521-model-weight-security",
       "file": "08-risk-pathways.md",
       "href": "#5521-model-weight-security",
-      "key": "f38055e4318ddf9a0ea9/08-risk-pathways.md:l22",
+      "key": "bd58d2503a0491704d71/08-risk-pathways.md:l22",
       "output_id": "08-risk-pathways.md:l22",
       "relocatedFootnote": false,
-      "sourcePage": 53,
-      "source_id": "f38055e4318ddf9a0ea9",
+      "sourcePage": 55,
+      "source_id": "bd58d2503a0491704d71",
       "text": "Section 5.5.2.1"
     },
     {
@@ -281,11 +281,11 @@
       "expected_target_id": "5516-analysis-of-the-effectiveness-of-asynchronous-monitoring",
       "file": "08-risk-pathways.md",
       "href": "#5516-analysis-of-the-effectiveness-of-asynchronous-monitoring",
-      "key": "82eca43d7d1facd9dc72/08-risk-pathways.md:l23",
+      "key": "d12410a9c1eef0102187/08-risk-pathways.md:l23",
       "output_id": "08-risk-pathways.md:l23",
       "relocatedFootnote": false,
-      "sourcePage": 55,
-      "source_id": "82eca43d7d1facd9dc72",
+      "sourcePage": 57,
+      "source_id": "d12410a9c1eef0102187",
       "text": "Section 5.5.1.6"
     },
     {
@@ -293,11 +293,11 @@
       "expected_target_id": "82-pathway-2-targeted-undermining-of-safety-relevant-rd",
       "file": "08-risk-pathways.md",
       "href": "#82-pathway-2-targeted-undermining-of-safety-relevant-rd",
-      "key": "f333cd7d8f07a5dd388a/08-risk-pathways.md:l24",
+      "key": "37d11c9569fa0fd1fb6d/08-risk-pathways.md:l24",
       "output_id": "08-risk-pathways.md:l24",
       "relocatedFootnote": true,
-      "sourcePage": 55,
-      "source_id": "f333cd7d8f07a5dd388a",
+      "sourcePage": 57,
+      "source_id": "37d11c9569fa0fd1fb6d",
       "text": "Pathway 2"
     },
     {
@@ -305,11 +305,11 @@
       "expected_target_id": "6-overall-alignment-risk-assessment",
       "file": "09-overall-risk.md",
       "href": "#6-overall-alignment-risk-assessment",
-      "key": "6d84e5b74331d64ef7e7/09-overall-risk.md:l25",
+      "key": "9be7867c3acb3bc45360/09-overall-risk.md:l25",
       "output_id": "09-overall-risk.md:l25",
       "relocatedFootnote": false,
-      "sourcePage": 56,
-      "source_id": "6d84e5b74331d64ef7e7",
+      "sourcePage": 58,
+      "source_id": "9be7867c3acb3bc45360",
       "text": "propensities"
     },
     {
@@ -317,11 +317,11 @@
       "expected_target_id": "7-overall-monitoring-and-security-risk-assessment",
       "file": "09-overall-risk.md",
       "href": "#7-overall-monitoring-and-security-risk-assessment",
-      "key": "cd147984aa4ddd495c71/09-overall-risk.md:l26",
+      "key": "8e57b4a240e9360d07a7/09-overall-risk.md:l26",
       "output_id": "09-overall-risk.md:l26",
       "relocatedFootnote": false,
-      "sourcePage": 56,
-      "source_id": "cd147984aa4ddd495c71",
+      "sourcePage": 58,
+      "source_id": "8e57b4a240e9360d07a7",
       "text": "monitoring and security"
     },
     {
@@ -329,316 +329,316 @@
       "expected_target_id": "8-risk-pathways",
       "file": "09-overall-risk.md",
       "href": "#8-risk-pathways",
-      "key": "88d13dac0d923bb5aa89/09-overall-risk.md:l27",
+      "key": "dff606bf0a1e783a26d4/09-overall-risk.md:l27",
       "output_id": "09-overall-risk.md:l27",
       "relocatedFootnote": false,
-      "sourcePage": 56,
-      "source_id": "88d13dac0d923bb5aa89",
+      "sourcePage": 58,
+      "source_id": "dff606bf0a1e783a26d4",
       "text": "pathway-specific analysis"
     }
   ],
-  "canonical_sections_sha256": "7b65f638c73c2c63d3f60182c8cb0ceebe80e07022f4e0a50475373c1529d8a8",
+  "canonical_sections_sha256": "82b4defa5e558965c5d695a2ac305e954cecccedfa014648c5896e9b523dd3d5",
   "card_id": "anthropic/alignment-risk-update-claude-mythos-preview",
   "exclusions": [
     {
       "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "007434ab43f0d2a45cf0"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "0283f7a92aac9c8959e9"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "050a1d3e02b3315f2dd8"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "05a9a787df973888b6e8"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "1de799dd5fffda8b834a"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "3206c42f258d126d1a40"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "390eb8e11eb188f61e5c"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "3b4e349a3ccfcee43c1c"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "473a9d22e58028cd0951"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "4807c602e84d39bda4ea"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "55234ccaffe8ed7bb1ef"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "564aae6db1386bcf9fe1"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "60ff34b642f20a825059"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "6aae7159bffdd89a114b"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "6adadb737dda9942f2d8"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "6bdc1e894900f1591470"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "6c0d21fd14fdc801b1a2"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "6e3540c6e8bce38b2945"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "72a753e9495f791af188"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "730ade0a95770913bf42"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "89699321157b9653fc70"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "8b6c86d52e31e28d0b7d"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "8d6fef120b62abfe50b1"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "91ac515d46f6c675a17f"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "a45f17c754ce9bbddce8"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "a5fb953841717b13357c"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "abc88a18ddf6a2866291"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "aea7a79cd39f9c10790c"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "bcb6ee86bb43ca535bfb"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "c8751e6f96c87245db00"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "ce77b30bad1bc2966e5a"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "d9aad269a6da93abc3d7"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "ddea37091d4e612d00ac"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "de637452b38cabaed839"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "ded27b95f38c5f009e1d"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "dfd1291bdce53af3e870"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "f2d5017da4480f0388f5"
-    },
-    {
-      "kind": "cover-or-toc",
-      "page": 2,
-      "source_id": "fede8209e65643923db1"
+      "page": 3,
+      "source_id": "010605cb97f7de6556a4"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "0057833cab1889f3fa02"
+      "source_id": "0248b8583423ffec9c65"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "18045488d41fbae53a6a"
+      "source_id": "0a14d4862f22a5959f53"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "2c9a9ee62a735375274b"
+      "source_id": "0c5e27e86cae92461b41"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "3bf688b8e09325ced09a"
+      "source_id": "11d637ee3d6188ba62d2"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "418eb273449208ed9847"
+      "source_id": "14af25f6ae3ea0fb1539"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "4234b2148a2b9203781f"
+      "source_id": "1f286c985f9074a62d95"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "472d4bc0c6c270cbd7be"
+      "source_id": "23d40178bea430e1e7fb"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "59352593d562c9c2d2ea"
+      "source_id": "2b5440bce9542f664af7"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "66f5cc259880965a2579"
+      "source_id": "326bec15fd14d7fbc21b"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "7a0f00c610563675467d"
+      "source_id": "40b7ff265424537146d7"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "8455274d1fcb445fca15"
+      "source_id": "43c1f28a2c41ac232ae8"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "85621e665ba14af174f3"
+      "source_id": "4ba718fa65d424a58a13"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "ae50cabaf3565043036a"
+      "source_id": "4c4a65a38d3200492764"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "b2b77c8a3b0922fb2384"
+      "source_id": "4d112398cb141d8f2ed3"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "bab292e45e60b040dafb"
+      "source_id": "4ef99aaf7ab415d7b649"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "c58716b40c9341768a21"
+      "source_id": "50d4f43e18eb8a1af452"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "ca84fabc064c9ccbd4fd"
+      "source_id": "57d1ab0657649e2a359b"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "d5be44c113885ed9e7f7"
+      "source_id": "5cfb6a5adeebe1dc8fa1"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "dbdefd0bb02a44a3609c"
+      "source_id": "65e56ce1d388c15a8dfe"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "e97cc5e0f2991eef3e26"
+      "source_id": "709ee85711b021c1f276"
     },
     {
       "kind": "cover-or-toc",
       "page": 3,
-      "source_id": "f6a727d3bd472432f697"
+      "source_id": "727180257e67a10c8a5f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "733197fd98f8fd855b00"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "784cb6ffc704d4a30d9c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "7e880732cef97dc402b5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "804c84cc13e1addea719"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "a385bc9d7d6902f7a8d7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "a75a121397d482ed0d15"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "afda27249254664386d9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "b4c6c3a5c87a52da84dc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "c4b72e7e22d296c319be"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "c4cd94630c64aa725325"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "d7c5baaa0fd1df915361"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "e08c57cb5ad35699d7aa"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "e4e522ddc4abba79f4fd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "e4ee36fd7e824238150d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "e926377e94b34ae3ed10"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 3,
+      "source_id": "ec23c37f77caa2c54453"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "00fc3d896e656584374f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "1babf76875a86ec6af95"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "1f23d1d12ae11b7b0296"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "263c327a0f30449de635"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "26bbdf022f07945d8669"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "2706b54651735163e2ce"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "2d58f55ad88b84c15e07"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "32e1c9f799c610e2c4f5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "40557964e2d686317501"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "4b96358f95250a66e4ff"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "66b11deabbb921017741"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "72fa3735cf1d37d94cf0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "8fc6c8662b9eac32efc3"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "a3090a4da7cd2505efec"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "aeabcc1373f81a65e71c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "de51bac9da606e0e67a0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "de8cc77b5ccf8814b566"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "e39e144397e543065100"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "edc9460b150ccca3a171"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "fc3eb425f61fa1261015"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "fc97957465a4ca414dc9"
     },
     {
       "kind": "blank-anchor-sliver",
-      "page": 27,
-      "source_id": "f6d7d8d20019870e266a",
+      "page": 28,
+      "source_id": "d3cc6c0450089dc87332",
       "text": ","
     }
   ],
@@ -649,14 +649,14 @@
       "expected_heading_id": "outline:8",
       "expected_href": "#31-specific-pathways",
       "file": "02-overview.md",
-      "key": "4b56da8f4d2433b66afc/02-overview.md:l0",
+      "key": "e42365b6e831aa97d537/02-overview.md:l0",
       "linkText": "priority pathways",
       "occurrence": 0,
       "ordinal": 0,
       "output_id": "02-overview.md:l0",
       "resolution": "geometry",
-      "source_id": "4b56da8f4d2433b66afc",
-      "source_page": 5,
+      "source_id": "e42365b6e831aa97d537",
+      "source_page": 6,
       "targetId": "31-specific-pathways"
     },
     {
@@ -665,110 +665,110 @@
       "expected_heading_id": "outline:15",
       "expected_href": "#52-training-monitoring",
       "file": "05-evidence.md",
-      "key": "2baee32a87cfd3a447c2/05-evidence.md:l1",
+      "key": "7a84ecb5e75b76632d88/05-evidence.md:l1",
       "linkText": "Section 5.2",
       "occurrence": 0,
       "ordinal": 1,
       "output_id": "05-evidence.md:l1",
       "resolution": "geometry",
-      "source_id": "2baee32a87cfd3a447c2",
-      "source_page": 10,
+      "source_id": "7a84ecb5e75b76632d88",
+      "source_page": 11,
       "targetId": "52-training-monitoring"
     },
     {
       "actual_href": "#111-details-of-power-seeking-environment-evaluation",
       "authoredLinkIndex": 2,
-      "expected_heading_id": "outline:70",
+      "expected_heading_id": "outline:72",
       "expected_href": "#111-details-of-power-seeking-environment-evaluation",
       "file": "05-evidence.md",
-      "key": "0c7c3f72be96f0fc366c/05-evidence.md:l2",
+      "key": "a3366c996f3bc4b6f47f/05-evidence.md:l2",
       "linkText": "appendix",
       "occurrence": 0,
       "ordinal": 2,
       "output_id": "05-evidence.md:l2",
       "resolution": "geometry",
-      "source_id": "0c7c3f72be96f0fc366c",
-      "source_page": 12,
+      "source_id": "a3366c996f3bc4b6f47f",
+      "source_page": 13,
       "targetId": "111-details-of-power-seeking-environment-evaluation"
     },
     {
       "actual_href": "#532-secret-keeping",
       "authoredLinkIndex": 3,
-      "expected_heading_id": "outline:23",
+      "expected_heading_id": "outline:24",
       "expected_href": "#532-secret-keeping",
       "file": "05-evidence.md",
-      "key": "3bff9f8d3236cc1b5305/05-evidence.md:l3",
+      "key": "0ec7f4ef5ab1eed8eb4c/05-evidence.md:l3",
       "linkText": "Section 5.3.2",
       "occurrence": 0,
       "ordinal": 3,
       "output_id": "05-evidence.md:l3",
       "resolution": "geometry",
-      "source_id": "3bff9f8d3236cc1b5305",
-      "source_page": 14,
+      "source_id": "0ec7f4ef5ab1eed8eb4c",
+      "source_page": 15,
       "targetId": "532-secret-keeping"
     },
     {
       "actual_href": "#523-risks-of-contamination-or-goodharting",
       "authoredLinkIndex": 4,
-      "expected_heading_id": "outline:19",
+      "expected_heading_id": "outline:20",
       "expected_href": "#523-risks-of-contamination-or-goodharting",
       "file": "05-evidence.md",
-      "key": "426e0af1eee80c4cccdc/05-evidence.md:l4",
+      "key": "d377e8a385b3fc725a84/05-evidence.md:l4",
       "linkText": "Section 5.2.3",
       "occurrence": 0,
       "ordinal": 4,
       "output_id": "05-evidence.md:l4",
       "resolution": "geometry",
-      "source_id": "426e0af1eee80c4cccdc",
-      "source_page": 17,
+      "source_id": "d377e8a385b3fc725a84",
+      "source_page": 18,
       "targetId": "523-risks-of-contamination-or-goodharting"
     },
     {
       "actual_href": "#523-risks-of-contamination-or-goodharting",
       "authoredLinkIndex": 5,
-      "expected_heading_id": "outline:19",
+      "expected_heading_id": "outline:20",
       "expected_href": "#523-risks-of-contamination-or-goodharting",
       "file": "05-evidence.md",
-      "key": "caa9f86c382537392cdd/05-evidence.md:l5",
+      "key": "f1db8b34cf259c90ed26/05-evidence.md:l5",
       "linkText": "above",
       "occurrence": 0,
       "ordinal": 5,
       "output_id": "05-evidence.md:l5",
       "resolution": "geometry",
-      "source_id": "caa9f86c382537392cdd",
-      "source_page": 19,
+      "source_id": "f1db8b34cf259c90ed26",
+      "source_page": 20,
       "targetId": "523-risks-of-contamination-or-goodharting"
     },
     {
       "actual_href": "#523-risks-of-contamination-or-goodharting",
       "authoredLinkIndex": 6,
-      "expected_heading_id": "outline:19",
+      "expected_heading_id": "outline:20",
       "expected_href": "#523-risks-of-contamination-or-goodharting",
       "file": "05-evidence.md",
-      "key": "ace5d3ac490b6c426970/05-evidence.md:l6",
+      "key": "669c6388d436aebc84cd/05-evidence.md:l6",
       "linkText": "Section 5.2.3",
       "occurrence": 1,
       "ordinal": 6,
       "output_id": "05-evidence.md:l6",
       "resolution": "geometry",
-      "source_id": "ace5d3ac490b6c426970",
-      "source_page": 21,
+      "source_id": "669c6388d436aebc84cd",
+      "source_page": 22,
       "targetId": "523-risks-of-contamination-or-goodharting"
     },
     {
       "actual_href": "#8-risk-pathways",
       "authoredLinkIndex": 7,
-      "expected_heading_id": "outline:54",
+      "expected_heading_id": "outline:56",
       "expected_href": "#8-risk-pathways",
       "file": "05-evidence.md",
-      "key": "1b14102b88ed14ace734/05-evidence.md:l7",
+      "key": "7b684a98145ed3089829/05-evidence.md:l7",
       "linkText": "Section 8",
       "occurrence": 0,
       "ordinal": 7,
       "output_id": "05-evidence.md:l7",
       "resolution": "geometry",
-      "source_id": "1b14102b88ed14ace734",
-      "source_page": 27,
+      "source_id": "7b684a98145ed3089829",
+      "source_page": 28,
       "targetId": "8-risk-pathways"
     },
     {
@@ -777,338 +777,339 @@
       "expected_heading_id": "outline:17",
       "expected_href": "#522-training-data-monitoring",
       "file": "05-evidence.md",
-      "key": "842dc4c3c51aed98b3bd/05-evidence.md:l8",
+      "key": "1c3112eae08405638b1a/05-evidence.md:l8",
       "linkText": "above",
       "occurrence": 1,
       "ordinal": 8,
       "output_id": "05-evidence.md:l8",
       "resolution": "geometry",
-      "source_id": "842dc4c3c51aed98b3bd",
-      "source_page": 35,
+      "source_id": "1c3112eae08405638b1a",
+      "source_page": 36,
       "targetId": "522-training-data-monitoring"
     },
     {
       "actual_href": "#8-risk-pathways",
       "authoredLinkIndex": 9,
-      "expected_heading_id": "outline:54",
+      "expected_heading_id": "outline:56",
       "expected_href": "#8-risk-pathways",
       "file": "05-evidence.md",
-      "key": "c20d300c97ddf9cc410e/05-evidence.md:l9",
+      "key": "139538f5ffce3dccf8fa/05-evidence.md:l9",
       "linkText": "below",
       "occurrence": 0,
       "ordinal": 9,
       "output_id": "05-evidence.md:l9",
       "resolution": "geometry",
-      "source_id": "c20d300c97ddf9cc410e",
-      "source_page": 35,
+      "source_id": "139538f5ffce3dccf8fa",
+      "source_page": 36,
       "targetId": "8-risk-pathways"
     },
     {
       "actual_href": "#82-pathway-2-targeted-undermining-of-safety-relevant-rd",
       "authoredLinkIndex": 10,
-      "expected_heading_id": "outline:56",
+      "expected_heading_id": "outline:58",
       "expected_href": "#82-pathway-2-targeted-undermining-of-safety-relevant-rd",
       "file": "05-evidence.md",
-      "key": "b360b7033df9a62cd08d/05-evidence.md:l10",
+      "key": "f3f8a969cc12d70a08ab/05-evidence.md:l10",
       "linkText": "below",
       "occurrence": 1,
       "ordinal": 10,
       "output_id": "05-evidence.md:l10",
       "resolution": "geometry",
-      "source_id": "b360b7033df9a62cd08d",
-      "source_page": 36,
+      "source_id": "f3f8a969cc12d70a08ab",
+      "source_page": 37,
       "targetId": "82-pathway-2-targeted-undermining-of-safety-relevant-rd"
     },
     {
       "actual_href": "#8-risk-pathways",
       "authoredLinkIndex": 11,
-      "expected_heading_id": "outline:54",
+      "expected_heading_id": "outline:56",
       "expected_href": "#8-risk-pathways",
       "file": "05-evidence.md",
-      "key": "62749297e47291fc5832/05-evidence.md:l11",
+      "key": "5c05e8d18a8ffca2edd4/05-evidence.md:l11",
       "linkText": "Section 8",
       "occurrence": 1,
       "ordinal": 11,
       "output_id": "05-evidence.md:l11",
       "resolution": "geometry",
-      "source_id": "62749297e47291fc5832",
-      "source_page": 37,
+      "source_id": "5c05e8d18a8ffca2edd4",
+      "source_page": 39,
       "targetId": "8-risk-pathways"
     },
     {
       "actual_href": "#8-risk-pathways",
       "authoredLinkIndex": 12,
-      "expected_heading_id": "outline:54",
+      "expected_heading_id": "outline:56",
       "expected_href": "#8-risk-pathways",
       "file": "05-evidence.md",
-      "key": "8d8b1a368ba7ff603891/05-evidence.md:l12",
+      "key": "fcc239bd4fb0dedda4ec/05-evidence.md:l12",
       "linkText": "Section 8",
       "occurrence": 2,
       "ordinal": 12,
       "output_id": "05-evidence.md:l12",
       "resolution": "geometry",
-      "source_id": "8d8b1a368ba7ff603891",
-      "source_page": 40,
+      "source_id": "fcc239bd4fb0dedda4ec",
+      "source_page": 41,
       "targetId": "8-risk-pathways"
     },
     {
       "actual_href": "#53-relevant-capabilities",
       "authoredLinkIndex": 13,
-      "expected_heading_id": "outline:21",
+      "expected_heading_id": "outline:22",
       "expected_href": "#53-relevant-capabilities",
       "file": "06-alignment-risk.md",
-      "key": "99a74f1aed6eb354c68e/06-alignment-risk.md:l13",
+      "key": "ad5c8a21955ee1168481/06-alignment-risk.md:l13",
       "linkText": "capabilities evaluations",
       "occurrence": 0,
       "ordinal": 13,
       "output_id": "06-alignment-risk.md:l13",
       "resolution": "geometry",
-      "source_id": "99a74f1aed6eb354c68e",
-      "source_page": 43,
+      "source_id": "ad5c8a21955ee1168481",
+      "source_page": 45,
       "targetId": "53-relevant-capabilities"
     },
     {
       "actual_href": "#53-relevant-capabilities",
       "authoredLinkIndex": 14,
-      "expected_heading_id": "outline:21",
+      "expected_heading_id": "outline:22",
       "expected_href": "#53-relevant-capabilities",
       "file": "07-monitoring-security-risk.md",
-      "key": "ad572fe168dac38dfff5/07-monitoring-security-risk.md:l14",
+      "key": "d76bc147176ab83c054d/07-monitoring-security-risk.md:l14",
       "linkText": "Section 5.3",
       "occurrence": 0,
       "ordinal": 14,
       "output_id": "07-monitoring-security-risk.md:l14",
       "resolution": "geometry",
-      "source_id": "ad572fe168dac38dfff5",
-      "source_page": 44,
+      "source_id": "d76bc147176ab83c054d",
+      "source_page": 46,
       "targetId": "53-relevant-capabilities"
     },
     {
       "actual_href": "#53-relevant-capabilities",
       "authoredLinkIndex": 15,
-      "expected_heading_id": "outline:21",
+      "expected_heading_id": "outline:22",
       "expected_href": "#53-relevant-capabilities",
       "file": "08-risk-pathways.md",
-      "key": "a5b45cc55d9819042e33/08-risk-pathways.md:l15",
+      "key": "cbcb2904bd8841306633/08-risk-pathways.md:l15",
       "linkText": "Section 5.3",
       "occurrence": 1,
       "ordinal": 15,
       "output_id": "08-risk-pathways.md:l15",
       "resolution": "geometry",
-      "source_id": "a5b45cc55d9819042e33",
-      "source_page": 48,
+      "source_id": "cbcb2904bd8841306633",
+      "source_page": 50,
       "targetId": "53-relevant-capabilities"
     },
     {
       "actual_href": "#54-alignment-assessment",
       "authoredLinkIndex": 16,
-      "expected_heading_id": "outline:27",
+      "expected_heading_id": "outline:28",
       "expected_href": "#54-alignment-assessment",
       "file": "08-risk-pathways.md",
-      "key": "29c75b529c9d18816ad2/08-risk-pathways.md:l16",
+      "key": "f4b95e3262af5a580a20/08-risk-pathways.md:l16",
       "linkText": "Section 5.4",
       "occurrence": 0,
       "ordinal": 16,
       "output_id": "08-risk-pathways.md:l16",
       "resolution": "geometry",
-      "source_id": "29c75b529c9d18816ad2",
-      "source_page": 48,
+      "source_id": "f4b95e3262af5a580a20",
+      "source_page": 50,
       "targetId": "54-alignment-assessment"
     },
     {
       "actual_href": "#535-overall-conclusion-about-relevant-capabilities",
       "authoredLinkIndex": 17,
-      "expected_heading_id": "outline:26",
+      "expected_heading_id": "outline:27",
       "expected_href": "#535-overall-conclusion-about-relevant-capabilities",
       "file": "08-risk-pathways.md",
-      "key": "7b20d29f988be442eee1/08-risk-pathways.md:l17",
+      "key": "777bc2d7bbc4b5659269/08-risk-pathways.md:l17",
       "linkText": "Section 5.3.5",
       "occurrence": 0,
       "ordinal": 17,
       "output_id": "08-risk-pathways.md:l17",
       "resolution": "geometry",
-      "source_id": "7b20d29f988be442eee1",
-      "source_page": 49,
+      "source_id": "777bc2d7bbc4b5659269",
+      "source_page": 51,
       "targetId": "535-overall-conclusion-about-relevant-capabilities"
     },
     {
       "actual_href": "#553-constraints-on-the-propagation-of-complex-plans-and-of-context-dependent-misalignment",
       "authoredLinkIndex": 18,
-      "expected_heading_id": "outline:48",
+      "expected_heading_id": "outline:50",
       "expected_href": "#553-constraints-on-the-propagation-of-complex-plans-and-of-context-dependent-misalignment",
       "file": "08-risk-pathways.md",
-      "key": "579960af43732b11485f/08-risk-pathways.md:l18",
+      "key": "c00d2f6b0cb409418466/08-risk-pathways.md:l18",
       "linkText": "Section 5.5.3",
       "occurrence": 0,
       "ordinal": 18,
       "output_id": "08-risk-pathways.md:l18",
       "resolution": "geometry",
-      "source_id": "579960af43732b11485f",
-      "source_page": 49,
+      "source_id": "c00d2f6b0cb409418466",
+      "source_page": 51,
       "targetId": "553-constraints-on-the-propagation-of-complex-plans-and-of-context-dependent-misalignment"
     },
     {
       "actual_href": "#535-overall-conclusion-about-relevant-capabilities",
       "authoredLinkIndex": 19,
-      "expected_heading_id": "outline:26",
+      "expected_heading_id": "outline:27",
       "expected_href": "#535-overall-conclusion-about-relevant-capabilities",
       "file": "08-risk-pathways.md",
-      "key": "2c763b35e8a22c0ee935/08-risk-pathways.md:l19",
+      "key": "aad3516c482dd15e22b7/08-risk-pathways.md:l19",
       "linkText": "Section 5.3.5",
       "occurrence": 1,
       "ordinal": 19,
       "output_id": "08-risk-pathways.md:l19",
       "resolution": "geometry",
-      "source_id": "2c763b35e8a22c0ee935",
-      "source_page": 50,
+      "source_id": "aad3516c482dd15e22b7",
+      "source_page": 52,
       "targetId": "535-overall-conclusion-about-relevant-capabilities"
     },
     {
       "actual_href": "#54-alignment-assessment",
       "authoredLinkIndex": 20,
-      "expected_heading_id": "outline:27",
+      "expected_heading_id": "outline:28",
       "expected_href": "#54-alignment-assessment",
       "file": "08-risk-pathways.md",
-      "key": "b703ae05ae7d7acce3dd/08-risk-pathways.md:l20",
+      "key": "1b71b833532e6d6c93fa/08-risk-pathways.md:l20",
       "linkText": "Section 5.4",
       "occurrence": 1,
       "ordinal": 20,
       "output_id": "08-risk-pathways.md:l20",
       "resolution": "geometry",
-      "source_id": "b703ae05ae7d7acce3dd",
-      "source_page": 51,
+      "source_id": "1b71b833532e6d6c93fa",
+      "source_page": 53,
       "targetId": "54-alignment-assessment"
     },
     {
       "actual_href": "#54-alignment-assessment",
       "authoredLinkIndex": 21,
-      "expected_heading_id": "outline:27",
+      "expected_heading_id": "outline:28",
       "expected_href": "#54-alignment-assessment",
       "file": "08-risk-pathways.md",
-      "key": "e02d5fed9d539dc79a3a/08-risk-pathways.md:l21",
+      "key": "f09b6277f362f4a85166/08-risk-pathways.md:l21",
       "linkText": "Section 5.4",
       "occurrence": 2,
       "ordinal": 21,
       "output_id": "08-risk-pathways.md:l21",
       "resolution": "geometry",
-      "source_id": "e02d5fed9d539dc79a3a",
-      "source_page": 53,
+      "source_id": "f09b6277f362f4a85166",
+      "source_page": 55,
       "targetId": "54-alignment-assessment"
     },
     {
       "actual_href": "#5521-model-weight-security",
       "authoredLinkIndex": 22,
-      "expected_heading_id": "outline:43",
+      "expected_heading_id": "outline:44",
       "expected_href": "#5521-model-weight-security",
       "file": "08-risk-pathways.md",
-      "key": "f38055e4318ddf9a0ea9/08-risk-pathways.md:l22",
+      "key": "bd58d2503a0491704d71/08-risk-pathways.md:l22",
       "linkText": "Section 5.5.2.1",
       "occurrence": 0,
       "ordinal": 22,
       "output_id": "08-risk-pathways.md:l22",
       "resolution": "geometry",
-      "source_id": "f38055e4318ddf9a0ea9",
-      "source_page": 53,
+      "source_id": "bd58d2503a0491704d71",
+      "source_page": 55,
       "targetId": "5521-model-weight-security"
     },
     {
       "actual_href": "#5516-analysis-of-the-effectiveness-of-asynchronous-monitoring",
       "authoredLinkIndex": 23,
-      "expected_heading_id": "outline:41",
+      "expected_heading_id": "outline:42",
       "expected_href": "#5516-analysis-of-the-effectiveness-of-asynchronous-monitoring",
       "file": "08-risk-pathways.md",
-      "key": "82eca43d7d1facd9dc72/08-risk-pathways.md:l23",
+      "key": "d12410a9c1eef0102187/08-risk-pathways.md:l23",
       "linkText": "Section 5.5.1.6",
       "occurrence": 0,
       "ordinal": 23,
       "output_id": "08-risk-pathways.md:l23",
       "resolution": "geometry",
-      "source_id": "82eca43d7d1facd9dc72",
-      "source_page": 55,
+      "source_id": "d12410a9c1eef0102187",
+      "source_page": 57,
       "targetId": "5516-analysis-of-the-effectiveness-of-asynchronous-monitoring"
     },
     {
       "actual_href": "#82-pathway-2-targeted-undermining-of-safety-relevant-rd",
       "authoredLinkIndex": 24,
-      "expected_heading_id": "outline:56",
+      "expected_heading_id": "outline:58",
       "expected_href": "#82-pathway-2-targeted-undermining-of-safety-relevant-rd",
       "file": "08-risk-pathways.md",
-      "key": "f333cd7d8f07a5dd388a/08-risk-pathways.md:l24",
+      "key": "37d11c9569fa0fd1fb6d/08-risk-pathways.md:l24",
       "linkText": "Pathway 2",
       "occurrence": 0,
       "ordinal": 24,
       "output_id": "08-risk-pathways.md:l24",
       "resolution": "geometry",
-      "source_id": "f333cd7d8f07a5dd388a",
-      "source_page": 54,
+      "source_id": "37d11c9569fa0fd1fb6d",
+      "source_page": 56,
       "targetId": "82-pathway-2-targeted-undermining-of-safety-relevant-rd"
     },
     {
       "actual_href": "#6-overall-alignment-risk-assessment",
       "authoredLinkIndex": 25,
-      "expected_heading_id": "outline:50",
+      "expected_heading_id": "outline:52",
       "expected_href": "#6-overall-alignment-risk-assessment",
       "file": "09-overall-risk.md",
-      "key": "6d84e5b74331d64ef7e7/09-overall-risk.md:l25",
+      "key": "9be7867c3acb3bc45360/09-overall-risk.md:l25",
       "linkText": "propensities",
       "occurrence": 0,
       "ordinal": 25,
       "output_id": "09-overall-risk.md:l25",
       "resolution": "geometry",
-      "source_id": "6d84e5b74331d64ef7e7",
-      "source_page": 56,
+      "source_id": "9be7867c3acb3bc45360",
+      "source_page": 58,
       "targetId": "6-overall-alignment-risk-assessment"
     },
     {
       "actual_href": "#7-overall-monitoring-and-security-risk-assessment",
       "authoredLinkIndex": 26,
-      "expected_heading_id": "outline:52",
+      "expected_heading_id": "outline:54",
       "expected_href": "#7-overall-monitoring-and-security-risk-assessment",
       "file": "09-overall-risk.md",
-      "key": "cd147984aa4ddd495c71/09-overall-risk.md:l26",
+      "key": "8e57b4a240e9360d07a7/09-overall-risk.md:l26",
       "linkText": "monitoring and security",
       "occurrence": 0,
       "ordinal": 26,
       "output_id": "09-overall-risk.md:l26",
       "resolution": "geometry",
-      "source_id": "cd147984aa4ddd495c71",
-      "source_page": 56,
+      "source_id": "8e57b4a240e9360d07a7",
+      "source_page": 58,
       "targetId": "7-overall-monitoring-and-security-risk-assessment"
     },
     {
       "actual_href": "#8-risk-pathways",
       "authoredLinkIndex": 27,
-      "expected_heading_id": "outline:54",
+      "expected_heading_id": "outline:56",
       "expected_href": "#8-risk-pathways",
       "file": "09-overall-risk.md",
-      "key": "88d13dac0d923bb5aa89/09-overall-risk.md:l27",
+      "key": "dff606bf0a1e783a26d4/09-overall-risk.md:l27",
       "linkText": "pathway-specific analysis",
       "occurrence": 0,
       "ordinal": 27,
       "output_id": "09-overall-risk.md:l27",
       "resolution": "geometry",
-      "source_id": "88d13dac0d923bb5aa89",
-      "source_page": 56,
+      "source_id": "dff606bf0a1e783a26d4",
+      "source_page": 58,
       "targetId": "8-risk-pathways"
     }
   ],
   "flags": [],
   "schema_version": 1,
   "section_sha256": {
-    "01-introduction.md": "4a595e5148fff4b394daa6b9fcd11cf125d8e0162c0975ff1843d772970aa392",
-    "02-overview.md": "5597226320358a1341dfc943fb29443e3120446030346c9adf9f660f66098b29",
-    "03-threat-model.md": "38e35b4586b26fff2207f003f04f0f52ede43723a148cb759e2d10d6dca2e46d",
-    "04-methodology.md": "c1c66247e4794bdf0ad676f9b0666bfe791cf450bbf4e4d676d2eef3bd64f129",
-    "05-evidence.md": "fcea671d0dd6c8c6648e1edb6090c9491993c6a2ad5a8fbd47aeb869f3406ead",
-    "06-alignment-risk.md": "b680d05f376d9ee2a831b4d0ab3ba349a7cbba7258360ac350d87c15c5e3bcdd",
-    "07-monitoring-security-risk.md": "3f7ce5efc6c296577352d04ccf1dd0042a327a1dd0e9e39a1d4ca15a398a10ca",
-    "08-risk-pathways.md": "eeee2c7c45e5baf45ad3367963f6af649eb801a9b4bb52c4c5b74a3841c78fab",
-    "09-overall-risk.md": "3380668f7ae8506ce064fe8edd3cf8c563aeafa7820311fd39af524966a8341f",
-    "10-looking-forward.md": "3875fdf7540f6107adde58eb857c2cd85d10f7e9d36ca2072703b61c164a95f1",
-    "11-appendix.md": "5437b720ac01f00d977952ae8c74e4df618722b2f53df6bbc2ff9ba3894fcafc"
+    "00-changelog.md": "8f2fd4063e5bbdcdcac5cd79d78b78b554884788f42b90e989c56c750aa13e83",
+    "01-introduction.md": "450f2f48b0669eef7004f5cdf663f4d537b7c74558d3fba83fa03e27599a056e",
+    "02-overview.md": "f677ac12a3a10a0f38f50d2f037a9b957253434665757fc79356315544678827",
+    "03-threat-model.md": "499dc7e1735836f47fc28f41923d8e2a0073cd43c4412c7f2b51666d255ddc42",
+    "04-methodology.md": "da5f0cc90d00dbf56916da0b5d074f5a264d0e2d6e7533bf9c2efe62f334a390",
+    "05-evidence.md": "ef4164f90f69ce212ac22302bf8aa5291df4c20454c411e4f7bda30e975c39bb",
+    "06-alignment-risk.md": "47c727e7d0d681e7e292c31610d1d324977d9e1d1165d73cc68c58f66984ea64",
+    "07-monitoring-security-risk.md": "59d76a825e295623d27995cf534678d6715b15cebd668a84bf7a8dbdd538414d",
+    "08-risk-pathways.md": "f5cd1d5d3511eb401eb766f3b3f583ba14f91851e417d9116055e62437973b21",
+    "09-overall-risk.md": "d2525b5191fc4a7116d23f407093f65a4ea28beea6666191b8199fffd42dfbe4",
+    "10-looking-forward.md": "9c0f1ccb8667bae2cf0af81bf4dc3707d1963fbc42f6c96e14c020509aa74ba5",
+    "11-appendix.md": "04269ed9f75779332114eeb642199f4555034ef4bc3d8958b5af563c8fbf10f0"
   },
   "source_pdf": "source.pdf",
-  "source_sha256": "849004a134a9ac7fe6e5a04205b00837f243ee06047524f5ebff2591bddb5ea4",
+  "source_sha256": "de07fda57950f3a638fb64bee89cb67645583a5f73f47981ec120e717abbe129",
   "stats": {
     "exact_destinations": 28,
     "excluded": 60,

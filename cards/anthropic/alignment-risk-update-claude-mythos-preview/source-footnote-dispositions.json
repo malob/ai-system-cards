@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 1,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "de07fda57950f3a638fb64bee89cb67645583a5f73f47981ec120e717abbe129",
+  "excluded_references": [
+    {
+      "source_id": "p41:ref17@306.8,444.2",
+      "reason": "Source artifact of the April 10, 2026 print: the PDF prints superscript 17 after 'auto-mode classifiers.' with no footnote 17 on the page; note 17 is set on p.50 beside its own reference. Canonical output preserves the mark as plain <sup>17</sup>, not a footnote link."
+    }
+  ],
+  "excluded_definitions": []
+}

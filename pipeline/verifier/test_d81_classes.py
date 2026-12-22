@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE.parent / "generate"))
 import assemble  # noqa: E402
 import cellstruct as cs  # noqa: E402
 import raw_footnotes as rf  # noqa: E402
+import run  # noqa: E402
 import serialize  # noqa: E402
 import tables  # noqa: E402
 import tagtree  # noqa: E402
@@ -193,6 +194,36 @@ class IndentedParagraphReferenceTests(unittest.TestCase):
         self.assertEqual([], self._refs("Paragraph.\n\n    code[^3]\n"))
         self.assertEqual([], self._refs("- item\n\n          code[^3]\n"))
         self.assertEqual([], self._refs("- item\n\nParagraph.\n\n    code[^3]\n"))
+
+
+class PageCutParagraphTests(unittest.TestCase):
+    """run._tag_continues on hand-made tag facts (line owners per page)."""
+
+    P = lambda self, i, role="P": (("Document", 0), (role, i))
+
+    def _continues(self, prev_owner, top_owner, seq):
+        box = [72, 72, 500, 86]
+        old = dict(run._TAG_LINES), dict(run._TAG_SEQ)
+        run._TAG_LINES.update({1: [(box, prev_owner)], 2: [(box, top_owner)]})
+        run._TAG_SEQ.update({1: [prev_owner], 2: seq})
+        try:
+            return run._tag_continues({"page": 1, "lines": [{"bbox": box}]},
+                                      {"page": 2, "lines": [{"bbox": box}]})
+        finally:
+            run._TAG_LINES.clear(), run._TAG_LINES.update(old[0])
+            run._TAG_SEQ.clear(), run._TAG_SEQ.update(old[1])
+
+    def test_a_paragraph_opening_the_next_page_continues(self):
+        # alignment-risk-update-2026-12 p.11→12: untagged lines, then P 111;
+        # alignment-risk-update-claude-mythos-preview p.32→33: filed under a
+        # heading that follows
+        a = self.P(111)
+        self.assertTrue(self._continues(a, "UNTAGGED", [a, self.P(112)]))
+        self.assertTrue(self._continues(a, self.P(302, "H4"), [a, self.P(302, "H4")]))
+
+    def test_a_new_paragraph_does_not(self):
+        self.assertFalse(self._continues(self.P(111), self.P(112), [self.P(112)]))
+        self.assertFalse(self._continues(self.P(111), "UNTAGGED", [self.P(114)]))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-<!-- source: source.pdf pages 057-057 -->
+<!-- source: source.pdf pages 059-059 -->
 
-<!-- p.57 -->
+<!-- p.59 -->
 
 ## 10 Looking forward
 
@@ -12,4 +12,4 @@ Because the claims in this risk report rely in significant part on evidence abou
 
 Claude Mythos Preview appears to be more aligned than any previous model – and yet, based on its increased capabilities, we concluded that it poses a higher risk than any previous model. Were a much more capable model to be developed with similar observed propensities to Mythos Preview, we would likely assess a higher level of risk. This illustrates an important point: to keep risks low, it is not enough to maintain risk mitigations as capabilities increase – rather, we must accelerate our progress on risk mitigations.
 
-While we do not see any fundamental barriers to achieving this, success is far from guaranteed. Model capabilities continue to improve rapidly, and we expect that it will require the ongoing investment of significant resources to keep alignment risks low.
+While we do not see any fundamental barriers to achieving this at current and near-future capability levels, success is far from guaranteed. Model capabilities continue to improve rapidly, and we expect that it will require the ongoing investment of significant resources to keep risks low, even for just alignment failure modes similar to those we have identified for Mythos Preview.

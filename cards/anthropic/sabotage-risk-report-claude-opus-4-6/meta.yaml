@@ -20,6 +20,11 @@ source_url: https://assets.claude.com/f21d93f21602ead5cdbecb8c8e1c765759d9e232.p
 # (→ www.anthropic.com/document/claude-opus-4-6-risk-report) redirects to this
 # print (53 pages, Skia/PDF m146 Google Docs Renderer, 999,747 bytes, SHA-256
 # d5979442…74d670; the CDN path is its SHA-1), fetched 2026-12-21.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-21 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-opus-4-6-risk-report
 source_pages: 53
 # docling pin: the table cache (gitignored) was built 2026-12-21 with docling
 # 2.124.0 on the reviewed table-page set (pp.5, 31-32, 43-45 — every page

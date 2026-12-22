@@ -2,7 +2,7 @@
   "schema_version": 1,
   "observer_schema_version": 2,
   "pymupdf_version": "1.28.2",
-  "source_sha256": "849004a134a9ac7fe6e5a04205b00837f243ee06047524f5ebff2591bddb5ea4",
+  "source_sha256": "de07fda57950f3a638fb64bee89cb67645583a5f73f47981ec120e717abbe129",
   "page_exclusions": [
     {
       "page": 1,
@@ -19,13 +19,13 @@
       }
     },
     {
-      "page": 2,
+      "page": 3,
       "kind": "toc",
       "reason": "reviewed PDF table-of-contents page",
       "observation": {
-        "page": 2,
-        "word_count": 197,
-        "text_chars": 1212,
+        "page": 3,
+        "word_count": 198,
+        "text_chars": 1213,
         "internal_links": 38,
         "uri_links": 0,
         "drawing_count": 1,
@@ -33,13 +33,13 @@
       }
     },
     {
-      "page": 3,
+      "page": 4,
       "kind": "toc",
       "reason": "reviewed PDF table-of-contents page",
       "observation": {
-        "page": 3,
-        "word_count": 148,
-        "text_chars": 846,
+        "page": 4,
+        "word_count": 149,
+        "text_chars": 847,
         "internal_links": 21,
         "uri_links": 0,
         "drawing_count": 1,

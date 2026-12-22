@@ -1,6 +1,6 @@
-<!-- source: source.pdf pages 006-007 -->
+<!-- source: source.pdf pages 007-008 -->
 
-<!-- p.6 -->
+<!-- p.7 -->
 
 ## 3 Threat model
 
@@ -17,18 +17,7 @@
 
 **Why this is a priority threat:**
 
-- We believe that the potential magnitude of impact is in range of the very top risks we are concerned about, and that the impact is at least plausible if we assume AI capabilities roughly in line with those of human research scientists at Anthropic. AI<!-- p.7 --> models with these capabilities would likely be routinely used to carry out significant technical workflows with very little human oversight, per above.
+- We believe that the potential magnitude of impact is in range of the very top risks we are concerned about, and that the impact is at least plausible if we assume AI capabilities roughly in line with those of human research scientists at Anthropic. AI<!-- p.8 --> models with these capabilities would likely be routinely used to carry out significant technical workflows with very little human oversight, per above.
 - We also believe that prioritizing this threat will give us early experience with the kinds of problems we will need to tackle to get ahead of some of the additional risks we prioritize.
-
-### 3.1 Specific pathways
-
-Our risk assessment focuses on the following concrete pathways, which we believe are sufficiently representative of the risks we intend this report to cover:
-
-1. Broad/diffuse sandbagging on safety-relevant R&D
-2. Targeted undermining of safety-relevant R&D
-3. Code backdoors to help future misaligned models
-4. Poisoning the training data of future models
-5. Self-exfiltration and autonomous operation
-6. Persistent rogue internal deployment
 [^1]: E.g., a 50%+ proportional increase in the likelihood of a transformative global catastrophe.
 

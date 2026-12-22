@@ -1,6 +1,6 @@
-<!-- source: source.pdf pages 042-043 -->
+<!-- source: source.pdf pages 044-045 -->
 
-<!-- p.42 -->
+<!-- p.44 -->
 
 ## 6 Overall alignment risk assessment
 
@@ -11,7 +11,7 @@ Our alignment assessment found one concerning pattern of behavior: when Mythos P
 We did not observe any evidence of coherent misaligned goals during the alignment assessment, nor other propensities that would significantly increase alignment risk beyond those noted above. This implies that either:
 
 1. Mythos Preview does not possess any unknown propensities for behaviors that would increase alignment risk, or
-2. <!-- p.43 -->Mythos Preview does possess such propensities, and
+2. <!-- p.45 -->Mythos Preview does possess such propensities, and
     - a. intentionally obfuscated these propensities during the assessment, or
     - b. these propensities were not elicited during the assessment at the frequency or legibility to be detected.
 

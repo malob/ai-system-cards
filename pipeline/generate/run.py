@@ -518,8 +518,10 @@ def _line_owner(pno: int, bbox) -> object:
 def _tag_continues(prev: dict, blk: dict) -> bool:
     """The PDF's tags say the page-top block continues the previous page's
     last paragraph: both lines belong to the SAME paragraph tag (opus-5-6
-    p.100→101, P 925 on both pages), or the page-top text is left untagged
-    and the next page's first paragraph-level tag — an empty spacing
+    p.100→101, P 925 on both pages), or that paragraph is the first tag of the
+    next page while its first lines there are untagged or misfiled (alignment-
+    risk-update-2026-12 p.11→12, P 111; alignment-risk-update-claude-mythos-
+    preview p.32→33, filed under the next heading), or the page-top text is left untagged and the next page's first paragraph-level tag — an empty spacing
     paragraph counts — is the very next index, so nothing tagged was skipped
     (p.102→103: P 949 | untagged | P 950; p.176→177: P 1486 | untagged |
     empty P 1487). The sentence-end test cannot see these: the outgoing line
@@ -528,11 +530,11 @@ def _tag_continues(prev: dict, blk: dict) -> bool:
     b = _line_owner(blk["page"], blk["lines"][0]["bbox"])
     if not isinstance(a, tuple) or b is None:
         return False
-    if b == a:
+    nxt = (_TAG_SEQ.get(blk["page"]) or [None])[0]
+    if a in (b, nxt):
         return True
     if b != "UNTAGGED":
         return False
-    nxt = (_TAG_SEQ.get(blk["page"]) or [None])[0]
     return (nxt is not None and len(nxt) == len(a) and nxt[:-1] == a[:-1]
             and nxt[-1][0] == a[-1][0] and isinstance(a[-1][1], int)
             and nxt[-1][1] == a[-1][1] + 1)

@@ -540,12 +540,23 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
     # unrelated fn18 of §2). Tagged so downstream renders a plain superscript
     # instead of a dangling/mislinked [^N], and FN1 classifies it as a
     # declared source defect. An IN-band ref with a missing def is never
-    # orphaned: that is an extraction failure FN1 must keep flagging.
+    # orphaned: that is an extraction failure FN1 must keep flagging — unless
+    # the number's note sits on a LATER page beside a ref of its own, which
+    # numbering that never repeats allows only when this ref is the stray one
+    # (alignment-risk-update-claude-mythos-preview p.41 '…classifiers.17',
+    # note 17 cited and set on p.50 of the April 10 print).
     all_defs: dict[int, int] = {}
     for pno, p in enumerate(pages, 1):
         for n in p["footnotes"]:
             if str(n) != "cont":
                 all_defs.setdefault(int(n), pno)
+    page_refs = [{int(s["text"].strip()) for s in p["spans"] if s["zone"] == "fnref"}
+                 for p in pages]
+
+    def cited_later(n: int, pno: int) -> bool:
+        at = all_defs.get(n, 0)
+        return at > pno and n in page_refs[at - 1]
+
     for pno, p in enumerate(pages, 1):
         page_defs = {int(n) for n in p["footnotes"] if str(n) != "cont"}
         lo = max((d for d, pg in all_defs.items() if pg < pno), default=0)
@@ -554,7 +565,7 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
             if s["zone"] != "fnref":
                 continue
             n = int(s["text"].strip())
-            if n not in page_defs and not (lo <= n <= hi):
+            if n not in page_defs and (not (lo <= n <= hi) or cited_later(n, pno)):
                 s["orphan"] = True
     if cache:
         cache.parent.mkdir(parents=True, exist_ok=True)

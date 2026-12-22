@@ -13,6 +13,9 @@
 # High / Moderate / Low', the §5.6.1 subclaim list pp.59-60) — chips, as in
 # fable-5, mapped below and in meta.yaml.
 
+# Page numbers in these notes are those of the December 10 first print (81 pages); the December 21
+# revision this card converts adds one page before each (D81).
+
 card: anthropic/alignment-risk-update-2026-12
 status: >-
   roles seeded mechanically 2026-12-21; verified against page renders
@@ -48,7 +51,7 @@ chips:
   "Confidence: Low":      "#ffcfc9"
 
 document:
-  toc_pages: [2]     # site generates its own TOC; excluded
+  toc_pages: [3]     # site generates its own TOC; excluded
   page_number_footer: bottom-right bare integer, excluded
   # fill-geometry cell merges (D63): one drawn fill under a non-empty cell
   # that also covers an empty neighbour proves colspan/rowspan (Table 5.7.1.A's

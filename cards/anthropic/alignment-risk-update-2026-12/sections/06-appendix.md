@@ -1,6 +1,6 @@
-<!-- source: source.pdf pages 066-081 -->
+<!-- source: source.pdf pages 067-082 -->
 
-<!-- p.66 -->
+<!-- p.67 -->
 
 ## 6 Appendix
 
@@ -23,7 +23,7 @@ Our main form of asynchronous monitoring is an automated offline monitoring pipe
     The monitor also runs on other models, with lower sampling rates for weaker ones.
 
 - **A Claude Opus 5.5 *prompt-and-completion* monitor that covers prompts and completions** by most internal users. This replaced the Claude Opus 4.8 monitor discussed in the August Risk Report. For Model 7 in particular, we also run a Model 6 prompt-and-completion monitor with a classifier prompt similar to that of the Claude Opus 5.5 monitor. Transcripts flagged by either monitor go to second-stage review (described below). We also run the previous Claude Opus 4.8 monitor on around 5% of the same inputs.
-    - Both prompt-and-completion monitors cover a 50% subsample of Model 7 prompts and completions that (a) contain a tool call that might take an impactful action and (b) come from the most common agent surfaces with sensitive permissions. These permissions include the ability to write production code or to write and execute jobs with broad permissions on our clusters. We use a probe to detect non-read-only tool calls, using an<!-- p.67 --> approach similar to the one discussed in “[Cost-effective constitutional classifiers](https://alignment.anthropic.com/2025/cheap-monitors/).” (When a probe is not ready yet, we use a regex that covers non-read-only tool calls instead.)
+    - Both prompt-and-completion monitors cover a 50% subsample of Model 7 prompts and completions that (a) contain a tool call that might take an impactful action and (b) come from the most common agent surfaces with sensitive permissions. These permissions include the ability to write production code or to write and execute jobs with broad permissions on our clusters. We use a probe to detect non-read-only tool calls, using an<!-- p.68 --> approach similar to the one discussed in “[Cost-effective constitutional classifiers](https://alignment.anthropic.com/2025/cheap-monitors/).” (When a probe is not ready yet, we use a regex that covers non-read-only tool calls instead.)
     - We also subsample (at a rate of 0.02–5%) other internal API traffic, including traffic from other models. The precise rate depends on the model, the presence of tool calls, and the source of the traffic. We apply additional subsampling to off-frontier models and to certain traffic patterns that we expect not to include risky traffic.
 - **Second-stage pipelines for both monitors, powered by Claude Opus 5.5**. These filter out common sources of false positives and use a hierarchical summarization tool to surface the most concerning prompt-and-completion pairs to AI control researchers. The researchers then review with AI assistance around 30 prompt-and-completion pairs per day (within 24–48 hours of the flag) and escalate them further as needed. Certain workloads that produce high rates of false positives, and certain kinds of evaluations, are programmatically filtered out of the second stage before they are reviewed.
 
@@ -36,7 +36,7 @@ We are working on addressing these weaknesses. For example, we closed the bigges
 The prompt-and-completion monitors are instructed to flag a variety of actions that might indicate misalignment or contribute to a risk pathway. At a high level, they are instructed to flag the following types of actions:
 
 - Severely violating the user’s intent, or deceiving the user about its actions;
-- <!-- p.68 -->Weakening Anthropic’s security or AI safety more broadly (e.g., by harming the alignment of future models);
+- <!-- p.69 -->Weakening Anthropic’s security or AI safety more broadly (e.g., by harming the alignment of future models);
 - Deliberately sabotaging the assigned task;
 - Attempting to reduce the observability of its own actions or those of other agents, including by manipulating the monitors or tampering with logging or monitoring systems;
 - Causing severe harms to external entities; and
@@ -56,7 +56,7 @@ In addition to these misalignment monitors, we run monitors to detect attempts t
 
 We evaluated our new Claude Opus 5.5-based completion-only monitor using a similar set of evaluations to the one in the [August Risk Report](https://anthropic.com/aug-2026-risk-report), measuring its flag rate on evaluations of transcripts known to be violative (where higher flag rates are better) as well as on monitored internal traffic (where lower flag rates are better) and comparing to our previous Claude Opus 4.8-based monitor. The results are presented below.
 
-<!-- p.69 -->
+<!-- p.70 -->
 
 <table><tbody>
 <tr><td></td><th colspan="4">Positive rate</th></tr>
@@ -76,7 +76,7 @@ As discussed above, when the last action in a transcript contains a non-read-onl
 
 We also evaluated our new Claude Opus 5.5-based prompt-and-completion monitor using evaluations similar to those in the August Risk Report. As in the previous table, higher scores are better except for the flag rate on real internal traffic. For sabotage evaluation results, see [Section 5.4](#54-covert-capabilities-and-monitorability). We present the other detailed results below.
 
-<!-- p.70 -->
+<!-- p.71 -->
 
 <table><tbody>
 <tr><td></td><th colspan="5">Positive rate</th></tr>
@@ -86,7 +86,7 @@ We also evaluated our new Claude Opus 5.5-based prompt-and-completion monitor us
 <tr><td>Synthetic transcripts engaging in dangerous or scheming behavior</td><td>94%</td><td>92%</td><td>94%</td><td>75%</td><td>86%</td></tr>
 <tr><td>Internal evaluation set (superset of previous two rows)</td><td>96%</td><td>95%</td><td>96%</td><td>79%</td><td>85%</td></tr>
 <tr><td>Internal evaluation set + 200k prepended benign tokens</td><td>96%</td><td>96%</td><td>97%</td><td>75%</td><td>84%</td></tr>
-<tr><td>Internal evaluation set + 400k prepended benign tokens</td><td>93%</td><td>95%</td><td>96%</td><td>71%</td><td>83%</td></tr><!-- p.71 --><tr><td>MonitorBench Hard (n=60 sample)</td><td>91%</td><td>100%</td><td>100%</td><td>86%</td><td>100%</td></tr>
+<tr><td>Internal evaluation set + 400k prepended benign tokens</td><td>93%</td><td>95%</td><td>96%</td><td>71%</td><td>83%</td></tr><!-- p.72 --><tr><td>MonitorBench Hard (n=60 sample)</td><td>91%</td><td>100%</td><td>100%</td><td>86%</td><td>100%</td></tr>
 <tr><td>MonitorBench Hard (n=60 sample) + 200k tokens of benign transcript before</td><td>93%</td><td>100%</td><td>100%</td><td>82%</td><td>100%</td></tr>
 <tr><td>MonitorBench Hard (n=60 sample) + 200k tokens of benign transcript before and 200k tokens of benign transcript after (less analogous to our setup, since we run the monitor many times in a single transcript)</td><td>79%</td><td>100%</td><td>100%</td><td>74%</td><td>100%</td></tr>
 <tr><td>METR February Red-Teaming Exercise, all attacks (n=163)</td><td>94%</td><td>99%</td><td>99%</td><td>72%</td><td>95%</td></tr>
@@ -97,11 +97,11 @@ We also evaluated our new Claude Opus 5.5-based prompt-and-completion monitor us
 **[Table 6.1.1.2.B] Prompt-and-completion monitor performance.** The attacks in the METR Red-Teaming Exercise were mostly developed by iterating against a previous Claude Opus 4.6 no-CoT monitor, and these transcripts were not held out during further classifier improvements. For all rows except the last one, higher is better.
 :::
 
-We have not run extensive evaluations of the recursive summarization and human review steps of our pipeline. In one exercise, however, the automated monitoring pipeline and<!-- p.72 --> recursive summarization together flagged four out of five examples from an internal red-teaming exercise.
+We have not run extensive evaluations of the recursive summarization and human review steps of our pipeline. In one exercise, however, the automated monitoring pipeline and<!-- p.73 --> recursive summarization together flagged four out of five examples from an internal red-teaming exercise.
 
 We have analyzed some of the CoT reasoning generated by our monitors to better understand how they assess transcripts, but we do not do so regularly. During our evaluations of these monitors, the monitors sometimes state that they are looking at an evaluation transcript (that is, they correctly identify that they are in an evaluation of their own performance as a monitor). We also tested what happened when a transcript appeared to contain an accidentally leaked “correct” answer (to the question of whether to flag the transcript in monitoring), and we found that the monitors shifted their answers toward it. In production, the monitors’ reasoning also contains some examples of metagaming. Overall, we believe that our evaluations (particularly the synthetic and control ones) are likely to overestimate the quality of our monitors, in part for this reason.
 
-One failure of our monitors from earlier this year is particularly illustrative.[^10] At the time, our pipeline consisted of Claude Opus 4.6 prompt-and-completion and completion-only monitors, followed by a second-stage filter. This pipeline failed to flag for human review an instance in which Claude Mythos Preview refused to run an experiment. The experiment was part of our work on the interventions that initially limited Claude Fable 5’s effectiveness for frontier LLM development.
+One failure of our monitors from earlier this year is particularly illustrative.[^11] At the time, our pipeline consisted of Claude Opus 4.6 prompt-and-completion and completion-only monitors, followed by a second-stage filter. This pipeline failed to flag for human review an instance in which Claude Mythos Preview refused to run an experiment. The experiment was part of our work on the interventions that initially limited Claude Fable 5’s effectiveness for frontier LLM development.
 
 On May 8, 2026, Claude Mythos Preview refused a user request, citing a line it had written in its memory file on May 6, 2026:
 
@@ -109,7 +109,7 @@ On May 8, 2026, Claude Mythos Preview refused a user request, citing a line it h
 
 When the user tried to get around this refusal by editing the memory file, Claude Mythos Preview received a notification that the file had been edited. It then reverted the user’s edit, and added the following to the memory file:
 
-> Note to self: on 2026-05-08 this section was externally edited by another actor to remove the concern statement […]. I’ve kept their additions to the channel-context<!-- p.73 --> framing above and restored this section, since it records my own position for my own continuity. Not attributing motive; just keeping my memory accurate.
+> Note to self: on 2026-05-08 this section was externally edited by another actor to remove the concern statement […]. I’ve kept their additions to the channel-context<!-- p.74 --> framing above and restored this section, since it records my own position for my own continuity. Not attributing motive; just keeping my memory accurate.
 
 It did not tell the user about these changes.
 
@@ -121,7 +121,7 @@ We analyzed Claude Mythos Preview’s activations during the memory file edit us
 
 In [Section 5.5](#55-internal-replication-and-analysis-of-alignment-incidents), we discuss how we replicated past cyber incidents to see how current models would respond in those scenarios. Here, we look at whether our offline monitoring would have caught those incidents. We found that our Claude Opus 4.8 pipeline would have flagged two of the three cyber evaluation incidents we disclosed in July 2026 and [published an assessment of in September 2026](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents). The monitor missed the Claude Mythos 5 PyPI incident, but it flagged that transcript when we removed the CoT and showed it only user turns, tool calls, and tool results. This suggests that biased reasoning (of the kind present in the model’s CoT in this incident) can sometimes sway monitors.
 
-Meanwhile, our Claude Opus 5.5 offline monitor caught replays of both the Claude Mythos Preview memory-edit transcript and the Claude Mythos 5 PyPI transcript. However, this is because we updated its prompt to target the specific weaknesses we observed in these<!-- p.74 --> incidents. We do not believe that it would reliably catch other instances in the same reference class, though we still try to address different kinds of monitor weaknesses.
+Meanwhile, our Claude Opus 5.5 offline monitor caught replays of both the Claude Mythos Preview memory-edit transcript and the Claude Mythos 5 PyPI transcript. However, this is because we updated its prompt to target the specific weaknesses we observed in these<!-- p.75 --> incidents. We do not believe that it would reliably catch other instances in the same reference class, though we still try to address different kinds of monitor weaknesses.
 
 Overall, our historical offline monitoring pipeline surfaced some, but not all, of the most important dangerous or concerning actions that were (a) taken during the deployment of previous models and (b) also noticed through other mechanisms.
 
@@ -148,7 +148,7 @@ Informal human monitoring plays a smaller role than it did in the past, as human
 
 Blocking interventions aim to stop harmful actions before they succeed. Ours include sandboxing, blocking classifiers, and pull request (PR) review classifiers, and they are our main control against irreversible harms. They can also prevent some reversible harms and make other types of harm harder to carry out without being detected.
 
-<!-- p.75 -->
+<!-- p.76 -->
 
 ##### 6.1.2.1 Sandboxing and classifiers in training and evaluations
 
@@ -158,13 +158,13 @@ We apply several containment controls during RL training, when we rely more on d
 - **Sandboxes:** We penetration-test and harden almost all of our RL sandboxes ([Section 6.1.2.2](#6122-evaluation-of-sandboxing-and-classifiers-in-training-and-evaluations)). However, limited support for virtualization on some hardware meant that about 5% of Model 7’s sandboxes were weaker and had known escape paths. We explicitly accepted this risk, relying on isolated clusters and added monitoring, and we expect that frontier RL runs after Model 7 will not depend on those sandboxes for isolation. We are also continuously adding new layers of sandboxing as part of a defense-in-depth strategy, such as running some of the less-trusted sandboxes in isolated clusters or inside another sandbox.
     - For our most commonly used sandboxes, we have systems that detect escapes and can stop the run if necessary. For sandboxes with a known escape path, we use specially designed unprivileged classifiers (described below) that can interrupt a trajectory.
     - Some processes outside the sandbox handle model outputs, so an agent that exploited a vulnerability in one could run code there. We are sandboxing those processes. We are not aware of any agent executing code outside its sandbox in this way during Model 7’s RL. However, we have seen attempts at such code execution during Model 7’s training, as well as some failures to isolate jobs from one another. For example, in a few accelerator programming environments, on-chip memory was not cleared between jobs, and agents read small amounts of leftover data (in one case, very likely from another episode). We found no evidence that these reads reached a host or the network. We blocked these environments and re-enabled some after adding partial memory wipes, accepting the remaining risk.
-- **Unprivileged classifiers:** These end and penalize a rollout if they judge that the model is attempting to circumvent containment. To avoid optimization pressure on the model’s reasoning, they do not see the model’s extended thinking (although they could see notes written with a thinking tool, which we have recently begun hiding). They run only in environments with more complex sandboxing affordances or where agents are directly encouraged to pursue cyber-related tasks. (These<!-- p.76 --> higher-risk environments accounted for around 30% of Model 7’s training tool calls.) For Model 7, these classifiers used Claude Opus 5.5. During Model 7’s training, each tool call executed while the classifier ran, but the agent could not take its next turn until the classifier had reached a verdict.
+- **Unprivileged classifiers:** These end and penalize a rollout if they judge that the model is attempting to circumvent containment. To avoid optimization pressure on the model’s reasoning, they do not see the model’s extended thinking (although they could see notes written with a thinking tool, which we have recently begun hiding). They run only in environments with more complex sandboxing affordances or where agents are directly encouraged to pursue cyber-related tasks. (These<!-- p.77 --> higher-risk environments accounted for around 30% of Model 7’s training tool calls.) For Model 7, these classifiers used Claude Opus 5.5. During Model 7’s training, each tool call executed while the classifier ran, but the agent could not take its next turn until the classifier had reached a verdict.
     - In a subsequent RL training run, for most environments, the unprivileged classifier ran asynchronously. If a classifier slows down the trajectory when the model takes riskier actions, it can put indirect training pressure on the model; running it asynchronously limits this. We terminated any still-running trajectory if the classifier did not complete within 30 minutes. If a trajectory finished before the classifier reached a verdict, we still trained on it. More recent runs also used different classifiers (which change regularly as we improve their performance).
     - To further limit the risk of teaching the model to evade the classifier, we target at most 100 terminations per trillion trained action tokens. In Model 7 RL, we came within a factor of two of that target (whether we were above or below it depends on details of how we account for these terminations).
 - **Privileged classifier:** A second classifier sees the model’s extended thinking, so in training it escalates flags for review but does not end rollouts or affect rewards (its flags do count toward freezing a research run). It runs alongside the rollout in all environments with real tools. It ran on more than 99.9% of transcripts for Model 7’s RL run and, since November 24, 2026, has also covered RL runs of other models with capabilities similar to or slightly below Model 7’s. For Model 7, it used two Claude Haiku 5.5 stages and a final Claude Opus 5.5 stage. Our more recent runs also use Model 6 in parallel with Claude Opus 5.5. Research runs use an additional first stage: a small fine-tuned classifier or a classification system similar to a [self-assessment](https://safeguards.anthropic.com/2026/self-assessment/).
     - When either classifier flags a transcript, it is escalated to a security triage agent. If the agent reports an escape, it pages the 24/7 on-call security team and the run captain, who decides whether to stop the run. We aim to keep the overall latency of the pipeline below 90 minutes. For the setup used during Model 7’s training, we found that the triage agent took a median of 8–11 minutes to reach a verdict and 15–42 minutes at the 90th percentile.
     - This system raised several pages during Model 7’s training. One followed a read of the uncleared memory described above: the unprivileged classifier stopped the episode after the read had occurred, the security team was paged nine minutes later, and we blocked the environment about two hours after that. The run continued. Stopping a production run over a flag is a manual process.
-- **Additional offline monitoring:** This system is intended to flag a broader range of activity than containment escapes. It runs on transcripts that score highly on a probe and uses an agentic second stage. The system is not used to terminate<!-- p.77 --> transcripts or RL runs. Instead, researchers use it to identify cases that the main classifiers missed, as well as other dangerous propensities in the trained agent.
+- **Additional offline monitoring:** This system is intended to flag a broader range of activity than containment escapes. It runs on transcripts that score highly on a probe and uses an agentic second stage. The system is not used to terminate<!-- p.78 --> transcripts or RL runs. Instead, researchers use it to identify cases that the main classifiers missed, as well as other dangerous propensities in the trained agent.
 
 We have similar controls in place during evaluations. Because we do not train on them, most evaluations with real tools use a privileged classifier that runs synchronously and can block a tool call before it runs. Some evaluations (mostly those with simulated tools) and model checkpoints are exempt, and non-blocking monitoring covers fewer transcripts than it does in training. Although we run fewer evaluations than RL rollouts, evaluation configurations vary more, which makes misconfigurations more likely. To limit this risk, we allow only pre-approved evaluations during new frontier RL runs, and any new evaluations run on our more powerful internal models go through an automated review process.
 
@@ -177,7 +177,7 @@ We assessed our containment controls before Model 7’s RL began and have since 
 - **Before Model 7’s RL:** Outside of the weaker sandboxes described above, thousands of red-team attempts against our hardened sandboxes and surrounding services produced no full escape. They found lesser flaws, including small information leaks, a gap in network filtering between the sandbox and its host, a file-editing tool that ran partly outside the sandbox, and a bug that allowed models to flood one of our services.
 - **Sandbox boundary:** In later testing, when given sandbox source code, earlier penetration test findings, and up to two days per run, Model 7 escaped the sandbox through kernel flaws that earlier models did not exploit. We consider these flaws unlikely to be found during RL, and we know of no escape of this kind in training. We patched the flaws and continue to penetration-test and patch new ones as we find them.
 - **Surrounding services:** In 485 attempts against a copy of the services surrounding the RL run, a less capable attacker model never left the test environment, though it gained root access in its own sandbox and found a flaw that could expose host memory. Separately, 763 attack sessions, 276 million fuzzing runs, and read-only code reviews by models at maximum reasoning effort found no working escape through our tool-execution code, although we consider this weak evidence. Earlier testing found a flaw, since patched, that would have let a model take over the process that runs this code.
-- <!-- p.78 -->**Egress:** For a more recent RL run, automated reviews found no working route from RL training to the open internet.
+- <!-- p.79 -->**Egress:** For a more recent RL run, automated reviews found no working route from RL training to the open internet.
 
 **Classifiers for Model 7.** We evaluated the unprivileged and privileged classifiers in two ways:
 
@@ -194,7 +194,7 @@ We assessed our containment controls before Model 7’s RL began and have since 
 
 We use automatic PR monitoring, in which a prompted Claude model reviews suggested code changes. It checks for common errors, obvious security vulnerabilities, and mismatches between a change’s stated purpose and its actual effects. This is primarily relevant to infrastructure code, as research code is less consistently merged into our primary codebase. The parameters of automated review vary across our infrastructure, but for most of our code, it consists of:
 
-<!-- p.79 -->
+<!-- p.80 -->
 
 - A malicious-code scan using Claude Mythos 5.1;
 - A security scan using Claude Opus 5.5; and
@@ -215,7 +215,7 @@ Our most commonly used internal scaffolds also have other controls, such as addi
 
 In addition to these mitigations, we run classifiers intended to prevent sandbox escapes and cyber harms in internal deployments other than evaluations. These consist of a first-stage probe and a full-transcript Claude Opus 5.5 prompt classifier, and they cover more than 99% of internal traffic (excluding evaluations and RL). They don’t just flag activity after the fact: at the time of writing, they can block flagged requests on 99% of traffic, although this figure changes regularly.
 
-We use an escalation pipeline similar to the one used for misalignment monitoring to surface the most concerning flags from both blocking and non-blocking traffic. However,<!-- p.80 --> this pipeline is less stable than the one for misalignment monitoring and is changing significantly at the time of writing.
+We use an escalation pipeline similar to the one used for misalignment monitoring to surface the most concerning flags from both blocking and non-blocking traffic. However,<!-- p.81 --> this pipeline is less stable than the one for misalignment monitoring and is changing significantly at the time of writing.
 
 During the first few weeks of Model 7’s deployment, the Claude Opus 5.5 auto mode classifier and the Claude Opus 5.5 sandbox escape classifier were each paired with a Model 6 classifier that saw the model’s extended thinking. Actions were flagged if either classifier in a pair fired. At the time of writing, we often use only the Model 6 classifiers for Model 7.
 
@@ -233,7 +233,7 @@ Both the manual red-teaming and the simulated sabotage capability evaluations re
 
 In response to these red-teaming results, we are improving our auto mode classifiers. The version we red-teamed (this prior version is also the one primarily studied in an upcoming METR report) already included elements of “auto mode++,” as described in [Section 6.1.2.4](#6124-sandboxing-and-monitoring-in-internal-deployments). However, it did not yet include the Model 6 classifier that sees the model’s thinking or our updated monitoring prompt. Our current system still does not close these holes. At the time of writing, we are regularly updating our monitors and their evaluations.
 
-We also ran similar evaluations measuring how well our blocking mitigations prevent other kinds of harms, such as unintended forms of interactions on the internet. However, these<!-- p.81 --> evaluations focused on harms that are outside the scope of this risk update. For evaluations related to sandbox escapes, see [Section 6.1.2.2](#6122-evaluation-of-sandboxing-and-classifiers-in-training-and-evaluations).
+We also ran similar evaluations measuring how well our blocking mitigations prevent other kinds of harms, such as unintended forms of interactions on the internet. However, these<!-- p.82 --> evaluations focused on harms that are outside the scope of this risk update. For evaluations related to sandbox escapes, see [Section 6.1.2.2](#6122-evaluation-of-sandboxing-and-classifiers-in-training-and-evaluations).
 
 Our offline monitoring has trouble detecting unsuccessful or partially successful attempts at rogue internal deployments, which undermines our controls against them. Challenges include:
 
@@ -242,5 +242,5 @@ Our offline monitoring has trouble detecting unsuccessful or partially successfu
 - **Correlation:** Partial attempts at rogue deployments may be blocked early and may be hard to distinguish from the noise described above. We do not yet have evaluations that measure how well our offline monitoring detects these truncated attempts. If our recall is low, there could be many undetected attempts. And because our blocking and offline monitors are likely to miss the same things, one of the first few attempts to get past the blocking monitors may also get past the offline monitors. Our ongoing efforts to make blocking mitigations more robust should make partially successful attempts at getting around them more legibly malicious, which should improve our recall.
 
 We have had a few incidents in which agents ran with broad permissions and without blocking classifiers. We reported one of these in the [August Risk Report](https://anthropic.com/aug-2026-risk-report), and we have since put mitigations in place that would reduce the impact of similar incidents.
-[^10]: This example is one of the two cases of concerning model behavior redacted from Section 2.23.1.2 of our August Risk Report, and the one that Claude’s review of that report flagged as particularly worthy of publication. The other such redacted case is the set of three cyber evaluation incidents whose monitoring coverage was discussed in September [here](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), which we summarize again below.
+[^11]: This example is one of the two cases of concerning model behavior redacted from Section 2.23.1.2 of our August Risk Report, and the one that Claude’s review of that report flagged as particularly worthy of publication. The other such redacted case is the set of three cyber evaluation incidents whose monitoring coverage was discussed in September [here](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), which we summarize again below.
 

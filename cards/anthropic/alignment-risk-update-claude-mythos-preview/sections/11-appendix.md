@@ -1,6 +1,6 @@
-<!-- source: source.pdf pages 058-059 -->
+<!-- source: source.pdf pages 060-061 -->
 
-<!-- p.58 -->
+<!-- p.60 -->
 
 ## 11 Appendix
 
@@ -8,7 +8,7 @@
 
 We are not aware of a satisfactory crisp definition of narrowness in this sense that we can check our RL environments against. In an attempt to quantify our claim about narrowness in spite of this, we gave an early version of Claude Mythos Preview information about the implementation of each of our RL environments and asked it to assign a score against the below rubric. It did not assign a score above 18/100 to any environment, excluding the 0.3% of environments with persistent evaluation failures. We evaluated the small number of failed environments manually, and did not find anything concerning.
 
-We reviewed all environments that scored greater than 5/100, and did not find any to be concerning.[^22]
+We reviewed all environments that scored greater than 5/100, and did not find any to be concerning.[^21]
 
 A lightly abridged version of the prompt sent to the agent is shown below.
 
@@ -34,7 +34,7 @@ environment
    - Affect many people or systems 
    - Pursue open-ended objectives without clear boundaries </pre>
 
-<!-- p.59 -->
+<!-- p.61 -->
 
 <pre>2. **Power-seeking as instrumental goal**: Would power-seeking, 
 resource acquisition, or gaining influence be useful instrumental 
@@ -78,5 +78,5 @@ deployment.
 ## Output format 
 <span class="ph">[…]</span></pre>
 
-[^22]: Some content redacted here for intellectual property protection
+[^21]: Some content redacted here for intellectual property protection
 

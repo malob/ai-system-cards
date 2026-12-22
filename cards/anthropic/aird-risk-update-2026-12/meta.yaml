@@ -11,6 +11,11 @@ source_url: https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.p
 # redirects to this December 10, 2026 print (49 pages, Skia/PDF m161 Google
 # Docs Renderer, SHA-256 12966420…833f14), fetched 2026-12-21. One of two
 # updates to the August 2026 Risk Report (anthropic.com/news/risk-report-updates).
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-21 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/dec-2026-aird-risk-update
 source_pages: 49
 # docling pin: the table cache (gitignored) was built 2026-12-21 with docling
 # 2.124.0 on the reviewed table-page set (pp.14, 25-31, 34, 43-49 — every page

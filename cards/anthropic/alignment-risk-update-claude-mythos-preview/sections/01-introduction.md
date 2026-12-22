@@ -1,6 +1,6 @@
-<!-- source: source.pdf pages 004-004 -->
+<!-- source: source.pdf pages 005-005 -->
 
-<!-- p.4 -->
+<!-- p.5 -->
 
 ## 1 Introduction
 
@@ -11,7 +11,7 @@ This risk report examines whether Claude Mythos Preview poses a significant risk
 3. Our monitoring and alignment assessment have improved since Claude Opus 4.6 was released.
 4. During the development of Mythos Preview, we identified errors in our training, monitoring, evaluation, and security processes. We do not believe these errors pose significant safety risks for a model at this capability level, but they reflect a standard of rigor that would be insufficient for more capable future models.
 
-We determine that the overall risk is very low, but higher than for previous models. We believe that we will need to accelerate our progress on risk mitigations in order to keep risks low; we also believe we have an achievable path to doing so.
+We determine that the overall risk is very low, but higher than for previous models. We believe that we will need to accelerate our progress on risk mitigations if we are to keep risks low. For at least the alignment failure modes we have identified in Mythos Preview, we believe there is an achievable path to significant improvement.
 
 This report is part of our implementation of [version 3 of our Responsible Scaling Policy](https://anthropic.com/responsible-scaling-policy/rsp-v3-0).
 

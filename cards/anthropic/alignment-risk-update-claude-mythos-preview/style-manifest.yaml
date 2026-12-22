@@ -28,6 +28,9 @@
 # blockquote's left bar (pp.26-27) — a stroke, not a fill; strokes are not
 # roles here.
 
+# Page numbers in these notes are those of the April 7 first print (59 pages); the April 10
+# revision this card converts adds one page before §5.5 and two from §8 on (D81).
+
 card: anthropic/alignment-risk-update-claude-mythos-preview
 status: >-
   roles seeded mechanically 2026-12-21; verified against page renders
@@ -70,8 +73,12 @@ chips:
   Weak Mitigating Factor:       "#c6dbe1"
 
 document:
-  toc_pages: [2, 3]     # site generates its own TOC; excluded
-  page_number_footer: none
+  toc_pages: [3, 4]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded   # added by the April 10 print
+  # p.2's 'Changelog' is set in the heading face but never bookmarked; every
+  # other heading-styled line is, so this decides only that line (as in
+  # risk-report-2026-02)
+  heading_source: outline
   # fill-geometry cell merges (D63, adopted for every certified Anthropic
   # card): one drawn fill under a non-empty cell that also covers an empty
   # neighbour proves colspan/rowspan. Same table grammar; every fill here is
