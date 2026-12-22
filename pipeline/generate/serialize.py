@@ -845,6 +845,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             return None
         page = oracle_pages[fb["page"] - 1]
         raw, prev, item_x0s, text_x0 = [], None, [], None
+        right = max(l["bbox"][2] for l in lines)
         for l in lines:
             head = l["text"].lstrip()
             is_item = head[:1] in "●•◦○■▪"
@@ -861,6 +862,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 text_x0 = body[0]["bbox"][0] if body else l["bbox"][0] + 18
                 raw.append(["item", level, [l]])
             elif prev is None or gap > 0.5 * h:
+                raw.append(["para", 0, [l]])
+            # a typed NUMBERED line after a short one is a deliberate return
+            # ('Provide a brief summary of:' | '1. What the environment's…',
+            # sabotage-risk-report-claude-opus-4-6 fn 1 p.11)
+            elif (re.match(r"\d{1,2}\.\s", head)
+                  and prev["bbox"][2] < right - 40):
                 raw.append(["para", 0, [l]])
             elif raw[-1][0] == "item" and text_x0 is not None and l["bbox"][0] < text_x0 - 6:
                 raw.append(["para", 0, [l]])
