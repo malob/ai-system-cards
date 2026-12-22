@@ -14,8 +14,10 @@ Recommendation: *fix* / *tolerate* / *owner call*.
 ## Owner decisions (walkthrough, 2026-12-21)
 
 Each item was shown as a PDF | site composite
-(`docs/experiments/25-risk-batch-sweep/walkthrough/`). None is implemented yet;
-approved fixes land as one batch of classes.
+(`docs/experiments/25-risk-batch-sweep/walkthrough/`). Every approved fix is
+implemented (D81; after-shots in `walkthrough/after/`, the published cards'
+other changes in `hunks-d81/`). The tables below are kept as the record of what
+was wrong; only the items under **Leave** are still open on the site.
 
 - **Fix:** A1, A2, B1, B2, B3, B4, B5, B6, B7, B9, C1, C2, C3, C9, C13.
 - **Leave:** B8 (looks fine as it is), C4 (a linked email address is a fine

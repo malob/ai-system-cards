@@ -2504,3 +2504,57 @@ published) and gain a short "Linked documents also in this archive" block
 listing only the archived documents that document — or that section — links
 to, with the archive's Markdown version of each and, for a page-specific
 link, the section file holding that page.
+
+## D81 — the known-defects walkthrough; tags settle cell structure; two re-onboarded updates (2026-12-21)
+
+The owner went through every known defect as PDF | site composites
+(`docs/known-defects.md`, composites under
+`docs/experiments/25-risk-batch-sweep/walkthrough/`) and decided each: fix
+A1–A2, B1–B7, B9, C1–C3, C9, C13; leave B8, C4–C8, C10, C11; C12 was already
+right. Two standing rules came with it:
+
+- **Published cards may change when the change improves them.** Byte identity
+  is an alarm, not a goal: each moved hunk is checked against the PDF and
+  reported, and deploying still needs the owner's word.
+- **A line that wraps because the PDF's column is narrow is not a break.** The
+  same goes for a return typed only to make text fit one ('Claude' /
+  'Mythos 5'). In a cell, a line boundary without a blank line is kept only
+  between separate statements ('Lower CI' / '(global)', '94.4%' / '±1.3%',
+  'Inserts:' / the quoted text, a short label line).
+
+**Tags settle cell structure.** B2–B7, C1–C3 and C9 were one gap: geometry
+guesses at what the PDF's structure tree records. `generate/tagtree.py` reads
+the tree (paragraphs, typed blank lines, nested lists, soft returns, styles);
+`generate/cellstruct.py` runs once per complete logical table, finds each cell
+by its exact text, leaves an agreeing cell byte-for-byte alone and rebuilds
+the rest. All but five of about 5,500 cells in the archive are located. Where
+a page break cuts a paragraph, the export leaves its remainder untagged or
+files it under a neighbouring cell or the next heading; each such line returns
+to the column it sits in. A cut row now carries its page label at the cut.
+`_bold_cell_leads` became redundant and was deleted; the other geometric
+passes still earn their place (tested one at a time).
+
+**Other classes.** Table links take their own rects' text and their own
+occurrence; a paragraph at a list item's text indent belongs to the item
+(fable-5-2 p.102 is not one: boxes separate it); words italic inside a heading
+stay italic; a note's lead-in ending in ':' keeps its break; long bare URLs
+wrap on phones (three published cards scrolled sideways). A paragraph whose
+tag opens the next page continues however its first lines are filed. Verifier:
+RF1 reads indented code as CommonMark does (a four-space paragraph inside an
+item is displayed); TB2 gives the cells beside a cut one the row's first page;
+the oracle marks a footnote reference as a source artifact when its number's
+note sits on a later page beside a reference of its own.
+
+**Two of the five risk documents had moved.** The live check D80 added showed
+the publisher's pointers no longer served what was archived. Under D66 both
+were re-onboarded before first publication: the December Alignment Risk
+Update's December 21 revision (82pp; credits METR's embedded evaluators) and
+the Mythos Preview update's April 10 revision (61pp; the transparency page
+still links the April 7 print). Comparing old and new canon word by word shows
+only the publisher's edits, after it exposed three paragraphs our seam rule
+split. The April 10 print cites a footnote 17 on p.41 that it does not define;
+it is printed as a bare superscript under an exact RF1 disposition.
+
+**D80 merged** (owner, 2026-12-21: this session takes over merging it). All 14
+cards record their pointers and earlier prints; 306 links between archived
+documents, 0 live-check failures.
