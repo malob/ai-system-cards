@@ -2320,3 +2320,40 @@ Known residual, deferred as its own class: notes with internal paragraph and
 list structure (Sabotage fn 1, February fn 26) are flattened. Fixing it means
 blank-line continuations in footnote definitions across the serializer, the
 projection, RF1 and the dangling-footnote check.
+
+### D79 addendum 3 — classes from the inspection sweep (experiment 25, 2026-12-21)
+
+Round 1 (13 agents, 374 units, 312 clean) found what the gates cannot see;
+the fixes, each a class (details and the recorded residuals in
+`docs/experiments/25-risk-batch-sweep/README.md`):
+
+- **Cell span choice**: the restyler keeps a span instance in its own
+  column and, for a key repeated inside one cell, takes the next one in
+  reading order (invented blank lines, February pp.11 and 53).
+- **Mid-word column breaks** join tight (no trailing space, letter then
+  lowercase): Mythos p.46, February pp.104–105, and certified
+  gemini-4-carbon p.32 'inverse-probability-weighted' (PDF-verified; owner
+  approval pending; Carbon T1 minors 1 → 2 because the oracle keeps the
+  space).
+- **Footnotes with paragraphs and lists** become GFM continuation blocks;
+  the projection and RF1 accept a blank line only before a four-space
+  continuation (definitions close every section). February fn 39's two
+  lists had merged and inverted its meaning.
+- **Renderer**: roman sub-lists and a one-item 'a.' list render as ordered
+  lists (Argon's roman lists change on the live site; owner approval
+  pending); footnote references in headings stay out of anchors and the TOC.
+- **Tables**: an unlocatable all-th row in a fragment with no dark header
+  band is data; a chip-terminated label line closes its paragraph; a ruled
+  table's column regions start only at drawn rules; the run restyler leaves
+  bulleted cells to the list builder; the grid's empty-column adoption
+  tolerates baked footnote digits. `cell_run_restyle` is enabled for the AI
+  R&D update (its page-tall roadmap cells).
+- **Mutation schema**: a class may run fewer than per_class trials when the
+  card has fewer eligible sites.
+
+Decided, not changed: list-item continuation paragraphs keep the fable-5-2
+p.102 convention (a plain paragraph after the list); making list items carry
+paragraphs would move several certified cards and is the owner's call.
+Recorded residuals: in-cell breaks without punctuation (February pp.83–84),
+links and bulleted cells in the AI R&D update's page-tall cells, heading
+inline emphasis, cut-row page-label placement, and a few cosmetic minors.
