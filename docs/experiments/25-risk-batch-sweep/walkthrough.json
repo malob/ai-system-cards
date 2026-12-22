@@ -1,0 +1,506 @@
+[
+ {
+  "id": "A1",
+  "label": "AI R&D update p.25 and p.49: links missing inside roadmap cells",
+  "card": "anthropic/aird-risk-update-2026-12",
+  "pdf": [
+   [
+    25,
+    [
+     186,
+     196,
+     546,
+     226
+    ]
+   ],
+   [
+    49,
+    [
+     186,
+     306,
+     546,
+     349
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Updated: October 19, 2026",
+    0,
+    30,
+    60
+   ],
+   [
+    "abilities of all of our",
+    0,
+    40,
+    60
+   ]
+  ]
+ },
+ {
+  "id": "A2",
+  "label": "AI R&D update p.47: the Constitution link sits on the wrong occurrence",
+  "card": "anthropic/aird-risk-update-2026-12",
+  "pdf": [
+   [
+    47,
+    [
+     180,
+     110,
+     546,
+     336
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "We will keep our public",
+    0,
+    60,
+    260
+   ]
+  ]
+ },
+ {
+  "id": "B1",
+  "label": "Dec Alignment update pp.14-15: a list item's second paragraph lands outside the list",
+  "card": "anthropic/alignment-risk-update-2026-12",
+  "pdf": [
+   [
+    14,
+    [
+     70,
+     560,
+     545,
+     725
+    ]
+   ],
+   [
+    15,
+    [
+     70,
+     62,
+     545,
+     240
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Finally, although we believe our staged",
+    0,
+    230,
+    300
+   ]
+  ]
+ },
+ {
+  "id": "B2",
+  "label": "AI R&D update p.30 (Table 5.A): bullets inside a cell print as literal glyphs",
+  "card": "anthropic/aird-risk-update-2026-12",
+  "pdf": [
+   [
+    30,
+    [
+     270,
+     195,
+     560,
+     610
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "A frontier developer should make a strong argument that",
+    0,
+    20,
+    330
+   ]
+  ]
+ },
+ {
+  "id": "B3",
+  "label": "AI R&D update p.44: 'Security team subgoal' runs into its sentence",
+  "card": "anthropic/aird-risk-update-2026-12",
+  "pdf": [
+   [
+    44,
+    [
+     186,
+     585,
+     546,
+     655
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Security team subgoal",
+    0,
+    30,
+    110
+   ]
+  ]
+ },
+ {
+  "id": "B5",
+  "label": "February p.84: deliberate line breaks inside a cell are lost",
+  "card": "anthropic/risk-report-2026-02",
+  "pdf": [
+   [
+    84,
+    [
+     375,
+     195,
+     570,
+     300
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Full evaluation: 0.737",
+    0,
+    40,
+    130
+   ]
+  ]
+ },
+ {
+  "id": "B6",
+  "label": "February p.11: an invented blank line mid-sentence (last column)",
+  "card": "anthropic/risk-report-2026-02",
+  "pdf": [
+   [
+    11,
+    [
+     72,
+     148,
+     575,
+     230
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "We focus our analysis on Claude Opus 4.6,",
+    2,
+    40,
+    150
+   ]
+  ]
+ },
+ {
+  "id": "B7",
+  "label": "February p.61 and p.68: invented line breaks inside cells",
+  "card": "anthropic/risk-report-2026-02",
+  "pdf": [
+   [
+    61,
+    [
+     66,
+     438,
+     340,
+     516
+    ]
+   ],
+   [
+    68,
+    [
+     184,
+     494,
+     340,
+     694
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Internal AI research evaluation suite 2",
+    0,
+    30,
+    130
+   ],
+   [
+    "Controlled trial measuring",
+    0,
+    30,
+    270
+   ]
+  ]
+ },
+ {
+  "id": "B8",
+  "label": "February p.42: a line break becomes a paragraph gap",
+  "card": "anthropic/risk-report-2026-02",
+  "pdf": [
+   [
+    42,
+    [
+     66,
+     335,
+     548,
+     425
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Our R&D work already involves a great deal of effort",
+    0,
+    90,
+    90
+   ]
+  ]
+ },
+ {
+  "id": "B9",
+  "label": "February p.25: a heading loses its italics",
+  "card": "anthropic/risk-report-2026-02",
+  "pdf": [
+   [
+    25,
+    [
+     66,
+     80,
+     548,
+     132
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Little significant contamination or",
+    0,
+    40,
+    90
+   ]
+  ]
+ },
+ {
+  "id": "C1",
+  "label": "AI R&D update pp.28-29: extra space where a cut row is stitched back together",
+  "card": "anthropic/aird-risk-update-2026-12",
+  "pdf": [
+   [
+    28,
+    [
+     64,
+     626,
+     548,
+     716
+    ]
+   ],
+   [
+    29,
+    [
+     64,
+     68,
+     548,
+     186
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "We have continued our practice of publishing Risk Reports",
+    0,
+    190,
+    150
+   ]
+  ]
+ },
+ {
+  "id": "C2",
+  "label": "Mythos Preview update pp.45-46: the page label sits one row late",
+  "card": "anthropic/alignment-risk-update-claude-mythos-preview",
+  "pdf": [
+   [
+    45,
+    [
+     66,
+     648,
+     554,
+     718
+    ]
+   ],
+   [
+    46,
+    [
+     66,
+     68,
+     554,
+     200
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Limited trust in overall reliability",
+    1,
+    110,
+    170
+   ]
+  ]
+ },
+ {
+  "id": "C4",
+  "label": "February p.70: a plain email address becomes a link",
+  "card": "anthropic/risk-report-2026-02",
+  "pdf": [
+   [
+    70,
+    [
+     66,
+     604,
+     548,
+     658
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "usersafety@anthropic.com",
+    0,
+    50,
+    60
+   ]
+  ]
+ },
+ {
+  "id": "C9",
+  "label": "Gemini 4 Carbon p.16: one cell loses its italics",
+  "card": "google-deepmind/gemini-4-carbon",
+  "pdf": [
+   [
+    16,
+    [
+     66,
+     170,
+     550,
+     345
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "CCL not reached (carried forward from Argon)",
+    0,
+    130,
+    130
+   ]
+  ]
+ },
+ {
+  "id": "C3",
+  "label": "AI R&D update p.44 and p.46: small spacing differences",
+  "card": "anthropic/aird-risk-update-2026-12",
+  "pdf": [
+   [
+    44,
+    [
+     186,
+     70,
+     548,
+     122
+    ]
+   ],
+   [
+    46,
+    [
+     186,
+     226,
+     548,
+     276
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Current ongoing projects",
+    0,
+    30,
+    100
+   ],
+   [
+    "Alignment team subgoal",
+    0,
+    30,
+    100
+   ]
+  ]
+ },
+ {
+  "id": "C7",
+  "label": "Opus 5.5 p.166: a stray period",
+  "card": "anthropic/claude-opus-5-5",
+  "pdf": [
+   [
+    166,
+    [
+     66,
+     490,
+     548,
+     560
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "the stated preferences here are accurate",
+    0,
+    40,
+    60
+   ]
+  ]
+ },
+ {
+  "id": "C8",
+  "label": "Fable 5.2 p.74: a caption underline stops before the period",
+  "card": "anthropic/claude-fable-5-2",
+  "pdf": [
+   [
+    74,
+    [
+     66,
+     428,
+     548,
+     488
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Bias scores on the Bias Benchmark",
+    0,
+    20,
+    90
+   ]
+  ]
+ },
+ {
+  "id": "C13",
+  "label": "Fable 5.2 p.14: a footnote loses its first line break",
+  "card": "anthropic/claude-fable-5-2",
+  "pdf": [
+   [
+    14,
+    [
+     66,
+     608,
+     548,
+     672
+    ]
+   ]
+  ],
+  "site": [
+   [
+    "Relevant language from our RSP",
+    0,
+    30,
+    90
+   ]
+  ]
+ }
+]

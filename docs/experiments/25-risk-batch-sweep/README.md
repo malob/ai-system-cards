@@ -46,7 +46,9 @@ de-duplication (comparators and linters often flag the same defect).
   decision.
 - *In-cell deliberate line breaks without punctuation* (Feb pp.83–84 §5.4):
   the fit test overfires in these narrow cells (`cell_fit_breaks` broke
-  almost every line); text is intact and in order.
+  almost every line); text is intact and in order. *Corrected 2026-12-21:* the
+  structure tags do mark each result as its own paragraph, so this is fixable
+  from the tags; see `docs/known-defects.md` B5.
 - *Links in page-tall cells* (aird p.25 'Updated', p.47 'Constitution' on
   the wrong occurrence, p.49 the second 'bug bounty'): the in-table link
   injector's context matching fails in these cells.
