@@ -23,7 +23,11 @@ const decode = (s) =>
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ');
-const text = (html) => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+// a tag ends at the first '>' outside a quoted attribute value: serialized
+// attributes may contain a raw '>' (an archive link's title names documents
+// and URLs, D80), which a bare /<[^>]+>/ would cut short, leaking markup
+const TAG = /<(?:[^>"']|"[^"]*"|'[^']*')*>/g;
+const text = (html) => decode(html.replace(TAG, ' ')).replace(/\s+/g, ' ').trim();
 
 // card pages live at dist/<vendor>/<slug>/index.html (home/404/og/assets don't match)
 async function cardPages() {

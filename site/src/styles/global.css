@@ -77,6 +77,48 @@ a:hover { text-decoration-color: var(--accent); }
   text-decoration-style: dotted;
 }
 .article a[href^="http"] { text-decoration-style: solid; }
+/* A citation of another document this archive hosts opens the archive's page
+   (D80): dashed — it stays in the archive but leaves this document. The empty
+   companion link after it opens the publisher's original; its icon is
+   CSS-generated, like the heading anchors' "#", so no text enters the
+   article (selection, copy, search). Sidenotes clone footnotes outside
+   .article, so they carry the same treatment. */
+:is(.article, .sidenote) a.xdoc { text-decoration-style: dashed; }
+:is(.article, .sidenote) a.xdoc-src {
+  /* text-sized and on the baseline (owner: the 0.72em superscript arrow was
+     too small to see or tap) */
+  margin-left: 0.08em;
+  /* --ink-soft, not --ink-faint: the arrow is a control and needs contrast
+     (5.3:1 on paper in light mode, 6.6:1 in dark; --ink-faint is 2.8:1) */
+  color: var(--ink-soft);
+  text-decoration: none;
+  /* a tap target bigger than the glyph (about 20 x 22 px and up): padding
+     grows the hit area, the negative right margin keeps the following text
+     where it was, and position:relative puts the arrow above that text for
+     hit-testing so the overlap belongs to it. Vertical padding stays small:
+     the reading font's line box is already tall, and more would overlap an
+     arrow on the next line (measured at 390, 768 and 1100 px, D80). */
+  position: relative;
+  padding: 0.1em 0.45em 0.1em 0.05em;
+  margin-right: -0.45em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* the external-link icon (a box with an arrow leaving it), drawn as an SVG
+   mask in the link's colour: the "↗" character is not in the reading font,
+   so it fell back to a thin system-symbol arrow that looked out of place
+   (owner). The SVG looks the same everywhere and scales with the text. */
+:is(.article, .sidenote) a.xdoc-src::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 4h7v7M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:is(.article, .sidenote) a.xdoc-src:hover { color: var(--accent); }
 
 /* --- masthead ------------------------------------------------------------ */
 
@@ -595,9 +637,16 @@ a:hover { text-decoration-color: var(--accent); }
 .pagemark:hover { color: var(--accent); }
 /* Page markers need the centered text column to have a left gutter; that
    holds from 920px up (medium tier). Below 920px (narrow tier) the column
-   fills the viewport with no gutter, so the markers drop out. They stay
-   visible continuously from there through the sidebar tier (>=1208px). */
-@media (max-width: 919px) { .pagemark { display: none; } }
+   fills the viewport with no gutter, so the labels drop out — but the anchor
+   keeps a zero-width layout box, because a link from another archived
+   document opens #p-N and a display:none target cannot be scrolled to
+   (D80). visibility:hidden also keeps it out of the tab order and the
+   accessibility tree, as display:none did. */
+@media (max-width: 919px) {
+  .pagemark { visibility: hidden; pointer-events: none; left: 0; width: 0; }
+}
+/* a page opened at its marker clears the sticky masthead, like a heading */
+.pagemark { scroll-margin-top: 4rem; }
 
 /* a marker that sits alone between blocks collapses its host paragraph
    (tagged in the renderer; a CSS :only-child test would wrongly match prose

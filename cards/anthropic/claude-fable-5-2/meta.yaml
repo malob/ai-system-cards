@@ -9,6 +9,11 @@ source_url: https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.p
 # The canonical pointer https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card
 # redirects to this November 9, 2026 print (264 pages, Skia/PDF m159 Google
 # Docs Renderer, SHA-256 bb548a5d…bfc259), fetched 2026-11-09.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-21 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card
 source_pages: 264
 # docling pin: the table cache (gitignored) was built 2026-11-09 with docling
 # 2.124.0 on the reviewed table-page set (pp.16, 37, 60-61, 64-65, 67, 69,

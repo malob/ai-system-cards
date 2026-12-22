@@ -1,8 +1,10 @@
 // Load system cards from the repo's cards/ directory: metadata, stitched
 // markdown (with site-specific preprocessing), and per-card asset URLs.
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
+import { buildArchiveIndex } from './archive-links.js';
 import { CARDS_ROOT, listCardDirectories } from './card-inventory.js';
 import {
   assertSafeAuthoredMarkdown,
@@ -175,6 +177,38 @@ export function siteMarkdown(vendor, slug, assetBase) {
   return siteMarkdownFromText(stitchedMarkdown(vendor, slug), assetBase);
 }
 
+// The pages a card's site page anchors (`id="p-N"`): every page marker the
+// site transform above turns into a pagemark.
+export function markedPages(markdown) {
+  return [...new Set([...markdown.matchAll(/<!--\s*p\.(\d+)\s*-->/g)].map((m) => Number(m[1])))]
+    .sort((a, b) => a - b);
+}
+
+// What the archive hosts, for re-pointing links between archived documents
+// (archive-links.js, D80): each card's archived bytes (SHA-1, the publisher
+// CDN's own path key), its meta.yaml `source_url`, `canonical_urls` (the
+// publisher's pointers to the current revision) and `prior_revisions` (earlier
+// prints of the same document), and the pages its site page anchors.
+let archiveDocumentsCache = null;
+export function archiveDocuments() {
+  archiveDocumentsCache ??= listCards().map(({ vendor, slug, meta }) => ({
+    id: `${vendor}/${slug}`,
+    title: meta.title,
+    sha1: createHash('sha1')
+      .update(readFileSync(join(CARDS_ROOT, vendor, slug, 'source.pdf')))
+      .digest('hex'),
+    sourceUrl: meta.source_url,
+    canonicalUrls: meta.canonical_urls,
+    priorRevisions: meta.prior_revisions ?? [],
+    pages: markedPages(stitchedMarkdown(vendor, slug)),
+  }));
+  return archiveDocumentsCache;
+}
+
+export function archiveIndex() {
+  return buildArchiveIndex(archiveDocuments());
+}
+
 // Top-level section groups: consecutive section files form one group until a
 // file that OPENS with a level-2 heading starts the next (the pipeline splits
 // big sections into 06a/06b… for its own reasons; only the first part carries
@@ -269,6 +303,8 @@ export function portableMarkdown(vendor, slug, absoluteAssetBase, urls = {}) {
   );
   return [
     ...exportHeader(meta, links, `Complete ${(meta.doc_type ?? 'system card').toLowerCase()}.`),
+    // documents this text links to that the archive also hosts (D80)
+    ...(urls.archiveLookup ? [urls.archiveLookup, ''] : []),
     '## Contents (each section is a standalone markdown file)',
     '',
     ...toc,
@@ -294,6 +330,7 @@ export function portableSectionMarkdown(vendor, slug, group, absoluteAssetBase, 
     (group.pages ? ` (pp. ${group.pages[0]}–${group.pages[1]} of the PDF).` : '.');
   return [
     ...exportHeader(meta, links, note),
+    ...(urls.archiveLookup ? [urls.archiveLookup, ''] : []),
     portableBody(group.md, absoluteAssetBase),
     '',
   ].join('\n');

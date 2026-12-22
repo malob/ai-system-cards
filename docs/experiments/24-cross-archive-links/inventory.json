@@ -1,0 +1,4287 @@
+{
+  "generated": "2026-12-22",
+  "archive": [
+    {
+      "id": "anthropic/claude-opus-5-6",
+      "title": "Claude Opus 5.6 & Claude Sonnet 5.6",
+      "sha1": "7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9",
+      "sourceUrl": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-opus-5-6-sonnet-5-6-system-card"
+      ],
+      "priorRevisions": [],
+      "markedPages": 269
+    },
+    {
+      "id": "google-deepmind/gemini-4-carbon",
+      "title": "Gemini 4 Carbon",
+      "sha1": "c9f5cf98942e1c56874cb4ff98eefceab5242f27",
+      "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "canonicalUrls": [],
+      "priorRevisions": [],
+      "markedPages": 90
+    },
+    {
+      "id": "anthropic/claude-fable-5-2",
+      "title": "Claude Fable 5.2 & Claude Mythos 5.2",
+      "sha1": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "sourceUrl": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
+      ],
+      "priorRevisions": [],
+      "markedPages": 257
+    },
+    {
+      "id": "google-deepmind/gemini-4-argon",
+      "title": "Gemini 4 Argon",
+      "sha1": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "canonicalUrls": [],
+      "priorRevisions": [],
+      "markedPages": 212
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "title": "Claude Opus 5.5",
+      "sha1": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "sourceUrl": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-opus-5-5-system-card"
+      ],
+      "priorRevisions": [],
+      "markedPages": 223
+    },
+    {
+      "id": "anthropic/claude-fable-5-1",
+      "title": "Claude Fable 5.1 & Claude Mythos 5.1",
+      "sha1": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "sourceUrl": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card"
+      ],
+      "priorRevisions": [],
+      "markedPages": 206
+    },
+    {
+      "id": "anthropic/risk-report-2026-08",
+      "title": "Risk Report: August 2026",
+      "sha1": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "sourceUrl": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/aug-2026-risk-report"
+      ],
+      "priorRevisions": [],
+      "markedPages": 180
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "title": "Claude Opus 5",
+      "sha1": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "sourceUrl": "https://www-cdn.anthropic.com/ceaf5c7ff2783855203fde8208ec311252dced5b/Claude%20Opus%205%20System%20Card.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-opus-5-system-card"
+      ],
+      "priorRevisions": [
+        {
+          "sha1": "c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48",
+          "label": "July 24, 2026 first print"
+        },
+        {
+          "sha1": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+          "label": "July 24, 2026 reprint"
+        }
+      ],
+      "markedPages": 192
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "title": "Claude Fable 5 & Claude Mythos 5",
+      "sha1": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "sourceUrl": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+        "https://anthropic.com/claude-mythos-5-system-card"
+      ],
+      "priorRevisions": [
+        {
+          "sha1": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+          "label": "June 9, 2026 first print"
+        },
+        {
+          "sha1": "2f9323abbcc4abe219577539efe19a623c9ca2bd",
+          "label": "June 11, 2026 revision"
+        }
+      ],
+      "markedPages": 309
+    }
+  ],
+  "totals": {
+    "hostedLinks": 218,
+    "pageAnchored": 4,
+    "byMatch": {
+      "canonical-url": 93,
+      "source-url": 19,
+      "exact-bytes": 70,
+      "prior-revision": 36
+    },
+    "unhostedDocumentLinks": 161
+  },
+  "bySourceTarget": [
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "target": "anthropic/claude-fable-5",
+      "total": 5,
+      "kinds": {
+        "prior-revision": 3,
+        "canonical-url": 2
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "target": "anthropic/claude-opus-5",
+      "total": 17,
+      "kinds": {
+        "prior-revision": 16,
+        "canonical-url": 1
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "target": "anthropic/risk-report-2026-08",
+      "total": 10,
+      "kinds": {
+        "exact-bytes": 3,
+        "canonical-url": 7
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "target": "anthropic/claude-fable-5",
+      "total": 2,
+      "kinds": {
+        "exact-bytes": 2
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "target": "anthropic/claude-fable-5-1",
+      "total": 13,
+      "kinds": {
+        "exact-bytes": 13
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "target": "anthropic/claude-opus-5",
+      "total": 2,
+      "kinds": {
+        "prior-revision": 2
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "target": "anthropic/claude-opus-5-5",
+      "total": 35,
+      "kinds": {
+        "exact-bytes": 24,
+        "canonical-url": 11
+      }
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "target": "anthropic/risk-report-2026-08",
+      "total": 11,
+      "kinds": {
+        "exact-bytes": 3,
+        "canonical-url": 8
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "target": "anthropic/claude-fable-5",
+      "total": 6,
+      "kinds": {
+        "prior-revision": 3,
+        "canonical-url": 3
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "target": "anthropic/claude-fable-5",
+      "total": 1,
+      "kinds": {
+        "exact-bytes": 1
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "target": "anthropic/claude-fable-5-1",
+      "total": 23,
+      "kinds": {
+        "exact-bytes": 22,
+        "canonical-url": 1
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "target": "anthropic/claude-opus-5",
+      "total": 3,
+      "kinds": {
+        "prior-revision": 3
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "target": "anthropic/risk-report-2026-08",
+      "total": 11,
+      "kinds": {
+        "canonical-url": 11
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "target": "anthropic/claude-fable-5-1",
+      "total": 3,
+      "kinds": {
+        "canonical-url": 3
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "target": "anthropic/claude-fable-5-2",
+      "total": 19,
+      "kinds": {
+        "canonical-url": 19
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "target": "anthropic/claude-opus-5",
+      "total": 1,
+      "kinds": {
+        "canonical-url": 1
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "target": "anthropic/claude-opus-5-5",
+      "total": 7,
+      "kinds": {
+        "canonical-url": 7
+      }
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "target": "anthropic/risk-report-2026-08",
+      "total": 8,
+      "kinds": {
+        "canonical-url": 8
+      }
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "target": "anthropic/claude-fable-5",
+      "total": 20,
+      "kinds": {
+        "prior-revision": 9,
+        "canonical-url": 9,
+        "exact-bytes": 2
+      }
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "target": "anthropic/claude-opus-5",
+      "total": 2,
+      "kinds": {
+        "canonical-url": 2
+      }
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "target": "google-deepmind/gemini-4-argon",
+      "total": 19,
+      "kinds": {
+        "source-url": 19
+      }
+    }
+  ],
+  "hosted": [
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 2,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://www.anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 20,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "canonical-url",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 20,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 22,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 23,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 32,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 33,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 35,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 46,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 61,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 63,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 75,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 81,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www.anthropic.com/claude-opus-5-system-card",
+      "target": "anthropic/claude-opus-5",
+      "match": "canonical-url",
+      "print": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 85,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 86,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 90,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 102,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 110,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 120,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 121,
+      "footnote": false,
+      "text": "Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 137,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 148,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 151,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 155,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 163,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 163,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "canonical-url",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 165,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "canonical-url",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 194,
+      "footnote": false,
+      "text": "our recent assessment",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 219,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 229,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 235,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 240,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 255,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
+      "sourcePage": 270,
+      "footnote": false,
+      "text": "Claude Fable 5.2 and Claude Mythos 5.2 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "target": "anthropic/claude-fable-5-2",
+      "match": "canonical-url",
+      "print": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "safety arguments",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 18,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 20,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 30,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 30,
+      "footnote": false,
+      "text": "Gemini 4 Argon report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "Gemini 4 Argon report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 39,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 41,
+      "footnote": false,
+      "text": "Gemini 4 Argon report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 42,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 42,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 43,
+      "footnote": false,
+      "text": "Gemini 4 Argon report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 44,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 45,
+      "footnote": false,
+      "text": "Gemini 4 Argon Safety and Security Report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 46,
+      "footnote": false,
+      "text": "Gemini 4 Argon report",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 82,
+      "footnote": false,
+      "text": "Section 6.1 of the Gemini 4 Argon Safety & Security Report.",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=203",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": 203,
+      "anchoredPage": 203
+    },
+    {
+      "source": "google-deepmind/gemini-4-carbon",
+      "sourcePage": 82,
+      "footnote": false,
+      "text": "Gemini 4 Argon",
+      "href": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "target": "google-deepmind/gemini-4-argon",
+      "match": "source-url",
+      "print": "bc63c1f3da19279bfe1005c8b2b02983da577706",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 2,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "exact-bytes",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 13,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 14,
+      "footnote": false,
+      "text": "Risk Report",
+      "href": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "exact-bytes",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 16,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 23,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 32,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 33,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 35,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 35,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 38,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 39,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 43,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 45,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 56,
+      "footnote": false,
+      "text": "Claude Fable 5.1",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 56,
+      "footnote": false,
+      "text": "Claude Opus 5.5",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 57,
+      "footnote": false,
+      "text": "Claude Opus 5.5",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 57,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 70,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 75,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 81,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 83,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 83,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf#page=83.26",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": 83,
+      "anchoredPage": 83
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 84,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 84,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 86,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 91,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "exact-bytes",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 91,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 98,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 98,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 100,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 101,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 101,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 103,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 121,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 122,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 130,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 138,
+      "footnote": false,
+      "text": "previous system cards",
+      "href": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "exact-bytes",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 145,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 147,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 149,
+      "footnote": false,
+      "text": "Claude Opus 5.5",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 149,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 155,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 156,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 156,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 158,
+      "footnote": false,
+      "text": "previous system cards",
+      "href": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "exact-bytes",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 158,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://anthropic.com/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 158,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 159,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 161,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 161,
+      "footnote": false,
+      "text": "Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 175,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 185,
+      "footnote": false,
+      "text": "Claude Opus 5.5",
+      "href": "https://anthropic.com/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 185,
+      "footnote": false,
+      "text": "that system card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 213,
+      "footnote": false,
+      "text": "Opus 5.5",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 225,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf#page=83.26",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": 83,
+      "anchoredPage": 83
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 226,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "canonical-url",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 241,
+      "footnote": false,
+      "text": "Claude Opus 5.5 System Card",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf#page=83.26",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": 83,
+      "anchoredPage": 83
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 249,
+      "footnote": false,
+      "text": "Opus 5.5",
+      "href": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5-5",
+      "match": "exact-bytes",
+      "print": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "sourcePage": 249,
+      "footnote": false,
+      "text": "Fable 5.1",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 2,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 12,
+      "footnote": false,
+      "text": "August Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 14,
+      "footnote": false,
+      "text": "Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "is available here",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 17,
+      "footnote": false,
+      "text": "Claude Fable 5.1 & Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 33,
+      "footnote": false,
+      "text": "Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 34,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 38,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 45,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 59,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 61,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 62,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 65,
+      "footnote": false,
+      "text": "prior models",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 72,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 77,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 79,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 80,
+      "footnote": false,
+      "text": "Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 81,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 84,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 85,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 86,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 87,
+      "footnote": false,
+      "text": "Claude Fable 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 94,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 100,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 102,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 133,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 136,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 141,
+      "footnote": false,
+      "text": "previous system cards",
+      "href": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "exact-bytes",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 141,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 144,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 144,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Mythos 5.1 System Card",
+      "href": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "canonical-url",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 148,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 174,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 205,
+      "footnote": false,
+      "text": "Claude Fable 5.1 and Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "sourcePage": 219,
+      "footnote": false,
+      "text": "Claude Mythos 5.1 System Card",
+      "href": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5-1",
+      "match": "exact-bytes",
+      "print": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 2,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "exact-bytes",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 14,
+      "footnote": false,
+      "text": "Risk Report",
+      "href": "https://www.anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "is available here",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 15,
+      "footnote": false,
+      "text": "Risk Report",
+      "href": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "exact-bytes",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 16,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 17,
+      "footnote": false,
+      "text": "Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 34,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 34,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 34,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 38,
+      "footnote": false,
+      "text": "our most recent Risk Report",
+      "href": "https://www.anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 42,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://anthropic.com/aug-2026-risk-report",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "canonical-url",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 57,
+      "footnote": false,
+      "text": "Claude Opus 5",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 57,
+      "footnote": false,
+      "text": "Claude Fable 5",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 59,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 64,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 70,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 75,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 78,
+      "footnote": false,
+      "text": "Claude Opus 5’s System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 79,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 82,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 94,
+      "footnote": false,
+      "text": "August 2026 Risk Report",
+      "href": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "target": "anthropic/risk-report-2026-08",
+      "match": "exact-bytes",
+      "print": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 127,
+      "footnote": false,
+      "text": "Claude Opus 5 system card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 131,
+      "footnote": false,
+      "text": "Claude Fable 5 and Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 135,
+      "footnote": false,
+      "text": "Claude Fable 5 and Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 164,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://anthropic.com/claude-opus-5-system-card",
+      "target": "anthropic/claude-opus-5",
+      "match": "canonical-url",
+      "print": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 168,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 189,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 194,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 203,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 203,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "sourcePage": 204,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "target": "anthropic/claude-opus-5",
+      "match": "prior-revision",
+      "print": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "priorPrint": "July 24, 2026 reprint",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 16,
+      "footnote": false,
+      "text": "its System Card",
+      "href": "http://anthropic.com/claude-opus-5-system-card",
+      "target": "anthropic/claude-opus-5",
+      "match": "canonical-url",
+      "print": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 28,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 29,
+      "footnote": false,
+      "text": "Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 31,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 33,
+      "footnote": false,
+      "text": "Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 35,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 36,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 43,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 46,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 48,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 58,
+      "footnote": false,
+      "text": "Mythos 5 system card",
+      "href": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "exact-bytes",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 62,
+      "footnote": false,
+      "text": "that model’s System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 79,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "exact-bytes",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 98,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 125,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 145,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "http://anthropic.com/claude-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 166,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 182,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 182,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": 183,
+      "footnote": false,
+      "text": "Claude Opus 5 System Card",
+      "href": "https://anthropic.com/claude-opus-5-system-card",
+      "target": "anthropic/claude-opus-5",
+      "match": "canonical-url",
+      "print": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/risk-report-2026-08",
+      "sourcePage": null,
+      "footnote": true,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "sourcePage": 29,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "sourcePage": 33,
+      "footnote": false,
+      "text": "Claude Fable 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "sourcePage": 34,
+      "footnote": false,
+      "text": "Claude Fable 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "sourcePage": 35,
+      "footnote": false,
+      "text": "Claude Fable 5 System Card",
+      "href": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "target": "anthropic/claude-fable-5",
+      "match": "canonical-url",
+      "print": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "priorPrint": null,
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "sourcePage": 116,
+      "footnote": false,
+      "text": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "href": "https://www-cdn.anthropic.com/2f9323abbcc4abe219577539efe19a623c9ca2bd/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "2f9323abbcc4abe219577539efe19a623c9ca2bd",
+      "priorPrint": "June 11, 2026 revision",
+      "requestedPage": null,
+      "anchoredPage": null
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "sourcePage": 153,
+      "footnote": false,
+      "text": "Claude Fable 5 System Card",
+      "href": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "target": "anthropic/claude-fable-5",
+      "match": "prior-revision",
+      "print": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "priorPrint": "June 9, 2026 first print",
+      "requestedPage": null,
+      "anchoredPage": null
+    }
+  ],
+  "unhosted": [
+    {
+      "key": "anthropic.com/claude-mythos-preview-risk-report",
+      "hrefs": [
+        "https://www.anthropic.com/claude-mythos-preview-risk-report",
+        "http://anthropic.com/claude-mythos-preview-risk-report"
+      ],
+      "texts": [
+        "Claude Mythos Preview Alignment Risk Update",
+        "Claude Mythos Preview Alignment Risk Update.",
+        "Mythos Preview Alignment Risk Update",
+        "Claude Mythos Preview",
+        "Alignment Risk Update",
+        "alignment risk update"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-1",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 18,
+      "serves": "3edfc1a7f947aa81841cf88305cb513f184c36ae"
+    },
+    {
+      "key": "print 0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a",
+      "hrefs": [
+        "https://cdn.sanity.io/files/4zrzovbb/website/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf"
+      ],
+      "texts": [
+        "Responsible Scaling Policy",
+        "RSP",
+        "version 3.4 of our Responsible Scaling Policy",
+        "version 3.4",
+        "Version 3.4",
+        "recommendations for industry-wide safety"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6",
+        "anthropic/claude-fable-5-2",
+        "anthropic/claude-opus-5-5",
+        "anthropic/claude-fable-5-1",
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 17
+    },
+    {
+      "key": "print 08ab9158070959f88f296514c21b7facce6f52bc",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+      ],
+      "texts": [
+        "Claude",
+        "Mythos Preview System Card",
+        "Claude Mythos Preview System Card",
+        "Mythos Preview"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-2",
+        "anthropic/claude-opus-5-5",
+        "anthropic/claude-fable-5-1",
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 14
+    },
+    {
+      "key": "anthropic.com/claude-mythos-preview-system-card",
+      "hrefs": [
+        "https://www.anthropic.com/claude-mythos-preview-system-card",
+        "http://anthropic.com/claude-mythos-preview-system-card"
+      ],
+      "texts": [
+        "Claude Mythos Preview System Card",
+        "Mythos Preview System Card",
+        "Claude Mythos Preview"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6",
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 12,
+      "serves": "7624816413e9b4d2e3ba620c5a5e091b98b190a5"
+    },
+    {
+      "key": "anthropic.com/feb-2026-risk-report",
+      "hrefs": [
+        "http://anthropic.com/feb-2026-risk-report",
+        "https://www.anthropic.com/feb-2026-risk-report",
+        "https://anthropic.com/feb-2026-risk-report"
+      ],
+      "texts": [
+        "previous Risk Report",
+        "our previous Risk Report",
+        "previous section",
+        "assessment of whether to continue AI development and deployment",
+        "Risk Report",
+        "risk pathways.",
+        "February 2026 Risk Report"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 10,
+      "serves": "f4294ebe6210558c62226f44bd5c716f9cb80add"
+    },
+    {
+      "key": "print 037f06850df7fbe871e206dad004c3db5fd50340",
+      "hrefs": [
+        "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
+      ],
+      "texts": [
+        "Claude Opus 4.7 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-2",
+        "anthropic/claude-opus-5-5",
+        "anthropic/claude-fable-5-1",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 8
+    },
+    {
+      "key": "anthropic.com/dec-2026-aird-risk-update",
+      "hrefs": [
+        "https://www.anthropic.com/dec-2026-aird-risk-update",
+        "http://anthropic.com/dec-2026-aird-risk-update"
+      ],
+      "texts": [
+        "December 2026 AI R&D Risk Update"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6"
+      ],
+      "count": 7,
+      "serves": "5138206ba4bff1f425c849a6198b806a4d962ad5"
+    },
+    {
+      "key": "print 14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf"
+      ],
+      "texts": [
+        "Claude Opus 4.6 System Card",
+        "Section 8.3",
+        "Section 8.3 of the Claude Opus 4.6 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-2",
+        "anthropic/claude-opus-5-5",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 6
+    },
+    {
+      "key": "anthropic.com/claude-opus-4-8-system-card",
+      "hrefs": [
+        "https://anthropic.com/claude-opus-4-8-system-card",
+        "https://www.anthropic.com/claude-opus-4-8-system-card",
+        "http://anthropic.com/claude-opus-4-8-system-card"
+      ],
+      "texts": [
+        "Claude Opus 4.8",
+        "Claude Opus 4.8 System Card"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 5,
+      "serves": "0f0c97ad20d8005706296bd92aa1c27c6b2f4f61"
+    },
+    {
+      "key": "print 0b4915911bb0d19eca5b5ee635c80fef830a37ea",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf",
+        "https://cdn.sanity.io/files/4zrzovbb/website/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
+      ],
+      "texts": [
+        "its system card",
+        "Claude Opus 4.8 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-1",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 5
+    },
+    {
+      "key": "print 870c8f525702625d2c62fc6dd04c857e3250bec1",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/870c8f525702625d2c62fc6dd04c857e3250bec1/Claude%20Sonnet%205.5%20System%20Card.pdf"
+      ],
+      "texts": [
+        "Claude Sonnet 5.5",
+        "Sonnet 5.5"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-2"
+      ],
+      "count": 5
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf"
+      ],
+      "texts": [
+        "Frontier Safety Report for Gemini 3.7 Flash",
+        "Gemini 3.7 Flash Frontier Safety Report",
+        "Gemini 3.7 Flash",
+        "reported in the Gemini 3.7 Flash"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 5
+    },
+    {
+      "key": "anthropic.com/dec-2026-alignment-risk-update",
+      "hrefs": [
+        "https://www.anthropic.com/dec-2026-alignment-risk-update"
+      ],
+      "texts": [
+        "December 2026 Alignment Risk Update"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6"
+      ],
+      "count": 4,
+      "serves": "b0793686bb10675172ff26efda8398df080efc98"
+    },
+    {
+      "key": "print 79c2d46d997783b9d2fb3241de43218158e5f25c",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/79c2d46d997783b9d2fb3241de43218158e5f25c.pdf"
+      ],
+      "texts": [
+        "Mythos Preview Alignment Risk Update",
+        "Section 5.5.1",
+        "Claude Mythos Preview Alignment Risk Update"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 4
+    },
+    {
+      "key": "print c11e84981d0a7281a1b229f3fa6af0da66eaf43f",
+      "hrefs": [
+        "https://cdn.sanity.io/files/4zrzovbb/website/c11e84981d0a7281a1b229f3fa6af0da66eaf43f.pdf"
+      ],
+      "texts": [
+        "Responsible Scaling Policy",
+        "RSP",
+        "Section 1 of our RSP thresholds"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 4
+    },
+    {
+      "key": "anthropic.com/claude-opus-4-6-system-card",
+      "hrefs": [
+        "https://anthropic.com/claude-opus-4-6-system-card",
+        "https://www.anthropic.com/claude-opus-4-6-system-card"
+      ],
+      "texts": [
+        "Claude Opus 4.6 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-1",
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 3,
+      "serves": "6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd"
+    },
+    {
+      "key": "print 097c63b5fe7dd8b14866e1f15bb1910ec713658a",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/097c63b5fe7dd8b14866e1f15bb1910ec713658a.pdf",
+        "https://cdn.sanity.io/files/4zrzovbb/website/097c63b5fe7dd8b14866e1f15bb1910ec713658a.pdf"
+      ],
+      "texts": [
+        "previous Risk Report",
+        "Risk Report"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08",
+        "anthropic/claude-opus-5",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 3
+    },
+    {
+      "key": "print e1080d6bf5ae2018ea3c2f414064be03232f5be5",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5/Claude%20Haiku%205.5%20System%20Card.pdf",
+        "https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf"
+      ],
+      "texts": [
+        "Claude Haiku 5.5 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-2"
+      ],
+      "count": 3
+    },
+    {
+      "key": "anthropic.com/claude-haiku-5-5-system-card",
+      "hrefs": [
+        "https://www.anthropic.com/claude-haiku-5-5-system-card",
+        "https://www.anthropic.com/document/claude-haiku-5-5-system-card"
+      ],
+      "texts": [
+        "Claude Haiku 5.5 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6"
+      ],
+      "count": 2,
+      "serves": "e1080d6bf5ae2018ea3c2f414064be03232f5be5"
+    },
+    {
+      "key": "anthropic.com/claude-opus-4-7-system-card",
+      "hrefs": [
+        "https://www.anthropic.com/claude-opus-4-7-system-card"
+      ],
+      "texts": [
+        "Claude Opus 4.7 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6",
+        "anthropic/claude-fable-5"
+      ],
+      "count": 2,
+      "serves": "037f06850df7fbe871e206dad004c3db5fd50340"
+    },
+    {
+      "key": "print 283ef97c476cf442c91d9a37d5b214242a55bb92",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/283ef97c476cf442c91d9a37d5b214242a55bb92/Claude%20Sonnet%205%20System%20Card.pdf"
+      ],
+      "texts": [
+        "Claude Sonnet 5 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5"
+      ],
+      "count": 2
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/gdm-ai-control-roadmap.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/securing-the-future-of-ai-agents/gdm-ai-control-roadmap.pdf"
+      ],
+      "texts": [
+        "Google DeepMind AI Control Roadmap"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-carbon",
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 2
+    },
+    {
+      "key": "anthropic.com/claude-4-system-card",
+      "hrefs": [
+        "https://www.anthropic.com/document/claude-4-system-card"
+      ],
+      "texts": [
+        "Claude Opus 4 System Card"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1,
+      "serves": "6d8a8055020700718b0c49369f60816ba2a7c285"
+    },
+    {
+      "key": "anthropic.com/claude-sonnet-5-system-card",
+      "hrefs": [
+        "https://www.anthropic.com/claude-sonnet-5-system-card"
+      ],
+      "texts": [
+        "Claude Sonnet 5 System Card"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1,
+      "serves": "283ef97c476cf442c91d9a37d5b214242a55bb92"
+    },
+    {
+      "key": "assets.anthropic.com/m/99128ddd009bdcb/Claude-Haiku-4-5-System-Card.pdf",
+      "hrefs": [
+        "https://assets.anthropic.com/m/99128ddd009bdcb/Claude-Haiku-4-5-System-Card.pdf"
+      ],
+      "texts": [
+        "Claude Haiku 4.5 System Card"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    },
+    {
+      "key": "cdn.openai.com/pdf/df438d70-e3fe-4a6c-a403-ff632def8f79/disrupting-malicious-uses-of-ai.pdf",
+      "hrefs": [
+        "https://cdn.openai.com/pdf/df438d70-e3fe-4a6c-a403-ff632def8f79/disrupting-malicious-uses-of-ai.pdf"
+      ],
+      "texts": [
+        "Disrupting malicious uses of our models: an update"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf",
+      "hrefs": [
+        "https://deploymentsafety.openai.com/gpt-6-astra/gpt-6-astra.pdf"
+      ],
+      "texts": [
+        "OpenAI, 2026"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "nissenbaum.tech.cornell.edu/papers/H. Nissenbaum%2C _Privacy as Contextual Integrity.pdf",
+      "hrefs": [
+        "https://nissenbaum.tech.cornell.edu/papers/H.%20Nissenbaum%2C%20_Privacy%20as%20Contextual%20Integrity.pdf"
+      ],
+      "texts": [
+        "Nissenbaum, 2004"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 0a58d567024a8b448ff15158ebc3625328dfcc1f",
+      "hrefs": [
+        "https://assets.claude.com/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf#page=14"
+      ],
+      "texts": [
+        "Advanced AI Framework"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5-6"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 0f0c97ad20d8005706296bd92aa1c27c6b2f4f61",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude%20Opus%204.8%20System%20Card.pdf#page=78.36"
+      ],
+      "texts": [
+        "Claude Opus 4.8 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 7624816413e9b4d2e3ba620c5a5e091b98b190a5",
+      "hrefs": [
+        "https://cdn.sanity.io/files/4zrzovbb/website/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf"
+      ],
+      "texts": [
+        "system card for Claude Mythos Preview"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5-1"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 872c653b2d0501d6ab44cf87f43e1dc4853e4d37",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf"
+      ],
+      "texts": [
+        "Responsible Scaling Policy"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 8b8380204f74670be75e81c820ca8dda846ab289",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/8b8380204f74670be75e81c820ca8dda846ab289.pdf"
+      ],
+      "texts": [
+        "Claude Mythos Preview System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e/Claude%20Sonnet%205%20System%20Card.pdf#page=56.64"
+      ],
+      "texts": [
+        "Claude Sonnet 5 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-opus-5"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print 9ea607a5dd67c168093829b701f3a0a6d21156d5",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/files/4zrzovbb/website/9ea607a5dd67c168093829b701f3a0a6d21156d5.pdf"
+      ],
+      "texts": [
+        "Economic Policy Framework"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print c886650a2e96fc0925c805a1a7ca77314ccbf4a6",
+      "hrefs": [
+        "https://cdn.sanity.io/files/4zrzovbb/website/c886650a2e96fc0925c805a1a7ca77314ccbf4a6.pdf"
+      ],
+      "texts": [
+        "Claude Opus 4.8 System Card"
+      ],
+      "sources": [
+        "anthropic/claude-fable-5"
+      ],
+      "count": 1
+    },
+    {
+      "key": "print e50be2e51e7695dc4b1366a37a245a597377d3b5",
+      "hrefs": [
+        "https://www-cdn.anthropic.com/e50be2e51e7695dc4b1366a37a245a597377d3b5/Anthropic-Detecting-and-countering-091026.pdf"
+      ],
+      "texts": [
+        "Detecting and countering misuse of AI: September 2026"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/gemini-robotics/Gemini-Robotics-2-Safety.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/gemini-robotics/Gemini-Robotics-2-Safety.pdf"
+      ],
+      "texts": [
+        "ASIMOV-Agentic"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf"
+      ],
+      "texts": [
+        "Gemini 4 Model Card"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-argon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf",
+      "hrefs": [
+        "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf"
+      ],
+      "texts": [
+        "Gemini 4 Carbon Model Card"
+      ],
+      "sources": [
+        "google-deepmind/gemini-4-carbon"
+      ],
+      "count": 1
+    },
+    {
+      "key": "www.nber.org/system/files/working_papers/w30565/w30565.pdf",
+      "hrefs": [
+        "https://www.nber.org/system/files/working_papers/w30565/w30565.pdf"
+      ],
+      "texts": [
+        "Glennerster, Snyder, and Tan 2023"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    },
+    {
+      "key": "www.state.gov/wp-content/uploads/2025/04/2025-Arms-Control-Treaty-Compliance-Report_Final-Accessible.pdf",
+      "hrefs": [
+        "https://www.state.gov/wp-content/uploads/2025/04/2025-Arms-Control-Treaty-Compliance-Report_Final-Accessible.pdf"
+      ],
+      "texts": [
+        "https://www.state.gov/wp-content/uploads/2025/04/2025-Arms-Control-Treaty-Compliance-Report_Final-Accessible.pdf"
+      ],
+      "sources": [
+        "anthropic/risk-report-2026-08"
+      ],
+      "count": 1
+    }
+  ],
+  "live": [
+    {
+      "id": "anthropic/claude-opus-5-6",
+      "check": "source URL",
+      "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5-6",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-opus-5-6-sonnet-5-6-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5-6",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "google-deepmind/gemini-4-carbon",
+      "check": "source URL",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "status": 200,
+      "generation": "1794326790243583",
+      "how": "storage MD5",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-2",
+      "check": "source URL",
+      "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-2",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-2",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "google-deepmind/gemini-4-argon",
+      "check": "source URL",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "status": 200,
+      "generation": "1792503303995793",
+      "how": "storage MD5",
+      "ok": false,
+      "excused": true,
+      "excuse": "2026-10-20 re-upload not yet re-onboarded (docs/state.md queue)"
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-opus-5-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-opus-5-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-1",
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-1",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-1",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-fable-5-1-mythos-5-1-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/risk-report-2026-08",
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%20Risk%20Report%20August%202026%20.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/risk-report-2026-08",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/aug-2026-risk-report",
+      "status": 200,
+      "generation": null,
+      "served": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/risk-report-2026-08",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/aug-2026-risk-report",
+      "status": 200,
+      "generation": null,
+      "served": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/ceaf5c7ff2783855203fde8208ec311252dced5b/Claude%20Opus%205%20System%20Card.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-opus-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-opus-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "earlier print (July 24, 2026 first print)",
+      "url": "https://assets.claude.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "earlier print (July 24, 2026 reprint)",
+      "url": "https://assets.claude.com/b514064af1408018e64b1ad24e7d5e75850b4ffd.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "source URL",
+      "url": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-fable-5-mythos-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/claude-mythos-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "canonical pointer",
+      "url": "https://anthropic.com/document/claude-mythos-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "earlier print (June 9, 2026 first print)",
+      "url": "https://assets.claude.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "earlier print (June 11, 2026 revision)",
+      "url": "https://assets.claude.com/2f9323abbcc4abe219577539efe19a623c9ca2bd.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "2f9323abbcc4abe219577539efe19a623c9ca2bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/risk-report-2026-08",
+      "check": "cited form (canonical-url)",
+      "url": "https://www.anthropic.com/aug-2026-risk-report",
+      "status": 200,
+      "generation": null,
+      "served": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-1",
+      "check": "cited form (canonical-url)",
+      "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "0339e6a7c5c7b87f5c07798616dc32c215d14235",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5-2",
+      "check": "cited form (canonical-url)",
+      "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "27d60918d218125e7504bc7354c4b4626ec56b11",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "cited form (canonical-url)",
+      "url": "https://www.anthropic.com/claude-opus-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "check": "cited form (canonical-url)",
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "check": "cited form (canonical-url)",
+      "url": "https://www.anthropic.com/document/claude-opus-5-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "fc1b44717c85dc068bc6ba5024219938094694bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/risk-report-2026-08",
+      "check": "cited form (exact-bytes)",
+      "url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "f61d49fa5596956a5dec75fea0e973bf6a6a8378",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "cited form (prior-revision)",
+      "url": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "b514064af1408018e64b1ad24e7d5e75850b4ffd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "cited form (prior-revision)",
+      "url": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "d00db56fa754a1b115b6dd7cb2e3c342ee809620",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-opus-5",
+      "check": "cited form (canonical-url)",
+      "url": "http://anthropic.com/claude-opus-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "ceaf5c7ff2783855203fde8208ec311252dced5b",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "cited form (canonical-url)",
+      "url": "http://anthropic.com/claude-mythos-5-system-card",
+      "status": 200,
+      "generation": null,
+      "served": "57a52ea7d8f0e54e8a542e908266086df425cdf5",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    },
+    {
+      "id": "anthropic/claude-fable-5",
+      "check": "cited form (prior-revision)",
+      "url": "https://www-cdn.anthropic.com/2f9323abbcc4abe219577539efe19a623c9ca2bd/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+      "status": 200,
+      "generation": null,
+      "served": "2f9323abbcc4abe219577539efe19a623c9ca2bd",
+      "how": "CDN key",
+      "ok": true,
+      "excused": false,
+      "excuse": null
+    }
+  ],
+  "update": {
+    "refused": null,
+    "changes": {
+      "identity": [],
+      "added": [],
+      "count": [],
+      "changed": [],
+      "removedFromCanon": [],
+      "lost": [],
+      "problems": []
+    }
+  }
+}

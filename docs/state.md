@@ -57,7 +57,8 @@ cells, two sub-head line breaks, one bold lead).
 Every published card is current except **gemini-4-argon**: Google re-uploaded
 the report 2026-10-20 (generation 1792503303995793, 17,378,918 bytes; ours is
 the 2026-10-15 upload, 17,297,591 bytes). Re-onboard it as a source revision
-(the D66 procedure). Anthropic's CDN paths are SHA-1 content hashes, so a
+(the D66 procedure), then drop its `meta.yaml` `known_upstream_drift` and
+re-check the Carbon → Argon p.203 anchor (D80). Anthropic's CDN paths are SHA-1 content hashes, so a
 changed hash at the canonical redirect is the revision signal.
 
 Not yet in the archive, in proposed order:

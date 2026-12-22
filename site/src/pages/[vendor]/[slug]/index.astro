@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { listCards, siteMarkdown } from '../../../lib/cards.js';
+import { archiveIndex, listCards, siteMarkdown } from '../../../lib/cards.js';
 import { renderCard } from '../../../lib/markdown.js';
 
 export function getStaticPaths() {
@@ -16,6 +16,7 @@ const figuresDir = `${process.cwd()}/public/cards/${vendor}/${slug}/figures`;
 const { html, toc } = await renderCard(siteMarkdown(vendor, slug, assetBase), {
   figuresDir,
   chips: meta.chips ?? {},
+  archiveLinks: { index: archiveIndex(), base },
 });
 
 const fmt = (d) =>
@@ -251,7 +252,8 @@ const rail = toc
   // Reflow-dependent, so it re-runs with the sidenote layout.
   const pagemarks = [...document.querySelectorAll('a.pagemark')];
   function layoutPagemarks() {
-    if (!pagemarks.length || getComputedStyle(pagemarks[0]).display === 'none') return;
+    // narrow screens keep the anchors (scroll targets) but hide their labels
+    if (!pagemarks.length || getComputedStyle(pagemarks[0]).visibility === 'hidden') return;
     for (const a of pagemarks) {
       a.style.transform = '';
       // a marker standing alone between blocks already labels the block

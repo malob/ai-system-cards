@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parseFragment } from 'parse5';
+import { rehypeArchiveLinks } from './archive-links.js';
 
 export const GENERATED_FNREF_ATTRIBUTE = 'data-site-generated';
 export const GENERATED_FNREF_VALUE = 'fnref-shim-v1';
@@ -731,6 +732,9 @@ export async function renderCard(markdown, opts = {}) {
     .use(collectToc)
     .use(rehypeRestoreHeadingFootnoteRefs, heldRefs)
     .use(rehypeArticle, opts)
+    // links to documents this archive hosts open the archive's page (D80);
+    // off unless the caller supplies the archive index and site base
+    .use(rehypeArchiveLinks, opts.archiveLinks)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(markdown);
 
