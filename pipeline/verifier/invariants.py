@@ -603,8 +603,11 @@ def tb2_cell_order(sections_text, oracle_pages, page_range, toc_pages) -> list[d
             # (minor) — the seam auditor owns that construct. Single-page
             # tables (where the p.80 scramble lived) stay gated (major).
             seam = "<!-- p." in tbl
-            tcur = cur
-            for m in re.finditer(r"<!--\s*p\.(\d+)\s*-->|<t[hd][^>]*>(.*?)</t[hd]>", tbl, re.S):
+            tcur = trow = cur
+            for m in re.finditer(r"<tr>|<!--\s*p\.(\d+)\s*-->|<t[hd][^>]*>(.*?)</t[hd]>", tbl, re.S):
+                if m.group(0) == "<tr>":
+                    trow = tcur      # the page this row starts on
+                    continue
                 if m.group(1):
                     tcur = int(m.group(1))
                     continue
@@ -621,7 +624,9 @@ def tb2_cell_order(sections_text, oracle_pages, page_range, toc_pages) -> list[d
                     continue
                 if tcur not in page_range:
                     continue
-                if not _found(sq, tcur):
+                # a cell beside the one a page break cut may itself have begun
+                # on the row's first page
+                if not any(_found(sq, p) for p in {tcur, trow}):
                     plain = re.sub(r"<[^>]+>", " ", cell)
                     flags.append(_flag("TB2", tcur, "minor" if seam else "major",
                                        {"kind": "cell-order", "seam": seam,

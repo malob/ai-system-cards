@@ -58,9 +58,6 @@ _FN_REFERENCE = re.compile(r"\[\^(\d+)\]")
 _FENCE_OPEN = re.compile(r"^ {0,3}(?P<fence>`{3,}|~{3,})(?P<info>[^\n]*)")
 _RAW_BLOCK_OPEN = re.compile(r"<(?P<tag>pre|code|script|style)\b[^>]*>", re.I)
 _INLINE_CODE = re.compile(r"(?<!`)(?P<ticks>`+)(?!`)[^\n]*?(?P=ticks)(?!`)")
-_INDENTED_CODE = re.compile(
-    r"(?m)^(?: {4}(?![-+*]\s|\d+[.)]\s)|\t).*?(?:\n|$)"
-)
 _MD_IMAGE = re.compile(r"!\[[^\]\n]*\]\([^\n)]*\)")
 _MD_LINK = re.compile(r"(?<!!)\[[^\]\n]*\]\((?P<destination>[^\n)]*)\)")
 _REFERENCE_LINK = re.compile(
@@ -268,16 +265,6 @@ def _mask_group(text: str, pattern: re.Pattern, group: str) -> str:
     return "".join(chars)
 
 
-def _mask_source_matches(target: str, source: str, pattern: re.Pattern) -> str:
-    """Apply match offsets found in an unmodified syntax view to target."""
-    chars = list(target)
-    for match in pattern.finditer(source):
-        for index in range(match.start(), match.end()):
-            if chars[index] != "\n":
-                chars[index] = " "
-    return "".join(chars)
-
-
 def _mask_fenced_code(text: str) -> str:
     """Mask CommonMark fences, including long closers and missing closers."""
     chars = list(text)
@@ -355,6 +342,43 @@ def _mask_comments(text: str, *, preserve_structural: bool = False) -> str:
     return "".join(chars)
 
 
+_LIST_MARKER = re.compile(r"(?P<indent> *)(?P<marker>[-+*]|\d{1,9}[.)])(?P<gap> +)\S")
+
+
+def _mask_indented_code(target: str, source: str) -> str:
+    """Mask indented code as CommonMark defines it: four columns past the text
+    of the innermost list item the line belongs to, or past the margin where
+    no list is open. Inside an item, a four-space line is that item's next
+    paragraph, and its footnote references are displayed (alignment-risk-
+    update-2026-12 p.5, ref 3)."""
+    out = list(target)
+    items: list[int] = []        # text columns of the open list items
+    blank, offset = True, 0
+    for line in source.splitlines(keepends=True):
+        body = line.expandtabs(4).rstrip()
+        if not body:
+            blank = True
+            offset += len(line)
+            continue
+        indent = len(body) - len(body.lstrip(" "))
+        if indent == 0 and not _LIST_MARKER.match(body) and not blank:
+            pass                 # a lazy continuation keeps the list open
+        else:
+            while items and indent < items[-1]:
+                items.pop()
+        base = items[-1] if items else 0
+        marker = _LIST_MARKER.match(body)
+        if marker and indent - base < 4:
+            items.append(marker.end("gap"))
+        elif indent - base >= 4 and not marker:
+            for index in range(offset, offset + len(line)):
+                if out[index] not in "\r\n":
+                    out[index] = " "
+        blank = False
+        offset += len(line)
+    return "".join(out)
+
+
 def observe_canonical(sections_text: Iterable[tuple[str, str]]) -> CanonicalObservation:
     """Parse every definition occurrence without dict-key collisions.
 
@@ -418,7 +442,7 @@ def observe_canonical(sections_text: Iterable[tuple[str, str]]) -> CanonicalObse
         # Detect indentation against the pre-tag-mask source. Replacing an
         # opening <table>/<sup> tag with spaces must not turn its visible text
         # into a fabricated four-space code block.
-        ref_text = _mask_source_matches(ref_text, structural, _INDENTED_CODE)
+        ref_text = _mask_indented_code(ref_text, structural)
         seen_offsets: set[int] = set()
         for match in _FN_REFERENCE.finditer(ref_text):
             seen_offsets.add(match.start())

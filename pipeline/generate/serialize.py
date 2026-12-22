@@ -418,9 +418,17 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             # a footnote ref set in a HEADING ('4 CB²⁴ weapons threat model
             # 1', risk-report-2026-02 p.64) is a ref, not heading text; the
             # renderer keeps it out of the anchor slug and the TOC title
+            # Words set italic inside a heading keep it ('… or *Goodhart’s
+            # Law* risk', risk-report-2026-02 p.25; owner-approved
+            # 2026-12-21); a heading italic throughout is the site's style
             for kind, a, b, data in sorted(hmarks, key=lambda m: -m[1]):
                 if kind == "fnref":
                     text = text[:a].rstrip() + f"[^{data}]" + text[b:]
+                elif kind == "italic" and text[:a].strip() + text[b:].strip():
+                    run = text[a:b]
+                    word = run.strip()
+                    if word:
+                        text = text[:a] + run.replace(word, f"*{word}*", 1) + text[b:]
             # invisibles poison the renderer's anchor slugs (p.146 class)
             text = re.sub("[​‌‍﻿­]", "", text)
             out.append("#" * blk["level"] + " " + text.strip() + "\n")
@@ -879,6 +887,13 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             # sabotage-risk-report-claude-opus-4-6 fn 1 p.11)
             elif (re.match(r"\d{1,2}\.\s", head)
                   and prev["bbox"][2] < right - 40):
+                raw.append(["para", 0, [l]])
+            # so is a line ending in ':' that stops well short of the margin
+            # ('Relevant language from our RSP:' above the quoted passage,
+            # claude-fable-5-2 fn 1 p.14; owner-approved 2026-12-21)
+            elif (norm.INVISIBLES.sub("", prev["text"]).rstrip().endswith(":")
+                  and prev["bbox"][2] + (l["bbox"][2] - l["bbox"][0])
+                  * len(head.split(" ")[0]) / max(1, len(head)) < right - 40):
                 raw.append(["para", 0, [l]])
             elif raw[-1][0] == "item" and text_x0 is not None and l["bbox"][0] < text_x0 - 6:
                 raw.append(["para", 0, [l]])

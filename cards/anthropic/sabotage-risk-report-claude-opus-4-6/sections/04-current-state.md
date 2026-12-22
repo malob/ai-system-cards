@@ -107,7 +107,7 @@ Beyond these two categories, we have not seen evidence of any other more concern
 
 <!-- p.16 -->
 
-#### 4.2.3 Little significant contamination or Goodhart’s Law risk
+#### 4.2.3 Little significant contamination or *Goodhart’s Law* risk
 
 We should expect that, if Claude Opus 4.6 were trained on examples from any of the datasets used in the alignment assessment, this would likely lead the corresponding evaluations to be unreliable. We are not aware of any instances of this being the case.
 
