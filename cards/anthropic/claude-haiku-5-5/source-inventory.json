@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 2,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9",
+  "page_exclusions": [
+    {
+      "page": 1,
+      "kind": "cover",
+      "reason": "reviewed PDF title and artwork cover; no archive body content",
+      "observation": {
+        "page": 1,
+        "word_count": 9,
+        "text_chars": 52,
+        "internal_links": 0,
+        "uri_links": 1,
+        "drawing_count": 2,
+        "raster_count": 1
+      }
+    },
+    {
+      "page": 4,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 4,
+        "word_count": 181,
+        "text_chars": 995,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 5,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 5,
+        "word_count": 226,
+        "text_chars": 1329,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 6,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 6,
+        "word_count": 199,
+        "text_chars": 1234,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 7,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 7,
+        "word_count": 117,
+        "text_chars": 719,
+        "internal_links": 29,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    }
+  ],
+  "figure_exclusions": [
+    {
+      "filename": "p073-2.png",
+      "kind": "allow-skip",
+      "reason": "the PDF crops this draw to the chart legend, a 14pt strip; p073-6 is the same image and is shown whole",
+      "observation": {
+        "page": 73,
+        "ordinal": 2,
+        "xref": 451,
+        "digest": "b353a6c48cbfa70a547c64b42e6ddaff",
+        "width": 2000,
+        "height": 640,
+        "bbox": [
+          73.5,
+          -38.9719,
+          541.5,
+          108.0117
+        ],
+        "asset_digest": "b353a6c48cbfa70a547c64b42e6ddaff",
+        "has_smask": false
+      }
+    },
+    {
+      "filename": "p073-3.png",
+      "kind": "duplicate-draw",
+      "duplicate_of": "p073-1.png",
+      "reason": "reviewed near-coincident duplicate draw; the PDF crops each draw to a different strip of one chart image",
+      "observation": {
+        "page": 73,
+        "ordinal": 3,
+        "xref": 448,
+        "digest": "583a4733c365f686c21aa172bfe4487b",
+        "width": 2000,
+        "height": 665,
+        "bbox": [
+          73.5,
+          82.448,
+          541.5,
+          237.7812
+        ],
+        "asset_digest": "583a4733c365f686c21aa172bfe4487b",
+        "has_smask": false
+      }
+    },
+    {
+      "filename": "p094-2.png",
+      "kind": "duplicate-draw",
+      "duplicate_of": "p094-1.png",
+      "reason": "reviewed near-coincident duplicate draw; the PDF crops each draw to a different strip of one chart image",
+      "observation": {
+        "page": 94,
+        "ordinal": 2,
+        "xref": 523,
+        "digest": "6a33389f01d8fe2177c5d26495699b8e",
+        "width": 2000,
+        "height": 871,
+        "bbox": [
+          73.5,
+          75.6168,
+          541.5,
+          279.875
+        ],
+        "asset_digest": "6a33389f01d8fe2177c5d26495699b8e",
+        "has_smask": false
+      }
+    }
+  ]
+}

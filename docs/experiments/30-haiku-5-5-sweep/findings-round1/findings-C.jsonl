@@ -1,0 +1,36 @@
+{"page": 73, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "Figure 6.2.7.A is one figure in the PDF but is served as two <figure> cards: the skip marker for p073-2.png sits between p073-1 and p073-4, so the title + first chart row gets its own card with the generic alt 'Figure on page 73 of the PDF', while the other three rows are labelled 'image 1 of 3'..'3 of 3' with the caption. All 10 panels and the legend are present once, in order. p.94, same construct, keeps all its images in one card.", "evidence": "served.html lines 622-624: <figure>p073-1</figure><span class=source-figure-skip data-figure=p073-2.png><figure>p073-4,5,6</figure>; contact sheet of the assets vs p-073.png", "verdict": "confirmed"}]}
+{"page": 74, "status": "clean"}
+{"page": 75, "status": "clean"}
+{"page": 76, "status": "clean"}
+{"page": 77, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "'/goal -style loop' has a space before the hyphen; the PDF prints it the same way. No fix.", "evidence": "300dpi crop of p.77 shows '/goal -style'", "verdict": "source-faithful"}]}
+{"page": 78, "status": "clean"}
+{"page": 79, "status": "clean"}
+{"page": 80, "status": "clean"}
+{"page": 81, "status": "clean"}
+{"page": 82, "status": "clean"}
+{"page": 83, "status": "clean"}
+{"page": 84, "status": "clean"}
+{"page": 85, "status": "clean"}
+{"page": 86, "status": "clean"}
+{"page": 87, "status": "clean"}
+{"page": 88, "status": "clean"}
+{"page": 89, "status": "clean"}
+{"page": 90, "status": "clean"}
+{"page": 91, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "'before–and even after!–the same reasoning' uses en dashes; the PDF prints en dashes too. No fix.", "evidence": "300dpi crop of the p.91 caption", "verdict": "source-faithful"}]}
+{"page": 92, "status": "clean"}
+{"page": 93, "status": "flagged", "findings": [{"severity": "major", "construct": "paragraph", "desc": "Two paragraphs merged into one. 'Our evaluations suggest that Claude Haiku 5.5 controlled its CoT very poorly. ...' is its own paragraph in the PDF (no blank line above it), but the md and served HTML run it on after '...higher controllability in Sonnet 5.5.' in the same <p>.", "evidence": "PDF structure tree (pdfinfo -struct-text): separate P blocks for 'One way in which...' and 'Our evaluations suggest...'; geometry agrees: the line 'Claude models), ... in Sonnet 5.5.' ends at x=506 of a ~541 right margin and 'Our' (~19pt) would have fit (300dpi crop). p-093.md and served.html have one paragraph. A check of all 130 tagged text blocks starting on pp.73-108 found this as the only merged one.", "verdict": "confirmed"}]}
+{"page": 94, "status": "clean"}
+{"page": 95, "status": "clean"}
+{"page": 96, "status": "clean"}
+{"page": 97, "status": "clean"}
+{"page": 98, "status": "clean"}
+{"page": 99, "status": "clean"}
+{"page": 100, "status": "clean"}
+{"page": 101, "status": "clean"}
+{"page": 102, "status": "clean"}
+{"page": 103, "status": "clean"}
+{"page": 104, "status": "clean"}
+{"page": 105, "status": "clean"}
+{"page": 106, "status": "clean"}
+{"page": 107, "status": "clean"}
+{"page": 108, "status": "clean"}

@@ -554,13 +554,22 @@ function rehypeArticle(opts = {}) {
       const imgs = [...head.imgs];
       let caption = head.caption;
       let endIdx = index; // last sibling folded into this figure
+      const panels = [...imgs]; // images, and the hidden notes between them
       // walk forward over consecutive image paragraphs (blank text skipped),
-      // stopping at a page boundary (pagemark) or any non-image block
+      // stopping at a page boundary (pagemark) or any non-image block. The
+      // hidden note of a reviewed skipped image is kept in its place: it does
+      // not end the figure (claude-haiku-5-5 p.73)
       for (let i = index + 1; !caption; ) {
-        while (parent.children[i]?.type === 'text' && !parent.children[i].value.trim()) i += 1;
+        const notes = [];
+        for (let c = parent.children[i]; (c?.type === 'text' && !c.value.trim())
+          || (c?.tagName === 'span' && hasClass(c, 'source-figure-skip')); c = parent.children[i]) {
+          if (c.type !== 'text') notes.push(c);
+          i += 1;
+        }
         const parsed = parseImgPara(parent.children[i]);
         if (!parsed || parsed.pagemarks.length) break;
         imgs.push(...parsed.imgs);
+        panels.push(...notes, ...parsed.imgs);
         caption = parsed.caption;
         endIdx = i;
         i += 1;
@@ -576,7 +585,7 @@ function rehypeArticle(opts = {}) {
         type: 'element',
         tagName: 'div',
         properties: { className: ['figure-card'] },
-        children: imgs.map(zoom),
+        children: panels.map((n) => (n.tagName === 'img' ? zoom(n) : n)),
       };
       const figure = { type: 'element', tagName: 'figure', properties: {}, children: [card] };
       let captionChildren = caption?.children;

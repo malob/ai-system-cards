@@ -2750,3 +2750,58 @@ coloured like its linked neighbours but carrying no link.
 
 Four Anthropic cards in the queue (Opus 4.6, Opus 4.7, Sonnet 4.6, Sonnet 5)
 are browser prints too: expect the same path, and check their tags first.
+
+## D87 — eighteenth card: Claude Haiku 5.5, the first converted in the cloud (2026-12-22)
+
+Anthropic's Claude Haiku 5.5 system card (144pp, October 7, 2026), an ordinary
+Google Docs export on the opus-5-6 grammar. Gate: 0 majors, no acceptances,
+T1 minor 1 (the p.140 'None' code-box label's stream order, the D62 class),
+L2 41/41, inventory 139 pages / 84 figures, seams 0. New classes:
+
+- **Paragraphs set with no space between them** (`run.split_tagged_paragraphs`).
+  The gap test ran them together (pp.93, 134). Two lines part when the PDF
+  files them under different, adjacent P tags, the first line ends a sentence,
+  and the next word would have fitted on it; a tag change alone is not enough.
+  The class corrects published pages, each checked against its PDF (D81):
+  fable-5 p.195, fable-5-1 p.84, opus-5-5 p.86 and p.166 (where the publisher's stray '.' on
+  its own line now stands alone, as printed), gemini-4-argon p.72.
+- **An image drawn more than once on a page** (p.73: two charts drawn again,
+  cropped to a title and a legend). The oracle listed rectangles per image
+  object, so repeats shifted every later figure's place; it now lists draws in
+  drawing order, as `figures-map.json` does. Reviewed `duplicate-draw` and
+  `allow-skip` entries of `source-inventory.json` now reach the generator and
+  the figure gate. A skipped draw leaves its note in the page, and the note
+  no longer ends the figure it sits in.
+- **A table label merged over two columns** (Table 8.1.A, p.111). Docling reads
+  it as the label and an empty cell; the row repair moved the empty cell in
+  among the scores and put them **a column off, with every gate green**: T1
+  compares a table's words, not their columns. Found by reading the table
+  against the page. A row whose filled cells are exactly the tagged row's is no
+  longer rebuilt.
+- **Small brackets outside a centred column** ('(' | 'xhigh' | ')' under
+  '45.8') belong to the cell. Small type only: the first version took any run
+  drawn hard against another and cost the August risk report a space (p.184),
+  which the corpus replay caught.
+
+Left: monospace effort names in Table 8.1.A's cells are plain small text (no
+card has code inside a table cell); a two-line column header joined on one line
+(pp.51, 53; the narrow-column rule, D81); two blocklist entries that wrap in
+the PDF break where it breaks them (p.141), as on the sibling cards.
+
+**Running off the owner's Mac** (Claude Code cloud container). Everything ran:
+gates, table extraction, site build, layout audit, screenshots, inspection
+agents. What differed:
+
+- The docling table caches are gitignored, so a fresh container has none and
+  must rebuild all of them before a corpus replay (about 25 minutes on 4 CPUs).
+  **Without its cache a card regenerated with no tables at all, and `run.py`
+  still exited 0**; it now refuses. Rebuilt caches reproduce the committed text exactly. The
+  page lists of fable-5, fable-5-1, opus-5, risk-report-2026-08 and
+  gemini-4-argon were recorded nowhere; read back from their sections, they
+  are now in each `meta.yaml`.
+- Docling's models come from `huggingface.co` and `us.aws.cdn.hf.co`, with
+  `HF_HUB_DISABLE_XET=1`.
+- `archive-link-inventory.mjs --check-live` needs `NODE_USE_ENV_PROXY=1`:
+  without it every link fails. It also needs `cdn.sanity.io` allowed.
+- The browser scripts use the container's Chromium when it exists.
+- Pin `pymupdf==1.28.2` in every `uv run`; the unpinned form hung.

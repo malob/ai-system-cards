@@ -1,13 +1,30 @@
 """Blocks → v1 markdown dialect (generation-design.md): the existing site and
 the calibrated verifier consume the output unchanged."""
 
+import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "verifier"))
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import cardcfg  # noqa: E402
 import norm  # noqa: E402
 from assemble import BULLETS, LIST_MARKER, block_text_and_marks  # noqa: E402
+
+
+@lru_cache(maxsize=1)
+def _reviewed_skips() -> dict[str, str]:
+    """{filename: reason} of the card's reviewed `allow-skip` image draws
+    (source-inventory.json): a draw the PDF crops to a strip of a chart it
+    shows whole elsewhere on the page (claude-haiku-5-5 p.73, a legend)."""
+    path = cardcfg.CARD / "source-inventory.json"
+    if not path.exists():
+        return {}
+    return {e["filename"]: e["reason"].strip()
+            for e in json.loads(path.read_text()).get("figure_exclusions", [])
+            if e.get("kind") == "allow-skip"}
 
 
 SYNTAX = {
@@ -519,7 +536,11 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 else:
                     out.append(f"{q}{indent}- " + inline_marker + body + "\n")
         elif t == "figure":
-            out.append(f"{q}![{blk['alt']}](assets/figures/{blk['file']})\n")
+            reason = _reviewed_skips().get(blk["file"])
+            if reason:   # declared, never silent: F3 binds file and reason
+                out.append(f"<!-- figure {blk['file']} skipped: {reason} -->\n")
+            else:
+                out.append(f"{q}![{blk['alt']}](assets/figures/{blk['file']})\n")
             if blk["caption_lines"]:  # legacy in-figure captions (rare)
                 cap_blk = {"lines": blk["caption_lines"], "page": pno}
                 text, marks = block_text_and_marks(cap_blk, page, chips)

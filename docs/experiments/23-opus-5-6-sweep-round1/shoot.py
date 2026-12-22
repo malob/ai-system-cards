@@ -2,9 +2,13 @@
 failures per construct): see experiment 19 README for usage."""
 import sys, json, os
 from playwright.sync_api import sync_playwright
+
+# the installed Chrome, or the Chromium a Claude Code cloud container ships
+CLOUD = "/opt/pw-browsers/chromium"
+BROWSER = {"executable_path": CLOUD} if os.path.exists(CLOUD) else {"channel": "chrome"}
 url, out = sys.argv[1], sys.argv[2]
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome")
+    b = p.chromium.launch(**BROWSER)
     pg = b.new_page(viewport={"width": 1680, "height": 1100}, device_scale_factor=1.5)
     pg.goto(url, wait_until="networkidle")
     pg.wait_for_timeout(1500)

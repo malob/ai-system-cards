@@ -83,6 +83,9 @@ jobs:
           - card: google-deepmind/gemini-helium
             baseline: results-google-deepmind-gemini-helium.json
             result: mutation-google-deepmind-gemini-helium.json
+          - card: anthropic/claude-haiku-5-5
+            baseline: results-anthropic-claude-haiku-5-5.json
+            result: mutation-anthropic-claude-haiku-5-5.json
           - card: anthropic/claude-opus-5-6
             baseline: results-anthropic-claude-opus-5-6.json
             result: mutation-anthropic-claude-opus-5-6.json

@@ -123,12 +123,19 @@ def _load_figures_map() -> dict:
     """figures-map with PDF double-draws collapsed: one image drawn TWICE
     into overlapping space (p.139 xref 828) extracts as two byte-identical
     adjacent files but the reader sees ONE figure — mirror of the
-    generator's rect-overlap + content-identity dedupe."""
+    generator's rect-overlap + content-identity dedupe. A repeat that another
+    draw separates from its first (claude-haiku-5-5 p.73) is taken from the
+    reviewed duplicate-draw exclusions, whose geometry and pixels F3 checks."""
     figures_map = json.loads((CARD / "extracted/figures-map.json").read_text())
     figdir = CARD / "assets/figures"
+    inventory = CARD / "source-inventory.json"
+    reviewed = {e.get("filename") for e in json.loads(inventory.read_text()).get("figure_exclusions", [])
+                if e.get("kind") == "duplicate-draw"} if inventory.exists() else set()
     for p, files in figures_map.items():
         keep = []
         for f in files:
+            if f in reviewed:
+                continue
             if keep:
                 a, b = figdir / keep[-1], figdir / f
                 if a.exists() and b.exists() and a.read_bytes() == b.read_bytes():

@@ -16,9 +16,14 @@ land with the target page marker below the sticky masthead, in the upper half
 of the viewport — at every width, including the narrow tier where the marker
 labels are hidden. Playwright drives the installed Chrome (`channel="chrome"`)."""
 import json
+import os
 import sys
 
 from playwright.sync_api import sync_playwright
+
+# the installed Chrome, or the Chromium a Claude Code cloud container ships
+CLOUD = "/opt/pw-browsers/chromium"
+BROWSER = {"executable_path": CLOUD} if os.path.exists(CLOUD) else {"channel": "chrome"}
 
 AUDIT = r"""() => {
   const R = e => e.getBoundingClientRect();
@@ -95,7 +100,7 @@ LANDING = r"""(id) => {
 def audit(url: str) -> dict:
     out = {}
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="chrome")
+        b = p.chromium.launch(**BROWSER)
         for w in (1338, 1680, 375):
             pg = b.new_page(viewport={"width": w, "height": 1000})
             pg.goto(url, wait_until="networkidle")

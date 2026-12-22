@@ -26,6 +26,10 @@ source_pages: 317
 # docling pin: the table cache (gitignored) was rebuilt 2026-09-01 with docling
 # 2.115.0 (the June build is no longer available) on the committed table-page
 # set; rebuild with `--with docling==2.115.0` (D66).
+# docling pages (D87): pp.20-21, 48, 50, 60, 71-72, 76, 78-79, 81, 84-85, 88,
+# 90, 94-95, 97, 234-235, 243-244, 251-252, 262, 267, 295, 307-316. Rebuilt on
+# exactly these with docling 2.115.0, the committed text reproduces byte for
+# byte.
 description: >-
   System card for Claude Mythos 5 and Claude Fable 5, two configurations of a
   new large language model from Anthropic. Covers RSP evaluations, cyber
