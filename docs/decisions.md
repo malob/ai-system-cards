@@ -2275,3 +2275,48 @@ Two certified canon moves, PDF-verified, held for owner approval before any
 deploy: Fable 5's thinking boxes on pp.160 and 197 regain their blank lines,
 and the August 2026 Risk Report's Table 2.23.1.2.B (p.80) gets two row labels
 as `<th>` like every sibling (the rotation rebuild had made them bold `<td>`).
+
+### D79 addendum 2 — the Sabotage report and the February Risk Report (2026-12-21)
+
+All five risk documents gate at 0 unsuppressed majors. Exact acceptances are
+the established seam classes only: Sabotage Table 6.A's cut row (pp.31–32,
+the Argon/Carbon seam-attribution class) and the February report's repeated
+header (pp.11–12, D40). Every certified card's sections and gates stayed
+unchanged through these classes (oracles rebuilt byte-identical except the
+February report's):
+
+- **Footnote references in headings** ('4 CB²⁴ weapons…', '7.7 [Appendix
+  redacted⁴⁵]'). PyMuPDF flags neither as superscript; geometry decides in
+  the oracle and, independently, in RF1 (digits ≤0.7× an abutting same-line
+  span, above its baseline, defined on the page; RF1 only above the
+  separator). The serializer emits `[^N]`; headings slug without it in the
+  generator, the renderer holds the ref out of the anchor id and TOC title,
+  and L2 binds the bookmark by its printed form ('CB24').
+- **Lone definition marker** (fn 27 p.66: a 6pt '27' alone over its URL) is
+  a definition marker in RF1 when the note opens on the next line at the
+  same margin.
+- **Shared-page notes follow their refs** into the earlier section (fn 40,
+  p.93).
+- **Mid-span internal links** map only when the PDF's own anchor text occurs
+  once in the span at the rect's position ('bug bounty' p.76) — the opus-5
+  p.81 sloppy-rect case stays excluded.
+- **A lone thin left rule quotes list items** beside it (the system-card
+  excerpt pp.21–24; the same passage in Sabotage pp.12–13). Indentation
+  alone cannot tell these from level-2 items.
+- **Verifier geometry**: L2 takes an annotation's line start from the line
+  that holds it (a wrapped link in a table cell); T1 reads chip lines by
+  vertical centre and numbered ZWSP markers as their own token; the
+  projection fences link text so emphasis around it cannot fuse into a bold
+  delimiter (also cleared one false August-report minor, 5 → 4).
+- **ST3 owes a heading only to bookmarked heading-styled lines** when the
+  document has an outline: L2 already binds every heading to a bookmark, so
+  an unbookmarked line in the heading face cannot be one.
+
+Owner judgment call recorded, not decided: the February report's p.2
+'Change log' is set in the heading face but never bookmarked;
+`heading_source: outline` renders it as a plain paragraph.
+
+Known residual, deferred as its own class: notes with internal paragraph and
+list structure (Sabotage fn 1, February fn 26) are flattened. Fixing it means
+blank-line continuations in footnote definitions across the serializer, the
+projection, RF1 and the dangling-footnote check.

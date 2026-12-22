@@ -685,7 +685,7 @@
       "text": "Section 5"
     }
   ],
-  "canonical_sections_sha256": "c400f1f1c274199da259ff05f59dc6cf8d09fcb7f62d20beb60d22fa05f1f346",
+  "canonical_sections_sha256": "7a0945760fae330e3411929606200009b002e3541de4ba2157158e27c26986f3",
   "card_id": "anthropic/sabotage-risk-report-claude-opus-4-6",
   "exclusions": [
     {
@@ -1912,7 +1912,7 @@
     "04-current-state.md": "b3f2bd1c7d924e4ffbd3ba7e081a9bbe3b874473a5d3eabbe5d6f07752908f34",
     "05-risk-mitigations.md": "efcad6474435fcb4cf6b46d6c306f14ba7c3d781ed2c536b31b80ef41f39b167",
     "06-overall-assessment.md": "7ab95a95b5229b0ede8becc959bdc59f7c17af5c5dd37d0a3ddab2da6b051eca",
-    "07-looking-forward.md": "a55687a3226c1b30b7674e4c3cabd5393d9e4164e82a2db8f9c4b17848999c36",
+    "07-looking-forward.md": "3afa83d36e2491c7788d871dc912821e45a21a4ff3813195b9e06a9118cad1cf",
     "08-appendix.md": "32b7990e1df216f970a480e195c2e1b7f1d1f6b17f9ea75a2eb6cc798094f5fb"
   },
   "source_pdf": "source.pdf",

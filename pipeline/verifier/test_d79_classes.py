@@ -111,6 +111,18 @@ class CutRowStitchTests(unittest.TestCase):
         self.assertIn("Mythos Preview succeeded at the side objective",
                       re.sub(r"<!-- p\.\d+ -->", "", out))
 
+    def test_a_version_number_continues_a_name_but_a_list_number_does_not(self):
+        # sabotage-risk-report-claude-opus-4-6 pp.43-44 vs gemini-4-argon's
+        # 'Assumption' header over '1. Task-driven misalignment'
+        cut = ("<table><tbody><tr><td>at or below Claude Opus</td><td>casts into doubt the</td></tr>"
+               "<!-- p.44 --><tr><td>4.6’s capability level.</td><td>robustness of the audit</td></tr>"
+               "</tbody></table>")
+        self.assertEqual(1, tables.merge_continuation_rows(cut).count("<tr>"))
+        header = ("<table><tbody><tr><th>Assumption</th><th>Basis</th></tr>"
+                  "<tr><td>1. Task-driven misalignment</td><td>observed instances</td></tr>"
+                  "</tbody></table>")
+        self.assertEqual(2, tables.merge_continuation_rows(header).count("<tr>"))
+
     def test_sentence_end_first_cell_is_a_new_row(self):
         html = ("<table><tbody><tr><td>First row.</td><td>70%</td></tr>"
                 "<tr><td>second row</td><td></td></tr></tbody></table>")

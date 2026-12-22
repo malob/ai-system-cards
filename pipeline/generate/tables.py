@@ -1800,9 +1800,15 @@ def merge_continuation_rows(html: str, forced: tuple | None = None) -> str:
             # (gemini-4-argon p.88→89, Assumption 4)
             pt = _visible(prev_tags[0][2])
             ct = _visible(tags[0][2])
+            # a VERSION-number start continues too when the cut fell inside
+            # a model name ('…at or below Claude Opus' | '4.6’s capability
+            # level.', sabotage-risk-report-claude-opus-4-6 pp.43→44) — never
+            # a list number ('1. Task-driven…') or a header row's label
             first_continues = bool(pt and ct
                                    and not re.search(r"[.!?:;\u2026\"\u201d')\]]$", pt)
-                                   and re.match(r"[a-z(\u2018\u2019]", ct))
+                                   and (re.match(r"[a-z(\u2018\u2019]", ct)
+                                        or (re.match(r"\d+\.\d", ct)
+                                            and any(g == "td" for g, _, _ in prev_tags))))
         # a continuation under a ROWSPAN group repeats the covered column as
         # an empty lead the host row does not have (gemini-4-argon Table 3.6
         # p.92→93: the Gram row has four cells, its continuation five) —
