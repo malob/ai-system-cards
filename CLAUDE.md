@@ -183,7 +183,7 @@ cut row, the Argon pp.184–185 class, D76); Opus 5.6 has 1 (p.219, Table 8.1.A'
 two-row header, the D40 seam class, D78).
 The 22 new findings were exposed by removing blanket table demotion, not by changing
 card content. A new finding on the same page is not covered, and a stale acceptance
-makes a full `WORKTREE` gate fail. Typed minor baselines are fable-5 `L1 34` / `T1 8`;
+makes a full `WORKTREE` gate fail. Typed minor baselines are fable-5 `L1 34` / `T1 10`;
 opus-5 `T1 4`; risk-report-2026-08 `FN1 1` (declared orphan-ref source defect,
 D45) / `T1 4`; claude-fable-5-1, claude-opus-5-5 and claude-fable-5-2 `T1 3` each
 (repeated-header drops of their multi-page appendix tables); gemini-4-argon `T1 7`

@@ -12,13 +12,11 @@ links between archived documents (D80, merged), and the known-defects batch
 
 1. **Deploy** (push to main): five new cards, D80's links, and the published
    cards' improvements (composites: `docs/experiments/25-risk-batch-sweep/hunks/`
-   for the D79 five, `hunks-d81/` for D81's). The owner's standing rule: a
-   published card may change when the change improves it; pushing needs a word.
+   for the D79 five, `hunks-d81/` for D81's). Standing rule (D81):
+   clear inaccuracies get fixed without asking, ripples into published cards
+   included, after checking each against its PDF; pushing needs a word.
 2. **Figure alt text** is empty on ~950 figures. Proposal: use each figure's
    own caption (the document's words) rather than model-written descriptions.
-3. **'Change log' on February p.2 and Mythos Preview p.2**: heading face but
-   never bookmarked, so rendered as a plain paragraph
-   (`heading_source: outline`). Keep, or make both headings.
 
 ## Risk documents (D79, D81; experiment 25)
 
@@ -74,7 +72,7 @@ sweeps fanned out to agents.
 
 | card | accepted majors | typed minors | L2 | P2/F3 | RF1 |
 | --- | --- | --- | --- | --- | --- |
-| fable-5 | 18 T1 | L1 34 / T1 8 | 109/109 | 309/151 | 76/76 |
+| fable-5 | 18 T1 | L1 34 / T1 10 | 109/109 | 309/151 | 76/76 |
 | opus-5 | 4 T1 | T1 4 | 54/54 | 192/100 | 36/36 |
 | risk-report-2026-08 | 1 T1 | FN1 1 / T1 4 | 121/121 | 180/14 | 93/92 (p.126 disposition) |
 | claude-fable-5-1 | 5 T1 | T1 3 | 66/66 | 206/103 | 30/30 |

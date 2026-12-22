@@ -2555,6 +2555,17 @@ only the publisher's edits, after it exposed three paragraphs our seam rule
 split. The April 10 print cites a footnote 17 on p.41 that it does not define;
 it is printed as a bare superscript under an exact RF1 disposition.
 
+**Standing go-ahead (owner, 2026-12-21):** "if you can tell that a thing is
+broken, fix it"; check what a fix does to other published documents, keep it
+where it makes them more accurate to their PDFs, and do not ask first. Tricky
+edge cases and deploys still go to him. Two fixes followed from it: a
+heading-sized title opening a page before the first bookmark is a heading
+(February's 'Change log', Mythos Preview's 'Changelog'; L2 accepts it from the
+page's own typography and ST3 now requires it — a census found no other
+unbookmarked heading line in the archive), and closing punctuation a narrow
+column pushed to its own line stays with its word (fable-5 p.251
+'(single-agent)'; the oracle keeps the split, so its T1 minors go 8 → 10).
+
 **D80 merged** (owner, 2026-12-21: this session takes over merging it). All 14
 cards record their pointers and earlier prints; 306 links between archived
 documents, 0 live-check failures.
