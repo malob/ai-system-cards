@@ -1084,10 +1084,15 @@ def section_sha256(sections_text: Iterable[tuple[str, str]]) -> dict[str, str]:
 
 
 def verify(pdf_path: Path, sections_text: Iterable[tuple[str, str]],
-           toc_pages: Iterable[int] = ()) -> L2Report:
-    """Run the independent L2 source-to-canonical comparison."""
+           toc_pages: Iterable[int] = (), *,
+           source: SourceModel | None = None) -> L2Report:
+    """Run the independent L2 source-to-canonical comparison.
+
+    ``source`` reuses a ``load_source`` result across repeated runs over one
+    unchanged PDF; by default the PDF is hashed and read here.
+    """
     sections_text = tuple(sections_text)
-    source = load_source(pdf_path)
+    source = source or load_source(pdf_path)
     parsed = parse_markdown(sections_text)
     headings, heading_flags = accept_headings(source, parsed)
     excluded_pages = {1, *map(int, toc_pages)}

@@ -4,6 +4,12 @@ on history" into a number.
 
     uv run --with pymupdf python pipeline/verifier/mutate.py [--per-class 8] [--seed 5]
 
+Every trial runs every gate over the whole mutated card. What the gates read
+from the PDF cannot change between trials, so it is read once; the trials then
+run side by side in worker processes, each with its own renderer (``--jobs``).
+``--reference`` is the plain path: every trial re-reads the PDF and runs
+difflib itself. Both must write the same results (experiment 26).
+
 Detection rule: a mutation is detected iff the run produces a flag of the
 class's intended invariant that was NOT in the unmutated baseline (matched on
 the complete flag fingerprint). Severity and release behavior are measured
@@ -16,16 +22,24 @@ stale acceptance from masquerading as verifier recall.
 
 import argparse
 import atexit
+import functools
 import hashlib
 import json
+import multiprocessing
+import os
 import random
 import re
 import select
 import subprocess
 import sys
 import tempfile
+import threading
 from collections import Counter
+from collections.abc import Callable, Iterator
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).parent))
 import calibrate  # noqa: E402
@@ -410,15 +424,13 @@ def source_projection_flags(findings: list[dict]) -> list[dict]:
 
 
 def collect_composite_flags(ref: str, section_texts: dict[str, str],
-                            worker: SourceProjectionWorker, *,
-                            prevalidated_source_inventory_flags=None) -> list[dict]:
-    """Combine legacy/source checks with independently rendered DOM facts."""
-    legacy = calibrate.collect_flags(
-        ref,
-        prevalidated_source_inventory_flags=(
-            prevalidated_source_inventory_flags
-        ),
-    )
+                            worker: SourceProjectionWorker, **source) -> list[dict]:
+    """Combine legacy/source checks with independently rendered DOM facts.
+
+    ``source`` is ``calibrate.collect_flags``'s reuse of already-read source
+    authority; without it the PDF is read afresh.
+    """
+    legacy = calibrate.collect_flags(ref, **source)
     rendered = worker.audit(section_texts)
     return legacy + source_projection_flags(rendered["findings"])
 
@@ -1064,6 +1076,140 @@ def baseline_regressions(results: dict, expected: dict) -> list[str]:
     return problems
 
 
+class Trial(NamedTuple):
+    """One seeded defect: the section it lands in and that section's new text."""
+    kind: str
+    index: int
+    file: str
+    text: str
+    site: str
+
+
+def plan_trials(kind: str, files: dict[str, str], *, per_class: int,
+                seed: int) -> list[Trial] | None:
+    """Every trial of one class, or None if no section has an eligible site.
+
+    Sites depend only on the class's own random stream and the section text, so
+    they are the same however the trials are later run.
+    """
+    rng = class_rng(seed, kind)
+    eligible = [n for n, t in files.items()
+                if mutations(kind, t, random.Random(0)) is not None]
+    if not eligible:
+        return None
+    trials = []
+    for index in range(per_class):
+        name = rng.choice(eligible)
+        mutated = mutations(kind, files[name], rng)
+        if mutated:
+            trials.append(Trial(kind, index, name, *mutated))
+    return trials
+
+
+class TrialLane:
+    """All the gates for one card, in one process with its own renderer."""
+
+    def __init__(self, files: dict[str, str],
+                 source_facts: calibrate.SourceFacts | None):
+        self._files = files
+        self._facts = source_facts
+        self._worker = SourceProjectionWorker(calibrate.cardcfg.CARD_ID)
+        atexit.register(self.close)
+
+    def flags(self, trial: Trial | None) -> list[dict]:
+        """Every gate's findings on the whole card with ``trial`` applied.
+
+        The source inventory is the one lane left out: it reads only the PDF,
+        the figure map and the figure files, so the caller runs it once and
+        adds its findings to every trial's.
+        """
+        files = dict(self._files)
+        if trial:
+            files[trial.file] = trial.text
+        with tempfile.TemporaryDirectory(prefix="mut-") as tmp_name:
+            for name, text in files.items():
+                (Path(tmp_name) / name).write_text(text)
+            return collect_composite_flags(
+                tmp_name, files, self._worker,
+                prevalidated_source_inventory_flags=(),
+                source_facts=self._facts)
+
+    def close(self) -> None:
+        self._worker.close()
+        atexit.unregister(self.close)
+
+
+# set in each worker process by _prepare_pool_lane
+_pool_lane: Callable[[], TrialLane]
+
+
+def _exit_with_parent() -> None:
+    """End this worker when the run is killed; its renderer exits with it."""
+    def watch():
+        multiprocessing.parent_process().join()
+        os._exit(1)
+
+    threading.Thread(target=watch, daemon=True).start()
+
+
+def _prepare_pool_lane(files: dict[str, str],
+                       source_facts: calibrate.SourceFacts | None,
+                       reference: bool) -> None:
+    global _pool_lane
+    _exit_with_parent()
+    if reference:
+        invariants = calibrate.invariants
+        invariants.token_matcher = invariants.token_diff.difflib_matcher
+    # started by the first trial, so that a renderer that cannot start is that
+    # trial's error rather than an unexplained broken pool
+    _pool_lane = functools.cache(lambda: TrialLane(files, source_facts))
+
+
+def _pool_lane_flags(trial: Trial | None) -> list[dict]:
+    return _pool_lane().flags(trial)
+
+
+@contextmanager
+def _process_pool(jobs: int, initializer: Callable = _exit_with_parent,
+                  *initargs) -> Iterator[ProcessPoolExecutor]:
+    """A pool that drops its queued work when the run stops early."""
+    pool = ProcessPoolExecutor(
+        jobs, mp_context=multiprocessing.get_context("spawn"),
+        initializer=initializer, initargs=initargs)
+    try:
+        yield pool
+    finally:
+        pool.shutdown(cancel_futures=True)
+
+
+def _source_inventory_flags() -> list[dict]:
+    return calibrate._source_inventory_report().flags
+
+
+@contextmanager
+def trial_runner(files: dict[str, str], *, jobs: int, reference: bool = False
+                 ) -> Iterator[tuple[Callable, Callable]]:
+    """Yield ``(submit, inventory)``: ``submit(trial)()`` waits for one trial's
+    findings, ``inventory()`` for the source inventory's, which no trial can
+    change."""
+    source_pdf = calibrate.CARD / "source.pdf"
+    facts = None
+    with _process_pool(min(jobs, 3)) as readers:
+        # The slowest reading, the inventory's pixel hashing, finishes while
+        # the first trials run.
+        inventory = readers.submit(_source_inventory_flags)
+        if not reference:
+            l2_source = readers.submit(calibrate.l2_links.load_source, source_pdf)
+            footnotes = readers.submit(calibrate.raw_footnotes.observe, source_pdf)
+            facts = calibrate.SourceFacts(
+                calibrate.oracle.extract(source_pdf, cache=calibrate.cardcfg.ORACLE_CACHE),
+                l2_source.result(), footnotes.result())
+        with _process_pool(jobs, _prepare_pool_lane, files, facts, reference) as pool:
+            yield lambda trial: pool.submit(_pool_lane_flags, trial).result, inventory.result
+    if facts and calibrate.l2_links._sha256(source_pdf) != facts.source_sha256:
+        raise MutationBaselineError("source.pdf changed during the run", 2)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-class", type=_positive_count, default=8)
@@ -1076,6 +1222,12 @@ def main():
                              / ("mutation-"
                                 f"{calibrate.cardcfg.CARD_ID.replace('/', '-')}.json")))
     ap.add_argument("--classes", nargs="*", help="limit to these mutation kinds")
+    ap.add_argument("--jobs", type=_positive_count,
+                    default=min(os.cpu_count() or 1, 8),
+                    help="trials to run at once (default: one per CPU, at most 8)")
+    ap.add_argument("--reference", action="store_true",
+                    help="re-read the PDF and use difflib itself on every trial, "
+                         "to check the shared-source path against")
     ap.add_argument(
         "--baseline",
         type=Path,
@@ -1097,103 +1249,64 @@ def main():
             raise SystemExit(exc.exit_code) from exc
     files = {p.name: p.read_text() for p in sorted(SECTIONS.glob("*.md"))}
     accepted_path = calibrate.CARD / "accepted.json"
-    # Section-only mutations cannot change raw PDF/map/asset observations.
-    # Validate that independent source authority once; production collect_flags
-    # keeps its observe-on-every-call default.
-    static_source_flags = tuple(calibrate._source_inventory_report().flags)
-    projection_worker = SourceProjectionWorker(calibrate.cardcfg.CARD_ID)
-    atexit.register(projection_worker.close)
-    baseline_flags = collect_composite_flags(
-        "WORKTREE", files, projection_worker,
-        prevalidated_source_inventory_flags=static_source_flags)
-    baseline = flag_keys(baseline_flags)
-    try:
-        baseline_gate = require_clean_release_baseline(
-            baseline_flags, accepted_path)
-    except MutationBaselineError as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        raise SystemExit(exc.exit_code) from exc
-    print(
-        f"baseline flags: {len(baseline)} raw; "
-        f"{len(projection_worker.last_result['findings'])} final-DOM finding(s); "
-        f"{baseline_gate['accepted_majors']} accepted major(s); "
-        f"{baseline_gate['unsuppressed_majors']} unsuppressed major(s)"
-    )
-
-    results = {}
-    for kind, inv in CLASSES.items():
-        if args.classes and kind not in args.classes:
-            continue
-        rng = class_rng(args.seed, kind)
-        detected = intended_major = major_blocked = gate_blocked = tried = 0
-        details = []
-        eligible = [n for n, t in files.items() if mutations(kind, t, random.Random(0)) is not None]
-        if not eligible:
-            # class not present in this card (e.g. no chips) — n/a, not a miss
-            print(f"{kind:>20} n/a (no eligible section)")
-            continue
-        for i in range(args.per_class):
-            name = rng.choice(eligible)
-            mut = mutations(kind, files[name], rng)
-            if not mut:
+    plans = {
+        kind: plan_trials(kind, files, per_class=args.per_class, seed=args.seed)
+        for kind in CLASSES if not args.classes or kind in args.classes
+    }
+    with trial_runner(files, jobs=args.jobs, reference=args.reference) as (
+            submit, inventory):
+        baseline_run = submit(None)
+        runs = {kind: [(trial, submit(trial)) for trial in plan or []]
+                for kind, plan in plans.items()}
+        baseline_flags = baseline_run() + inventory()
+        baseline = flag_keys(baseline_flags)
+        try:
+            baseline_gate = require_clean_release_baseline(
+                baseline_flags, accepted_path)
+        except MutationBaselineError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            raise SystemExit(exc.exit_code) from exc
+        print(
+            f"baseline flags: {len(baseline)} raw; "
+            f"{baseline_gate['accepted_majors']} accepted major(s); "
+            f"{baseline_gate['unsuppressed_majors']} unsuppressed major(s)"
+        )
+        results = {}
+        for kind, trials in runs.items():
+            if plans[kind] is None:
+                # class not present in this card (e.g. no chips) — n/a, not a miss
+                print(f"{kind:>20} n/a (no eligible section)")
                 continue
-            tried += 1
-            mutated_files = dict(files)
-            mutated_files[name] = mut[0]
-            with tempfile.TemporaryDirectory(prefix=f"mut-{kind}-") as tmp_name:
-                tmp = Path(tmp_name)
-                for n, t in mutated_files.items():
-                    (tmp / n).write_text(t)
-                flags = collect_composite_flags(
-                    str(tmp), mutated_files, projection_worker,
-                    prevalidated_source_inventory_flags=static_source_flags)
-            evidence = mutation_evidence(
-                flags, inv, baseline, accepted_path)
-            detected += evidence["detected"]
-            intended_major += evidence["intended_major"]
-            major_blocked += evidence["major_blocked"]
-            gate_blocked += evidence["gate_blocked"]
-            details.append({
-                "file": name,
-                "site": mut[1],
-                # Legacy alias retained for existing artifact consumers.
-                "caught": evidence["detected"],
-                "detected": evidence["detected"],
-                "intended_new_flags": evidence["intended_new_flags"],
-                "intended_major": evidence["intended_major"],
-                "major_blocked": evidence["major_blocked"],
-                "gate_blocked": evidence["gate_blocked"],
-                "gate_exit": evidence["gate_exit"],
-                "gate_reason": evidence["gate_reason"],
-            })
-            detection_status = "HIT " if evidence["detected"] else "MISS"
-            severity_status = "MAJOR" if evidence["intended_major"] else "ADVIS"
-            gate_status = (
-                "BLOCK" if evidence["major_blocked"]
-                else "CONFIG" if evidence["gate_blocked"]
-                else "PASS"
-            )
-            print(
-                f"{kind:>20} [{i+1}/{args.per_class}] "
-                f"{detection_status} {severity_status} {gate_status} "
-                f"{name}: {mut[1][:40]}"
-            )
-        results[kind] = {
-            "invariant": inv,
-            # Legacy alias: caught has always meant intended detection.
-            "caught": detected,
-            "detected": detected,
-            "intended_major": intended_major,
-            "major_blocked": major_blocked,
-            # Diagnostic only: includes acceptance-config exits and is not a
-            # recall floor, because config churn is not detector evidence.
-            "gate_blocked": gate_blocked,
-            "tried": tried,
-            "details": details,
-        }
-
-    projection_worker.close()
-    atexit.unregister(projection_worker.close)
+            details = []
+            for trial, findings in trials:
+                evidence = mutation_evidence(
+                    findings() + inventory(), CLASSES[kind], baseline, accepted_path)
+                # "caught" is the legacy alias of "detected", retained for
+                # existing artifact consumers.
+                details.append({
+                    "file": trial.file, "site": trial.site,
+                    "caught": evidence["detected"], **evidence,
+                })
+                print(
+                    f"{kind:>20} [{trial.index + 1}/{args.per_class}] "
+                    f"{'HIT ' if evidence['detected'] else 'MISS'} "
+                    f"{'MAJOR' if evidence['intended_major'] else 'ADVIS'} "
+                    + ("BLOCK" if evidence["major_blocked"]
+                       else "CONFIG" if evidence["gate_blocked"] else "PASS")
+                    + f" {trial.file}: {trial.site[:40]}",
+                    flush=True,
+                )
+            results[kind] = {
+                "invariant": CLASSES[kind],
+                # gate_blocked is diagnostic only: it includes acceptance-config
+                # exits and is not a recall floor, because config churn is not
+                # detector evidence.
+                **{key: sum(detail[key] for detail in details) for key in (
+                    "caught", "detected", "intended_major", "major_blocked",
+                    "gate_blocked")},
+                "tried": len(details),
+                "details": details,
+            }
 
     print("\n=== per-class mutation evidence ===")
     for kind, r in results.items():

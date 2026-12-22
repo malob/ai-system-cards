@@ -133,6 +133,14 @@ function linkRawTableFootnotes(md, { portable = false } = {}) {
     .join('\n');
 }
 
+// The document's own leading H1 and a standalone date line right after it.
+export const LEADING_TITLE = /^(<!--[\s\S]*?-->\s*)*# .*\n+(?:\*?[A-Z][a-z]+ \d{1,2}, \d{4}\*?\n+)?/;
+// LEADING_TITLE can only match where '# ' opens the text or follows a comment.
+// On a card with no such place it would still retry every pairing of comments
+// before giving up (0.14 s per render of claude-fable-5, a fifth of the work),
+// so look for one first.
+export const LEADING_TITLE_POSSIBLE = /(?:^|-->\s*)# /;
+
 // Markdown prepared for the HTML pipeline: page markers become PDF deep-link
 // anchors, leftover comments are stripped, image paths point at synced public
 // assets, and footnote refs inside raw-HTML table cells become real links
@@ -148,7 +156,7 @@ export function siteMarkdownFromText(rawMarkdown, assetBase, options = {}) {
     `data-page="p.${n}" target="_blank" rel="noopener"></a>`;
   // the page template supplies the title/date, so drop the document's own
   // leading H1 and a standalone date line right after it
-  md = md.replace(/^(<!--[\s\S]*?-->\s*)*# .*\n+(?:\*?[A-Z][a-z]+ \d{1,2}, \d{4}\*?\n+)?/, '$1');
+  if (LEADING_TITLE_POSSIBLE.test(md)) md = md.replace(LEADING_TITLE, '$1');
   // a marker between table rows would be FOSTER-PARENTED out of the table
   // by the HTML parser (an <a> between </tr> and <tr> is invalid), landing
   // every such anchor at the table top — nine of them overlapped into a

@@ -12,6 +12,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -174,7 +175,26 @@ def _source_projection_artifact(
     )
 
 
-def _raw_footnote_flags(sections_text) -> list[dict]:
+@dataclass(frozen=True)
+class SourceFacts:
+    """What the gates read from the PDF, for repeated runs over one PDF.
+
+    Section text cannot change any of it, so a caller that gates many versions
+    of the sections against one unchanged source.pdf (the mutation suite) reads
+    it once. Every other caller leaves it out and each gate reads the PDF
+    afresh. Gates only read these facts; they never modify them.
+    """
+
+    oracle_pages: list[dict]
+    l2_source: l2_links.SourceModel
+    footnotes: raw_footnotes.RawObservation
+
+    @property
+    def source_sha256(self) -> str:
+        return self.l2_source.sha256
+
+
+def _raw_footnote_flags(sections_text, observation=None) -> list[dict]:
     """Run source-bound footnote authority with optional exact dispositions."""
     path = CARD / "source-footnote-dispositions.json"
     dispositions = None
@@ -193,7 +213,8 @@ def _raw_footnote_flags(sections_text) -> list[dict]:
                 },
             }]
     return raw_footnotes.verify(
-        CARD / "source.pdf", sections_text, dispositions=dispositions)
+        CARD / "source.pdf", sections_text, dispositions=dispositions,
+        observation=observation)
 
 
 def _collect_source_inventory_flags(
@@ -216,15 +237,17 @@ def _collect_source_inventory_flags(
 
 
 def collect_flags(ref: str, section_prefixes=None, *,
-                  prevalidated_source_inventory_flags=None) -> list[dict]:
+                  prevalidated_source_inventory_flags=None,
+                  source_facts: SourceFacts | None = None) -> list[dict]:
     """Run all implemented invariants over the markdown at `ref` (git ref,
     WORKTREE, or an absolute dir). Returns the flag list.
 
-    ``prevalidated_source_inventory_flags`` is for repeated section-only
-    mutation trials. The normal production default always observes source
-    authority afresh.
+    ``prevalidated_source_inventory_flags`` and ``source_facts`` are for
+    repeated section-only mutation trials. The normal production default always
+    observes source authority afresh.
     """
-    pages = oracle.extract(CARD / "source.pdf", cache=cardcfg.ORACLE_CACHE)
+    pages = (source_facts.oracle_pages if source_facts
+             else oracle.extract(CARD / "source.pdf", cache=cardcfg.ORACLE_CACHE))
     figures_map = _load_figures_map()
 
     sections, stexts = [], []
@@ -235,11 +258,12 @@ def collect_flags(ref: str, section_prefixes=None, *,
         stexts.append((name, text))
     # L2 needs the complete source/output link graph.  Partial generation and
     # page-filtered diagnostics deliberately do not run it.
-    l2_report = (l2_links.verify(CARD / "source.pdf", stexts, TOC_PAGES)
+    l2_report = (l2_links.verify(CARD / "source.pdf", stexts, TOC_PAGES,
+                                 source=source_facts and source_facts.l2_source)
                  if _full_l2_enabled(section_prefixes) else None)
     inventory_flags = _collect_source_inventory_flags(
         section_prefixes, prevalidated_source_inventory_flags)
-    rf1_flags = (_raw_footnote_flags(stexts)
+    rf1_flags = (_raw_footnote_flags(stexts, source_facts and source_facts.footnotes)
                  if _full_l2_enabled(section_prefixes) else None)
     return _flags_for(sections, pages, figures_map, bool(section_prefixes),
                       sections_text=stexts,

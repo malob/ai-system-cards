@@ -3,13 +3,17 @@ flag dicts: {invariant, page, severity, detail}. Severity is consequence-aware:
 whole constructs, differences of at least three tokens, and critical semantic
 atoms are major; ordinary one- and two-token residuals remain minor."""
 
-import difflib
 import hashlib
 import re
 
 import critical_tokens
 import norm
 import oracle
+import token_diff
+
+# T1's sequence matcher: difflib's exact answer, computed faster. The mutation
+# suite's --reference option puts difflib itself back, to compare the two.
+token_matcher = token_diff.TokenMatcher
 
 
 def _flag(inv, page, severity, detail):
@@ -36,7 +40,7 @@ def t1_text(md_tokens, oracle_pages, page_range, toc_pages, table_pages=frozense
             o_pages.append(pno)
 
     flags = []
-    sm = difflib.SequenceMatcher(a=o_toks, b=md_toks, autojunk=False)
+    sm = token_matcher(o_toks, md_toks)
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
             continue

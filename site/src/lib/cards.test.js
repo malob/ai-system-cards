@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
+  LEADING_TITLE,
+  LEADING_TITLE_POSSIBLE,
   listCards,
   portableBody,
   portableMarkdown,
@@ -122,4 +124,20 @@ test('roman sub-lists and a one-item lettered list render as ordered lists witho
   assert.match(html, /<ol type="a">\s*<li>The most capable models<\/li>/);
   assert.match(html, /<ol type="i">\s*<li>Since then<\/li>\s*<li>This result<\/li>\s*<li>Despite these<\/li>/);
   assert.match(html, /<li>b\. A lone b is not lettered<\/li>/);
+});
+
+test('the quick title check never hides a leading title from the title rule', () => {
+  const pieces = ['<!--', '-->', '<!-- p.2 -->', ' ', '\n', '\n\n', '# ', '## ', '#', 'Title', 'x',
+    'June 9, 2026\n', '*June 9, 2026*\n'];
+  let state = 1;
+  const next = (n) => { state = (state * 48271) % 2147483647; return state % n; };
+  let titled = 0;
+  for (let i = 0; i < 20000; i += 1) {
+    const text = Array.from({ length: 1 + next(10) }, () => pieces[next(pieces.length)]).join('');
+    if (LEADING_TITLE.test(text)) {
+      titled += 1;
+      assert.ok(LEADING_TITLE_POSSIBLE.test(text), JSON.stringify(text));
+    }
+  }
+  assert.ok(titled > 200);
 });
