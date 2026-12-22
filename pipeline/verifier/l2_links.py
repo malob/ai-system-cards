@@ -324,7 +324,13 @@ def _source_annotations(doc, source_hash: str,
             anchor = page.get_text(clip=rect).strip().replace("\n", " ")
             line_hits = [line for line in document_lines[pidx]
                          if min(line.bbox[3], rect.y1) - max(line.bbox[1], rect.y0) > 2]
-            line_start_x = min((line.bbox[0] for line in line_hits), default=None)
+            # the line that CONTAINS the annotation: in a table row the other
+            # cells' lines share its band, and the leftmost of them is not
+            # where this cell's line starts (risk-report-2026-02 p.106: 'this'
+            # | 'threat model' wrapped in the fourth column)
+            holding = [line for line in line_hits
+                       if line.bbox[0] <= rect.x0 + 1 and line.bbox[2] >= rect.x1 - 1]
+            line_start_x = min((line.bbox[0] for line in holding or line_hits), default=None)
             dest_page = int(link.get("page", -1)) + 1
             raw_y = dest_y = dest_x = None
             point = link.get("to")

@@ -1,0 +1,92 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-21 signal census (pymupdf span/fill
+# probe over all 106 pages) + page-render inspection of every ambiguous signal.
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the August 2026 risk report (same template family, older print):
+# no prompt/response boxes (no transcript-container fill at all), no D15
+# placeholder pills, no code text; header fills are #30302e (not #141413) and
+# row-label tints #f0eee6 (not #dedcd1). Unlike August it HAS Google Docs
+# dropdown smart chips (pill + ▾ glyph drawn in the label colour): §2.6's
+# pathway ratings pp.40-50 and §4.3's deployment-safeguard classes pp.67-68.
+# D39: #f0eee6 is fable-5's example-box, here a table row-label tint; the chip
+# fill/text hexes match fable-5's chip palette.
+#
+# Strokes (not mapped by this manifest's vocabulary, recorded for review):
+# #e2decf is a 1-stroke vertical LEFT BAR at x≈107 beside indented excerpts
+# quoted from the Claude Opus 4.6 System Card / Safeguards Report — pp.21-24
+# (one quote spanning four pages), pp.32-33, p.71 (verified on the p.22 and
+# p.71 renders); #000000 strokes are table borders and the ~144pt footnote
+# separator; #888888 is the p.1 cover rule.
+
+card: anthropic/risk-report-2026-02
+status: >-
+  roles seeded mechanically 2026-12-21; verified against page renders
+  (pp.2, 6, 10, 14, 22, 40, 67, 71); closure rule applies to anything not
+  listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 247 spans / 76 pages
+  "#666666": {role: heading}   # 47 spans / 34 pages — gray Poppins 13pt subsection headings (p.40 2.6.1, p.71 4.5.2)
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#1d1c1d": {role: body, note: paste-artifact}   # p.70 user-reporting sentence (+ a stray space p.71)
+  "#222222": {role: body, note: paste-artifact}   # p.67 'Our threat models were also informed by … Frontier Model Forum'
+  # green footnote REFERENCE markers, not code: fn 7 p.26 ('7' + the space
+  # after it) and fn 29 p.71 ('.' + '29') — verified on the p.71 render
+  "#38761d": {role: body, note: paste-artifact}
+  "#ffffff": {role: table-header-text}         # bold labels on #30302e header fills, 13 pages
+  # chip label text colors are contrast pairs of the pill fills; mapped via chips
+  "#473821": {role: chip-text}                 # on #ffe5a0
+  "#753800": {role: chip-text}                 # on #ffc8aa
+  "#b10202": {role: chip-text}                 # on #ffcfc9
+  "#11734b": {role: chip-text}                 # on #d4edbc
+
+fills:
+  "#30302e": {role: table-header-fill, exclude: true}   # dark header rows, 13 pages (pp.10-12 repeat the exec-summary header)
+  "#f0eee6": {role: table-cell-bg, exclude: true}       # first-column row-label tint, 19 pages (pp.10-14, 39-40, 59, 64-69, 81-85, 104-106)
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Chip vocabulary: label ↔ pill fill hex (registry color names live in meta.yaml
+# `chips:`; this maps them to the source hexes found by census/probe). Every
+# pill was listed with its text (49 pills: 40 on pp.40-50, 9 on pp.67-68);
+# p.40's 'Low Complexity' carries a leading U+200B in the text layer.
+chips:
+  High Frequency:               "#ffe5a0"
+  High Complexity:              "#ffe5a0"
+  Weak Mitigating Factor:       "#ffe5a0"
+  ASL-3:                        "#ffe5a0"
+  Moderate Frequency:           "#ffc8aa"
+  Moderate Complexity:          "#ffc8aa"
+  Moderate Mitigating Factor:   "#ffc8aa"
+  Low Frequency:                "#ffcfc9"
+  Low Complexity:               "#ffcfc9"
+  Strong Mitigating Factor:     "#ffcfc9"
+  ASL-2:                        "#d4edbc"
+
+document:
+  toc_pages: [3, 4, 5, 6]     # site generates its own TOC; excluded (p.2 is the change log — content)
+  # heading membership from the PDF outline (D70): p.2's 'Change log' is set
+  # in the 14pt Poppins heading face but the publisher never bookmarked it
+  # (p.2's outline entries are two blank-titled paragraphs); every other
+  # heading-styled line is bookmarked, so this decides only that line
+  heading_source: outline
+  page_number_footer: bottom-right bare integer, excluded
+  # NOT carried over from risk-report-2026-08:
+  # - link_text_resolution: extended — this print's 111 internal links are
+  #   named destinations that land exactly on their headings (every 'Claim N',
+  #   'Section N', 'Appendix N' and bare '7.4.8' anchor checked against its
+  #   destination); split 'Section' + '2.4' halves (pp.46-47, 49) share one
+  #   destination. The only mismatch is 'Appendix 7.12' (pp.35, 98), a stale
+  #   number whose destination is 7.8 Model weight security — the default
+  #   resolution reproduces where the PDF jumps.
+  # - bubble_page_continuation — no box fills in this document; its only
+  #   page-spanning container is the stroked left-bar quote pp.21-24.
+  # fill-geometry cell merges (D63, on for every Anthropic card): one drawn
+  # fill under a non-empty cell that also covers an empty neighbour proves
+  # colspan/rowspan (row-label tints pp.10-12 run the full row height)
+  merge_cells_by_fill: true

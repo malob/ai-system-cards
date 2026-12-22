@@ -15,9 +15,12 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "generate"))
 
+import assemble  # noqa: E402
 import l2_links  # noqa: E402
 import mdproj  # noqa: E402
 import oracle  # noqa: E402
+import raw_footnotes as rf  # noqa: E402
+import run  # noqa: E402
 import tables  # noqa: E402
 
 
@@ -150,6 +153,83 @@ class TableChipProjectionTests(unittest.TestCase):
                 "</tbody></table>\n")
         sec = mdproj.project("08-risk-pathways.md", text)
         self.assertEqual([("Moderate", 45), ("Weak", 46)], sec.chips)
+
+
+class HeadingReferenceTests(unittest.TestCase):
+    # risk-report-2026-02 p.64: '4 CB²⁴ weapons threat model 1'
+    @staticmethod
+    def _page(defs=("24",)):
+        def sp(text, x0, y0, x1, y1, size):
+            return {"text": text, "zone": "body", "size": size, "bbox": [x0, y0, x1, y1]}
+        return {"footnotes": {n: "note" for n in defs},
+                "spans": [sp("4 CB", 72.0, 140.2, 109.0, 162.6, 16.0),
+                          sp("24", 109.0, 139.0, 120.8, 152.4, 9.6),
+                          sp(" weapons threat model 1", 120.8, 140.2, 504.8, 162.6, 16.0)]}
+
+    def test_raised_digits_the_page_defines_are_a_ref(self):
+        pages = [self._page()]
+        oracle._mark_unflagged_refs(pages)
+        self.assertEqual("fnref", pages[0]["spans"][1]["zone"])
+
+    def test_undefined_digits_stay_text(self):
+        pages = [self._page(defs=("23",))]
+        oracle._mark_unflagged_refs(pages)
+        self.assertEqual("body", pages[0]["spans"][1]["zone"])
+
+    def test_rf1_sees_the_same_raised_numeral(self):
+        big = rf.RawSpan(" weapons", 16.0, 0, "Poppins", (120.8, 140.2, 504.8, 162.6))
+        sup = rf.RawSpan("24", 9.6, 0, "Poppins", (109.0, 139.0, 120.8, 152.4))
+        level = rf.RawSpan("24", 16.0, 0, "Poppins", (109.0, 140.2, 130.0, 162.6))
+        self.assertTrue(rf._raised_beside(sup, (sup, big)))
+        self.assertFalse(rf._raised_beside(level, (level, big)))
+
+    def test_l2_binds_the_bookmark_by_printed_form(self):
+        text = ("<!-- source: source.pdf pages 064-064 -->\n"
+                "## 4 CB[^24] weapons threat model 1\n")
+        h = l2_links.parse_markdown([("04.md", text)]).headings[0]
+        self.assertEqual("4 CB weapons threat model 1", h.title)
+        self.assertEqual("4 CB24 weapons threat model 1", h.printed_title)
+
+    def test_l2_reads_a_raised_line_after_its_row_neighbour(self):
+        line = lambda t, x0, y0, x1: l2_links.SourceLine(t, (x0, y0, x1, y0 + 22), 16.0, False)
+        raised = line("24 weapons threat model", 109.0, 139.0, 504.8)
+        lead = line("4 CB", 72.0, 140.2, 109.0)
+        self.assertEqual([lead, raised], list(l2_links._reading_order((raised, lead))))
+
+
+class LoneDefinitionMarkerTests(unittest.TestCase):
+    # risk-report-2026-02 p.66: a 6pt '27' alone over its URL
+    def test_marker_alone_over_its_note_opens_a_definition(self):
+        marker = rf.RawLine(66, (rf.RawSpan("27", 6.0, 0, "Lora", (72.0, 681.4, 78.0, 689.1)),),
+                            (72.0, 681.4, 78.0, 689.1))
+        note = rf.RawLine(66, (rf.RawSpan("https://www.governance.ai/…", 10.0, 0, "Lora",
+                                          (72.0, 694.4, 537.4, 707.2)),), (72.0, 694.4, 537.4, 707.2))
+        self.assertEqual(27, rf._region_marker([marker, note], 0, 11.0, 72.0))
+        far = rf.RawLine(66, note.spans, (72.0, 720.0, 537.4, 732.0))
+        far = rf.RawLine(66, (rf.RawSpan(note.spans[0].text, 10.0, 0, "Lora",
+                                         (72.0, 720.0, 537.4, 732.0)),), far.bbox)
+        self.assertIsNone(rf._region_marker([marker, far], 0, 11.0, 72.0))
+
+
+class SharedPageNoteTests(unittest.TestCase):
+    def test_refs_are_read_from_block_spans(self):
+        span = {"zone": "fnref", "text": "40"}
+        blocks = [{"type": "paragraph", "lines": [{"segs": [(0, 2, span)]}]}]
+        self.assertEqual({40}, run._fn_refs(blocks))
+
+
+class BarQuoteTests(unittest.TestCase):
+    # risk-report-2026-02 p.21: a lone #e2decf rule at x 107 beside quoted bullets
+    LINE = {"bbox": [127.0, 560.0, 500.0, 574.0], "text": "● Claude Opus 4.6’s overall rate", "segs": []}
+
+    def test_a_lone_left_rule_quotes_the_line(self):
+        page = {"vrules": [[107.0, 555.0, 107.0, 717.0]], "hrules": [], "boxes": [], "fills": []}
+        self.assertTrue(assemble._bar_quoted(self.LINE, page))
+
+    def test_a_table_border_does_not(self):
+        page = {"vrules": [[107.0, 555.0, 107.0, 717.0], [300.0, 555.0, 300.0, 717.0]],
+                "hrules": [[107.0, 555.0, 300.0, 555.0]], "boxes": [], "fills": []}
+        self.assertFalse(assemble._bar_quoted(self.LINE, page))
 
 
 if __name__ == "__main__":

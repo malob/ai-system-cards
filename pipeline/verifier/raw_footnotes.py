@@ -565,6 +565,31 @@ def _marker_number(line: RawLine, body_size: float, left_margin: float) -> int |
     return int(text)
 
 
+def _region_marker(region_lines: list[RawLine], offset: int,
+                   body_size: float, left_margin: float) -> int | None:
+    """A definition marker at ``offset``: inline with its note's first line,
+    or ALONE on its line with the note opening on the next line at the same
+    margin (risk-report-2026-02 p.66: a 6pt '27' over its URL)."""
+    line = region_lines[offset]
+    number = _marker_number(line, body_size, left_margin)
+    if number is not None or len(line.spans) != 1 or offset + 1 >= len(region_lines):
+        return number
+    first = line.spans[0]
+    text = first.text.strip()
+    if (not _NUMERIC.fullmatch(text) or first.flags & SUPER
+            or first.size > body_size - 0.5
+            or first.bbox[0] > left_margin + LEFT_MARGIN_SLOP):
+        return None
+    nxt = region_lines[offset + 1]
+    spans = [span for span in nxt.spans if span.text.strip()]
+    if (not spans or _marker_number(nxt, body_size, left_margin) is not None
+            or abs(spans[0].bbox[0] - first.bbox[0]) > LEFT_MARGIN_SLOP
+            or max(span.size for span in spans) > body_size + 0.1
+            or not 0 <= nxt.bbox[1] - first.bbox[3] <= 8):
+        return None
+    return int(text)
+
+
 def _separator_y(page: Any) -> float | None:
     """The footnote separator: a thin black stroke exactly 2in (144pt) wide,
     as Google Docs draws it. Lines below it are footnote region whatever
@@ -690,8 +715,8 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
             continue
         region_lines = lines[start:end]
         marker_offsets = [
-            offset for offset, line in enumerate(region_lines)
-            if _marker_number(line, body_size, left_margin) is not None
+            offset for offset in range(len(region_lines))
+            if _region_marker(region_lines, offset, body_size, left_margin) is not None
         ]
         separator_y = page_data[page_index][2]
         tail = [line for line in region_lines
@@ -745,7 +770,7 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
             stop = marker_offsets[marker_position + 1] if marker_position + 1 < len(marker_offsets) else len(region_lines)
             definition_lines = list(region_lines[offset:stop])
             marker_line = definition_lines[0]
-            number = _marker_number(marker_line, body_size, left_margin)
+            number = _region_marker(region_lines, offset, body_size, left_margin)
             assert number is not None
             marker = marker_line.spans[0]
             definition_lines[0] = RawLine(

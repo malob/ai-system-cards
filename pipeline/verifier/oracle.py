@@ -464,27 +464,12 @@ def page_footnotes(p: dict) -> str:
     return " ".join(s["text"] for s in p["spans"] if s["zone"] == "fnbody")
 
 
-def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
-    if cache and cache.exists():
-        return json.loads(cache.read_text())
-    doc = fitz.open(pdf_path)
-    pages = [extract_page(doc[i]) for i in range(len(doc))]
-    # additive OUTLINE key: the PDF's own bookmark entries on each page
-    # (title, outline depth, destination y, top-left). Google Docs builds the
-    # outline from exactly the heading-styled paragraphs, so a card that opts
-    # in (`heading_source: outline`, gemini-4-argon) takes heading membership
-    # from it rather than from typography alone.
-    for lvl, title, pno, dest in doc.get_toc(simple=False):
-        to = dest.get("to") if isinstance(dest, dict) else None
-        if 1 <= pno <= len(pages):
-            pages[pno - 1].setdefault("outline", []).append(
-                {"title": title, "level": lvl,
-                 "y": round(to.y, 1) if to is not None else None})
-    # UNFLAGGED superscript refs: PyMuPDF sets no superscript flag on a ref
-    # raised on a HEADING line ('4 CB²⁴ weapons threat model 1', risk-report-
-    # 2026-02 p.64: 9.6pt digits on a 16pt line). Geometry decides: digits
-    # the page defines as a note, at most 0.7x the size of a same-line
-    # neighbour and sitting clearly above its baseline.
+def _mark_unflagged_refs(pages: list[dict]) -> None:
+    """UNFLAGGED superscript refs: PyMuPDF sets no superscript flag on a ref
+    raised on a HEADING line ('4 CB²⁴ weapons threat model 1', risk-report-
+    2026-02 p.64: 9.6pt digits on a 16pt line). Geometry decides: digits the
+    page defines as a note, at most 0.7x the size of an abutting same-line
+    neighbour and sitting clearly above its baseline."""
     for p in pages:
         page_defs = {str(n) for n in p["footnotes"] if str(n) != "cont"}
         if not page_defs:
@@ -503,6 +488,25 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
                         and y1 <= ob[3] - 0.25 * (ob[3] - ob[1])):
                     s["zone"] = "fnref"
                     break
+
+
+def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
+    if cache and cache.exists():
+        return json.loads(cache.read_text())
+    doc = fitz.open(pdf_path)
+    pages = [extract_page(doc[i]) for i in range(len(doc))]
+    # additive OUTLINE key: the PDF's own bookmark entries on each page
+    # (title, outline depth, destination y, top-left). Google Docs builds the
+    # outline from exactly the heading-styled paragraphs, so a card that opts
+    # in (`heading_source: outline`, gemini-4-argon) takes heading membership
+    # from it rather than from typography alone.
+    for lvl, title, pno, dest in doc.get_toc(simple=False):
+        to = dest.get("to") if isinstance(dest, dict) else None
+        if 1 <= pno <= len(pages):
+            pages[pno - 1].setdefault("outline", []).append(
+                {"title": title, "level": lvl,
+                 "y": round(to.y, 1) if to is not None else None})
+    _mark_unflagged_refs(pages)
     # ADJACENT refs: two markers set back to back ('CyScenarioBench⁷⁸',
     # gemini-4-argon p.34) arrive as ONE superscript span '78'. Where the
     # page defines no such note but defines both consecutive halves, the

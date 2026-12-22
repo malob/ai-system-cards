@@ -1,0 +1,57 @@
+title: "Risk Report: February 2026"
+slug: risk-report-2026-02
+vendor: Anthropic
+# document type shown in the page eyebrow and OG image (defaults to
+# "System Card" when absent — the archive's founding document type)
+doc_type: Risk Report
+models:
+  - Claude Opus 4.6
+# Publication date: the RSP v3.0 announcement
+# (anthropic.com/news/responsible-scaling-policy-v3, datePublished 2026-02-24)
+# closes with "Read the initial Risk Report" → anthropic.com/feb-2026-risk-report,
+# and the report calls itself the first Risk Report under RSP v3 (effective
+# February 24, 2026). The RSP page's update timeline has no separate entry for
+# it; its Risk Reports list links the same pointer.
+release_date: 2026-02-24
+source_url: https://assets.claude.com/f4294ebe6210558c62226f44bd5c716f9cb80add.pdf
+# The canonical pointer https://anthropic.com/feb-2026-risk-report redirects to
+# this revision (PDF title 'Redacted Risk Report Feb 2026_Updated 7.8.26'; its
+# p.2 change log has May 26 and July 8, 2026 entries), 106 pages, producer
+# 'Skia/PDF m152 Google Docs Renderer', SHA-256
+# 58f07734aa892c5b324de8674e2cb320c71347f0dd5dd76632defccaa9cb3785, fetched
+# 2026-12-21. The RSP transparency page still links an older 104-page print;
+# the canonical pointer's revision is archived (D79).
+source_pages: 106
+# docling pin: the table cache (gitignored) was built 2026-12-21 with docling
+# 2.124.0 on the table-page set from a black-rule scan (pp.10-12, 14, 39-40,
+# 51-53, 57, 59, 61-62, 64-65, 67-69, 79, 81, 83-85, 87, 104-106 — 27 pages,
+# every one a ruled table; no box-border pages to drop: the only non-table
+# black rules are the 144pt footnote separators and black link underlines
+# pp.72, 76); rebuild with `--with docling==2.124.0` on that set (D66).
+description: >-
+  Anthropic’s first Risk Report (public redacted edition), published under
+  version 3.0 of the Responsible Scaling Policy and revised on May 26 and July
+  8, 2026. Unlike a system card, it assesses catastrophic risk from
+  Anthropic’s activities as a whole — sabotage by AI models, automated AI R&D,
+  and non-novel and novel chemical and biological weapons production — across
+  all of its models, featuring Claude Opus 4.6, together with risk
+  mitigations, cross-cutting considerations, and a risk-benefit determination.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+# Census 2026-12-21: dropdown chips (pill + ▾ glyph) on pp.40-50 (§2.6
+# pathway ratings) and pp.67-68 (§4.3 deployment-safeguard classes); names
+# follow the fill hex → site palette mapping of claude-fable-5 (#ffe5a0
+# yellow, #ffc8aa peach, #d4edbc green); #ffcfc9 (pink fill, #b10202 text) →
+# red.
+chips:
+  High Frequency: yellow
+  High Complexity: yellow
+  Weak Mitigating Factor: yellow
+  ASL-3: yellow
+  Moderate Frequency: peach
+  Moderate Complexity: peach
+  Moderate Mitigating Factor: peach
+  Low Frequency: red
+  Low Complexity: red
+  Strong Mitigating Factor: red
+  ASL-2: green

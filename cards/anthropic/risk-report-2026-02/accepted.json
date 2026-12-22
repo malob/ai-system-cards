@@ -1,0 +1,39 @@
+{
+  "_comment": "Maintainer/source-adjudicated exact T1 residuals (2026-12-21), checked against the page renders: the threat-model summary table runs pp.10-12 and the PDF reprints its header row ('High-stakes sabotage opportunities for AI models | Automated research and development in key domains | Non-novel chemical/ biological weapons production | Novel chemical/ biological weapons production') at the top of p.11 and p.12. The stitched table carries it once (the D40 seam rule; the fable-5-1 / opus-5-5 / fable-5-2 / opus-5-6 repeated-header class), so the header tokens are absent on pp.11 and 12 only. No canonical content is missing or invented. Full token counts and SHA-256 digests bind the accepted occurrences, and the full WORKTREE gate rejects stale entries; this is not permission to alter canonical content.",
+  "accepted": [
+    {
+      "invariant": "T1",
+      "page": 11,
+      "severity": "major",
+      "detail": {
+        "op": "delete",
+        "missing_from_md": "High-stakes sabotage opportunities for AI models Automated research and development in key domains Non-novel chemical/ biological weapons production Novel chemi",
+        "extra_in_md": "",
+        "n_tokens": 23,
+        "missing_n_tokens": 23,
+        "extra_n_tokens": 0,
+        "missing_sha256": "b14a9f5dd71214fe5e9cd29a0807d9a94ce55aa45a14e1c1f9675fe3683c822d",
+        "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zone": "table"
+      },
+      "fingerprint": "76b61c64144b7b73c00c0b09ed080ea319df3b73eb00c2c5d9b61176bd7bb9dd"
+    },
+    {
+      "invariant": "T1",
+      "page": 12,
+      "severity": "major",
+      "detail": {
+        "op": "delete",
+        "missing_from_md": "High-stakes sabotage opportunities for AI models Automated research and development in key domains Non-novel chemical/ biological weapons production Novel chemi",
+        "extra_in_md": "",
+        "n_tokens": 23,
+        "missing_n_tokens": 23,
+        "extra_n_tokens": 0,
+        "missing_sha256": "b14a9f5dd71214fe5e9cd29a0807d9a94ce55aa45a14e1c1f9675fe3683c822d",
+        "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zone": "table"
+      },
+      "fingerprint": "e734638b1fbaa828e5f0862eb8555df281413e395b83f9f277e92c5fa3855b74"
+    }
+  ]
+}

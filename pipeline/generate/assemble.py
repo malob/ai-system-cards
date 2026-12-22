@@ -570,6 +570,32 @@ def _is_quote(line, page, list_tiers: frozenset = frozenset()) -> bool:
     return _box_role(line, page)[0] is None
 
 
+def _bar_quoted(line, page) -> bool:
+    """A thin vertical rule standing ALONE 5–45pt left of the line, beside
+    its vertical centre, marks a quotation (risk-report-2026-02 pp.21-24:
+    the #e2decf left bar beside the bullets quoted from the Claude Opus 4.6
+    System Card, which sit at the level-2 list column and read as a nested
+    list by position alone). A rule that meets a horizontal rule at either
+    end, or runs beside a parallel rule over the same band, is a table or
+    box border; boxed lines never qualify."""
+    x0 = line["bbox"][0]
+    cy = (line["bbox"][1] + line["bbox"][3]) / 2
+    vrules = page.get("vrules", [])
+    hrules = page.get("hrules", [])
+    for v in vrules:
+        vx, vy0, vy1 = v[0], min(v[1], v[3]), max(v[1], v[3])
+        if not (5 <= x0 - vx <= 45 and vy0 - 2 <= cy <= vy1 + 2):
+            continue
+        if any(min(h[0], h[2]) - 2 <= vx <= max(h[0], h[2]) + 2
+               and (abs(h[1] - vy0) <= 3 or abs(h[1] - vy1) <= 3) for h in hrules):
+            continue
+        if any(o is not v and abs(min(o[1], o[3]) - vy0) <= 3
+               and abs(max(o[1], o[3]) - vy1) <= 3 for o in vrules):
+            continue
+        return _box_role(line, page)[0] is None
+    return False
+
+
 def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict,
                   page_tables: list[dict] | None = None,
                   quote_carry: bool = False,
@@ -753,9 +779,10 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             # quote pp.39-42) and fails shift_ok on its own
             nested_in_quote = (quoted_item_x0 is not None
                                and marker_x0 > quoted_item_x0 + 6)
+            bar = q_item and _bar_quoted(line, page)
             cur = {"type": "item", "lines": [line], "page": pno,
                    "marker_x0": marker_x0,
-                   "quote": q_item and quote_ctx and (shift_ok or nested_in_quote)}
+                   "quote": q_item and (quote_ctx or bar) and (shift_ok or nested_in_quote or bar)}
             quoted_item_x0 = (min(marker_x0, quoted_item_x0 if quoted_item_x0 is not None else marker_x0)
                               if cur["quote"] else None)
             marker_x0s.add(round(marker_x0))
@@ -1407,12 +1434,19 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                 for lidx, l in enumerate(links):
                     if lidx in block_full:
                         continue
+                    goto_anchor = None
                     if not l.get("uri"):
                         # GoTo dests have sloppy rects (13/28 landed on a
                         # neighboring section by geometry) — a partial-span
                         # fallback on them fabricated a link over unrelated
-                        # prose (opus-5 p.81 'discussion, it')
-                        continue
+                        # prose (opus-5 p.81 'discussion, it'). Only an
+                        # anchor the PDF names, found ONCE in the span AT the
+                        # rect's own position, maps (risk-report-2026-02 p.76
+                        # 'bug bounty', set in plain black body text)
+                        goto_anchor = (l.get("anchor") or "").strip()
+                        if (len(goto_anchor) < 3 or t.count(goto_anchor) != 1
+                                or not any(ch.isalpha() for ch in goto_anchor)):
+                            continue
                     hit = None
                     for r in l.get("rects", []):
                         rw = max(r[2] - r[0], 0.1)
@@ -1426,6 +1460,12 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                             break
                     if hit is None:
                         continue
+                    if goto_anchor is not None:
+                        cw = (sx1 - sx0) / max(1, len(t))
+                        if (abs((hit[0] - sx0) / cw - t.index(goto_anchor)) > 3
+                                or abs((hit[2] - sx0) / cw
+                                       - (t.index(goto_anchor) + len(goto_anchor))) > 3):
+                            continue
                     anchor = (l.get("anchor") or "").strip()
                     if anchor and t.count(anchor) == 1:
                         # the PDF names the link's own anchor text — exact

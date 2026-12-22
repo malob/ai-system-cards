@@ -396,6 +396,8 @@ def st_structure(sections, oracle_pages, page_range, toc_pages, table_pages=froz
         for t, pg in sec.headings:
             md_heads_by_page.setdefault(pg, []).append(norm.squash(t, calibration=True))
 
+    has_outline = any(o.get("title", "").strip()
+                      for p in oracle_pages for o in p.get("outline", []))
     flags = []
     for pno in page_range:
         if pno in toc_pages or pno in table_pages or pno > len(oracle_pages):
@@ -471,9 +473,18 @@ def st_structure(sections, oracle_pages, page_range, toc_pages, table_pages=froz
         if cur:
             groups.append(cur)
         heads = [h for p in (pno - 1, pno, pno + 1) for h in md_heads_by_page.get(p, [])]
+        # a heading-STYLED line the PDF never bookmarked cannot be a markdown
+        # heading (L2 binds every heading to an outline entry): with an
+        # outline present, only bookmarked groups are owed one
+        # (risk-report-2026-02 p.2 'Change log', set in the heading face)
+        undigit = lambda t: re.sub(r"\d", "", norm.squash(t, calibration=True))
+        page_marks = ({undigit(o["title"]) for o in oracle_pages[pno - 1].get("outline", [])}
+                      if has_outline else None)
         for g in groups:
             gsq = norm.squash(g["text"], calibration=True)
             if len(gsq) < 4:
+                continue
+            if page_marks is not None and undigit(g["text"]) not in page_marks:
                 continue
             # exact match only: prefix tolerance let split headings pass
             # (mutation testing, split-heading 0/6)

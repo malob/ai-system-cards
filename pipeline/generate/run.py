@@ -164,6 +164,18 @@ def first_headings() -> dict:
     return out
 
 
+def _fn_refs(blocks: list) -> set:
+    """Footnote numbers referenced by the spans of these blocks."""
+    out = set()
+    for bl in blocks:
+        for ln in bl.get("lines", []) or []:
+            for seg in ln.get("segs", []) if isinstance(ln, dict) else []:
+                sp = seg[2]
+                if sp.get("zone") == "fnref" and sp["text"].strip().isdigit():
+                    out.add(int(sp["text"].strip()))
+    return out
+
+
 def heading_index(blocks: list, head_key: str):
     import norm
     for i, blk in enumerate(blocks):
@@ -795,7 +807,11 @@ def main():
                 # shared start page: this section's content begins at its heading
                 i = heading_index(pblocks, firsts.get(name, ""))
                 if i:
-                    pblocks = pblocks[i:]
+                    # ...except the notes the PREVIOUS section's slice cites
+                    # (they go with their refs, below)
+                    cited = _fn_refs(pblocks[:i])
+                    pblocks = [bl for bl in pblocks[i:]
+                               if not (bl["type"] == "footnote" and bl["n"] in cited)]
                     start_midpage = True
             blocks += pblocks
             qcarry = next((b.get("quote", False) for b in reversed(pblocks)
@@ -814,7 +830,12 @@ def main():
                                              quote_carry=qcarry)
             i = heading_index(pblocks, firsts.get(ranges[si + 1][0], ""))
             if i:
-                blocks += pblocks[:i]
+                # a note cited in this slice belongs HERE with its ref, though
+                # the page's notes print after the next section's heading
+                # (risk-report-2026-02 p.93 fn 40, cited by §6.3 above §7)
+                cited = _fn_refs(pblocks[:i])
+                blocks += pblocks[:i] + [bl for bl in pblocks[i:]
+                                         if bl["type"] == "footnote" and bl["n"] in cited]
         # footnote blocks live at page ends and would break cross-page
         # stitching adjacency (the p.19-20 split); they serialize at section
         # end regardless, so lift them out before stitching
