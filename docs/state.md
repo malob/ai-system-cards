@@ -14,13 +14,9 @@ release gate green with nine cards. Nothing pushed; the last deploy is
 
 ## Open owner decisions
 
-1. **Four certified hunks** (composites in experiment 23 `hunks/`), all from
-   the D78 class that joins a page-split paragraph when the PDF's tags say it
-   is one paragraph (the sentence-end test refused them): fable-5 pp.153–154
-   and pp.281–282 ('First, … Second, …'), fable-5-1 pp.188–189,
-   gemini-4-argon pp.117–118. Each is PDF-verified; every other certified line
-   is byte-identical.
-2. **Deploy** of the ninth card (with or without those hunks).
+None. Resolved 2026-12-21: the owner approved the four certified hunks
+(fable-5 ×2, fable-5-1, gemini-4-argon — tag-proven paragraph joins) and
+authorized publishing the ninth card.
 
 ## Claude Opus 5.6 onboarding (D78, experiment 23)
 

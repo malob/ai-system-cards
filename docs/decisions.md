@@ -2213,3 +2213,9 @@ strips nested `>` markers), and Table 8.1.A — measured as the only table in
 the corpus wider than the desktop text column, and the only one with more
 than 8 cells in a row — fits once tables with 10+ cells in a row tighten
 their horizontal cell padding (CSS). Certified cards byte-identical.
+
+**D78 owner approval (2026-12-21).** The owner reviewed the four certified-hunk
+composites (experiment 23 `hunks/`) and the follow-up fixes, approved all
+four tag-proven paragraph joins — fable-5 pp.153–154 and pp.281–282,
+fable-5-1 pp.188–189, gemini-4-argon pp.117–118 — and authorized publishing
+the ninth card.
