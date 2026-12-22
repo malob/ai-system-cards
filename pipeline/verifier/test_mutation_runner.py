@@ -8,6 +8,7 @@ import json
 import os
 import pickle
 import random
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -146,9 +147,59 @@ class RunInputTests(unittest.TestCase):
                 mutate._source_inventory_flags(self.inputs)
         lane.assert_not_called()
 
+    def test_the_oracle_cache_is_complete_before_any_worker_starts(self):
+        self.cache.unlink()
+
+        def extract(_pdf, *, cache):
+            if cache.exists():
+                return json.loads(cache.read_text())
+            cache.write_text(json.dumps([{"footnotes": {7: "note"}}]))
+            return [{"footnotes": {7: "note"}}]
+
+        started = []
+
+        def runner(_files, oracle_pages, inputs, *, jobs, reference):
+            # what a cached gate run sees, not the first extraction's integers
+            self.assertEqual(oracle_pages, [{"footnotes": {"7": "note"}}])
+            self.assertEqual(json.loads(self.cache.read_text()), oracle_pages)
+            mutate.require_same_inputs(inputs)
+            started.append(reference)
+            raise mutate.RunInputError("stop here")
+
+        for options in ([], ["--reference"]):
+            self.cache.unlink(missing_ok=True)
+            with mock.patch.object(mutate.calibrate.oracle, "extract", extract), \
+                    mock.patch.object(mutate, "trial_runner", runner), \
+                    mock.patch.object(sys, "argv", [
+                        "mutate.py", "--per-class", "1", "--classes", "drop-marker",
+                        "--json", str(self.card / "out.json"), *options]), \
+                    self.assertRaises(mutate.RunInputError):
+                mutate.main()
+        self.assertEqual(started, [False, True])
+
     def test_the_error_survives_the_trip_from_a_worker(self):
         error = pickle.loads(pickle.dumps(mutate.RunInputError("changed")))
         self.assertEqual(str(error), "changed")
+
+
+@unittest.skipUnless(shutil.which("jq"), "the documented command uses jq")
+class DocumentedCommandTests(unittest.TestCase):
+    def test_the_all_card_loop_stops_and_fails_at_the_first_failing_card(self):
+        guide = (REPO / "CLAUDE.md").read_text()
+        loop = guide[guide.index("( for b in docs/experiments/05-mutation-testing/"):]
+        loop = loop[:loop.index("\ndone )") + len("\ndone )")]
+        for passing in (0, 2):
+            with self.subTest(passing=passing), tempfile.TemporaryDirectory() as tmp:
+                calls, fake = Path(tmp) / "calls", Path(tmp) / "uv"
+                fake.write_text(
+                    f'#!/usr/bin/env bash\necho "$CARD" >> "{calls}"\n'
+                    f'[ "$(wc -l < "{calls}")" -le {passing} ]\n')
+                fake.chmod(0o755)
+                result = subprocess.run(
+                    ["bash", "-c", loop], cwd=REPO, capture_output=True, text=True,
+                    env={**os.environ, "PATH": f"{tmp}:{os.environ['PATH']}"})
+                self.assertNotEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(calls.read_text().split()), passing + 1)
 
 
 @unittest.skipUnless(SITE_INSTALLED, "needs the site's packages (pnpm install)")

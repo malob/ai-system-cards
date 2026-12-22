@@ -5,7 +5,7 @@ Can it be made much faster while every trial still faces every real gate, and
 every result stays the same?
 
 **Answer.** Yes. All 15 cards now take about seven minutes, one after another,
-instead of about 95. Every card writes the same results as before, and all
+instead of about 90. Every card writes the same results as before, and all
 2,799 trials produce the same complete list of findings, in the same order, as
 the old code. No trial, class or gate was removed or narrowed.
 
@@ -57,6 +57,9 @@ only how that one question is answered:
   rivals were found too, and `difflib`'s tie-break (earliest in the PDF, then
   earliest in the card) is applied to all of them.
 - If not, `difflib`'s own search runs on that window, which is now small.
+- Text that repeats itself endlessly would have a long run for every pair of
+  repeats. Past a fixed limit the blocks are dropped and `difflib`'s own search
+  does all the work, as before. No card comes near the limit.
 
 Experiment 17 looked at the same cost and gave up, because it tried to trim the
 input before calling `difflib`: that needs a delicate guard to stay exact, and
@@ -73,9 +76,13 @@ a result. The verdicts are worked out in one place, in the original order.
 page facts are taken once and handed to every worker; without this each worker
 would spend 14 s repeating them on the largest card. The three readings happen
 at the same time, and trials start while the source inventory is still hashing
-images; its findings are added to every trial's before any verdict. The run
-fails if `source.pdf` is not the same file at the end as at the start.
-Ordinary gate runs (`calibrate.py`) still read the PDF afresh every time.
+images; its findings are added to every trial's before any verdict. Ordinary
+gate runs (`calibrate.py`) still read the PDF afresh every time.
+
+Because several processes now read the card, the run takes a digest of all its
+files first. Every worker checks it before its first gate and the run checks it
+again at the end, so an edit part-way (to the PDF, a section or the
+configuration) stops the run with no results.
 
 **4. The renderer skips a pattern that cannot match** (`site/src/lib/cards.js`;
 0.14 s of 0.63 s per render on `claude-fable-5`). A regular expression that
@@ -93,65 +100,86 @@ gates read from the PDF, which a change to section text cannot alter. The
 source inventory never sees section text; it was already run once per card.
 
 `--reference` runs the plain path: every trial re-reads the PDF and uses
-`difflib` itself.
+`difflib` itself. It checks those two shortcuts. It shares the scheduling, so it
+cannot vouch for that; the comparison with the old code below does.
 
 ## Evidence
 
-Machine: Apple silicon, 18 cores (6 performance), macOS. "Before" is the
-untouched code (`mutate.py` and the gates as of `fcf8cb1`) in its own checkout,
-serial as it always was. Argon and Neon ran on their final text. "After" is the
-default (8 workers), one card after another, on `main` at `08187ac`.
+Machine: Apple silicon, 18 cores (6 performance), macOS. "Before" is the old
+code (`e1268d8`, where the suite and gates are still those of `fcf8cb1`) in its own
+checkout, serial, four cards at a time. "After" is `a9f0dae` at its default of 8
+workers, one card at a time. Both started without an oracle cache, like a fresh
+checkout.
 
 | card                                                  | trials | before |  after | results   | findings  | baseline  |
 | ----------------------------------------------------- | -----: | -----: | -----: | --------- | --------- | --------- |
-| anthropic/aird-risk-update-2026-12                    |    192 |   47 s |   11 s | identical | identical | identical |
-| anthropic/alignment-risk-update-2026-12               |    199 |   83 s |   16 s | identical | identical | identical |
-| anthropic/alignment-risk-update-claude-mythos-preview |    152 |   51 s |   11 s | identical | identical | identical |
-| anthropic/claude-fable-5-1                            |    192 |  376 s |   36 s | identical | identical | identical |
-| anthropic/claude-fable-5-2                            |    192 |  452 s |   43 s | identical | identical | identical |
-| anthropic/claude-fable-5                              |    200 | 1384 s |   67 s | identical | identical | identical |
-| anthropic/claude-opus-5-5                             |    192 |  418 s |   33 s | identical | identical | identical |
-| anthropic/claude-opus-5-6                             |    192 |  716 s |   44 s | identical | identical | identical |
-| anthropic/claude-opus-5                               |    192 |  419 s |   31 s | identical | identical | identical |
-| anthropic/risk-report-2026-02                         |    168 |  141 s |   18 s | identical | identical | identical |
-| anthropic/risk-report-2026-08                         |    192 |  686 s |   35 s | identical | identical | identical |
-| anthropic/sabotage-risk-report-claude-opus-4-6        |    160 |  103 s |   13 s | identical | identical | identical |
-| google-deepmind/gemini-4-argon                        |    192 |  634 s |   43 s | identical | identical | identical |
-| google-deepmind/gemini-4-carbon                       |    192 |   97 s |   19 s | identical | identical | identical |
-| google-deepmind/gemini-4-neon                         |    192 |   70 s |   18 s | identical | identical | identical |
-| **all 15**                                            |   2799 |   95 m |  7.3 m |           |           |           |
+| anthropic/aird-risk-update-2026-12                    |    192 |   50 s |    8 s | identical | identical | identical |
+| anthropic/alignment-risk-update-2026-12               |    199 |   84 s |   14 s | identical | identical | identical |
+| anthropic/alignment-risk-update-claude-mythos-preview |    152 |   57 s |    8 s | identical | identical | identical |
+| anthropic/claude-fable-5-1                            |    192 |  302 s |   35 s | identical | identical | identical |
+| anthropic/claude-fable-5-2                            |    192 |  506 s |   43 s | identical | identical | identical |
+| anthropic/claude-fable-5                              |    200 | 1118 s |   56 s | identical | identical | identical |
+| anthropic/claude-opus-5-5                             |    192 |  413 s |   37 s | identical | identical | identical |
+| anthropic/claude-opus-5-6                             |    192 |  791 s |   46 s | identical | identical | identical |
+| anthropic/claude-opus-5                               |    192 |  322 s |   33 s | identical | identical | identical |
+| anthropic/risk-report-2026-02                         |    168 |  135 s |   15 s | identical | identical | identical |
+| anthropic/risk-report-2026-08                         |    192 |  664 s |   28 s | identical | identical | identical |
+| anthropic/sabotage-risk-report-claude-opus-4-6        |    160 |   54 s |    9 s | identical | identical | identical |
+| google-deepmind/gemini-4-argon                        |    192 |  644 s |   35 s | identical | identical | identical |
+| google-deepmind/gemini-4-carbon                       |    192 |   80 s |   16 s | identical | identical | identical |
+| google-deepmind/gemini-4-neon                         |    192 |   58 s |   14 s | identical | identical | identical |
+| **all 15**                                            |   2799 |   88 m |  6.6 m |           |           |           |
 
-The machine was busy with other sessions' work in both halves, so read the times
-as ordinary conditions rather than a clean benchmark. The worst case is
-`claude-fable-5`'s 1,384 s, taken beside five other serial runs; the coordinating
-session saw 946 s the same evening, and the per-trial profile above implies about
-800 s on an idle machine. After the change it took 40–47 s on a lightly loaded
-machine and 63–67 s on a busy one.
+The old code is faster on an idle machine than these times suggest: the profile
+above implies about 800 s for `claude-fable-5`, which took 946 to 1,384 s in
+practice. The new code took it 40–67 s, depending on what else was running.
 
-- *results*: the results file, before against after.
-- *findings*: each trial's complete ordered list of findings, compared by
-  digest (`trace_run.py`). This is much stricter than the results file, which
-  keeps only verdicts and one count per trial.
-- *baseline*: the committed `05-mutation-testing/results-*.json` against the
-  new results, key-sorted. At `fcf8cb1` three of these files were slightly stale:
-  their cards' text had changed since they were recorded, which moved one sampled
-  site label in each and no verdict. The old code wrote the same new labels, and
-  `main` had refreshed the files independently (`fc4dac9`) before the final run.
-  Nothing was re-baselined for this experiment.
+- *results*: the results file, before against after, and *baseline*: the
+  committed `05-mutation-testing/results-*.json` against the new results. Both
+  as strict JSON.
+- *findings*: for each trial, a digest of the section text its gates read and
+  of its complete ordered list of findings, recorded in the process that ran them
+  (`trace_run.py`, `compare.py`). This is much stricter than the results file,
+  which keeps only verdicts and one count per trial.
+
+**This evidence was taken twice.** The first round (at `08187ac`) recorded the
+findings but not the text they came from, and a review by Codex pointed out that
+two trials with the same findings could then have changed places unseen. After
+the review's fixes, the old code was recorded again on all 15 cards with that
+text, and the new code compared with it: the table above. In the first round, too,
+every card's results and findings were identical.
+
+At `fcf8cb1` three committed baselines were slightly stale: their cards' text
+had changed since they were recorded, which moved one sampled site label in each
+and no verdict. The old code wrote the same new labels, and `main` had refreshed
+the files independently (`fc4dac9`). Nothing was re-baselined for this
+experiment.
 
 Also checked:
 
-- `--reference` against the fast path: results file and findings identical on the smallest
-  card (15 s) and the largest (240 s).
-- `token_diff` against `difflib`: identical on 14 cards' full word streams and
-  on about 7,000 random cases chosen to provoke ties (`test_token_diff.py`:
-  two- and four-letter alphabets, repeated patterns, arbitrary windows, moved and
-  duplicated runs).
+- `--reference` against the fast path: results file and findings identical on
+  the smallest card and the largest (145 s).
+- `token_diff` against `difflib`: identical on all 15 cards' full word streams,
+  on every pair of texts up to 8 words from a two-word vocabulary and up to 5 from
+  a three-word one (1.17 million cases), and on about 7,000 random cases chosen to
+  provoke ties (`test_token_diff.py`). Codex separately found no difference in
+  157,728 windows.
+- No gate modifies the shared PDF facts: compared before and after two trials of
+  every class on all 15 cards.
 - 4, 6, 8, 12 and 18 workers write byte-identical files. On `claude-fable-5`
   they took 61, 47, 44, 40 and 45 s, so more than 8 mostly burns CPU.
 - Killing a run leaves no worker or renderer behind. A baseline that does not
-  pass, a renderer that cannot start, and a PDF that changes mid-run each stop
-  the run with an error and write no results.
+  pass, a renderer that cannot start, a worker or renderer killed while it still
+  owes an answer, and a PDF or configuration file edited mid-run each stop the run
+  with an error and write no results.
+
+## Review
+
+Codex (`gpt-6.3-astra`) reviewed the finished branch and advised against merging
+it as it stood. It confirmed that the word comparison is exact, and found seven
+real problems around it, one of which would have failed the next deploy's tests.
+All seven are fixed with tests; an eighth finding was rejected.
+[codex-review.md](codex-review.md) has the review and each verdict.
 
 ## Deliberately left alone
 
@@ -180,8 +208,7 @@ Also checked:
 ```sh
 # from a checkout of the code to measure, once per card, before and after
 env CARD=anthropic/claude-fable-5 uv run --python 3.12 --with pymupdf==1.28.2 \
-  python docs/experiments/26-mutation-suite-speed/trace_run.py <checkout> \
-  <out>/anthropic-claude-fable-5.trace.json --per-class 8 --seed 5 \
-  --json <out>/anthropic-claude-fable-5.json
+  python docs/experiments/26-mutation-suite-speed/trace_run.py \
+  <checkout> <out dir> --per-class 8 --seed 5
 python docs/experiments/26-mutation-suite-speed/compare.py <before> <after>
 ```

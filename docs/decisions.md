@@ -2608,11 +2608,15 @@ render, 10% every other gate; and trials ran one at a time.
 - **Trials run in worker processes**, up to 8, each with its own renderer.
   They are chosen up front with the same random draws, so the worker count
   cannot change a result.
-- **The PDF is read once per suite run** (`calibrate.SourceFacts`) and must be
-  unchanged at the end. Ordinary gates still read it afresh every time.
+- **The PDF is read once per suite run** (`calibrate.SourceFacts`). Ordinary
+  gates still read it afresh every time.
+- **A run fails if any of the card's files changes while it is going**, sections
+  and configuration included. Workers read them separately, so an edit could
+  otherwise gate some trials by the old rules and some by the new.
 - **`mutate.py --reference`** re-reads the PDF and runs difflib itself on every
-  trial. After a change to `mutate.py`, `token_diff.py` or `SourceFacts`, both
-  paths must write the same file.
+  trial. After a change to `token_diff.py` or `SourceFacts`, both paths must
+  write the same file. A change to the scheduling is checked against the previous
+  code with experiment 26's `trace_run.py` and `compare.py`.
 - The renderer tries its leading-title pattern only where it could match. The
   built site is byte-identical.
 
@@ -2620,13 +2624,19 @@ Every trial still runs every gate in full over the whole mutated card: no
 trial, class or gate was cut, and per-section caching was turned down to keep
 that true. All 15 cards (2,799 trials) give the committed baselines exactly,
 and each trial's complete finding list equals the old code's. Time for all 15,
-one after another: about 95 minutes → about 7. No baseline was re-recorded.
+one after another: about 90 minutes → about 7. No baseline was re-recorded.
 
 Left alone: CI still runs every card on a relevant change (skipping unchanged
 cards saves little waiting and could silently skip a check). L2 and RF1 decode
 images they discard; not asking for them gives identical facts on 14 cards
 checked and saves up to 10 s per gate, but changes what a gate observes, so it
 needs its own decision.
+
+**Reviewed before merging** (owner, 2026-12-22) by Codex `gpt-6.3-astra`: seven
+findings fixed, one rejected (`docs/experiments/26-mutation-suite-speed/
+codex-review.md`). The word comparison held; the fixes are to the runner, a test
+that failed on a fresh checkout, and the comparison scripts, after which the
+evidence above was taken again.
 
 ## D84 — fifteenth card: Gemini 4 Neon; every table row fills its grid (2026-12-22)
 
