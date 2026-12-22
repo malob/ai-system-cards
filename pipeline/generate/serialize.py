@@ -349,6 +349,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
     transcript_open = False
     pending_marker = ""
     last_type = None
+    last_in_item = False          # the previous block was an item's paragraph
     prev_quote = None
     last_lettered_indent = None   # indent of the previous LETTERED item
 
@@ -404,7 +405,11 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
         else:
             close_transcript()
             marker_if_new(pno)
-            inline_marker = emit_marker(inline_into_item=(t == "item" and last_type == "item"))
+            # inside an open list (an item, or a paragraph belonging to one) a
+            # standalone marker would end the list
+            in_list = last_type == "item" or last_in_item
+            inline_marker = emit_marker(inline_into_item=in_list and (
+                t == "item" or blk.get("in_item") is not None))
 
         # quote depth: True = 1; a quote nested in a quoted report = 2
         q = "> " * (2 if blk.get("quote") == 2 else 1) if blk.get("quote") else ""
@@ -423,7 +428,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             body = _render_body(blk, page, oracle_pages, chips, marker_if_new, emit_marker)
             if not body.strip():  # invisible-only lines: never emit a bare '> '
                 continue
-            out.append(q + body + "\n")
+            if blk.get("in_item") is not None:
+                # a further paragraph of the list item above it
+                out.append(q + ("   " if q else "    ") * (blk["in_item"] + 1)
+                           + inline_marker + body + "\n")
+            else:
+                out.append(q + body + "\n")
         elif t == "item":
             body = _render_body(blk, page, oracle_pages, chips, marker_if_new, emit_marker)
             # 2-space nesting inside quotes (4 spaces would read as code there)
@@ -780,6 +790,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             if text.strip():
                 out.append(f"<!-- UNHANDLED-BLOCK:{t} -->\n" + _hyphen_join(text).strip() + "\n")
         last_type = t
+        last_in_item = blk.get("in_item") is not None
         prev_quote = blk.get("quote")
         if t != "item":
             last_lettered_indent = None

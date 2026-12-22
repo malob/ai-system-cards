@@ -200,6 +200,8 @@ def assign_list_levels(blocks: list[dict]) -> None:
                 x = round(blk["marker_x0"])
                 blk["level"] = next((i for i, t in enumerate(merged_tiers) if abs(x - t) <= 4), 0)
 
+    _claim_item_paragraphs(blocks)
+
     # orphan-indent normalization: a contiguous item run whose SHALLOWEST
     # level is >0 (a sub-list under a prose lead-in — risk-report p.9
     # 'a)/b)') serializes 4-space-indented with no parent item, which
@@ -214,6 +216,8 @@ def assign_list_levels(blocks: list[dict]) -> None:
             if m:
                 for b in run:
                     b["level"] -= m
+                    for para in b.get("item_paras", ()):
+                        para["in_item"] -= m
         run.clear()
 
     for b in blocks:
@@ -221,9 +225,48 @@ def assign_list_levels(blocks: list[dict]) -> None:
             if run and run[-1].get("quote", False) != b.get("quote", False):
                 _flush_run()
             run.append(b)
-        else:
+        elif b.get("in_item") is None:
             _flush_run()
     _flush_run()
+
+
+def _claim_item_paragraphs(blocks: list[dict]) -> None:
+    """A paragraph set at a list item's own TEXT indent, directly after that
+    item (or its sub-items), belongs to the item: Google Docs' Shift+Enter or
+    an indented paragraph inside a bullet (alignment-risk-update-2026-12 p.5
+    'However, we are only somewhat confident…', p.66 after two sub-bullets;
+    owner-approved 2026-12-21). Rendered after the list it split one list in
+    two. Sets `in_item` = the item's level; body text sits at the margin, so
+    nothing else shares the indent."""
+    open_items: list[dict] = []      # the innermost open item of each level
+    for b in blocks:
+        b.pop("in_item", None)
+        b.pop("item_paras", None)
+        if b["type"] == "item":
+            if open_items and open_items[0].get("quote", False) != b.get("quote", False):
+                open_items = []
+            open_items = [i for i in open_items if i["level"] < b["level"]] + [b]
+            continue
+        host = None
+        if b["type"] == "paragraph" and open_items \
+                and b.get("quote", False) == open_items[-1].get("quote", False):
+            x0 = b["lines"][0]["bbox"][0]
+            host = next((i for i in reversed(open_items)
+                         if abs(_item_text_x0(i) - x0) <= 3), None)
+        if host is None:
+            open_items = []
+            continue
+        b["in_item"] = host["level"]
+        host.setdefault("item_paras", []).append(b)
+        open_items = open_items[:open_items.index(host) + 1]
+
+
+def _item_text_x0(item: dict) -> float:
+    """Where an item's text starts: its wrapped lines, else one list tab
+    (18pt) past the marker."""
+    if len(item["lines"]) > 1:
+        return item["lines"][1]["bbox"][0]
+    return item["marker_x0"] + 18
 
 
 MIN_BOX_H = 20.0  # a "box" shorter than ~1.3 line-heights is an inline

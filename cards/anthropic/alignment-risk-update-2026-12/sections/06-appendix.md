@@ -20,7 +20,7 @@ Our main form of asynchronous monitoring is an automated offline monitoring pipe
     - Almost all traffic from the most common internal agent surfaces on Model 7; and
     - A 20% subsample of other Model 7 completions with extended thinking and one or more signs of tool use.
 
-The monitor also runs on other models, with lower sampling rates for weaker ones.
+    The monitor also runs on other models, with lower sampling rates for weaker ones.
 
 - **A Claude Opus 5.5 *prompt-and-completion* monitor that covers prompts and completions** by most internal users. This replaced the Claude Opus 4.8 monitor discussed in the August Risk Report. For Model 7 in particular, we also run a Model 6 prompt-and-completion monitor with a classifier prompt similar to that of the Claude Opus 5.5 monitor. Transcripts flagged by either monitor go to second-stage review (described below). We also run the previous Claude Opus 4.8 monitor on around 5% of the same inputs.
     - Both prompt-and-completion monitors cover a 50% subsample of Model 7 prompts and completions that (a) contain a tool call that might take an impactful action and (b) come from the most common agent surfaces with sensitive permissions. These permissions include the ability to write production code or to write and execute jobs with broad permissions on our clusters. We use a probe to detect non-read-only tool calls, using an<!-- p.67 --> approach similar to the one discussed in “[Cost-effective constitutional classifiers](https://alignment.anthropic.com/2025/cheap-monitors/).” (When a probe is not ready yet, we use a regex that covers non-read-only tool calls instead.)
