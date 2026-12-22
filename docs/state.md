@@ -78,9 +78,9 @@ sweeps fanned out to agents.
 | claude-haiku-5-5 | — | T1 1 | 41/41 | 139/84 | 21/21 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 17 cards: 0 unsuppressed majors, seams 0 (S4 included). 316 verifier tests,
-68 site tests. Built audit: 5,923 ids, 5,163 fragment links, 2,501 page markers,
-1,085 figures, 1,103 exact assets, 360 links to archived documents, 0 findings.
+All 18 cards: 0 unsuppressed majors, seams 0 (S4 included). 328 verifier tests,
+69 site tests. Built audit: 6,256 ids, 5,440 fragment links, 2,640 page markers,
+1,169 figures, 1,191 exact assets, 387 links to archived documents, 0 findings.
 
 ## Mutation evidence
 
@@ -111,7 +111,8 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Opus 4.6 Sabotage Report | 20 | 160 | 143 | 135 | 138 |
 | February 2026 Risk Report | 21 | 168 | 141 | 133 | 147 |
 
-Every card holds its baseline exactly on the D86 code (2026-12-22). D81 batch: all 14 pass. Every published card's counts held
+Every card holds its counts on the D87 code (2026-12-22); Argon re-sampled some
+sites because its text moved (baseline refreshed). D81 batch: all 14 pass. Every published card's counts held
 exactly; fable-5, opus-5-5 and the AI R&D update re-sampled some sites because
 their text moved (baselines refreshed), and the two re-onboarded updates and
 February have new baselines. The replay found one verifier gap, now closed: a
