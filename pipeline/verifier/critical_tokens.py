@@ -23,9 +23,11 @@ CLASS_ORDER = ("number", "date", "unit", "negation", "comparator")
 
 _HTML_WRAPPER = re.compile(r"</?[A-Za-z][^>]*>")
 _NUMERIC_PUNCT_SPACE = re.compile(r"(?<=\d)\s*([.,:/-])\s*(?=\d)")
-_SPACE_BEFORE_PUNCT = re.compile(r"\s+([.,;:%‰)\]])")
+# a point opening a decimal ('an additional .02% of all traffic', alignment-
+# risk-update-claude-mythos-preview p.33) is not closing punctuation
+_SPACE_BEFORE_PUNCT = re.compile(r"\s+([,;:%‰)\]]|\.(?!\d))")
 _SPACE_AFTER_OPEN = re.compile(r"([(\[])\s+")
-_NUMBER = re.compile(r"(?<![\w.])[+-]?\d+(?:[.,:/-]\d+)*(?:[%‰])?")
+_NUMBER = re.compile(r"(?<![\w.])[+-]?\.?\d+(?:[.,:/-]\d+)*(?:[%‰])?")
 _DATE = re.compile(r"\d{4}-\d{1,2}-\d{1,2}")
 _WORD = re.compile(r"[A-Za-zµμ°%]+(?:[’'][A-Za-z]+)?")
 _SYMBOL_COMPARATOR = re.compile(r"<=|>=|!=|==|<|>|=")

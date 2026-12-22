@@ -109,32 +109,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "02-updated-risk-assessment.md",
-     "site": "**Unknown severe context-dependent misal",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "03-limitations-counterarguments.md",
-     "site": "In theory, our control monitorability ev",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "03-limitations-counterarguments.md",
-     "site": "Our **alignment assessment** claim relie",
+     "file": "00-changelog.md",
+     "site": "We added brief notes in several places t",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -157,6 +133,18 @@
      "gate_reason": "major"
     },
     {
+     "file": "06-appendix.md",
+     "site": "**Privileged classifier:** A second clas",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
      "file": "03-limitations-counterarguments.md",
      "site": "We did not see evidence of increased rew",
      "caught": true,
@@ -169,18 +157,6 @@
      "gate_reason": "major"
     },
     {
-     "file": "04-looking-forward.md",
-     "site": "We are improving the quality of our moni",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
      "file": "02-updated-risk-assessment.md",
      "site": "**Known misalignment:** We believe that ",
      "caught": true,
@@ -193,8 +169,32 @@
      "gate_reason": "major"
     },
     {
-     "file": "02-updated-risk-assessment.md",
-     "site": "**Known misalignment:** We believe that ",
+     "file": "03-limitations-counterarguments.md",
+     "site": "Our **alignment assessment** claim relie",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "00-changelog.md",
+     "site": "We added brief notes in several places t",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "00-changelog.md",
+     "site": "We added brief notes in several places t",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -430,80 +430,20 @@
    "tried": 8,
    "details": [
     {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "521-metagaming-and-whistle-swallowing -> 512-no-chain-of-thought-capabilities",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "6125-evaluation-of-sandboxing-and-monitoring-in-internal-deployments -> 54-covert-capabilities-and-monitorability",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "01-introduction.md",
-     "site": "57-controls -> 522-inhibiting-evaluation-conditioned-alignment-during-alignment-evaluations",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "6111-automated-offline-misalignment-monitoring-during-internal-deployment -> 55-internal-replication-and-analysis-of-alignment-incidents",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "54-covert-capabilities-and-monitorability -> 521-metagaming-and-whistle-swallowing",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "54-covert-capabilities-and-monitorability -> 541-control-monitorability",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
      "file": "03-limitations-counterarguments.md",
-     "site": "541-control-monitorability -> 521-metagaming-and-whistle-swallowing",
+     "site": "51-model-capabilities -> 541-control-monitorability",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "544-diffuse-monitorability -> 543-audit-monitorability",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -515,7 +455,67 @@
     },
     {
      "file": "04-looking-forward.md",
-     "site": "522-inhibiting-evaluation-conditioned-alignment-during-alignment-evaluations -> 521-metagaming-and-whistle-swallowing",
+     "site": "522-inhibiting-evaluation-conditioned-alignment-during-alignment-evaluations -> 561-risk-assessment-for-rl-training",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "51-model-capabilities -> 52-alignment-evaluations-for-model-7",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "522-inhibiting-evaluation-conditioned-alignment-during-alignment-evaluations -> 51-model-capabilities",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "523-observations-from-internal-use -> 54-covert-capabilities-and-monitorability",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "01-introduction.md",
+     "site": "56-internal-risk-assessment-processes -> 52-alignment-evaluations-for-model-7",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
+     "site": "57-controls -> 543-audit-monitorability",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -764,7 +764,7 @@
     },
     {
      "file": "01-introduction.md",
-     "site": "For Model 7, we piloted a more deliberat",
+     "site": "We do not consider these steps a final r",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -800,7 +800,7 @@
     },
     {
      "file": "01-introduction.md",
-     "site": "We remain hopeful that we will be able t",
+     "site": "This is one reason we have begun to pace",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -812,7 +812,7 @@
     },
     {
      "file": "01-introduction.md",
-     "site": "Relatedly, all the pathways to catastrop",
+     "site": "For Model 7, we piloted a more deliberat",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -836,7 +836,7 @@
     },
     {
      "file": "03-limitations-counterarguments.md",
-     "site": "In response, one could argue that a prop",
+     "site": "Through the [embedded evaluation program",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -858,8 +858,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "04-looking-forward.md",
-     "site": "See Section 3.2 of our [AI R&D Risk Upda",
+     "file": "05b-supporting-evidence-2.md",
+     "site": "- For catastrophic actions that can be r",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -870,20 +870,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "We measure no-CoT capabilities in two wa",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "03-limitations-counterarguments.md",
-     "site": "- We believe that **continuity** argumen",
+     "file": "00-changelog.md",
+     "site": "- We added brief notes in several places",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -895,7 +883,19 @@
     },
     {
      "file": "01-introduction.md",
-     "site": "We do not consider these steps a final r",
+     "site": "> We will publish an analysis of an indi",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "Despite improvements to our controls and",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -907,7 +907,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "After RL was complete, we conducted anot",
+     "site": "Before starting RL for Model 7, we wrote",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -918,20 +918,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "03-limitations-counterarguments.md",
-     "site": "In response, one could argue that a prop",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "01-introduction.md",
-     "site": "However, we are only somewhat confident ",
+     "file": "05a-supporting-evidence-1.md",
+     "site": "After elicitation training, the fine-tun",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -952,6 +940,18 @@
      "gate_blocked": true,
      "gate_exit": 1,
      "gate_reason": "major"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
+     "site": "- We believe that **continuity** argumen",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
     }
    ]
   },
@@ -960,13 +960,25 @@
    "caught": 8,
    "detected": 8,
    "intended_major": 0,
-   "major_blocked": 0,
-   "gate_blocked": 0,
+   "major_blocked": 1,
+   "gate_blocked": 1,
    "tried": 8,
    "details": [
     {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "added additional",
+     "file": "03-limitations-counterarguments.md",
+     "site": "report where",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": false,
+     "major_blocked": false,
+     "gate_blocked": false,
+     "gate_exit": 0,
+     "gate_reason": "none"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
+     "site": "effectively gaming",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -978,7 +990,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "most monitorable",
+     "site": "expansive internal",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -989,56 +1001,20 @@
      "gate_reason": "none"
     },
     {
-     "file": "02-updated-risk-assessment.md",
-     "site": "then using",
+     "file": "01-introduction.md",
+     "site": "somewhat likely",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
      "intended_major": false,
-     "major_blocked": false,
-     "gate_blocked": false,
-     "gate_exit": 0,
-     "gate_reason": "none"
-    },
-    {
-     "file": "04-looking-forward.md",
-     "site": "harmful actions",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": false,
-     "major_blocked": false,
-     "gate_blocked": false,
-     "gate_exit": 0,
-     "gate_reason": "none"
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
     },
     {
      "file": "06-appendix.md",
-     "site": "offline monitoring",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": false,
-     "major_blocked": false,
-     "gate_blocked": false,
-     "gate_exit": 0,
-     "gate_reason": "none"
-    },
-    {
-     "file": "02-updated-risk-assessment.md",
-     "site": "deployment long",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": false,
-     "major_blocked": false,
-     "gate_blocked": false,
-     "gate_exit": 0,
-     "gate_reason": "none"
-    },
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "monitors depend",
+     "site": "relevant update",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1050,7 +1026,31 @@
     },
     {
      "file": "04-looking-forward.md",
-     "site": "with sufficiently",
+     "site": "several additional",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": false,
+     "major_blocked": false,
+     "gate_blocked": false,
+     "gate_exit": 0,
+     "gate_reason": "none"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
+     "site": "somewhat more",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": false,
+     "major_blocked": false,
+     "gate_blocked": false,
+     "gate_exit": 0,
+     "gate_reason": "none"
+    },
+    {
+     "file": "00-changelog.md",
+     "site": "this risk",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1072,32 +1072,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "06-appendix.md",
-     "site": "90 -> 91",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "5.5 -> 5.6",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "03-limitations-counterarguments.md",
-     "site": "7 -> 8",
+     "file": "04-looking-forward.md",
+     "site": "5.2.2 -> 5.2.3",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1121,7 +1097,7 @@
     },
     {
      "file": "06-appendix.md",
-     "site": "100% -> 101%",
+     "site": "99.9% -> 99.0%",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1132,8 +1108,20 @@
      "gate_reason": "major"
     },
     {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "7 -> 8",
+     "file": "05a-supporting-evidence-1.md",
+     "site": "6.5.1 -> 6.5.2",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "95% -> 96%",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1145,7 +1133,7 @@
     },
     {
      "file": "01-introduction.md",
-     "site": "5.2 -> 5.3",
+     "site": "5.3 -> 5.4",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1156,8 +1144,20 @@
      "gate_reason": "major"
     },
     {
-     "file": "02-updated-risk-assessment.md",
-     "site": "5.4.3 -> 5.4.4",
+     "file": "05a-supporting-evidence-1.md",
+     "site": "5.4.4 -> 5.4.5",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "5.2.1 -> 5.2.2",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1179,68 +1179,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "no",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "not",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "01-introduction.md",
-     "site": "not",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "02-updated-risk-assessment.md",
-     "site": "not",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "No",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "No",
+     "file": "03-limitations-counterarguments.md",
+     "site": "cannot",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1263,7 +1203,67 @@
      "gate_reason": "major"
     },
     {
-     "file": "05a-supporting-evidence-1.md",
+     "file": "00-changelog.md",
+     "site": "not",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05b-supporting-evidence-2.md",
+     "site": "not",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "00-changelog.md",
+     "site": "not",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "00-changelog.md",
+     "site": "not",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
+     "site": "without",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
      "site": "no",
      "caught": true,
      "detected": true,
@@ -1500,8 +1500,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "02-updated-risk-assessment.md",
-     "site": "September -> October",
+     "file": "06-appendix.md",
+     "site": "May -> June",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1512,8 +1512,20 @@
      "gate_reason": "major"
     },
     {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "September -> October",
+     "file": "06-appendix.md",
+     "site": "November -> December",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "October -> November",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1548,6 +1560,18 @@
      "gate_reason": "major"
     },
     {
+     "file": "06-appendix.md",
+     "site": "July -> August",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
      "file": "05a-supporting-evidence-1.md",
      "site": "October -> November",
      "caught": true,
@@ -1562,30 +1586,6 @@
     {
      "file": "03-limitations-counterarguments.md",
      "site": "October -> November",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "September -> October",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "02-updated-risk-assessment.md",
-     "site": "September -> October",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -1822,7 +1822,7 @@
    "details": [
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "![](assets/figures/p059-1.png)\n",
+     "site": "![](assets/figures/p060-1.png)\n",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -1834,19 +1834,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "![](assets/figures/p020-1.png)\n",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "![](assets/figures/p023-1.png)\n",
+     "site": "![](assets/figures/p021-1.png)\n",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -1870,7 +1858,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "![](assets/figures/p035-1.png)\n",
+     "site": "![](assets/figures/p025-1.png)\n",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -1882,7 +1870,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "![](assets/figures/p045-1.png)\n",
+     "site": "![](assets/figures/p036-1.png)\n",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -1894,7 +1882,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "![](assets/figures/p042-1.png)\n",
+     "site": "![](assets/figures/p046-1.png)\n",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -1906,7 +1894,19 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "![](assets/figures/p054-1.png)\n",
+     "site": "![](assets/figures/p043-1.png)\n",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "![](assets/figures/p055-1.png)\n",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -1929,7 +1929,7 @@
    "details": [
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "assets/figures/p059-1.png -> assets/wrong-figures/p059-1.png",
+     "site": "assets/figures/p060-1.png -> assets/wrong-figures/p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -1941,7 +1941,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "assets/figures/p019-1.png -> assets/wrong-figures/p019-1.png",
+     "site": "assets/figures/p020-1.png -> assets/wrong-figures/p020-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -1953,7 +1953,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "assets/figures/p059-1.png -> assets/wrong-figures/p059-1.png",
+     "site": "assets/figures/p060-1.png -> assets/wrong-figures/p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -1965,7 +1965,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "assets/figures/p035-1.png -> assets/wrong-figures/p035-1.png",
+     "site": "assets/figures/p036-1.png -> assets/wrong-figures/p036-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -1977,7 +1977,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "assets/figures/p059-1.png -> assets/wrong-figures/p059-1.png",
+     "site": "assets/figures/p060-1.png -> assets/wrong-figures/p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -1989,7 +1989,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "assets/figures/p044-1.png -> assets/wrong-figures/p044-1.png",
+     "site": "assets/figures/p045-1.png -> assets/wrong-figures/p045-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2001,7 +2001,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "assets/figures/p024-1.png -> assets/wrong-figures/p024-1.png",
+     "site": "assets/figures/p025-1.png -> assets/wrong-figures/p025-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2013,7 +2013,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "assets/figures/p047-1.png -> assets/wrong-figures/p047-1.png",
+     "site": "assets/figures/p048-1.png -> assets/wrong-figures/p048-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2036,7 +2036,7 @@
    "details": [
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "hide p057-1.png",
+     "site": "hide p058-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2048,7 +2048,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "hide p019-1.png",
+     "site": "hide p020-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2060,7 +2060,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "hide p024-1.png",
+     "site": "hide p025-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2072,7 +2072,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "hide p059-1.png",
+     "site": "hide p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2084,7 +2084,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "hide p059-1.png",
+     "site": "hide p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2096,7 +2096,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "hide p059-1.png",
+     "site": "hide p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2108,7 +2108,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "hide p033-1.png",
+     "site": "hide p034-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2120,7 +2120,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "hide p059-1.png",
+     "site": "hide p060-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 3,
@@ -2143,7 +2143,7 @@
    "details": [
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p023-1.png <-> p046-2.png",
+     "site": "p024-1.png <-> p047-2.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2155,7 +2155,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p032-1.png <-> p050-1.png",
+     "site": "p033-1.png <-> p051-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2167,7 +2167,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p052-1.png <-> p055-1.png",
+     "site": "p053-1.png <-> p056-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2179,7 +2179,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p026-1.png <-> p047-1.png",
+     "site": "p027-1.png <-> p048-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2191,7 +2191,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p024-1.png <-> p057-1.png",
+     "site": "p025-1.png <-> p058-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2203,7 +2203,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p047-1.png <-> p055-1.png",
+     "site": "p048-1.png <-> p056-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2215,7 +2215,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p027-1.png <-> p042-1.png",
+     "site": "p028-1.png <-> p043-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2227,7 +2227,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "p035-1.png <-> p045-1.png",
+     "site": "p036-1.png <-> p046-1.png",
      "caught": true,
      "detected": true,
      "intended_new_flags": 4,
@@ -2249,8 +2249,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "[^9]: We include these subclai",
+     "file": "06-appendix.md",
+     "site": "[^11]: This example is one of ",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2261,8 +2261,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "[^9]: We include these subclai",
+     "file": "01-introduction.md",
+     "site": "[^3]: By \u201crogue internal deplo",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2273,20 +2273,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "[^9]: We include these subclai",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "[^9]: We include these subclai",
+     "file": "05a-supporting-evidence-1.md",
+     "site": "[^8]: This target sandbox and ",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2298,7 +2286,43 @@
     },
     {
      "file": "06-appendix.md",
-     "site": "[^10]: This example is one of ",
+     "site": "[^11]: This example is one of ",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "[^8]: This target sandbox and ",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "[^4]: Forms of misalignment th",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "[^8]: This target sandbox and ",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2310,31 +2334,7 @@
     },
     {
      "file": "05b-supporting-evidence-2.md",
-     "site": "[^9]: We include these subclai",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "[^10]: This example is one of ",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "[^10]: This example is one of ",
+     "site": "[^10]: We include these subcla",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2356,115 +2356,8 @@
    "tried": 8,
    "details": [
     {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "<!-- p.60 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "01-introduction.md",
-     "site": "<!-- p.6 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
      "file": "03-limitations-counterarguments.md",
-     "site": "<!-- p.14 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "02-updated-risk-assessment.md",
-     "site": "<!-- p.12 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "01-introduction.md",
-     "site": "<!-- p.4 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "<!-- p.60 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "01-introduction.md",
-     "site": "<!-- p.5 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "05b-supporting-evidence-2.md",
-     "site": "<!-- p.59 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    }
-   ]
-  },
-  "drop-marker": {
-   "invariant": "P2",
-   "caught": 8,
-   "detected": 8,
-   "intended_major": 8,
-   "major_blocked": 8,
-   "gate_blocked": 8,
-   "tried": 8,
-   "details": [
-    {
-     "file": "05a-supporting-evidence-1.md",
-     "site": "<!-- p.28 -->",
+     "site": "<!-- p.15 -->",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2487,6 +2380,113 @@
      "gate_reason": "major"
     },
     {
+     "file": "03-limitations-counterarguments.md",
+     "site": "<!-- p.15 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "01-introduction.md",
+     "site": "<!-- p.5 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "<!-- p.8 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "04-looking-forward.md",
+     "site": "<!-- p.18 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "01-introduction.md",
+     "site": "<!-- p.7 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "03-limitations-counterarguments.md",
+     "site": "<!-- p.15 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    }
+   ]
+  },
+  "drop-marker": {
+   "invariant": "P2",
+   "caught": 8,
+   "detected": 8,
+   "intended_major": 8,
+   "major_blocked": 8,
+   "gate_blocked": 8,
+   "tried": 8,
+   "details": [
+    {
+     "file": "02-updated-risk-assessment.md",
+     "site": "<!-- p.14 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "05a-supporting-evidence-1.md",
+     "site": "<!-- p.29 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
      "file": "02-updated-risk-assessment.md",
      "site": "<!-- p.11 -->",
      "caught": true,
@@ -2499,8 +2499,20 @@
      "gate_reason": "major"
     },
     {
+     "file": "04-looking-forward.md",
+     "site": "<!-- p.18 -->",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 2,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
      "file": "02-updated-risk-assessment.md",
-     "site": "<!-- p.10 -->",
+     "site": "<!-- p.12 -->",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2511,8 +2523,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "06-appendix.md",
-     "site": "<!-- p.75 -->",
+     "file": "03-limitations-counterarguments.md",
+     "site": "<!-- p.16 -->",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2523,20 +2535,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "06-appendix.md",
-     "site": "<!-- p.67 -->",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 2,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-appendix.md",
-     "site": "<!-- p.71 -->",
+     "file": "03-limitations-counterarguments.md",
+     "site": "<!-- p.15 -->",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,
@@ -2548,7 +2548,7 @@
     },
     {
      "file": "05a-supporting-evidence-1.md",
-     "site": "<!-- p.31 -->",
+     "site": "<!-- p.30 -->",
      "caught": true,
      "detected": true,
      "intended_new_flags": 2,

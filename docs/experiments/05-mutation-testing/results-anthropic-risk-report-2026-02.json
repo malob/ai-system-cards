@@ -648,9 +648,9 @@
   },
   "delete-sentence": {
    "invariant": "T1",
-   "caught": 8,
-   "detected": 8,
-   "intended_major": 8,
+   "caught": 7,
+   "detected": 7,
+   "intended_major": 7,
    "major_blocked": 8,
    "gate_blocked": 8,
    "tried": 8,
@@ -717,7 +717,19 @@
     },
     {
      "file": "04-chem-bio-non-novel.md",
-     "site": "The casualties from such an attempt migh",
+     "site": "In this article, we update their estimat",
+     "caught": false,
+     "detected": false,
+     "intended_new_flags": 0,
+     "intended_major": false,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "01-introduction.md",
+     "site": "While there could be enormous benefits, ",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -728,20 +740,8 @@
      "gate_reason": "major"
     },
     {
-     "file": "05-chem-bio-novel.md",
-     "site": "Third, the threat actors are (for now) l",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "02b-autonomy-sabotage-2.md",
-     "site": "We find this very unlikely for reasons g",
+     "file": "03-automated-rd.md",
+     "site": "Sufficiently rapid progress in some area",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,

@@ -103,11 +103,11 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Fable 5.2 | 24 | 192 | 177 | 169 | 171 |
 | Gemini 4 Carbon | 24 | 192 | 179 | 171 | 173 |
 | Opus 5.6 | 24 | 192 | 182 | 174 | 175 |
-| Dec 2026 Alignment Update | 25 | 199 | 191 | 183 | 185 |
+| Dec 2026 Alignment Update | 25 | 199 | 191 | 183 | 186 |
 | Dec 2026 AI R&D Update | 24 | 192 | 179 | 172 | 179 |
-| Mythos Preview Alignment Update | 19 | 152 | 130 | 122 | 128 |
+| Mythos Preview Alignment Update | 19 | 152 | 134 | 126 | 131 |
 | Opus 4.6 Sabotage Report | 20 | 160 | 143 | 135 | 138 |
-| February 2026 Risk Report | 21 | 168 | 142 | 134 | 147 |
+| February 2026 Risk Report | 21 | 168 | 141 | 133 | 147 |
 
 D79 batch: every certified replay held its baseline exactly on the final
 verifier (the projection, L2, RF1, ST3 and oracle changes moved no mutation

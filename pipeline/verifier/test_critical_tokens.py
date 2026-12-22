@@ -150,5 +150,19 @@ class CriticalTokenTests(unittest.TestCase):
                 self.assertIn(expected, classes)
 
 
+class LeadingDecimalPointTests(unittest.TestCase):
+    """alignment-risk-update-claude-mythos-preview p.33 'an additional .02%'."""
+
+    def test_a_decimal_without_its_zero_is_a_number(self):
+        self.assertEqual([".02%"], critical_tokens.atoms(["additional", ".02%", "of"])["number"])
+        self.assertIn("number", critical_tokens.changed_classes(
+            ["additional", ".02%", "of"], ["additional", ".03%", "of"]))
+
+    def test_a_sentence_stop_is_still_punctuation(self):
+        self.assertEqual(["5"], critical_tokens.atoms(["Opus", "5", ".", "As"])["number"])
+        self.assertEqual([], critical_tokens.changed_classes(
+            ["for", "Opus", "5", "."], ["for", "Opus", "5."]))
+
+
 if __name__ == "__main__":
     unittest.main()
