@@ -536,6 +536,20 @@ def _chip_only(line, page, manifest_chips) -> bool:
     return found
 
 
+def _chip_ends(line, page, manifest_chips) -> bool:
+    """The line's LAST word sits in a chip pill: a rating label line
+    ('Frequency and complexity: [Moderate Frequency] [Moderate Complexity]',
+    sabotage-risk-report-claude-opus-4-6 p.36, risk-report-2026-02 p.44)
+    ends there, and a sentence opening the next line is a new paragraph."""
+    pills = [p for p in page.get("pills", []) if p.get("color") in manifest_chips]
+    if not pills:
+        return False
+    words = [s for _, _, s in line["segs"]
+             if s["zone"] == "body" and re.search(r"\w", s["text"])]
+    return bool(words) and any(_rect_contains(p["bbox"], words[-1]["bbox"], slack=2.5)
+                               for p in pills)
+
+
 QUOTE_X0 = 112  # blockquote indent (body=72, item-continuation=108, quote=118+)
 
 
@@ -885,7 +899,9 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                                     and prev["text"].rstrip().endswith((".", "!", "?", ":", "”", '"'))
                                     and prev_short)
                 chip_boundary = (_chip_only(line, page, manifest_chips)
-                                 or _chip_only(prev, page, manifest_chips))
+                                 or _chip_only(prev, page, manifest_chips)
+                                 or (_chip_ends(prev, page, manifest_chips)
+                                     and line["text"].lstrip()[:1].isupper()))
                 # mirror case: a SHORT fully-bold line is a standalone label —
                 # the next non-bold line starts a new paragraph even at a
                 # tight gap ('**Level 0: Overall spirit**' | 'Does the
