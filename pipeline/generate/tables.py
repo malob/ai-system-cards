@@ -1120,10 +1120,17 @@ def _demote_black_text_th(html: str, bbox: list, oracle_page: dict) -> str:
             continue
         band = _row_band(plain, spans_xy)
         if band is None:
-            continue   # can't locate the row — leave it alone
-        yc = (band[0] + band[1]) / 2
-        if any(bb[1] - 2 <= yc <= bb[3] + 2 for bb in dark):
-            continue   # sits on a dark header band
+            # every cell repeats elsewhere in the table, so the row cannot be
+            # located ('Claude Sonnet 4 | Legacy model | ASL-2', risk-report-
+            # 2026-02 p.68) — it is still data when the fragment holds no
+            # dark header band at all
+            if any(min(bb[3], bbox[3]) - max(bb[1], bbox[1]) > 0
+                   and min(bb[2], bbox[2]) - max(bb[0], bbox[0]) > 0 for bb in dark):
+                continue
+        else:
+            yc = (band[0] + band[1]) / 2
+            if any(bb[1] - 2 <= yc <= bb[3] + 2 for bb in dark):
+                continue   # sits on a dark header band
         out = out.replace(r, r.replace("<th", "<td").replace("</th>", "</td>"), 1)
     return out
 

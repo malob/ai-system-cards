@@ -828,27 +828,83 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
         # the href is the authority — reprint it. Footnote-scoped: all four
         # bare-URL links in this document are citations, and footnote text
         # is outside T1 (FN1 squashes whitespace), so no stream drifts.
-        def _bare(m):
-            txt, url = m.group(1), m.group(2)
-            sq = lambda s: re.sub(r"\s+", "", s)
-            return f"[{url}]({url})" if sq(txt) == sq(url) else m.group(0)
-        return re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", _bare, body)
+        return _bare_urls(body)
 
     # document order: (page, cont-first, n); a "cont" block is the tail of the
     # PREVIOUS page's last footnote — merge it into that body (rendered with
     # its own page's facts so links/chips resolve)
+    def _fn_struct(fb):
+        """A note's PARAGRAPH and LIST blocks — [(kind, level, text)] — when
+        it has paragraph structure: a paragraph gap, or text back at a lower
+        indent after a list item (sabotage-risk-report-claude-opus-4-6 fn 1,
+        risk-report-2026-02 fns 4/26/39: a rubric prompt, quoted passages,
+        two lists under their own lead-ins). None for a flat note, which
+        keeps its single-paragraph form."""
+        lines = fb.get("lines") or []
+        if not lines or _fn_groups(lines):
+            return None
+        page = oracle_pages[fb["page"] - 1]
+        raw, prev, item_x0s, text_x0 = [], None, [], None
+        for l in lines:
+            head = l["text"].lstrip()
+            is_item = head[:1] in "●•◦○■▪"
+            gap = l["bbox"][1] - prev["bbox"][3] if prev else 0
+            h = prev["bbox"][3] - prev["bbox"][1] if prev else 10
+            if is_item:
+                if not item_x0s or l["bbox"][0] <= min(item_x0s) + 6:
+                    level = 0
+                else:
+                    level = 1
+                item_x0s.append(l["bbox"][0])
+                body = [sg for _, _, sg in l["segs"][1:]
+                        if norm.INVISIBLES.sub("", sg["text"]).strip()]
+                text_x0 = body[0]["bbox"][0] if body else l["bbox"][0] + 18
+                raw.append(["item", level, [l]])
+            elif prev is None or gap > 0.5 * h:
+                raw.append(["para", 0, [l]])
+            elif raw[-1][0] == "item" and text_x0 is not None and l["bbox"][0] < text_x0 - 6:
+                raw.append(["para", 0, [l]])
+            else:
+                raw[-1][2].append(l)
+            prev = l
+        structured = any(k == "para" for k, _, _ in raw[1:])
+        if not structured:
+            return None
+        out_blocks = []
+        for kind, level, g in raw:
+            text, marks = block_text_and_marks({**fb, "lines": g}, page, chips)
+            text = _bare_urls(_hyphen_join(_apply_marks(text, marks)).strip())
+            if kind == "item":
+                text = re.sub(r"^(\**)[●•◦○■▪​\s]+", r"\1", text)
+            if text:
+                out_blocks.append((kind, level, text))
+        return out_blocks
+
     ordered = sorted(footnotes, key=lambda b: (
         b["page"], 0 if b["n"] == "cont" else 1,
         b["n"] if isinstance(b["n"], int) else 0))
     merged = []
     for fb in ordered:
         if fb["n"] == "cont" and merged:
-            merged[-1] = (merged[-1][0], merged[-1][1] + " " + _fn_body(fb))
+            cs = _fn_struct(fb)
+            n0, body0, st0 = merged[-1]
+            if st0 is None and cs is None:
+                merged[-1] = (n0, body0 + " " + _fn_body(fb), None)
+            else:
+                # the continuation's first paragraph carries on the note's
+                # last block across the page break
+                st = list(st0 or [("para", 0, body0)])
+                cs = cs or [("para", 0, _fn_body(fb))]
+                if cs[0][0] == "para":
+                    k, lv, t = st[-1]
+                    st[-1] = (k, lv, t + " " + cs[0][2])
+                    cs = cs[1:]
+                merged[-1] = (n0, body0 + " " + _fn_body(fb), st + cs)
         elif fb["n"] == "cont":
             sys.stderr.write(f"WARN: orphan footnote continuation on p.{fb['page']}\n")
             out.append("<!-- UNHANDLED-FOOTNOTE-CONT -->\n" + _fn_body(fb) + "\n\n")
         else:
-            merged.append((fb["n"], _fn_body(fb)))
+            merged.append((fb["n"], _fn_body(fb), _fn_struct(fb)))
     # a definition directly under a raw-HTML block is swallowed by it (HTML
     # blocks end only at a blank line): aird-risk-update-2026-12 §6.3's
     # roadmap table closed the section and its fn 15 vanished
@@ -856,9 +912,36 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
     if (merged and re.search(r"</(?:table|pre|div)>\s*$", tail)
             and not tail.endswith("\n\n")):
         out.append("\n" if tail.endswith("\n") else "\n\n")
-    for n, body in merged:
-        out.append(_fn_def(n, body))
+    for n, body, st in merged:
+        out.append(_fn_struct_def(n, st) if st else _fn_def(n, body))
     return "".join(out), cur_page
+
+
+def _bare_urls(body: str) -> str:
+    """A bare-URL citation whose wrap left a space inside the visible URL
+    reprints the href (the anchor squashes to its own href)."""
+    def _bare(m):
+        txt, url = m.group(1), m.group(2)
+        sq = lambda s: re.sub(r"\s+", "", s)
+        return f"[{url}]({url})" if sq(txt) == sq(url) else m.group(0)
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", _bare, body)
+
+
+def _fn_struct_def(n, blocks: list) -> str:
+    """A note with paragraphs and lists: GFM continuation blocks, each
+    indented four spaces under the definition and set off by a blank line
+    (list items run together; a nested item steps four more)."""
+    lines = [f"[^{n}]: {blocks[0][2]}"]
+    prev = blocks[0][0]
+    for kind, level, text in blocks[1:]:
+        if kind == "para" or prev != "item":
+            lines.append("")
+        if kind == "item":
+            lines.append("    " + "    " * level + "- " + text)
+        else:
+            lines.append("    " + text)
+        prev = kind
+    return "\n".join(lines) + "\n\n"
 
 
 def _fn_def(n, body: str) -> str:

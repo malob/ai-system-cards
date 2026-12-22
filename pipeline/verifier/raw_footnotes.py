@@ -50,7 +50,10 @@ FN_SEPARATOR_WIDTH = 144.0
 _NUMERIC = re.compile(r"\d{1,3}")
 _HEADER = re.compile(r"<!--\s*source: source\.pdf pages (\d+)-(\d+)\s*-->")
 _PAGE_MARKER = re.compile(r"<!--\s*p\.(\d+)\s*-->")
-_FN_DEFINITION = re.compile(r"^\[\^(\d+)\]:[ \t]*(.*(?:\n[ ]{4}.*)*)", re.M)
+# a blank line continues a definition only when a 4-space continuation
+# follows (notes with paragraphs and lists, D79)
+_FN_DEFINITION = re.compile(
+    r"^\[\^(\d+)\]:[ \t]*(.*(?:\n(?:[ ]{4}.*|[ \t]*(?=\n[ ]{4}\S)))*)", re.M)
 _FN_REFERENCE = re.compile(r"\[\^(\d+)\]")
 _FENCE_OPEN = re.compile(r"^ {0,3}(?P<fence>`{3,}|~{3,})(?P<info>[^\n]*)")
 _RAW_BLOCK_OPEN = re.compile(r"<(?P<tag>pre|code|script|style)\b[^>]*>", re.I)

@@ -25,11 +25,13 @@ RE_MARKER = re.compile(r"<!--\s*p\.(\d+)\s*-->")
 RE_FIGSKIP = re.compile(r"<!--\s*figure (p(\d+)-\d+\.png) skipped: ([^>]*?)\s*-->")
 RE_COMMENT = re.compile(r"<!--.*?-->", re.S)
 RE_FNDEF = re.compile(
-    r"^\[\^(\d+)\]:[ \t]*(.*(?:\n[ ]{4}.*)*)", re.M
-)  # indented continuations WITHOUT blank-line tolerance: a blank-line-tolerant
-# version chained across nested 4-space list items and silently swallowed whole
-# regions of the projection (vanishing bolds; drop-bold recall collapse). The
-# one v1 def-with-blank-line-list (p.16) now leaks ~2 known T1 flags instead.
+    r"^\[\^(\d+)\]:[ \t]*(.*(?:\n(?:[ ]{4}.*|[ \t]*(?=\n[ ]{4}\S)))*)", re.M
+)  # a BLANK line continues the definition only when the next line is a
+# 4-space continuation: notes with paragraphs and lists (D79; definitions sit
+# at section end, after all body content, so nothing else follows them).
+# History: an earlier blank-line tolerance with no such lookahead chained
+# across nested 4-space list items and silently swallowed whole regions of
+# the projection (vanishing bolds; drop-bold recall collapse).
 RE_AUTOLINK = re.compile(r"<(https?://[^>\s]+)>")
 RE_FNREF = re.compile(r"\[\^(\d+)\]")
 RE_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]+\)")

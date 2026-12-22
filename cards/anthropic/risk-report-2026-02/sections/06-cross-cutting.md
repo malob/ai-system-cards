@@ -112,9 +112,13 @@ This section will generally address:
 
 This is our first Risk Report,[^40] so we have no changes to roadmaps or specific decisions to review.
 [^39]: Acceleration may increase risks of AI via:
+
     - Reducing the amount of research that can be done on AI systems that are capable enough to be informative objects of study, while not capable enough to pose the kinds of risks they later could.
     - In a similar vein, reducing the amount of iteration that can be done on broader risk mitigations and safety-related practices before AI capabilities become very strong.
-    - Reducing the broader world’s opportunities to understand, adapt to, and/or put in place regulation for AI. But it may also decrease risks of AI via:
+    - Reducing the broader world’s opportunities to understand, adapt to, and/or put in place regulation for AI.
+
+    But it may also decrease risks of AI via:
+
     - Preserving the current lead in AI development that democracies have over authoritarian regimes.
     - Increasing the chance that highly advanced AI is developed with something like today’s methods, which [tend not to involve the kind of training](#2412-training-incentives) that would most increase risk of dangerous goals.
     - Increasing odds that highly advanced AI is developed in a world without maximally plentiful hardware. Maximally plentiful hardware could mean even faster acceleration and even greater risks of power imbalances from advanced AI.

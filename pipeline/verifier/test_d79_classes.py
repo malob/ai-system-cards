@@ -21,6 +21,7 @@ import mdproj  # noqa: E402
 import oracle  # noqa: E402
 import raw_footnotes as rf  # noqa: E402
 import run  # noqa: E402
+import serialize  # noqa: E402
 import tables  # noqa: E402
 
 
@@ -267,6 +268,33 @@ class BarQuoteTests(unittest.TestCase):
         page = {"vrules": [[107.0, 555.0, 107.0, 717.0], [300.0, 555.0, 300.0, 717.0]],
                 "hrules": [[107.0, 555.0, 300.0, 555.0]], "boxes": [], "fills": []}
         self.assertFalse(assemble._bar_quoted(self.LINE, page))
+
+
+class StructuredFootnoteTests(unittest.TestCase):
+    # risk-report-2026-02 fn 39: two lead-ins, each with its own list
+    BLOCKS = [("para", 0, "Acceleration may increase risks of AI via:"),
+              ("item", 0, "Reducing research"), ("item", 0, "Reducing iteration"),
+              ("para", 0, "But it may also decrease risks of AI via:"),
+              ("item", 0, "Preserving the lead")]
+
+    def test_definition_uses_indented_blocks(self):
+        md = serialize._fn_struct_def(39, self.BLOCKS)
+        self.assertEqual(
+            "[^39]: Acceleration may increase risks of AI via:\n\n"
+            "    - Reducing research\n    - Reducing iteration\n\n"
+            "    But it may also decrease risks of AI via:\n\n"
+            "    - Preserving the lead\n\n", md)
+
+    def test_both_parsers_read_the_whole_definition(self):
+        md = serialize._fn_struct_def(39, self.BLOCKS) + "[^40]: Next note.\n"
+        for rx in (mdproj.RE_FNDEF, rf._FN_DEFINITION):
+            m = next(rx.finditer(md))
+            self.assertIn("Preserving the lead", m.group(2))
+            self.assertNotIn("Next note", m.group(2))
+
+    def test_a_blank_line_before_unindented_text_ends_the_definition(self):
+        md = "[^1]: Note.\n\nBody paragraph.\n"
+        self.assertEqual("Note.", mdproj.RE_FNDEF.search(md).group(2))
 
 
 if __name__ == "__main__":
