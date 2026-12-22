@@ -3,21 +3,54 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-21. **Nine cards LIVE.** The owner handed over the
-**Claude Opus 5.6 & Claude Sonnet 5.6** system card (`anthropic/claude-opus-5-6`,
-276pp, published 2026-12-21; source pointer and SHA in `meta.yaml`) with
-“onboard it”. Done in one session (D78 + addenda, experiment 23); after a
-follow-up (the p.189 nested quote, Table 8.1.A's width) the owner approved the
-four certified hunks and asked to publish. Pushed 2026-12-21: `53192b1`, Pages
-run 50936040330 green (nine card gates, clean build, deploy), live pages
-verified. The hosted mutation run for that push (50936040187) was still
-running at the time of writing; all nine local runs matched their baselines.
+**Last updated:** 2026-12-21. **Nine cards LIVE; five more converted and
+committed, not pushed.** After the Opus 5.6 deploy (`53192b1`), the owner set
+scope (D79: 2026 onward, skip tiny documents) and approved the five Anthropic
+risk documents. All five are onboarded on main, swept (experiment 25), and
+pass the corpus-wide release gate with 14 cards (252 verifier tests, 47 site
+tests, built audit 0 findings). Nothing is pushed: the owner approves the
+certified hunks and the deploy.
 
 ## Open owner decisions
 
-None. Resolved 2026-12-21: the owner approved the four certified hunks
-(fable-5 ×2, fable-5-1, gemini-4-argon — tag-proven paragraph joins) and
-authorized publishing the ninth card.
+1. **Five certified-canon / rendering hunks** (composites in
+   `docs/experiments/25-risk-batch-sweep/hunks/`): fable-5 pp.160 and 197
+   (thinking boxes regain blank lines); risk-report-2026-08 p.80 (two row
+   labels become `<th>` like their siblings — invisible); gemini-4-carbon
+   p.32 ('inverse-probability-weighted' whole); gemini-4-argon p.15 (renderer:
+   a roman sub-list renders as i./ii./iii.).
+2. **Deploy** the five risk documents (14 cards).
+3. **February report p.2 'Change log'**: heading face but never bookmarked;
+   rendered as a plain paragraph (`heading_source: outline`). Keep, or make it
+   a heading.
+4. **List-item continuation paragraphs** (D79 addendum 3): keep the current
+   convention (a plain paragraph after the list) or build multi-paragraph
+   list items, which would move several certified cards.
+5. The cross-archive links side project finished on branch
+   `claude/determined-saha-666287` (unmerged, four presentation choices for
+   the owner); it predates the five risk cards and needs re-running over them
+   after merge.
+
+## Risk-document batch (D79, experiment 25)
+
+| card | pages | accepted majors | typed minors | L2 | P2/F3 |
+| --- | ---: | --- | --- | ---: | --- |
+| alignment-risk-update-2026-12 | 81 | — | — | 85/85 | 79/27 |
+| aird-risk-update-2026-12 | 49 | 2 T1 (Table 5.A seam, pp.30–31) | TB2 1 | 27/27 | 47/6 |
+| alignment-risk-update-claude-mythos-preview | 59 | — | T1 3 | 28/28 | 56/0 |
+| sabotage-risk-report-claude-opus-4-6 | 53 | 1 T1 (Table 6.A seam, pp.31–32) | T1 4 / TB2 1 | 57/57 | 50/0 |
+| risk-report-2026-02 | 106 | 2 T1 (repeated header, pp.11–12) | T1 6 / TB2 1 | 98/98 | 101/0 |
+
+Classes: D79 addenda 1–3 (chips in tables, grid-settled cells, footnote refs
+in headings, structured footnotes, shared-page notes, bar quotes, sidenote
+paragraphs, mid-word column breaks, cell span choice, …). Sweep: round 1 (13
+agents, 374 units, 312 clean) → classes fixed or recorded; round 2 (30 fix +
+15 seeded pages, 3 agents) confirmed the fixes, found a partial (numbered
+lines inside notes — fixed) and the sidenote CSS (fixed); visual pass: DOM
+audit clean ×3 widths, 32 constructs reviewed. Recorded residuals are in the
+experiment README (list continuation paragraphs; February pp.83–84 in-cell
+breaks and p.11 column-5 blank line; AI R&D page-tall cells: links, bulleted
+cells, two sub-head line breaks, one bold lead).
 
 ## Queue (inventory 2026-12-21)
 
@@ -27,20 +60,9 @@ the 2026-10-15 upload, 17,297,591 bytes). Re-onboard it as a source revision
 (the D66 procedure). Anthropic's CDN paths are SHA-1 content hashes, so a
 changed hash at the canonical redirect is the revision signal.
 
-Not yet in the archive, in proposed order (owner priority: risk documents
-first). Canonical pointers are anthropic.com/<slug> redirects or the Google
-storage URL.
+Not yet in the archive, in proposed order:
 
-1. **Anthropic risk documents** (the risk-report template):
-   `dec-2026-alignment-risk-update` (81pp, 2026-12-10),
-   `dec-2026-aird-risk-update` (49pp, 2026-12-10),
-   `document/aug-2026-risk-report-review` (adversarial-review excerpts, 9pp,
-   2026-12-02), `feb-2026-risk-report` (106pp — the canonical pointer serves a
-   revision titled 'Updated 7.8.26'; the transparency page still links the
-   original 104-page print), the Mythos Preview Alignment
-   Risk Update (`assets.claude.com/79c2d46d….pdf`, 59pp, 2026-04-07),
-   `claude-opus-4-6-risk-report` (Sabotage Risk Report, 53pp, 2026-02).
-2. **Google DeepMind** (the Gemini template), from
+1. **Google DeepMind** (the Gemini template), from
    `storage.googleapis.com/deepmind-media/gemini/`: the Argon revision, then
    `gemini_4_neon_safety_report.pdf` (74pp, Nov 2026),
    `gemini_4_hydrogen_safety_report.pdf` (78pp, Nov 2026, re-uploaded once),
@@ -48,15 +70,14 @@ storage URL.
    tagged). Shorter Frontier Safety Framework reports also exist for Gemini 3
    (`gemini_3_pro_fsf_report.pdf` 26pp, `gemini_3-7_flash_fsf_report.pdf`
    41pp) — a scope call.
-3. **Anthropic 2026 system cards**: Haiku 5.5 (144pp), Sonnet 5.5 (148pp),
+2. **Anthropic 2026 system cards**: Haiku 5.5 (144pp), Sonnet 5.5 (148pp),
    Sonnet 5 (146pp), Opus 4.8 (246pp), Mythos Preview (245pp), Opus 4.7
    (232pp), Opus 4.6 (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
    without 'Google Docs Renderer', creator a Chrome UA) — still tagged and
    letter-size, but a new export path to watch.
-4. **Out of scope (D79):** pre-2026 documents (Claude 2 → Opus 4.5, the
-   Gemini 3 Pro FSF report) and RSP policy versions, unless compelling. The
-   9-page adversarial-review excerpts are skipped by owner call.
+3. **Out of scope (D79):** pre-2026 documents and RSP policy versions, unless
+   compelling; the 9-page adversarial-review excerpts (owner call).
 
 Work them one at a time on main (shared-pipeline fixes stack; each card's
 regression net covers every certified card), with per-card scaffolding and
@@ -105,9 +126,12 @@ sweeps fanned out to agents.
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 1 / TB2 3 | 36/36 | 90/48 | 4/4 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 0 unsuppressed majors, seams 0. 221 verifier tests. Built audit: 9 cards,
-4,382 ids, 3,601 fragment links, 1,938 page markers, 917 figures, 927 exact
-assets, 0 findings.
+Changes in the D79 batch: fable-5 18 accepted T1 (two p.37 chip-order
+findings resolved, p.43 re-bound) and T1 minors 8; risk-report-2026-08 T1
+minors 4; gemini-4-carbon T1 minors 2 (the joined word; awaiting approval).
+All 0 unsuppressed majors, seams 0. With the five risk cards: 252 verifier
+tests; built audit 14 cards, 5,332 ids, 4,619 fragment links, 2,271 page
+markers, 950 figures, 965 exact assets, 0 findings.
 
 ## Mutation evidence
 
@@ -189,11 +213,12 @@ glyphs count as T1 minors (pp.185–186).
 The first attempt converted one card but made the human the test suite. The
 rebuild's goal is unattended mechanical conversion followed by bounded,
 evidence-directed review. Read [charter.md](charter.md),
-[decisions.md](decisions.md) (D1…D78),
+[decisions.md](decisions.md) (D1…D79),
 [architecture-roadmap.md](architecture-roadmap.md),
 [verification-contract.md](verification-contract.md), and
 [verification-methodology.md](verification-methodology.md). D78 / experiment
-23 is the most recent Anthropic onboarding (D75 / experiment 21 before it); D76 / experiment 22 the most recent Google DeepMind one (D70–D72 /
+23 is the most recent system-card onboarding and D79 / experiment 25 the
+risk-document batch (D75 / experiment 21 before them); D76 / experiment 22 the most recent Google DeepMind one (D70–D72 /
 experiment 20 for the template's first card); D66 / experiment 16 record how a certified card follows a
 publisher revision. For a changed corpus, experiment 11 remains the
 regression-sweep template.

@@ -64,3 +64,31 @@ de-duplication (comparators and linters often flag the same defect).
 (Sabotage pp.8, 23); 'Appendix 7.12' → §7.8 (Feb p.98); the U+201A comma
 (aird p.30); duplicate 'Table 5.5.2.2.A' captions (Mythos); repeated
 footnote refs 2/3/4/17; 'possess..'.
+
+## Round 2 result (fix verification + visual pass)
+
+3 comparators over the 30 fix pages plus 15 seeded clean pages
+(`random.seed(25)`; `rulebook-round2.md`, findings in `findings-round2/`):
+every sample page clean (no regression). Fixes confirmed except three:
+
+- *Numbered lines inside a note* (Sabotage fn 1 p.11, February fn 4 p.20:
+  'Provide a brief summary of:' and its three numbered lines ran together)
+  — fixed: a numbered line after a short one opens its own block.
+- *Sidenotes* above 1500px set every `.sidenote p` inline, so a note's
+  restored paragraphs ran together again — fixed in CSS (later paragraphs
+  are blocks); verified by DOM geometry at 1680px.
+- *February p.11 column 5* still shows one invented blank line: columns 3
+  and 5 hold the same sentence wrapped differently, and the restyler reuses
+  column 3's spent spans. Two attempts moved certified cards or did nothing;
+  recorded.
+
+Visual pass: the DOM audit (above) plus 32 construct screenshots (all
+tables and boxes of the five cards) reviewed against the PDF: 27 clean.
+Beyond recorded classes, the AI R&D §6.3 table keeps two defects —
+'Security team subgoal' runs into its bold goal sentence (p.44), and the
+bold lead 'Keeping the Constitution…' renders plain (p.47) — and a few
+invented in-cell breaks after bold leads (February pp.57, 61, 68). Recorded.
+
+Certified hunks for owner adjudication (`hunks/`, `hunks.py`): fable-5
+pp.160 and 197, risk-report-2026-08 p.80, gemini-4-carbon p.32, and the
+renderer change on gemini-4-argon p.15.
