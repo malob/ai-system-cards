@@ -337,7 +337,7 @@
       "text": "pathway-specific analysis"
     }
   ],
-  "canonical_sections_sha256": "10d501d914e263019443ed778a6b4f29b1491311794f57cd8c380cd16e119514",
+  "canonical_sections_sha256": "0cff90261ab664a3a39a775cae7d6ced38bfc15341b9c342a9d063ef79a2887e",
   "card_id": "anthropic/alignment-risk-update-claude-mythos-preview",
   "exclusions": [
     {
@@ -1105,7 +1105,7 @@
     "08-risk-pathways.md": "a414af3dd8ca62eff84d2a4969d0c2c882fa4a973f58f21ee5d78c092ed774d0",
     "09-overall-risk.md": "3380668f7ae8506ce064fe8edd3cf8c563aeafa7820311fd39af524966a8341f",
     "10-looking-forward.md": "3875fdf7540f6107adde58eb857c2cd85d10f7e9d36ca2072703b61c164a95f1",
-    "11-appendix.md": "fa623682d188c8103d525dbaeeaa9d78c022dda77f34fb42e0c55f1a56ad0c3f"
+    "11-appendix.md": "5437b720ac01f00d977952ae8c74e4df618722b2f53df6bbc2ff9ba3894fcafc"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "849004a134a9ac7fe6e5a04205b00837f243ee06047524f5ebff2591bddb5ea4",

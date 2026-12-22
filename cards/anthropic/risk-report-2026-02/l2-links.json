@@ -1177,7 +1177,7 @@
       "text": "above"
     }
   ],
-  "canonical_sections_sha256": "8750a936e2bb37628627900a39dc5779557deeba7d48cc18eaf996640468e7e3",
+  "canonical_sections_sha256": "def83e2e89949d03afc762ff39a4c1f75594bfdf344a50d22dc903e45ff7a540",
   "card_id": "anthropic/risk-report-2026-02",
   "exclusions": [
     {
@@ -3442,7 +3442,7 @@
     "04-chem-bio-non-novel.md": "7a09e521c7fa53a0eb44dae028b330a6c181d9ac6f4e8a907125285d3a247b30",
     "05-chem-bio-novel.md": "b8fd6cfec40bfd9982ef8d94d2921a716c72261544f0703b7631ba6677b724ed",
     "06-cross-cutting.md": "21604d0dcc9ca1a4b8fb654429c29510db8036e0c6589785d7e2c9ad845545f1",
-    "07-appendices.md": "abd3f3daed30a6e9cd9f336c013e75d626dee857f112a884d5ef6c2f55b978f9"
+    "07-appendices.md": "60524398efc2d761c9dca3586db84380097f180dc6f706a64aa047f13d78d466"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "58f07734aa892c5b324de8674e2cb320c71347f0dd5dd76632defccaa9cb3785",

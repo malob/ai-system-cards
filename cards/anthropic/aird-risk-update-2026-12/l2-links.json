@@ -325,7 +325,7 @@
       "text": "Section 2.1"
     }
   ],
-  "canonical_sections_sha256": "6e604001b7d112ba13f09c5b191db5de74e69201effa8fa4b3bb6b27744ae4bf",
+  "canonical_sections_sha256": "a5cf18c98783fe3c4ee28c748e23683107ac9fe0bdfe7bcd9f8d02aa101e80a4",
   "card_id": "anthropic/aird-risk-update-2026-12",
   "exclusions": [
     {
@@ -939,9 +939,9 @@
     "01-introduction.md": "6661000342b958df096f94275a2e43ba6c6dfeb56a41714b1d2c20799d92432b",
     "02-crossed-threshold.md": "995b73fd966d07208ce484725387e946efda8871b90d0ea18d7da1cd86410473",
     "03-risk-assessment-mitigations.md": "b0d7758bb3485ee0a664415229aa4702e59e5c46d95be71275219ea01ce8592c",
-    "04-frontier-safety-roadmap.md": "007ba8ee524d2e2395c798eb16dacb4ba0fa300cca068fd1ff426c556fb2175c",
+    "04-frontier-safety-roadmap.md": "7b79074a45fe5450257bfe4c0f33c196c937bd41bf8c9f64b60108c12543c378",
     "05-industry-recommendations.md": "aabe090507cb06f785dec7d99ce3722d6b21c1dd1c42c4933ef031edf6731c3e",
-    "06-appendix.md": "8b108fe7ad8d62758ee96999cfcc77ec7cc64b7e293c4ac29d5d5311501acbfc"
+    "06-appendix.md": "256440664f06610202f6103c76ea0fa702c6cc531518556fe4f53d70006baf6f"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "12966420772ace73b9dee27ea349154120b5d6a589ac9a9e145ef751c7833f14",

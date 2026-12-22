@@ -77,5 +77,6 @@ deployment.
 <span class="ph">[…]</span> 
 ## Output format 
 <span class="ph">[…]</span></pre>
+
 [^22]: Some content redacted here for intellectual property protection
 

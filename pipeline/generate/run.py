@@ -576,6 +576,17 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 # eval' finding continued as '6/10 safety-evaluation…')
                 n_cells = len(tables.re.findall(r"<t[hd][ >]", _tbl_rows(blk["html"])[0]))
                 forced = (len(tables.re.findall(r"<tr>", out[-1]["html"])), [None] * n_cells)
+            if forced is not None and not tables.TAGGED_TABLES:
+                # outside the tagged-table template the seam heuristics stay
+                # authoritative; the tags only rescue a cut row they leave
+                # unmerged (aird-risk-update-2026-12 pp.43→44, whose
+                # continuation opens a new paragraph — fable-5's welfare
+                # table joins differently under the tags' P flows)
+                legacy = _merge_tables(out[-1]["html"], blk["html"], blk["page"])
+                if legacy is not None:
+                    joined = tables.merge_continuation_rows(legacy, None)
+                    if joined.count("<tr>") < legacy.count("<tr>"):
+                        forced = None
             merged = _merge_tables(out[-1]["html"], blk["html"], blk["page"],
                                    cut_first=forced is not None)
             if merged is not None:

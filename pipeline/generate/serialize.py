@@ -849,6 +849,13 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             out.append("<!-- UNHANDLED-FOOTNOTE-CONT -->\n" + _fn_body(fb) + "\n\n")
         else:
             merged.append((fb["n"], _fn_body(fb)))
+    # a definition directly under a raw-HTML block is swallowed by it (HTML
+    # blocks end only at a blank line): aird-risk-update-2026-12 §6.3's
+    # roadmap table closed the section and its fn 15 vanished
+    tail = "".join(out[-3:])
+    if (merged and re.search(r"</(?:table|pre|div)>\s*$", tail)
+            and not tail.endswith("\n\n")):
+        out.append("\n" if tail.endswith("\n") else "\n\n")
     for n, body in merged:
         out.append(_fn_def(n, body))
     return "".join(out), cur_page

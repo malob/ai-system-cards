@@ -69,6 +69,12 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
                     html, confirmed = _reorder_from_grid(t["html"], synth["html"])
                     if confirmed:
                         t = {**t, "html": html or t["html"], "grid_ordered": True}
+                    elif _grid_adds_empty_cells(t["html"], synth["html"]):
+                        # docling dropped an EMPTY drawn column (aird-risk-
+                        # update-2026-12 p.45: a page-long cut row whose
+                        # tinted label cell is blank); the grid's shape lets
+                        # the cross-page stitch see the continuation
+                        t = {**t, "html": synth["html"], "grid_ordered": True}
             fixed.append(t)
         entries = fixed
     for t in entries:
@@ -162,11 +168,39 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         entry = {**t, "html": html}
         if TAGGED_TABLES and oracle_page is not None:
             entry["html"] = _breaks_from_tags(entry["html"], t["bbox"], oracle_page)
+        # the tags NAME a row cut by a page break (the same TR on both
+        # pages) in any tagged PDF, whatever the card's table knobs (aird-
+        # risk-update-2026-12 pp.43→44: 'Moonshot R&D' continues on p.44
+        # opening a new paragraph, 'Current ongoing projects:')
+        if oracle_page is not None:
             ends = _tag_row_ends(t["bbox"], oracle_page, entry["html"])
             if ends:
                 entry["tag_rows"] = ends
         out.append(entry)
     return out
+
+
+def _grid_adds_empty_cells(doc_html: str, grid_html: str) -> bool:
+    """The drawn grid has the same rows as docling's table and more columns,
+    every extra one EMPTY: per row, the grid's non-empty cells equal
+    docling's cells character for character (folded, any order inside a
+    cell)."""
+    import html as _h
+    if "colspan" in doc_html or "rowspan" in doc_html:
+        return False
+    rx = r"<t[hd][^>]*>(.*?)</t[hd]>"
+    fold = lambda x: sorted(_cell_sq(_INVISIBLE.sub("", _h.unescape(re.sub(r"<[^>]+>", " ", x)))))
+    d_rows = [re.findall(rx, r, re.S) for r in re.findall(r"<tr>.*?</tr>", doc_html, re.S)]
+    g_rows = [re.findall(rx, r, re.S) for r in re.findall(r"<tr>.*?</tr>", grid_html, re.S)]
+    if not d_rows or len(d_rows) != len(g_rows):
+        return False
+    wider = False
+    for dc, gc in zip(d_rows, g_rows):
+        filled = [c for c in gc if fold(c)]
+        if len(gc) < len(dc) or [fold(c) for c in dc if fold(c)] != [fold(c) for c in filled]:
+            return False
+        wider = wider or len(gc) > len(dc)
+    return wider
 
 
 def _reorder_from_grid(doc_html: str, grid_html: str) -> tuple[str | None, bool]:
@@ -187,18 +221,31 @@ def _reorder_from_grid(doc_html: str, grid_html: str) -> tuple[str | None, bool]
     g_rows = [re.findall(rx, r, re.S) for r in re.findall(r"<tr>.*?</tr>", grid_html, re.S)]
     if len(d_rows) != len(g_rows):
         return None, False
-    fold = lambda x: _cell_sq(_h.unescape(re.sub(r"<[^>]+>", " ", x)))
+    fold = lambda x: _cell_sq(_INVISIBLE.sub("", _h.unescape(re.sub(r"<[^>]+>", " ", x))))
+    d_cells = [re.findall(rx, dr, re.S) for dr in d_rows]
+    if any(len(dc) != len(gr) for dc, gr in zip(d_cells, g_rows)):
+        return None, False
+    # text MOVED between ROWS of one column (aird-risk-update-2026-12 p.44:
+    # docling put the cut row's last line 'significantly reduced.' into the
+    # next row): every column holds the grid's characters, so each differing
+    # cell takes the grid's. Text moved ACROSS columns is never re-homed —
+    # wrapped header labels spill over grid lines (fable-5 p.53 header)
+    ncols = len(g_rows[0]) if g_rows else 0
+    moved = ncols > 0 and all(len(gr) == ncols for gr in g_rows) and all(
+        sorted("".join(fold(dc[j][2]) for dc in d_cells))
+        == sorted("".join(fold(gr[j][2]) for gr in g_rows))
+        for j in range(ncols))
     out, changed, confirmed = [], False, True
-    for dr, gr in zip(d_rows, g_rows):
-        dc = re.findall(rx, dr, re.S)
-        if len(dc) != len(gr):
-            return None, False
+    for dc, gr in zip(d_cells, g_rows):
         cells = []
         for (tg, a, c), (_, _, gc) in zip(dc, gr):
             fd, fg = fold(c), fold(gc)
-            confirmed = confirmed and sorted(fd) == sorted(fg)
-            if fd != fg and sorted(fd) == sorted(fg) and "<" not in c:
-                c, changed = gc, True
+            same_chars = sorted(fd) == sorted(fg)
+            confirmed = confirmed and (same_chars or moved)
+            if fd != fg and (same_chars or moved) and "<" not in c:
+                # docling's text form: no invisibles, single spaces (the
+                # in-cell list builder reads '● We are…', not '● \u200b We…')
+                c, changed = re.sub(r"  +", " ", _INVISIBLE.sub("", gc)).strip(), True
             cells.append(f"<{tg}{a}>{c}</{tg}>")
         out.append("<tr>" + "".join(cells) + "</tr>")
     if not confirmed:

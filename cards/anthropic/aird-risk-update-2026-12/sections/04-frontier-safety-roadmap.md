@@ -29,6 +29,7 @@ We have completed four of the five goals, as detailed in the table below. We hav
 <table><tbody>
 <tr><td>We have continued our practice of publishing Risk Reports fitting this description, most recently with our <a href="https://anthropic.com/aug-2026-risk-report">August 2026 Risk Report</a>, and are in the process of (or have <a href="https://metr.org/blog/2026-10-20-misalignment-risk-report-august-2026-review/">recently finished</a>) conducting expert external reviews of each of the major sections in that report.<sup>[^12]</sup></td></tr>
 </tbody></table>
+
 [^11]: This “medium or high” estimate is the probability that we detect at least one case across all of a model’s attempts, assuming the kind of context-dependent misalignment we think is most likely. This is under the assumption that such a model would be somewhat likely to attempt sabotage (or show clear precursors to it) dozens of times, and would not consistently try hard to evade or tamper with our offline monitoring. We would most likely miss sabotage by a model that tried only once, acted very strategically, or tried hard to work through a rogue internal deployment.
 
 [^12]: Many of the goals listed in this table had not yet been achieved as of the coverage date of our most recent risk report, so no updates are given there.

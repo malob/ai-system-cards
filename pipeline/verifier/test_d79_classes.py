@@ -90,6 +90,31 @@ class GridReadingOrderTests(unittest.TestCase):
         self.assertEqual((None, False), tables._reorder_from_grid(doc, self.GRID))
 
 
+class GridRehomeTests(unittest.TestCase):
+    def test_text_moved_between_rows_of_a_column_is_rehomed(self):
+        # aird-risk-update-2026-12 p.44: 'significantly reduced.' ends row 1
+        doc = ("<table><tbody><tr><td></td><td>this threat would be</td></tr>"
+               "<tr><td>Moving toward</td><td>significantly reduced. Version</td></tr></tbody></table>")
+        grid = ("<table><tbody><tr><td></td><td>this threat would be significantly reduced.</td></tr>"
+                "<tr><td>Moving toward</td><td>Version</td></tr></tbody></table>")
+        html, confirmed = tables._reorder_from_grid(doc, grid)
+        self.assertTrue(confirmed)
+        self.assertIn("<td>this threat would be significantly reduced.</td>", html)
+
+    def test_text_moved_across_columns_is_not(self):
+        # a wrapped header label spills over a grid line (fable-5 p.53)
+        doc = "<table><tbody><tr><th>Disambiguated accuracy (%)</th><th>Ambiguous accuracy (%)</th></tr></tbody></table>"
+        grid = "<table><tbody><tr><td>Disambiguated accuracy</td><td>(%) Ambiguous accuracy (%)</td></tr></tbody></table>"
+        self.assertEqual((None, False), tables._reorder_from_grid(doc, grid))
+
+    def test_grid_with_an_extra_empty_column_is_adopted(self):
+        # aird p.45: a page-long cut row whose tinted label cell is blank
+        doc = "<table><tbody><tr><td>security (since AI systems</td></tr></tbody></table>"
+        grid = "<table><tbody><tr><td></td><td>security (since AI \u200bsystems</td></tr></tbody></table>"
+        self.assertTrue(tables._grid_adds_empty_cells(doc, grid))
+        self.assertFalse(tables._grid_adds_empty_cells(doc, doc))
+
+
 class CutRowStitchTests(unittest.TestCase):
     def test_chip_led_continuation_breaks_and_header_continuation_stays_bold(self):
         # Table 6.A pp.45-46
