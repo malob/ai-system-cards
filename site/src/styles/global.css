@@ -865,6 +865,9 @@ section.footnotes #footnote-label {
 }
 .sidenote .sn-num { font: 600 0.7rem var(--mono); color: var(--accent); margin-right: 0.4em; }
 .sidenote p { display: inline; margin: 0; }
+/* a note's LATER paragraphs are blocks: only the first flows after the
+   number (risk-report-2026-02 fns 4/26, sabotage fn 1 ran together) */
+.sidenote p ~ p, .sidenote :is(ul, ol, blockquote) ~ p { display: block; margin-top: 0.5em; }
 
 @media (min-width: 1500px) {
   .sidenote { display: block; }
