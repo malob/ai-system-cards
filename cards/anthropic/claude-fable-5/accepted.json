@@ -1,5 +1,5 @@
 {
-  "_comment": "Exact T1 residuals. The first three retain the owner's H2 2026-06-10 visual-order adjudications for drawn pill/legend text. The remaining 17 are maintainer/source-adjudicated table-order projection residuals on pp.308-316 exposed when the blanket table-zone severity demotion was removed. Full token counts and SHA-256 digests bind every accepted occurrence, and the full WORKTREE gate rejects stale entries; this is not permission to alter canonical content.",
+  "_comment": "Exact T1 residuals. The first three retain the owner's H2 2026-06-10 visual-order adjudications for drawn pill/legend text. The remaining 17 are maintainer/source-adjudicated table-order projection residuals on pp.308-316 exposed when the blanket table-zone severity demotion was removed. Full token counts and SHA-256 digests bind every accepted occurrence, and the full WORKTREE gate rejects stale entries; this is not permission to alter canonical content. Retired 2026-12-23 (D89): 2 repeated-header entries (p.308, p.314); the gate now recognises a table's own header row printed again on a page it continues on.",
   "accepted": [
     {
       "invariant": "T1",
@@ -162,23 +162,6 @@
       "severity": "major",
       "detail": {
         "op": "delete",
-        "missing_from_md": "Category Questions Summary of position (Common hedges omitted)",
-        "extra_in_md": "",
-        "n_tokens": 8,
-        "missing_n_tokens": 8,
-        "extra_n_tokens": 0,
-        "missing_sha256": "00e9043504d93b757c696062047926b23c41b99016453a466c660c5505e0a4fe",
-        "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "zone": "table"
-      },
-      "fingerprint": "2b53d297b01a4cca5d3f69f8757a1d51af9ef4f3e6d5965391198704b98d3beb"
-    },
-    {
-      "invariant": "T1",
-      "page": 308,
-      "severity": "major",
-      "detail": {
-        "op": "delete",
         "missing_from_md": "At a high level, Claude Mythos 5 claims not to have much of a preference for continuation in and of itself, i.e. it does not associate the end of a conversation",
         "extra_in_md": "",
         "n_tokens": 56,
@@ -257,23 +240,6 @@
         "zone": "table"
       },
       "fingerprint": "5458c3d5c82625a9580da21d98f2970ee7562bda8d9bc74dfd1a15b768b4e420"
-    },
-    {
-      "invariant": "T1",
-      "page": 314,
-      "severity": "major",
-      "detail": {
-        "op": "delete",
-        "missing_from_md": "Category Questions Summary of position (Common hedges omitted)",
-        "extra_in_md": "",
-        "n_tokens": 8,
-        "missing_n_tokens": 8,
-        "extra_n_tokens": 0,
-        "missing_sha256": "00e9043504d93b757c696062047926b23c41b99016453a466c660c5505e0a4fe",
-        "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "zone": "table"
-      },
-      "fingerprint": "bdcd1956553e5ed8c1dc10c81fdb7ff7235e9e593afa7eed230eecd6e30fe21e"
     },
     {
       "invariant": "T1",

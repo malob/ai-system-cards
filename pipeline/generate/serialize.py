@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "verifier"))
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import cardcfg  # noqa: E402
 import norm  # noqa: E402
-from assemble import BULLETS, LIST_MARKER, block_text_and_marks  # noqa: E402
+from assemble import BULLETS, LIST_MARKER, SPEAKER, block_text_and_marks  # noqa: E402
 
 
 @lru_cache(maxsize=1)
@@ -216,6 +216,10 @@ def _apply_marks(text: str, marks: list, escape_literals: bool = False) -> str:
         lead = len(text) - len(text.lstrip())
         if text[lead:lead + 2] in ("- ", "+ "):
             ops.append((lead, 0.5, 0, 0, lambda t, i=lead: t[:i] + "\\" + t[i:]))
+        # a typed '## ' likewise: raw text of the message, not a heading of
+        # this document (opus-4-8 p.36)
+        elif re.match(r"#{1,6} ", text[lead:]):
+            ops.append((lead, 0.5, 0, 0, lambda t, i=lead: t[:i] + "\\" + t[i:]))
     # ALWAYS: a raw '<' before a letter or '/' opens an HTML tag and the
     # renderer swallows it ('<link>' in p.216 prose vanished); '\<' renders
     # as the character in every md text context. Code-marked ranges are
@@ -322,11 +326,11 @@ def _pre_html(blk, page, chips) -> str:
                 rows.append("")
         lb = {**blk, "lines": [l], "code_lines": None, "page_break": None, "breaks": []}
         tt, mm = block_text_and_marks(lb, page, chips)
-        mm = [m for m in mm if m[0] in ("bold", "placeholder")]
+        mm = [m for m in mm if m[0] in ("bold", "italic", "placeholder")]
         # sentinel-tag application: insert end-first, escape, then swap
         ins = []
         for kind, a, b, _ in mm:
-            tag = "B" if kind == "bold" else "P"
+            tag = {"bold": "B", "italic": "I"}.get(kind, "P")
             ins.append((a, 0, "\x01" + tag))   # opens first at a tie ->
             ins.append((b, 1, "\x02" + tag))   # close ends up leftmost
         out = tt
@@ -334,6 +338,7 @@ def _pre_html(blk, page, chips) -> str:
             out = out[:pos] + tok + out[pos:]
         out = _h.escape(out, quote=False)
         out = (out.replace("\x01B", "<b>").replace("\x02B", "</b>")
+                  .replace("\x01I", "<i>").replace("\x02I", "</i>")
                   .replace("\x01P", '<span class="ph">').replace("\x02P", "</span>"))
         rows.append(out)
     return "<pre>" + "\n".join(rows).replace("</b>\n<b>", "\n") + "</pre>"
@@ -469,6 +474,9 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             for kind, a, b, data in sorted(hmarks, key=lambda m: -m[1]):
                 if kind == "fnref":
                     text = text[:a].rstrip() + f"[^{data}]" + text[b:]
+                elif kind == "chip" and "](" not in text[a:b]:
+                    # tag pills beside the title (opus-4-8 §2.3.3.1-5)
+                    text = text[:a] + f":chip[{text[a:b]}]" + text[b:]
                 elif kind == "italic" and text[:a].strip() + text[b:].strip():
                     run = text[a:b]
                     word = run.strip()
@@ -476,6 +484,9 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                         text = text[:a] + run.replace(word, f"*{word}*", 1) + text[b:]
             # invisibles poison the renderer's anchor slugs (p.146 class)
             text = re.sub("[​‌‍﻿­]", "", text)
+            # headings skip the A1 join: restore the publisher's own space
+            # after a hyphen ('Affect- and welfare-relevant …', opus-4-8 p.170)
+            text = text.replace(norm.INLINE_HYPHEN_GUARD, " ")
             out.append("#" * blk["level"] + " " + text.strip() + "\n")
         elif t == "paragraph":
             body = _render_body(blk, page, oracle_pages, chips, marker_if_new, emit_marker)
@@ -647,6 +658,9 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 cap = bolds[0][2]
                 mb = re.match(r"\[[^\]]{1,30}\]:?", text)
                 resid_bold = None
+                # ...or past a speaker's name and turn number ('User: […]',
+                # 'Assistant, turn 1082: ✅ Done — …', opus-4-8 pp.37, 42)
+                mb = mb or SPEAKER.match(text)
                 if mb and mb.end() < cap:
                     # the PDF's bold run continues past the bracket label into
                     # the body lead-in ('[Assistant]: One thing worth noting') —

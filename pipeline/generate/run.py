@@ -309,8 +309,10 @@ def _merge_tables(prev_html: str, next_html: str, next_page: int = 0,
                      for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
         prev_last = next((c for c in reversed(prev_cells) if c), "")
         cur_first = next((c for c in cur_cells if c), "")
+        # a VALUE ('0.931') needs no full stop to be complete: the next row
+        # is the group's next member (opus-4-8 Table 2.2.3.B p.18→19)
         flows = bool(re.match(r"[a-z(\u2018\u2019]", cur_first)
-                     or (page_top and prev_last and not re.search(
+                     or (page_top and re.search(r"[^\W\d_]", prev_last) and not re.search(
                          r"[.!?:;\u2026\"\u201d')\]]$", prev_last)))
         return bool(cur_first) and not flows
 

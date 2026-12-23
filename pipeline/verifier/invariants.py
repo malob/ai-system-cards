@@ -79,6 +79,25 @@ def t1_text(md_tokens, oracle_pages, page_range, toc_pages, table_pages=frozense
     return flags
 
 
+def settle_running_headers(flags: list[dict], table_headers: dict) -> list[dict]:
+    """A header row the PDF prints again at the top of a page a table runs on
+    to is owed nothing more: the web table shows it once. Only a T1 deletion
+    that spells that table's own header, whole and nothing else (bound by
+    digest), on a page the table runs on to, once per page; it stays listed as
+    a minor. Any other loss beside it keeps the ordinary severity."""
+    budget = {p: [hashlib.sha256(h.encode("utf-8")).hexdigest() for h in hs]
+              for p, hs in table_headers.items()}
+    out = []
+    for f in flags:
+        d = f["detail"]
+        if (f["invariant"] == "T1" and f["severity"] == "major" and d.get("op") == "delete"
+                and d.get("missing_sha256") in budget.get(f["page"], [])):
+            budget[f["page"]].remove(d["missing_sha256"])
+            f = _flag("T1", f["page"], "minor", {**d, "zone": "running-header"})
+        out.append(f)
+    return out
+
+
 def pair_displacements(flags: list[dict]) -> list[dict]:
     """Insert+delete pairs with identical text are order displacements (T2),
     not content loss — merge each pair into one minor flag."""
@@ -223,7 +242,7 @@ def f1_figures(sections, figures_map) -> list[dict]:
 
 
 def s1_bold(md_emphasis, oracle_pages, page_range, toc_pages, table_pages=frozenset(),
-            body_colors=frozenset({"#000000"})) -> list[dict]:
+            body_colors=frozenset({"#000000"}), chip_colors=frozenset()) -> list[dict]:
     """Bold-run coverage (S1): every bold body-text run in the source appears as
     markdown emphasis (or a heading / turn label, which consume bold runs as
     typed conversions). Table pages skipped — cell bolds belong to TB1's layer.
@@ -254,12 +273,20 @@ def s1_bold(md_emphasis, oracle_pages, page_range, toc_pages, table_pages=frozen
             continue
         # merge consecutive bold spans on the same line into runs
         runs, cur = [], None
+        # a chip pill's bold label is a typed conversion (:chip[…]), counted
+        # by S2: most labels wear their own text colour, but claude-opus-4-8
+        # p.32 sets 'Instruction following failure' in body black
+        pills = [p["bbox"] for p in oracle_pages[pno - 1].get("pills", [])
+                 if p.get("color") in chip_colors]
         for s in oracle_pages[pno - 1]["spans"]:
             # every colour the manifest maps to BODY: gemini-4-carbon sets
             # most body text, its bold leads included, in #101010 — checking
             # #000000 alone left S1 blind there (drop-bold recall 1/8)
             ok = (s["zone"] == "body" and s["bold"] and s["color"] in body_colors
-                  and s["size"] < 12.5)
+                  and s["size"] < 12.5
+                  and not any(b[0] - 2.5 <= s["bbox"][0] and s["bbox"][2] <= b[2] + 2.5
+                              and b[1] - 2.5 <= s["bbox"][1] and s["bbox"][3] <= b[3] + 2.5
+                              for b in pills))
             if ok:
                 if cur and cur["line"] == s["line"]:
                     cur["text"] += s["text"]

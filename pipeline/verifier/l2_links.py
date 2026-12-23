@@ -45,6 +45,7 @@ RE_EVENT = re.compile(
 def _plain(text: str) -> str:
     """Visible text for the small Markdown/HTML subset used by headings/links."""
     text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r":chip\[([^\]]*)\]", r"\1", text)   # tag pills beside a title
     text = re.sub(r"\[([^\]]*)\]\([^)]+\)", r"\1", text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)

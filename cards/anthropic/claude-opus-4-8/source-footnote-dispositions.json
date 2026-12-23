@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 1,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f",
+  "excluded_references": [
+    {
+      "source_id": "p226:ref60@334.6,136.6",
+      "reason": "Source text artifact: the PDF prints a plain superscript 60 after the 'GDPval gold database' link, but note 60 is cited and set on the next page, for AutomationBench; canonical output preserves it as plain <sup>60</sup>, not a footnote link."
+    }
+  ],
+  "excluded_definitions": []
+}
