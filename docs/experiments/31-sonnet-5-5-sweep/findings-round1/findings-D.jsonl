@@ -1,0 +1,36 @@
+{"page": 113, "status": "clean"}
+{"page": 114, "status": "clean"}
+{"page": 115, "status": "clean"}
+{"page": 116, "status": "clean"}
+{"page": 117, "status": "clean"}
+{"page": 118, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "The PDF sets only the period after '(see Appendix 9.1)' in bold; the page shows it plain. Stray source bolding, no meaning; dropping it is right. 'Appendix 9.1' has no link in the PDF either.", "evidence": "PDF span '. ' bold on p.118; served <p>To guard against result contamination… has no <strong>", "verdict": "source-faithful"}]}
+{"page": 119, "status": "clean"}
+{"page": 120, "status": "clean"}
+{"page": 121, "status": "clean"}
+{"page": 122, "status": "clean"}
+{"page": 123, "status": "clean"}
+{"page": 124, "status": "clean"}
+{"page": 125, "status": "clean"}
+{"page": 126, "status": "clean"}
+{"page": 127, "status": "clean"}
+{"page": 128, "status": "flagged", "findings": [{"severity": "minor", "construct": "seam", "desc": "p.127's last sentence ends with a period and p.128 opens 'We evaluated the model on…'; the page joins them as one paragraph. The PDF tags agree: the p.128 opening lines sit outside the page's Document element, the same as the mid-sentence continuation on p.121.", "evidence": "structure blocks of p.128 vs p.121; served.html one <p> across the p-128 marker", "verdict": "source-faithful"}]}
+{"page": 129, "status": "clean"}
+{"page": 130, "status": "clean"}
+{"page": 131, "status": "clean"}
+{"page": 132, "status": "clean"}
+{"page": 133, "status": "clean"}
+{"page": 134, "status": "clean"}
+{"page": 135, "status": "clean"}
+{"page": 136, "status": "clean"}
+{"page": 137, "status": "clean"}
+{"page": 138, "status": "clean"}
+{"page": 139, "status": "clean"}
+{"page": 140, "status": "clean"}
+{"page": 141, "status": "clean"}
+{"page": 142, "status": "clean"}
+{"page": 143, "status": "clean"}
+{"page": 144, "status": "clean"}
+{"page": 145, "status": "clean"}
+{"page": 146, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "Two long blocklist entries wrap in the PDF and keep that wrap as a line break in the code box ('…a-bigger-future' / '-for-ai'; '…b278-c25' / '8aad557ba/content'), so each reads as two entries. Printed that way in the PDF; seven other Anthropic cards carry the same wrap.", "evidence": "p-146.png; served <pre>; 09-appendix.md lines 73-74 and 85-86", "verdict": "source-faithful"}]}
+{"page": 147, "status": "clean"}
+{"page": 148, "status": "clean"}

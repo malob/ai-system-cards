@@ -25,8 +25,8 @@ process rules. `docs/` holds the design notes and decision log.
 
 ## Where this is headed
 
-The D35 question — one shared pipeline vs per-document pipelines — now has an
-eighteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+The D35 question — one shared pipeline vs per-document pipelines — now has a
+nineteen-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
@@ -35,13 +35,13 @@ Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76)
 **Gemini 4 Neon Safety & Security Report** (74pp, `google-deepmind/gemini-4-neon`, D84), **Gemini 4
 Hydrogen Safety & Security Report** (78pp, `google-deepmind/gemini-4-hydrogen`, D85), **Gemini Helium Safety & Security
 Report** (81pp, `google-deepmind/gemini-helium`, D86, the first printed from a browser),
-**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78) and **Claude Haiku 5.5** (144pp, D87) all convert through the shared pipeline,
+**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78), **Claude Haiku 5.5** (144pp, D87) and **Claude Sonnet 5.5** (148pp, D88) all convert through the shared pipeline,
 and so do five Anthropic risk documents (D79): the December
 2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos
 Preview Alignment Risk Update** (59pp), the **Claude Opus 4.6 Sabotage Risk Report** (53pp)
 and the **February 2026 Risk Report** (106pp, its July 8 revision). Per-document config supplies manifest roles, section stubs, and narrowly
 scoped grammar knobs; generalization fixes live as classes in `pipeline/`, never as
-document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79, D84–D87). The Gemini card is the first
+document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79, D84–D88). The Gemini card is the first
 DIFFERENT VENDOR and visual grammar (Google Sans, unnumbered style-tier headings,
 light header bands, bold `Figure N:` captions, fully ruled tables) — but the SAME
 producer (Skia/PDF Google Docs Renderer), so a different producer remains
@@ -171,6 +171,9 @@ env CARD=anthropic/claude-opus-5-6 uv run --with pymupdf python pipeline/verifie
 env CARD=anthropic/claude-haiku-5-5 uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=anthropic/claude-haiku-5-5 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
+env CARD=anthropic/claude-sonnet-5-5 uv run --with pymupdf python pipeline/generate/run.py --all
+env CARD=anthropic/claude-sonnet-5-5 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
 # the five D79 risk documents, same two commands each
 for c in alignment-risk-update-2026-12 aird-risk-update-2026-12 \
          alignment-risk-update-claude-mythos-preview \
@@ -189,7 +192,7 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All eighteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All nineteen gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 The five risk documents' exact acceptances are seam classes only (aird Table 5.A
 pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
 every card's current typed minors are in docs/state.md. The figures below describe
@@ -263,7 +266,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all eighteen documents. Each non-target's `sections/` must remain byte-identical (`git
+all nineteen documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless a PDF-verified fidelity improvement intentionally moves its canon: the
 owner approves those in general (D81) — check every moved hunk against the PDF, revert
 any that is not better, and report them before a deploy. This regression net has repeatedly caught real cross-document damage.
@@ -352,7 +355,8 @@ site/CI inventory drift. On `main`, the Pages workflow calls that same workflow 
 will not build/deploy until it passes. Mutation sensitivity is a separate baseline-
 aware relevant-change push/pull-request, weekly, and manual workflow because it is
 intentionally slower. Pushing to `main` deploys to GitHub Pages via Actions — never
-push without explicit owner request (D13).
+push without explicit owner request (D13), except a card that meets the owner's
+publishing rules (D88).
 
 ## Adding (or generalizing for) a document
 
@@ -412,7 +416,10 @@ table task and not a mandate to automate editorial decisions.
    `source_inventory.py`; review cover/TOC/blank and duplicate-draw proposals against
    the PDF; commit an exact `source-inventory.json` bound to the source SHA-256,
    PyMuPDF version, observer schema, and repeated observation. Every occurrence is
-   required by default. Do not copy `toc_pages` or `figures-map.json` into exclusions:
+   required by default (`docs/experiments/31-sonnet-5-5-sweep/propose_inventory.py`
+   drafts the file and lists duplicate draws and images the PDF crops: a chart cut over
+   two pages is shown whole on the site, so its other pieces need `allow-skip`, D88).
+   Do not copy `toc_pages` or `figures-map.json` into exclusions:
    the gate challenges those generator claims. If RF1 finds a genuine publisher
    artifact, add only the exact source occurrence to
    `source-footnote-dispositions.json`; never widen RF1 to keep the gate green.
@@ -503,7 +510,8 @@ table task and not a mandate to automate editorial decisions.
 - **Commit early and often, without asking** — standing authorization from the
   owner (D12). Commit at milestones and decision points so git history is
   queryable; imperative, concise messages.
-- **Never push** — pushes happen only on explicit owner request; push to main
+- **Never push** — pushes happen only on explicit owner request, or for a card that
+  meets every one of the owner's publishing rules (D88); push to main
   also triggers the Pages deploy (D13).
 - **Record decisions in decisions.md when they're made**, not at session end —
   sessions can compact or die at any time. Append-only; supersede, don't rewrite.
