@@ -89,5 +89,48 @@
       }
     }
   ],
-  "figure_exclusions": []
+  "figure_exclusions": [
+    {
+      "filename": "p090-2.png",
+      "kind": "allow-skip",
+      "reason": "the chart legend, drawn again under the second panel; p090-1 is the whole chart, legend included",
+      "observation": {
+        "page": 90,
+        "ordinal": 2,
+        "xref": 518,
+        "digest": "b75e6f9b63af1b5cb1f26fe503505c68",
+        "width": 1260,
+        "height": 90,
+        "bbox": [
+          73.5,
+          489.4453,
+          541.5,
+          522.4453
+        ],
+        "asset_digest": "b75e6f9b63af1b5cb1f26fe503505c68",
+        "has_smask": false
+      }
+    },
+    {
+      "filename": "p091-1.png",
+      "kind": "allow-skip",
+      "reason": "the third panel of the chart on p.90, which the PDF crops there; p090-1 is the whole chart, all three panels",
+      "observation": {
+        "page": 91,
+        "ordinal": 1,
+        "xref": 521,
+        "digest": "ceea67493d3bdc5f7602ebb1da236236",
+        "width": 1308,
+        "height": 612,
+        "bbox": [
+          73.5,
+          73.5,
+          541.5,
+          292.5
+        ],
+        "asset_digest": "ceea67493d3bdc5f7602ebb1da236236",
+        "has_smask": false
+      }
+    }
+  ]
 }

@@ -85,6 +85,10 @@ TURN_FILLS.update({h: "user" for h in _hexes(_FILL_ROLES, "turn-user")})
 # the card's only :::example, rendering serif).
 EXAMPLE_BOXES: set = set()
 CODE_BOXES = _hexes(_FILL_ROLES, "code-block-bg", "example-box")
+# ...unless the box holds no monospace at all: claude-sonnet-5-5 pp.60-68 sets
+# the model's thinking as PROSE in such a box, inside its 'Assistant:' turn.
+# See _prose_sub_box.
+SUB_BOXES = _hexes(_FILL_ROLES, "example-box")
 # a code/example box inside one of these is a turn's nested output (stays in
 # the transcript); a box in none of them is a standalone code block (§9.2)
 _TURN_OR_TRANSCRIPT = set(TURN_FILLS) | TRANSCRIPT_BOXES
@@ -381,6 +385,25 @@ def _code_box(line, page):
     return best[1] if best else None
 
 
+def _prose_sub_box(line, page):
+    """bbox of a prose example-box nested in a turn/transcript box and holding
+    the line, or None. Its text is part of that turn, set off from the rest;
+    it wraps like any paragraph, so it is not code."""
+    for b in page.get("boxes", []):
+        if not (b["color"] in SUB_BOXES and _is_container(b)
+                and _rect_contains(b["bbox"], line["bbox"], slack=4.0)):
+            continue
+        if not any(o["color"] in _TURN_OR_TRANSCRIPT and _is_container(o)
+                   and _rect_contains(o["bbox"], b["bbox"], slack=1.0)
+                   for o in page["boxes"]):
+            continue
+        inside = [s for s in page["spans"] if norm.INVISIBLES.sub("", s["text"]).strip()
+                  and _rect_contains(b["bbox"], s["bbox"])]
+        if inside and not any(_mono_font(s["font"]) for s in inside):
+            return tuple(b["bbox"])
+    return None
+
+
 def _box_role(line, page):
     """Most-specific containing box wins: a turn bubble nested inside a
     transcript container must classify as the turn, not the container."""
@@ -412,6 +435,10 @@ def _box_role(line, page):
             return ("turn", TURN_FILLS[c], in_transcript)
         if c in EXAMPLE_BOXES:
             return ("example", None, in_transcript)
+        if c in SUB_BOXES and _prose_sub_box(line, page):
+            outer = next((TURN_FILLS[o["color"]] for o in containing
+                          if o["color"] in TURN_FILLS), "assistant")
+            return ("turn", outer, in_transcript)
         if c in CODE_BOXES:
             return ("code", None, in_transcript)
         if c in TRANSCRIPT_BOXES:
@@ -860,7 +887,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             # p.80), or a label lead opens a new message. A merely-bold line is
             # NOT a label — opus-5 turns carry whole bold paragraphs, and the
             # old any-bold trigger shredded them into label-only turns (p.85).
-            line_box = _turn_box(line, page) if kind == "turn" else None
+            sub_box = _prose_sub_box(line, page) if kind == "turn" else None
+            line_box = sub_box or _turn_box(line, page) if kind == "turn" else None
             new_turn = (kind == "turn" and cur and cur.get("type") == "turn"
                         and (cur.get("role") != role
                              or cur.get("box") != line_box
@@ -886,6 +914,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                     cur["role"] = role
                     cur["box"] = line_box
                     cur["fill"] = _container_fill(line, page)
+                    if sub_box:
+                        cur["sub_box"] = True
                 if kind in ("code", "example"):
                     cur["code_box"] = code_box
                     # a mono output box nested inside a turn/transcript box is
@@ -1124,6 +1154,14 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                     and blk.get("lines")
                     and not _label_lead(blk["lines"][0])):
                 blk["turn_cont"] = True
+            # a prose sub-box belongs to the turn whose box holds it, and so
+            # does the label-less text after it (claude-sonnet-5-5 p.61)
+            elif (prev_turn is not None and blk.get("container") is not None
+                    and blk.get("container") == prev_turn.get("container")
+                    and (blk.get("sub_box")
+                         or (prev_turn.get("sub_box") and blk.get("lines")
+                             and not _label_lead(blk["lines"][0])))):
+                blk["turn_cont"] = True
             prev_turn = blk
         else:
             prev_turn = None
@@ -1216,7 +1254,13 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
     # (fable-5-2 p.104's 313–400pt × 11.9pt code-line pills) that neither the
     # pill nor the box extractor admits
     seen = {tuple(p["bbox"]) for p in pills}
-    pills = pills + [{"bbox": b["bbox"], "color": b["color"]}
+    # (with the text it covers: a pill wrapped at the margin is recognised by
+    # its open bracket, claude-sonnet-5-5 p.60)
+    def _covered_text(bb):
+        return "".join(s["text"] for s in page.get("spans", [])
+                       if bb[1] <= (s["bbox"][1] + s["bbox"][3]) / 2 <= bb[3]
+                       and bb[0] <= (s["bbox"][0] + s["bbox"][2]) / 2 <= bb[2])
+    pills = pills + [{"bbox": b["bbox"], "color": b["color"], "text": _covered_text(b["bbox"])}
                      for b in page.get("boxes", []) + page.get("fills", [])
                      if b["color"] == PLACEHOLDER
                      and 6 < (b["bbox"][3] - b["bbox"][1]) < 30

@@ -1426,14 +1426,14 @@
       "width": 1483
     },
     {
-      "disposition": "required-output",
+      "disposition": "accepted-skip",
       "duplicate_of": null,
       "file_sha256": "998da01caba71aca86471bf00511c600f17ea0ee6a91e883443d82c3c14751b2",
       "filename": "p090-2.png",
       "has_alpha": false,
       "height": 90,
       "logical_path": "figures/p090-2.png",
-      "reason_sha256": null,
+      "reason_sha256": "af92b9ea5d0aa8df6391c62b0557c5a544a88a8418d3f171eb8b5aa8c35f179a",
       "source": {
         "asset_sample_md5": "b75e6f9b63af1b5cb1f26fe503505c68",
         "bbox": [
@@ -1451,14 +1451,14 @@
       "width": 1260
     },
     {
-      "disposition": "required-output",
+      "disposition": "accepted-skip",
       "duplicate_of": null,
       "file_sha256": "3f427f16b789e0e9c048f71ea54ef2373cd23a14176ac9cc3bb9186ede75d48d",
       "filename": "p091-1.png",
       "has_alpha": false,
       "height": 612,
       "logical_path": "figures/p091-1.png",
-      "reason_sha256": null,
+      "reason_sha256": "95e8fa17c69fd70017978babe029ee48742b745230dd57f47a407f1391ea2f14",
       "source": {
         "asset_sample_md5": "ceea67493d3bdc5f7602ebb1da236236",
         "bbox": [
@@ -3172,12 +3172,11 @@
       "pdf_page": 90
     },
     {
-      "asset_sha256": "998da01caba71aca86471bf00511c600f17ea0ee6a91e883443d82c3c14751b2",
       "draw_index": 2,
       "filename": "p090-2.png",
-      "kind": "figure",
-      "logical_src": "figures/p090-2.png",
-      "pdf_page": 90
+      "kind": "accepted-skip",
+      "pdf_page": 90,
+      "reason_sha256": "af92b9ea5d0aa8df6391c62b0557c5a544a88a8418d3f171eb8b5aa8c35f179a"
     },
     {
       "anchor": "p-91",
@@ -3185,12 +3184,11 @@
       "pdf_page": 91
     },
     {
-      "asset_sha256": "3f427f16b789e0e9c048f71ea54ef2373cd23a14176ac9cc3bb9186ede75d48d",
       "draw_index": 1,
       "filename": "p091-1.png",
-      "kind": "figure",
-      "logical_src": "figures/p091-1.png",
-      "pdf_page": 91
+      "kind": "accepted-skip",
+      "pdf_page": 91,
+      "reason_sha256": "95e8fa17c69fd70017978babe029ee48742b745230dd57f47a407f1391ea2f14"
     },
     {
       "anchor": "p-92",
@@ -3745,7 +3743,7 @@
   "inputs": {
     "canonical_sections": {
       "digest_method": "l2.sections_sha256.v1",
-      "sha256": "2b3cbf3c0495185ecb7f0e4755ba211142cae483562df7d78744fd3d1fd58a43"
+      "sha256": "5cf1f011cfb2469b93ddc21a1638ea0522552bd79ea27d73876978e597f6ffbc"
     },
     "figures_map": {
       "file": "extracted/figures-map.json",
@@ -3753,7 +3751,7 @@
     },
     "inventory": {
       "file": "source-inventory.json",
-      "sha256": "9277183334c0416e5fa6a5ea073be1b0fe55a8e47231040f553342aba55940a5"
+      "sha256": "3062ab84a69263011950d1045ffe08951c47fd129a6d9a58fa6c50ee98e06ba0"
     }
   },
   "observer_schema_version": 2,
