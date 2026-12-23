@@ -2839,3 +2839,35 @@ no exception, every page and table has been compared with its PDF, nothing neede
 judgment call, and any change to a published card is plainly an improvement. This
 supersedes D13's per-push approval for cards that meet all of it; anything else still
 goes to the owner first.
+
+## D90 — Gemini Helium's December 23 edition, now a Google Docs export (2026-12-23)
+
+(D89 is Claude Opus 4.8, on its own branch.) Google replaced the Gemini Helium
+report on 2026-12-23 (D66: storage generation 1798045393352236; still 81 pages).
+It re-reports the WebExploitBench result: §7.1.3 (p.78) gives 48.86% at 500
+steps and 47.2% at 150, and Figure 7.3 (p.79) shows the latter and adds Gemini 4
+Hydrogen at 35.6%. Nothing else in the text, type or images changed
+(experiment 33 compares the two editions character by character).
+
+The first edition was a browser's print (D86); this one comes from the Google
+Docs renderer (Skia/PDF m162) with an outline and tags, so the card takes
+gemini-4-neon's settings (`heading_source: outline`, `tagged_tables`). The
+browser-print path stays: four Anthropic cards in the queue need it. Read from
+the tags, the document converts to the same headings, paragraphs and lists that
+D86 read from geometry. Table 3.1 and Table 5.2 only spell their breaks
+differently.
+
+Two classes, neither moving any other published card:
+
+- **A link to a destination the PDF does not define** (p.72 'Section 6.1.2')
+  opens the section its text names, if exactly one heading has that number. That
+  is R2, which cards with `link_text_resolution: geometry` had been skipping:
+  the knob keeps text from overriding a working destination, and there is none
+  here. The first edition had no link there at all. Counted as L1 minor 1.
+- **A return typed only to fit a name to its column** ('Gemini' / 'Neon', Table
+  5.1's header) is not a break. That is the owner's D81 rule; the pass that
+  rebuilds breaks from the tags did not apply it.
+
+Gate: 0 majors, no acceptances, L1 minor 1, L2 39/39, inventory 79 pages / 47
+figures, RF1 7/7, seams 0. Mutation counts are unchanged (175 / 167 / 169 of
+184).

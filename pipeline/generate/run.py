@@ -52,7 +52,9 @@ def resolve_destination_placeholders(
 
     Page zero is the sentinel for a broken named destination. Its visible text
     is retained as prose unless that text independently identifies one unique
-    heading. For real page destinations, absence of any heading is an
+    heading (R2; `text_resolution` is told so by ``broken=True``, because on a
+    `link_text_resolution: geometry` card text never overrides a WORKING
+    destination: gemini-helium p.72 'Section 6.1.2'). For real page destinations, absence of any heading is an
     invariant failure: writing an empty fragment would create a misleading
     jump to the top of the document. Any placeholder missed by the deliberately
     narrow Markdown/HTML parsers also fails closed before the section is
@@ -65,7 +67,7 @@ def resolve_destination_placeholders(
         # anchor phrase keeps its own geometry (p.121).
         pooled_hit = (pooled.get((pg_text, y_text))
                       if len(text.split()) <= 2 else None)
-        explicit = text_resolution(text) or pooled_hit
+        explicit = text_resolution(text, broken=pg == 0) or pooled_hit
         if pg == 0 and not explicit:
             return text
         slug = explicit or anchor_for(pg, y)
@@ -82,7 +84,7 @@ def resolve_destination_placeholders(
         plain = re.sub(r"<[^>]+>", "", text)
         pooled_hit = (pooled.get((pg_text, y_text))
                       if len(plain.split()) <= 2 else None)
-        explicit = text_resolution(plain) or pooled_hit
+        explicit = text_resolution(plain, broken=pg == 0) or pooled_hit
         if pg == 0 and not explicit:
             return text
         slug = explicit or anchor_for(pg, y)
@@ -1037,8 +1039,8 @@ def main():
         r"^\s*link_text_resolution:\s*geometry",
         (cardcfg.CARD / "style-manifest.yaml").read_text(), re.M))
 
-    def text_resolution(plain):
-        if geometry_only:
+    def text_resolution(plain, broken=False):
+        if geometry_only and not broken:
             return None
         # anchors that NAME their target ('Section 8.17.6') resolve exactly —
         # the PDF's dest coordinates are sloppy in both directions (13/28
