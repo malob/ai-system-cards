@@ -1,0 +1,28 @@
+title: "Claude Sonnet 5.5"
+slug: claude-sonnet-5-5
+vendor: Anthropic
+models:
+  - Claude Sonnet 5.5
+release_date: 2026-09-28
+source_url: https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf
+# The canonical pointer https://www.anthropic.com/document/claude-sonnet-5-5-system-card
+# redirects to this print (148 pages, cover dated September 28, 2026, Skia/PDF
+# m156 Google Docs Renderer, SHA-256 89cfd6a6…0725785), fetched 2026-12-23.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-23 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-sonnet-5-5-system-card
+source_pages: 148
+# docling pin: the table cache (gitignored) was built 2026-12-23 with docling
+# 2.124.0 on the reviewed table-page set (pp.13, 33, 36-40, 44-46, 48, 51-52,
+# 54, 109, 135 — every page drawing a black-ruled grid); rebuild with
+# `--with docling==2.124.0` on that set (D66).
+description: >-
+  System card for Claude Sonnet 5.5, Anthropic's mid-size model. Covers RSP
+  evaluations, cyber capabilities, safeguards and harmlessness, agentic
+  safety, alignment assessment, model welfare, and capabilities.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+# (Empty — the 2026-12-23 signal census found no chip-pill fills.)
+chips: {}

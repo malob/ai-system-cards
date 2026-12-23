@@ -2805,3 +2805,37 @@ agents. What differed:
   without it every link fails. It also needs `cdn.sanity.io` allowed.
 - The browser scripts use the container's Chromium when it exists.
 - Pin `pymupdf==1.28.2` in every `uv run`; the unpinned form hung.
+
+## D88 — nineteenth card: Claude Sonnet 5.5 (2026-12-23)
+
+Anthropic's Claude Sonnet 5.5 system card (148pp, September 28, 2026), an ordinary
+Google Docs export on fable-5-2's grammar; first of the 2026 backlog. Gate: 0 majors,
+no acceptances, T1 minor 1 (the p.145 'None' code-box label, the D62 class), L2 33/33,
+inventory 142 pages / 89 figures, seams 0. No published card moved. New classes:
+
+- **The model's thinking set as prose in a box inside its turn** (pp.60–61, 67–68).
+  An example-box was always code (the first card's lesson: all of them were monospace),
+  so this text came out in fixed-width lines, outside an empty 'Assistant' turn. A
+  nested box with no monospace in it is now part of its turn, as a quote; text after
+  it in the same outer box stays in the turn. Monospace boxes are unchanged.
+- **Narration between turns** ('[It confirms the database is reachable.]', in the
+  placeholder tint between two boxes) closed the transcript and opened another, five
+  times in one transcript. A paragraph wholly in that tint with a turn on each side
+  stays inside.
+- **A wide wrapped placeholder** showed as two pills (p.60): pills over 250pt reached
+  the merge without their text, so the open-bracket test could not see them.
+- **A chart cut over two pages** (Figure 6.4.2.3.A, pp.90–91). The PDF crops the whole
+  three-panel image after its second panel, redraws the legend, and places the third
+  panel on the next page. The site shows the uncropped image, so the third panel and
+  the legend appeared twice. The two extra pieces are reviewed `allow-skip` entries,
+  as on Haiku p.73. `propose_inventory.py` (experiment 31) now lists every cropped
+  image when a card is set up; run on the other 18 cards, it found no other repeat.
+
+Hugging Face limits anonymous downloads by address, and the cloud's shared address
+hit it. The docling models are now kept with the project's files.
+
+The owner agreed on 2026-12-22 to publishing without asking when every check passes with
+no exception, every page and table has been compared with its PDF, nothing needed a
+judgment call, and any change to a published card is plainly an improvement. This
+supersedes D13's per-push approval for cards that meet all of it; anything else still
+goes to the owner first.

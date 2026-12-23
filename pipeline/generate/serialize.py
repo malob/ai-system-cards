@@ -357,6 +357,17 @@ def _render_body(blk: dict, page, oracle_pages, chips, marker_if_new, emit_marke
     return _hyphen_join(_apply_marks(text, marks)).strip()
 
 
+def _all_placeholder(blk: dict, page, chips) -> bool:
+    """Every visible character of the block sits in the placeholder tint."""
+    text, marks = block_text_and_marks(blk, page, chips)
+    covered = set()
+    for kind, a, b, _ in marks:
+        if kind == "placeholder":
+            covered.update(range(a, b))
+    seen = [i for i, c in enumerate(text) if norm.INVISIBLES.sub("", c).strip()]
+    return bool(seen) and all(i in covered for i in seen)
+
+
 def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, chips) -> tuple[str, int]:
     """Render an ordered block list to markdown. Emits a `<!-- p.N -->` marker
     whenever the page advances. Returns (markdown, last_page)."""
@@ -394,6 +405,17 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
         if transcript_open:
             out.append("::::\n")
             transcript_open = False
+
+    # a paragraph set wholly in the placeholder tint between two boxes of one
+    # transcript is the authors' narration of what happens between the turns
+    # ('[The login succeeds. …]', claude-sonnet-5-5 pp.60-61): it stays inside
+    # the transcript, like the narration drawn inside a container box
+    flow = [b for b in blocks if b["type"] not in ("footnote", "page")]
+    for prev_b, blk, next_b in zip(flow, flow[1:], flow[2:]):
+        if (blk["type"] == "paragraph" and prev_b["type"] == "turn"
+                and next_b["type"] == "turn" and not blk.get("quote")
+                and _all_placeholder(blk, oracle_pages[blk["page"] - 1], chips)):
+            blk["type"] = "commentary"
 
     for blk in blocks:
         pno = blk["page"]
@@ -619,7 +641,9 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             text, marks = seg_bodies[0]
             label = ""
             bolds = [m for m in marks if m[0] == "bold"]
-            if bolds and bolds[0][1] == 0:
+            if blk.get("sub_box"):
+                pass   # its bold lead ('Assistant (thinking):') stays in the text
+            elif bolds and bolds[0][1] == 0:
                 cap = bolds[0][2]
                 mb = re.match(r"\[[^\]]{1,30}\]:?", text)
                 resid_bold = None
@@ -744,6 +768,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                     else:
                         raw = "\n".join(_code_raw(cl_) for _, cl_ in segs_cl)
                         body = (body + "\n\n" if body else "") + "```\n" + raw + "\n```"
+            if blk.get("sub_box"):
+                body = re.sub(r"(?m)^", "> ", body)   # set off inside its turn
             # same-bubble continuation (assemble's turn_cont, D42): splice
             # this body into the previous :::turn instead of opening a
             # second bubble for one physical box. Look back past block
@@ -755,7 +781,9 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             if (blk.get("turn_cont") and j >= 0
                     and out[j].startswith(":::turn{")
                     and out[j].endswith("\n:::\n")):
-                out[j] = out[j][: -len(":::\n")] + "\n" + body + "\n:::\n"
+                # (a turn whose box opens with its sub-box has no text of its own)
+                host = re.sub(r"(\A:::turn\{[^\n]*\})\n\n\Z", r"\1", out[j][: -len(":::\n")])
+                out[j] = host + "\n" + body + "\n:::\n"
                 del out[j + 1:]
             else:
                 out.append(f':::turn{{role={role} label="{label}"}}\n{body}\n:::\n')

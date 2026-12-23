@@ -1,0 +1,65 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-23 signal census (pymupdf span/fill/
+# stroke probe over all 148 pages) + page-render inspection of the ambiguous
+# signals (pp.13, 41, 57-58, 60-61, 67-68, 88, 109-110, 135, 145).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the earlier cards: Fable 5.2's vocabulary. Transcripts 6.2.1.A and
+# 6.2.4.A (pp.60-61, 67-68) set '**User:**' turns on #e2decf and
+# '**Assistant:**' turns on #faf9f5, with the model's thinking in a #f0eee6
+# sub-box and the authors' narration in #d9ead3 brackets. #faf9f5 stays
+# transcript-container because the same box holds the human prompt on p.57;
+# the inline bold lead carries the speaker.
+
+card: anthropic/claude-sonnet-5-5
+status: >-
+  roles seeded mechanically 2026-12-23; verified against page renders
+  (pp.13, 41, 57-58, 60-61, 67-68, 88, 109-110, 135, 145); closure rule
+  applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 142 spans
+  "#1264a3": {role: link}                      # un-underlined links p.88
+  "#0b57d0": {role: link}                      # 'open-source evaluation' p.41
+  "#666666": {role: heading}   # 82 spans — gray section headings
+  "#188038": {role: code-text}                 # green RobotoMono spans: effort levels, blocklist
+  "#38761d": {role: code-text}                 # 'aiohttp' p.110
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#121212": {role: body, note: paste-artifact}   # pp.2-3
+  "#1d1c1d": {role: body, note: paste-artifact}   # pp.13, 98-100
+  "#1d1d1f": {role: body, note: paste-artifact}   # figure-caption bodies pp.17-18
+  "#1f1e1c": {role: body, note: paste-artifact}   # one row of Table 8.14.5.A p.135
+  "#141413": {role: body, note: paste-artifact}   # '[Table 2.2.1.A]' p.13
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, p.145
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 15 pages
+  "#faf9f5": {role: table-header-text}         # header text on #141413, pp.13, 135
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # dark header rows
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # model / surface sub-header rows
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 [bracketed] redactions and
+                                                        # narration, pp.57, 60-61, 67-68
+  "#e2decf": {role: turn-user, note: also Table 8.1.A row-label tint p.109 (table-owned)}
+                                                        # 'User:' bubbles pp.60, 67
+  "#faf9f5": {role: transcript-container}   # prompt / review boxes pp.57-58, 'Assistant:'
+                                            # boxes pp.60-61, 67-68
+  "#f0eee6": {role: example-box}            # 'Assistant (thinking):' sub-boxes pp.60-61, 67-68
+  "#f1f3f4": {role: code-block-bg}    # appendix 9.1 blocklist boxes pp.145-148
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# No smart-chip vocabulary in this document: the census found no chip-pill
+# fills. meta.yaml chips: {}
+
+document:
+  toc_pages: [4, 5, 6, 7, 8]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63/D65): one drawn fill under a non-empty cell
+  # that also covers an empty neighbour proves colspan/rowspan (Table 8.1.A's
+  # corner and two-level row label, p.109)
+  merge_cells_by_fill: true
