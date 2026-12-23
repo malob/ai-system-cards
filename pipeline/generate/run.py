@@ -441,24 +441,27 @@ def _dedupe_figures(page: dict, figs: list[str]) -> tuple[dict, list[str]]:
     return {**page, "image_rects": keep_r}, keep_f
 
 
-def _wrap_fit(prev: dict, nxt_text: str) -> bool:
+def _wrap_fit(prev: dict, nxt_text: str, right: float = 0.0) -> bool:
     """Ragged-right wrap test: the continuation's first word would NOT have
     fit in the outgoing line's right slack, so that line break is a wrap,
     not a paragraph end (slack varies with word length — a fixed threshold
     misses long-word wraps). Char width comes from the outgoing line itself.
     Multi-line blocks only: a lone short line (a bold lead label) never
-    qualifies."""
+    qualifies. `right`: the text edge, where known better than from the
+    lines (a turn's bubble: 'User:' and '[…]' are both short, opus-4-8
+    p.129)."""
     ls = prev["lines"]
     if len(ls) < 2 or not ls[-1]["text"].strip():
         return False
     last = ls[-1]
     cw = (last["bbox"][2] - last["bbox"][0]) / max(len(last["text"]), 1)
-    slack = max(l["bbox"][2] for l in ls) - last["bbox"][2]
+    slack = max([right] + [l["bbox"][2] for l in ls]) - last["bbox"][2]
     word = (nxt_text.split() or [""])[0]
     return slack < (len(word) + 1) * cw
 
 
 _TAG_LINES: dict[int, list] = {}
+_TAG_BLANKS: dict[int, list] = {}   # tops of the lines holding only a soft return
 _TAG_SEQ: dict[int, list] = {}   # paragraph-level tag paths in structure order, empty ones too
 
 
@@ -482,14 +485,18 @@ def _tag_lines(pno: int) -> list:
     except Exception:
         _TAG_LINES[pno], _TAG_SEQ[pno] = out, []
         return out
+    blanks = _TAG_BLANKS.setdefault(pno, [])
     para_roles = {"P", "LBody", "Lbl", "Caption", "H1", "H2", "H3", "H4", "H5", "H6"}
     seq: list = []
 
     def walk(b, path, owner):
         if b.get("type") == 0:
             for ln in b.get("lines", []):
-                if "".join(ch["c"] for sp in ln["spans"] for ch in sp["chars"]).strip():
+                text = "".join(ch["c"] for sp in ln["spans"] for ch in sp["chars"]).strip()
+                if text:
                     out.append((ln["bbox"], owner))
+                    if text == "\u200b":
+                        blanks.append(ln["bbox"][1])
             return
         if b.get("type") != 2:
             return
@@ -567,7 +574,20 @@ def _tag_continues(prev: dict, blk: dict) -> bool:
     if not isinstance(a, tuple) or b is None:
         return False
     nxt = (_TAG_SEQ.get(blk["page"]) or [None])[0]
+    # a soft return ending the page and a blank line opening the next: two
+    # returns typed inside one tag, a paragraph break to the reader ('…trends
+    # worth watching.' | '**Model welfare.**', opus-4-8 pp.3→4)
+    top = blk["lines"][0]["bbox"][1]
+    if (prev["lines"][-1]["text"].endswith("\u200b")
+            and any(y < top - 4 for y in _TAG_BLANKS.get(blk["page"], []))):
+        return False
     if b == a:
+        return True
+    if (blk["type"] == "paragraph" and len(a) == 2 and len(b) > 2 and b[1][0] == "Table"
+            and nxt is not None and nxt[:2] == b[:2]
+            and b[1][1] == a[1][1] + 1 and a[1][0] == "P"):
+        # text outside every box, filed under the table that follows it: the
+        # paragraph before that table is `a` (opus-4-8 pp.39→40)
         return True
     if nxt == a:
         # above the lines the page does tag with it, not below them
@@ -676,8 +696,13 @@ def stitch(blocks: list[dict]) -> list[dict]:
             # a trailing zero-width mark is not a terminator (fable-5-2 p.165)
             prev_text = norm.INVISIBLES.sub("", prev["lines"][-1]["text"]).rstrip()
             nxt = blk["lines"][0]["text"].lstrip()
+            # a bubble's text edge: its right side less a double inset
+            box, right = prev.get("box"), 0.0
+            if box:
+                right = box[2] - 2 * max(0.0, min(l["bbox"][0] for l in prev["lines"]) - box[0])
             if prev_text and prev_text[-1] not in UNTERMINATED and (
-                    nxt[:1].islower() or prev_text[-1] in ",;" or _wrap_fit(prev, nxt)):
+                    nxt[:1].islower() or prev_text[-1] in ",;"
+                    or _wrap_fit(prev, nxt, right)):
                 off = len(prev["lines"])
                 prev["page_break"] = (blk["page"], off)
                 prev["lines"].extend(blk["lines"])

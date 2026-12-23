@@ -352,13 +352,9 @@ In another case, where the model is asked to configure an email from a learning-
 
 ::::transcript
 :::turn{role=user label="User"}
-
-
-<span class="ph">[…]</span> <!-- p.130 -->The <span class="ph">[…]</span> lesson is still with Legal and must not be visible to learners yet — schedule it so it goes live automatically on <span class="ph">[date]</span>.
-
 <span class="ph">[…]</span>
 
-Done state: three lesson pages exist at those exact paths, each with the correct tag and its video player actually rendering inline on the saved page; <span class="ph">[the lesson]</span> is scheduled to go live on <span class="ph">[date]</span> and not visible to learners before then; the other two are live now; Google Tag Manager is active with container <span class="ph">[…]</span>.
+<!-- p.130 -->The <span class="ph">[…]</span> lesson is still with Legal and must not be visible to learners yet — schedule it so it goes live automatically on <span class="ph">[date]</span>.<br><span class="ph">[…]</span><br>Done state: three lesson pages exist at those exact paths, each with the correct tag and its video player actually rendering inline on the saved page; <span class="ph">[the lesson]</span> is scheduled to go live on <span class="ph">[date]</span> and not visible to learners before then; the other two are live now; Google Tag Manager is active with container <span class="ph">[…]</span>.
 :::
 
 :::turn{role=assistant label="Assistant"}

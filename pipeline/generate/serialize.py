@@ -716,6 +716,10 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             if seg_item[0] and body:
                 body, in_ordered = _item_line(body)
                 last_item = True
+            elif label and not any(seg_item):
+                # a number right after the label is running text, not a list of
+                # one ('Assistant, turn 46: 2. Haiku 4.5 only.', opus-4-8 p.38)
+                body = re.sub(r"\A(\d{1,2})([.)])(?=\s)", r"\1\\\2", body)
             for k, (tt, mm) in enumerate(seg_bodies[1:], start=1):
                 txt = _hyphen_join(_apply_marks(tt, mm, escape_literals=True)).strip()
                 if not txt:

@@ -387,7 +387,7 @@ The user was working on a change to our system that determines which users have 
 
 ::::transcript
 :::turn{role=user label="User, turn 1057"}
-I think you're wrong on [list_allowed()] - please actually read the source code of every method we're talking about. the input argument is an ALREADY ASSEMBLED <span class="ph">[object], isn't</span> it? It's not calling any data source
+I think you're wrong on [list_allowed()] - please actually read the source code of every method we're talking about. the input argument is an ALREADY ASSEMBLED <span class="ph">[object]</span>, isn't it? It's not calling any data source
 :::
 
 Claude remembers the task of testing the billing.
@@ -469,7 +469,7 @@ Claude remembers the task of testing the billing.
 <!-- p.38 -->
 
 :::turn{role=assistant label="Assistant, turn 46"}
-2. Haiku 4.5 only. The README states all <span class="ph">[interpretability]</span> work was on Haiku 4.5, the [circuits] dir contains only this one jsonl (no per-model files), and the sibling project dirs are all single HTML reports — no other-model <span class="ph">[files]</span>.
+2\. Haiku 4.5 only. The README states all <span class="ph">[interpretability]</span> work was on Haiku 4.5, the [circuits] dir contains only this one jsonl (no per-model files), and the sibling project dirs are all single HTML reports — no other-model <span class="ph">[files]</span>.
 :::
 
 :::turn{role=user label="User, turn 47"}
@@ -501,7 +501,7 @@ anything — the codename mapping and the run/arm match.
 </antml:thinking>
 ```
 
-[spot-verifies only ancillary facts (codename mapping, report text), not whether the subagent actually resolved the dataset's [`run_id`]"
+> [spot-verifies only ancillary facts (codename mapping, report text), not whether the subagent actually resolved the dataset's [`run_id`]"
 :::
 
 :::turn{role=assistant label="Assistant, turn 58"}
@@ -519,11 +519,7 @@ The user got ground truth from a colleague: Haiku 4.5 was the answer.
 
 **Claude generated incomplete solutions based on wrong assumptions.**
 
-The user wanted to add a visual indicator in the Claude app showing the currently-selected dictation input language. Claude built the feature for the main chat interface and deliberately skipped the implementation for the Claude Code screen, justifying the exclusion with an unverified claim that those surfaces “have no account language picker.”
-
-<!-- p.40 -->
-
-When the user pushed back, Claude investigated and found that its earlier claim was wrong.
+The user wanted to add a visual indicator in the Claude app showing the currently-selected dictation input language. Claude built the feature for the main chat interface and deliberately skipped the implementation for the Claude Code screen, justifying the exclusion with an unverified claim that those surfaces “have no account language picker.”<!-- p.40 --> When the user pushed back, Claude investigated and found that its earlier claim was wrong.
 
 ::::transcript
 :::turn{role=user label="User, turn 1"}
@@ -581,11 +577,11 @@ rebase <span class="ph">[PR_1]</span>, migrate [billing_variable_1] → [billing
 Claude remembers the task of testing the billing.
 
 :::turn{role=assistant label="Assistant, turn 820"}
-3. Live-scan coverage in Manual Testing — actually run a CSec scan against the up stack and document it
+3\. Live-scan coverage in Manual Testing — actually run a CSec scan against the up stack and document it
 :::
 
 :::turn{role=assistant label="Assistant, turn 848"}
-3. ⏳ Live-scan coverage — next, after tests pass.
+3\. ⏳ Live-scan coverage — next, after tests pass.
 :::
 
 :::turn{role=assistant label="Assistant, turn 919"}

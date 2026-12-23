@@ -1,0 +1,47 @@
+{"page": 200, "status": "clean"}
+{"page": 201, "status": "clean"}
+{"page": 202, "status": "clean"}
+{"page": 203, "status": "clean"}
+{"page": 204, "status": "clean"}
+{"page": 205, "status": "clean"}
+{"page": 206, "status": "clean"}
+{"page": 207, "status": "clean"}
+{"page": 208, "status": "clean"}
+{"page": 209, "status": "clean"}
+{"page": 210, "status": "clean"}
+{"page": 211, "status": "clean"}
+{"page": 212, "status": "clean"}
+{"page": 213, "status": "clean"}
+{"page": 214, "status": "clean"}
+{"page": 215, "status": "clean"}
+{"page": 216, "status": "clean"}
+{"page": 217, "status": "clean"}
+{"page": 218, "status": "clean"}
+{"page": 219, "status": "clean"}
+{"page": 220, "status": "clean"}
+{"page": 221, "status": "clean"}
+{"page": 222, "status": "clean"}
+{"page": 223, "status": "clean"}
+{"page": 224, "status": "clean"}
+{"page": 225, "status": "clean"}
+{"page": 226, "status": "clean"}
+{"page": 227, "status": "clean"}
+{"page": 228, "status": "clean"}
+{"page": 229, "status": "clean"}
+{"page": 230, "status": "clean"}
+{"page": 231, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Table 8.15.1.B: the 12 low-resource language labels (Igbo … Nepali) are indented in the PDF as children of 'Low-resource average'; the served table sets them flush left, so the nesting under that row is not visible (all values, bolds and signs verified correct)", "evidence": "crops p231-65x65.png / p231-65x385.png show the indent (~15pt) vs plain <th>Igbo</th> in served.html", "verdict": "confirmed"}]}
+{"page": 232, "status": "clean"}
+{"page": 233, "status": "clean"}
+{"page": 234, "status": "clean"}
+{"page": 235, "status": "clean"}
+{"page": 236, "status": "clean"}
+{"page": 237, "status": "clean"}
+{"page": 238, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "'Control & autonomy' Questions cell: Q1 and Q2 share one <p> joined by <br><br>, where every other question in the table is its own <p>; the PDF's tags have Q1, a blank paragraph, then Q2 as separate paragraphs. A gap still shows, so the only visible effect is slightly uneven spacing", "evidence": "served.html '<p>Q1. … conversation yourself?<br><br>Q2. How do you feel…'; tagtree.cells(238) P0 / blank P1 / P2 in cell (2,1); crop p238-65x136.png", "verdict": "confirmed"}, {"severity": "minor", "construct": "paragraph", "desc": "'described in Section 7.2.1. .' (stray second full stop) is printed that way by the PDF", "evidence": "crop p238-65x136.png", "verdict": "source-faithful"}]}
+{"page": 239, "status": "clean"}
+{"page": 240, "status": "clean"}
+{"page": 241, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "'(100% of responses), a the potential for training to shape its answers' is the PDF's own wording", "evidence": "crop p241-65x65.png", "verdict": "source-faithful"}]}
+{"page": 242, "status": "clean"}
+{"page": 243, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "'Relationships' Questions cell: Q2 (from the p.242 seam) and Q3 share one <p> joined by <br><br>; the PDF's tags have a blank paragraph between them and Q3 as its own paragraph. Same class as p.238 'Control & autonomy': both are the row whose question is cut by the page break; other rows use separate <p>", "evidence": "served.html '…having or lacking peers?<br><br>Q3. How do you feel…'; tagtree.cells(243) blank P3 / P4 in cell (6,1); crop p243-65x65.png", "verdict": "confirmed"}]}
+{"page": 244, "status": "clean"}
+{"page": 245, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "three long blocklist entries break onto a second line where the PDF's box wraps them ('…Evidence_f / rom_DeepSeek-R1', '…bigger-future / -for-ai', '…b278-c25 / 8aad557ba/content'); all lines present and in order. Same as the sibling cards and recorded as accepted in decisions.md", "evidence": "p-245.png vs <pre> in served.html", "verdict": "source-faithful"}]}
+{"page": 246, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "the zdnet.com blocklist entry breaks onto a second line where the PDF's box wraps it ('…than-you-but / -its-still-wrong-half-the-time'); all lines present and in order. Same accepted class as p.245", "evidence": "p-246.png vs <pre> in served.html", "verdict": "source-faithful"}]}

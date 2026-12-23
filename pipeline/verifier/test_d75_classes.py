@@ -60,7 +60,8 @@ class TypedHyphenTests(unittest.TestCase):
 
 
 def _line(text, x0, x1, y0, mono=False):
-    span = {"text": text, "bbox": [x0, y0, x1, y0 + 12]}
+    span = {"text": text, "bbox": [x0, y0, x1, y0 + 12],
+            "font": "RobotoMono-Regular" if mono else "Lora-Regular"}
     return {"bbox": [x0, y0, x1, y0 + 12], "segs": [(0, len(text), span)], "mono": mono}
 
 

@@ -413,18 +413,25 @@ def _code_box(line, page):
 def _prose_sub_box(line, page):
     """bbox of a prose example-box nested in a turn/transcript box and holding
     the line, or None. Its text is part of that turn, set off from the rest;
-    it wraps like any paragraph, so it is not code."""
+    it wraps like any paragraph, so it is not code. A WHITE box counts only
+    inside a turn bubble — inside a transcript it is the page's own panel —
+    and may hold a mono word (the authors' '[spot-verifies only … [run_id]',
+    opus-4-8 p.39)."""
     for b in page.get("boxes", []):
-        if not (b["color"] in SUB_BOXES and _is_container(b)
+        white = b["color"] == NESTED_PANEL
+        if not ((white or b["color"] in SUB_BOXES) and _is_container(b)
                 and _rect_contains(b["bbox"], line["bbox"], slack=4.0)):
             continue
-        if not any(o["color"] in _TURN_OR_TRANSCRIPT and _is_container(o)
+        if not any(o["color"] in (TURN_FILLS if white else _TURN_OR_TRANSCRIPT)
+                   and _is_container(o)
                    and _rect_contains(o["bbox"], b["bbox"], slack=1.0)
                    for o in page["boxes"]):
             continue
         inside = [s for s in page["spans"] if norm.INVISIBLES.sub("", s["text"]).strip()
                   and _rect_contains(b["bbox"], s["bbox"])]
-        if inside and not any(_mono_font(s["font"]) for s in inside):
+        mono = sum(len(s["text"].strip()) for s in inside if _mono_font(s["font"]))
+        if inside and (mono < 0.25 * sum(len(s["text"].strip()) for s in inside)
+                       if white else not mono):
             return tuple(b["bbox"])
     return None
 
@@ -460,7 +467,7 @@ def _box_role(line, page):
             return ("turn", TURN_FILLS[c], in_transcript)
         if c in EXAMPLE_BOXES:
             return ("example", None, in_transcript)
-        if c in SUB_BOXES and _prose_sub_box(line, page):
+        if (c in SUB_BOXES or c == NESTED_PANEL) and _prose_sub_box(line, page):
             outer = next((TURN_FILLS[o["color"]] for o in containing
                           if o["color"] in TURN_FILLS), "assistant")
             return ("turn", outer, in_transcript)
@@ -1414,9 +1421,7 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                     and not s.get("super") and t.strip()
                     and line["size"] >= 10):
                 marks.append(("sub", m_start, m_end, None))
-            if (("Mono" in s.get("font", "") or "Inconsolata" in s.get("font", "")
-                 or "Consolas" in s.get("font", ""))  # '--bare', opus-5.5 p.179
-                    and s["zone"] == "body"):
+            if _mono_font(s.get("font", "")) and s["zone"] == "body":
                 # monospace span = inline code (RobotoMono in this card) —
                 # but NOT an early-out: a mono span can also be bold and can
                 # sit under a green placeholder pill (the code boxes on
@@ -1557,11 +1562,11 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                                    and "[" not in t[:first_close] else -1)
                         # the estimate drifts where capitals precede the pill
                         # ('…an ALREADY ASSEMBLED [object], isn't it', opus-4-8
-                        # p.35): the one bracket pair it mostly overlaps
+                        # p.35): take the one bracket pair that spells the
+                        # characters read under the pill
                         near = [] if lb >= 0 and rb > lb else [
                             g for g in re.finditer(r"\[[^\[\]]*\]", t)
-                            if (min(g.end(), i1) - max(g.start(), i0)
-                                > 0.5 * max(g.end() - g.start(), i1 - i0))]
+                            if g.group() == (pill.get("text") or "").strip()]
                         if lb >= 0 and rb >= 0 and rb > lb:
                             i0, i1 = lb, rb + 1
                         elif len(near) == 1:

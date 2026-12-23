@@ -168,6 +168,13 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         if oracle_page is not None:
             for head, tail in _cut_words(oracle_page, t["bbox"]):
                 html = html.replace(f"{head} {tail} ", f"{head}{tail} ")
+            # and a space the PDF prints mid-line after a hyphen is its own,
+            # not a wrap ('altitude- time-dilation', opus-4-8 p.180)
+            for s in _table_spans(oracle_page, t["bbox"]):
+                for m in re.finditer(r"\w+- [a-z]+", s["text"]):
+                    tight = m.group().replace("- ", "-")
+                    if m.group() not in html and html.count(tight) == 1:
+                        html = html.replace(tight, m.group())
         # docling emits punctuation as its own run, so a link anchor is
         # joined to a following ',' / '.' / ')' by a space the PDF never has
         # ('More below .', p.115; 'actors , but', p.12 — six instances,
