@@ -2839,3 +2839,45 @@ no exception, every page and table has been compared with its PDF, nothing neede
 judgment call, and any change to a published card is plainly an improvement. This
 supersedes D13's per-push approval for cards that meet all of it; anything else still
 goes to the owner first.
+
+## D89 — twentieth card: Claude Opus 4.8 (2026-12-23)
+
+Anthropic's Claude Opus 4.8 system card (246pp, May 28, 2026), a Google Docs export and
+the longest card since Fable 5. Gate: 0 majors and **no accepted entries**; minors FN1 1 /
+L1 29 / T1 10 / TB2 1; L2 80/80; inventory 239 pages / 111 figures; seams 0. One published
+card moved, by one line: fable-5 p.117's white 'error: gh …' box is set off inside its
+turn, as the PDF draws it.
+
+**Fewer entries accepted by hand.** Two classes that used to need them are now checked:
+
+- *A table's header printed again on the next page.* The web table shows it once. The gate
+  recognises a T1 deletion that spells that table's own header, whole and nothing else, on
+  a page the table continues on, once per page, and lists it as a minor. Anything beside
+  it stays a major. Six entries on five cards were exactly this and are retired: fable-5
+  (2), opus-5, risk-report-2026-08, opus-5-6 and gemini-4-hydrogen.
+- *A row cut by a page break in several cells.* The page label sits in one cell, so the
+  other cells' halves compared against the wrong page. With `cell_page_marks: true` each
+  further cut cell carries an invisible `<!-- cell p.N -->` and the row is read page by
+  page. A wrong mark is itself a T1 finding. On for this card only.
+
+**Transcripts** (pp.33–42, 129–130, 171): label-less text between tinted bubbles is the
+narrator's; a panel inside a bubble belongs to that turn, whose label is no longer
+repeated; a white box of prose inside a bubble is set off as a quote; the second line of a
+wrapped bold sentence ending in a colon is not a new speaker; a typed '2.' after a label is
+text, not a list; a typed '## ' is not a heading; a pill takes the bracket pair that spells
+its text. Coloured tags beside a heading are kept as chips.
+
+**Page cuts:** two soft returns at the cut are a paragraph break even inside one tag
+(pp.3→4); a paragraph filed under the table that follows it still joins the one before
+(pp.39→40); a bubble's own width decides whether its short last line wrapped (p.129).
+
+**Tables:** two threshold boxes side by side (p.14) are a one-row table, from the PDF's
+tags; a new row of a spanned group after a page break is recognised when the row above ends
+in a number (Table 2.2.3.B, whose Criterion 4 scores sat one column to the right with every
+gate passing); a rule under a cell is not an underline; a word cut before its last letter
+is rejoined ('reasoning-independen|t', p.191); a space printed after a hyphen is kept
+(p.180).
+
+**An error in the PDF, kept as printed:** p.226 prints a superscript 60 after 'GDPval gold
+database', but note 60 is AutomationBench's, on p.227. It shows as a plain superscript and
+is declared in `source-footnote-dispositions.json`.

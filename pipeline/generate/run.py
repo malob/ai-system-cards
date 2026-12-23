@@ -578,12 +578,12 @@ def _tag_continues(prev: dict, blk: dict) -> bool:
     # returns typed inside one tag, a paragraph break to the reader ('…trends
     # worth watching.' | '**Model welfare.**', opus-4-8 pp.3→4)
     top = blk["lines"][0]["bbox"][1]
-    if (prev["lines"][-1]["text"].endswith("\u200b")
+    if (prev["lines"][-1].get("text", "").endswith("\u200b")
             and any(y < top - 4 for y in _TAG_BLANKS.get(blk["page"], []))):
         return False
     if b == a:
         return True
-    if (blk["type"] == "paragraph" and len(a) == 2 and len(b) > 2 and b[1][0] == "Table"
+    if (blk.get("type") == "paragraph" and len(a) == 2 and len(b) > 2 and b[1][0] == "Table"
             and nxt is not None and nxt[:2] == b[:2]
             and b[1][1] == a[1][1] + 1 and a[1][0] == "P"):
         # text outside every box, filed under the table that follows it: the
