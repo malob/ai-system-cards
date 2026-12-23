@@ -961,7 +961,7 @@
       "text": "Section 6.2.5"
     }
   ],
-  "canonical_sections_sha256": "6adf04d3e1e3be5b9a1eaf477571749deeb74cda8e13425f7d41b1fec89abf04",
+  "canonical_sections_sha256": "42c899390d4d7db19b1265ab0882ef93df55adf83b1d2924ff964cb909e59937",
   "card_id": "anthropic/claude-opus-4-8",
   "exclusions": [
     {
@@ -3301,16 +3301,16 @@
   "schema_version": 1,
   "section_sha256": {
     "00-changelog.md": "0be8de14df774f5f0e238cc715e69a110e4f6a5408ea9ba81cdbed48eb8dd80a",
-    "00-executive-summary.md": "f0539b8b63d784a135712f1bbf46205f11ce1a53ca32b4b641b81ec727bfd781",
+    "00-executive-summary.md": "89915ccb44da4f5b08adb516b46bc0e8351613e408a0ec9311a0cef4d9a9c11c",
     "01-introduction.md": "cab51269b138b425367dba47388caa2a7bdea6a68d7d5e94dd7c04e88f7c990a",
-    "02-rsp-evaluations.md": "b233e82374483e54949a9f96f3c6e0bb3a6d3b2e59938633aecc79e09dd78de9",
+    "02-rsp-evaluations.md": "6f9d0e6d46524c16e65aca4c73c994130c4c17c496e2558bb3c7ab4eca4d0018",
     "03-cyber.md": "29d2b9e7ddf65c4f66f3dcb2f49c783eace9a4a9e2d96f74fed54c5faeb735c0",
     "04-safeguards-harmlessness.md": "f2651cbce6c768e2c19b54ece9f2d41840bc7a4561c6b8d189c27f5f9a3865bd",
-    "05-agentic-safety.md": "8dc59c9b6ba349634bac7adfd9c77d3f81adaf678449bf82636133a17a4b2ee0",
+    "05-agentic-safety.md": "acce8c316d4c9033daff1853601136ee05870eed0a9420aa14c3760e64dca030",
     "06a-alignment-1.md": "e9725e7ace92a21d505b1d1d3f45776537d89b22c8055a36029c5e7e803a47a2",
-    "06b-alignment-2.md": "175fe79102bea8e5ce55f42fca604cfd132728a95aca8f161857eca1cd416153",
+    "06b-alignment-2.md": "5c17ec33c40ac8606ebab01596c7cd6b4e68864a2bb6fc82a5c643fc70ca634e",
     "06c-alignment-3.md": "1102d1fd6961a7ccd1096b3263f3966c73fa04e80f91803a55f0699716d45a21",
-    "07-model-welfare.md": "b4dda194678231d07274d856b0d4f5a96d45572dfc7fd96c0d036f28ecf6036e",
+    "07-model-welfare.md": "3f7714808815428dbf9c5a022843b75102823c6ecca2893d31faef77c89b5727",
     "08a-capabilities-1.md": "ae51fa40244be6030b33c0f62a8be5b2bdfa9b75b56bdbbe827e322e84fb45ce",
     "08b-capabilities-2.md": "0d834b251be37c5a1e0743d8fd5a34ace97afe9b319aaa1d183654de5fc456a2",
     "09-appendix.md": "ffac14db9a98969fb8a398ada7ec3efbbda8d100dabe2ed8234232e8a200edbe"
