@@ -146,7 +146,10 @@ def l1_links(md_links, oracle_pages, page_range, toc_pages, table_pages=frozense
     Checked against the global markdown link set (boundary pages span files)."""
     from collections import Counter
 
-    md_link_text = " | ".join(norm.normalize(t, True) for t, _, _ in md_links)
+    # emphasis inside an anchor ('[**… uniquely low *rate* of …**](#…)',
+    # claude-mythos-preview p.60) is not part of the text the PDF names
+    md_link_text = " | ".join(re.sub(r"(?<!\\)\*+", "", norm.normalize(t, True))
+                              for t, _, _ in md_links)
     md_uri_counts = Counter(target.rstrip("/") for _, target, _ in md_links)
 
     # URI links: count-based, whole-document — a global SET misses dropped

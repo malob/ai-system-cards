@@ -410,6 +410,35 @@ def _code_box(line, page):
     return best[1] if best else None
 
 
+def _links_sharing(span, t, links):
+    """[(i0, i1, target)] when two links to different places share one span,
+    else []. The author can start the second one inside a word ('… Policy’s n'
+    | 'ew framework', claude-mythos-preview p.13): that word goes to the link
+    holding most of it."""
+    x0, y0, x1, y1 = span["bbox"]
+    mid = (y0 + y1) / 2
+    parts = []
+    for l in links:
+        target = l.get("uri") or "DEST:{}:{}".format(
+            l.get("dest_page", 0), int(l.get("dest_y", -1)))
+        for r in l.get("rects", []):
+            if r[1] - 1 <= mid <= r[3] + 1 and r[2] - r[0] >= 6 and x0 - 1 <= r[0] and r[2] <= x1 + 1:
+                parts.append((r[0], r[2], (l.get("anchor") or "").strip(), target))
+    parts.sort()
+    if (len(parts) != 2 or parts[0][3] == parts[1][3]
+            or abs(parts[0][1] - parts[1][0]) > 1
+            or parts[0][0] > x0 + 1 or parts[1][1] < x1 - 1
+            or not parts[1][2] or t.count(parts[1][2]) != 1):
+        return []
+    cut = t.index(parts[1][2])
+    before = len(t[:cut]) - len(re.search(r"\S*\Z", t[:cut]).group())
+    after = cut + len(re.match(r"\S*", t[cut:]).group())
+    cut = before if cut - before < after - cut else after
+    lead, tail = t[:cut], t[cut:]
+    return [(len(lead) - len(lead.lstrip()), len(lead.rstrip()), parts[0][3]),
+            (cut + len(tail) - len(tail.lstrip()), len(t.rstrip()), parts[1][3])]
+
+
 def _prose_sub_box(line, page):
     """bbox of a prose example-box nested in a turn/transcript box and holding
     the line, or None. Its text is part of that turn, set off from the rest;
@@ -1591,7 +1620,10 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                         if b2 > a2:
                             marks.append(("placeholder", a2, b2, pi))
             linked = False
-            for l in links:
+            for i0, i1, target in _links_sharing(s, t, links):
+                marks.append(("link", start + i0, start + i1, target))
+                linked = True
+            for l in links if not linked else []:
                 # span belongs to a link if its vertical center sits in the
                 # rect's y-band AND >50% of its width overlaps the rect — recovers
                 # thin URI rects while excluding edge-touching neighbor words

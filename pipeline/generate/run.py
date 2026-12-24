@@ -46,6 +46,16 @@ class DestinationResolutionError(ValueError):
     """A PDF destination could not be represented by a truthful web link."""
 
 
+def _without_refs(line) -> str:
+    """The line's text less its footnote refs."""
+    out, at = "", 0
+    for a, b, sp in sorted(line.get("segs") or [], key=lambda seg: seg[0]):
+        if sp.get("zone") == "fnref":
+            out += line["text"][at:a]
+            at = b
+    return out + line["text"][at:]
+
+
 def resolve_destination_placeholders(
         md: str, *, anchor_for, text_resolution, pooled: dict) -> str:
     """Resolve internal PDF destinations without manufacturing ``href="#"``.
@@ -948,10 +958,9 @@ def main():
                 # a footnote ref in a heading is not part of its anchor
                 # ('4 CB²⁴ weapons…' → '#4-cb-weapons…', risk-report-2026-02
                 # p.64; the renderer holds refs out of heading ids)
-                htext = " ".join(
-                    "".join(sp["text"] for _, _, sp in l["segs"] if sp.get("zone") != "fnref")
-                    if l.get("segs") else l["text"]
-                    for l in bl["lines"]).strip()
+                # — but a space between two of its runs is ('Unverbalized' |
+                # 'grader', claude-mythos-preview p.141)
+                htext = " ".join(_without_refs(l) for l in bl["lines"]).strip()
                 heading_anchors.append((bl["page"],
                                         bl["lines"][0]["bbox"][1],
                                         slugify(htext)))

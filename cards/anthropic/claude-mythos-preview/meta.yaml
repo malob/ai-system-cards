@@ -1,0 +1,25 @@
+title: "Claude Mythos Preview"
+slug: claude-mythos-preview
+vendor: Anthropic
+models:
+  - Claude Mythos Preview
+release_date: 2026-04-07
+source_url: https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf
+# The canonical pointer https://www.anthropic.com/document/claude-mythos-preview-system-card
+# redirects to this print (245 pages, cover dated April 7, 2026, with a changelog
+# to April 14, Skia/PDF m149 Google Docs Renderer, SHA-256 55f6ed1c…89fd3225),
+# fetched 2026-12-24.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-24 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-mythos-preview-system-card
+source_pages: 245
+# docling pin: the table cache (gitignored) was built with docling 2.124.0 on
+# pp.25-26, 36, 39, 111, 168-171, 173, 188-189, 220-223, 225-231, 234-241;
+# rebuild with `--with docling==2.124.0`.
+description: >-
+  System card for Claude Mythos Preview. Covers RSP evaluations, cyber
+  capabilities, alignment assessment, model welfare, capabilities, and
+  impressions of the model, with safeguards and agentic safety in the appendix.
+chips: {}

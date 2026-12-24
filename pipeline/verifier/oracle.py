@@ -239,8 +239,11 @@ def extract_page(page) -> dict:
         j = mi - 1
         while j >= 0:
             inf = infos[j]
+            # (nothing above the separator is a note: a small caption can end
+            # just over it, claude-mythos-preview p.195)
             if (not inf["small"] or inf["is_marker"]
-                    or edge - inf["bottom"] > 14):
+                    or edge - inf["bottom"] > 14
+                    or (fn_separator is not None and inf["bottom"] <= fn_separator)):
                 break
             cont_idx.add(j)
             edge = inf["top"]

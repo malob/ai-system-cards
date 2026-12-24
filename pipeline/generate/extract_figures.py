@@ -7,7 +7,7 @@ The raw-image dump is not scripted here (it needs poppler's `pdfimages`) — pro
 first, then run this:
 
     cd cards/<vendor>/<slug>
-    pdfimages -png  source.pdf assets/figures/raw          # raw-PPP-NNN.png images
+    pdfimages -p -png source.pdf assets/figures/raw          # raw-PPP-NNN.png images
     pdfimages -list source.pdf > extracted/images-list.txt # the image inventory
     uv run --with pillow --with pymupdf==1.28.2 python ../../../pipeline/generate/extract_figures.py
 

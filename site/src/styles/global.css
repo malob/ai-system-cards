@@ -552,6 +552,16 @@ a:hover { text-decoration-color: var(--accent); }
   color: inherit;
 }
 
+/* whole table cells the document colours by meaning: claude-mythos-preview
+   Table 8.4.A, 'green (low concern) / yellow (medium concern)'. The span
+   holds the cell's text; the cell around it takes the tint. */
+td:has(> .hl-green) {
+  background: color-mix(in srgb, #788c5d 42%, transparent);
+}
+td:has(> .hl-amber) {
+  background: color-mix(in srgb, #f0ac54 42%, transparent);
+}
+
 .chip {
   --chip: var(--ink-soft);
   display: inline-block;

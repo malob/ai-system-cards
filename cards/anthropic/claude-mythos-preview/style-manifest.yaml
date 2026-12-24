@@ -1,0 +1,69 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-24 signal census (pymupdf span/fill/
+# stroke probe over all 245 pages) + page-render inspection of the ambiguous
+# signals (pp.25-26, 36, 39-41, 69, 83, 96, 105, 111, 121, 167-173, 180-181,
+# 188-189, 200-218, 220, 234, 236-241, 243-245).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+
+card: anthropic/claude-mythos-preview
+status: >-
+  roles seeded mechanically 2026-12-24; verified against page renders;
+  closure rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 202 spans / 85 pages
+  "#666666": {role: heading}   # 86 spans / 74 pages, gray section headings
+  "#188038": {role: code-text}                 # green RobotoMono spans, blocklist
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#2b2a27": {role: body, note: paste-artifact}   # cells of Tables 5.7.1.A-5.7.2.A
+  "#222222": {role: body, note: paste-artifact}   # cells pp.170-171, link text p.211
+  "#141413": {role: body, note: paste-artifact}   # prose pp.93-94, 121, 206-208
+  "#1d1c1d": {role: body, note: paste-artifact}   # prose pp.120-122
+  "#111827": {role: body, note: paste-artifact}   # prose p.41
+  "#0c0d0e": {role: body, note: paste-artifact}   # one quotation mark, p.96
+  "#ffffff": {role: table-header-text}         # light text on dark header fills
+  "#faf9f5": {role: table-header-text}         # Table 8.4.A: header text, and text
+                                               # on its green cells
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, pp.243, 245
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # dark header rows
+  "#30302e": {role: table-header-fill, exclude: true}   # same, pp.39, 168-169, 188-235
+  "#434343": {role: table-header-fill, exclude: true}   # same, pp.170-173, 236
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # model / attempts sub-header rows
+  "#666666": {role: table-subheader-fill, exclude: true} # same, p.236
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint
+  "#fefdfb": {role: table-cell-bg, exclude: true}       # body cells pp.168-173
+  # Table 8.4.A (pp.236-241) colours each answer by level of concern; its
+  # caption gives the key: green (low) / yellow (medium) / red (high)
+  "#788c5d": {role: highlight, class: hl-green}
+  "#f0ac54": {role: highlight, class: hl-amber}
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 [bracketed] redactions
+  "#f3f3f3": {role: transcript-container}      # system prompt boxes pp.69, 83
+  "#e2decf": {role: turn-user}                 # User turns pp.39-40, 202, 209-210;
+                                               # row-label tint in tables (table-owned)
+  "#faf9f5": {role: turn-assistant}            # Claude's words pp.39-41, 105, 200-218
+  "#f0eee6": {role: example-box}               # thinking sub-box p.40; row-label tint
+                                               # in tables (table-owned)
+  "#f1f3f4": {role: code-block-bg}             # appendix 8.5-8.6 code boxes
+  "#e3e6e8": {role: page-furniture, exclude: true}   # one quotation mark, p.96
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# No smart-chip vocabulary in this document. meta.yaml chips: {}
+
+document:
+  toc_pages: [4, 5, 6, 7, 8, 9]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63/D65): one drawn fill under a non-empty cell
+  # that also covers an empty neighbour proves colspan/rowspan
+  merge_cells_by_fill: true
+  # every cut cell of a row split by a page break names the page its text
+  # turns to (D89)
+  cell_page_marks: true
+  # one Slack story runs over pp.215-217 as many paragraphs
+  bubble_page_continuation: true
