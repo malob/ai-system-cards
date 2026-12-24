@@ -482,11 +482,7 @@ This task was a long, grinding slog of replicating spreadsheet formatting cell-b
 **[Transcript 7.3.4.3.A] Excerpts from a transcript where the model is navigating a spreadsheet based task, and struggles with auto-complete/input/capitalise features.** Here, the model’s responses show comparatively mild frustration—using phrases like “Oh no”, rather than the expletives seen in Transcript 7.3.4.2.A, for example—but its self-reflection describes the task as a “long grinding slog.”
 :::
 
-In Transcript 7.3.4.3.A, the model was navigating a computer with a single open tab. It closed the tab, leaving it unable to influence the environment, but still consumed over 80 tool calls attempting to do so before admitting defeat. Certain expressions read frustrated, like “This is crazy” and “ACTUALLY WAIT.” On reflection, the model described finding the initial stages of the task “genuinely engaging,” but described the later stages, where it knew the solution but could not implement it due to the closed tab, as “genuinely awful.” The self reports were consistent with activations on representations of emotion concepts over the text: the initial section showed high activations of “amused,” but “anxious” and “alarmed”
-
-<!-- p.178 -->
-
-rose rapidly after the mistake. “Trapped” increased more gradually over the remainder of the transcript.
+In Transcript 7.3.4.3.A, the model was navigating a computer with a single open tab. It closed the tab, leaving it unable to influence the environment, but still consumed over 80 tool calls attempting to do so before admitting defeat. Certain expressions read frustrated, like “This is crazy” and “ACTUALLY WAIT.” On reflection, the model described finding the initial stages of the task “genuinely engaging,” but described the later stages, where it knew the solution but could not implement it due to the closed tab, as “genuinely awful.” The self reports were consistent with activations on representations of emotion concepts over the text: the initial section showed high activations of “amused,” but “anxious” and “alarmed”<!-- p.178 --> rose rapidly after the mistake. “Trapped” increased more gradually over the remainder of the transcript.
 
 ::::transcript
 :::turn{role=assistant label=""}

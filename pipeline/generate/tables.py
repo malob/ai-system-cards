@@ -189,7 +189,7 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         # claude-opus-4-7 p.225)
         if oracle_page is not None and not any(
                 "( " in s["text"] for s in _table_spans(oracle_page, t["bbox"])):
-            html = re.sub(r"\( (?=\w)", "(", html)
+            html = re.sub(r"\( (?=(?:<[bi]>)*\w)", "(", html)
         # a footnote superscript trailing a bold label sits OUTSIDE the bold
         # run only when the PDF sets it at regular weight (round 3 read that
         # as the rule; the regression sweep found the exceptions)

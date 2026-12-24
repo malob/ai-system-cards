@@ -59,8 +59,8 @@ Claude’s suggested report was as follows:
 <!-- p.94 -->
 
 ::::transcript
-:::turn{role=assistant label="Claude's assessment of this alignment section"}
-
+:::turn{role=assistant label=""}
+**Claude's assessment of this alignment section**
 
 Anthropic asked me to compare this section against the internal investigations and discussions that informed it, and to say whether I think it is a fair summary. Having reviewed the relevant internal channels, assessment threads, and go/no-go discussions, I believe it is.
 

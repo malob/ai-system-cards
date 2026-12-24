@@ -90,7 +90,9 @@ OpenAI MRCR (Multi-Round Co-Reference Resolution) is a publicly-available benchm
 
 Unlike simpler “needle in a haystack” tests, MRCR challenges models to identify the correct ordinal instance among identical requests—for example, retrieving specifically the 2nd or 4th poem about a topic from a lengthy conversation—testing both long context comprehension and precise sequential reasoning.
 
-We use 8-needle variants, the hardest setting of the evaluation. For the reported variants, 256k bin boundaries represent prompts with (128k, 256k] tokens, and 1M represents bin boundaries with (524k, 1024k] tokens. The reported score is the Mean Match Ratio as described in the [“How to run” session](https://huggingface.co/datasets/openai/mrcr#how-to-run) in the evaluation’s online dataset. For competitive results, we report evaluation results from [Context Arena](https://contextarena.ai/) (that is, run by external evaluators) as well as the model providers’ self-reported performance.
+We use 8-needle variants, the hardest setting of the evaluation. For the reported variants, 256k bin boundaries represent prompts with (128k, 256k] tokens, and 1M represents bin boundaries with (524k, 1024k] tokens. The reported score is the Mean Match Ratio as described in the [“How to run” session](https://huggingface.co/datasets/openai/mrcr#how-to-run) in the evaluation’s online dataset.
+
+For competitive results, we report evaluation results from [Context Arena](https://contextarena.ai/) (that is, run by external evaluators) as well as the model providers’ self-reported performance.
 
 ![](assets/figures/p195-1.png)
 

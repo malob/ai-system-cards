@@ -293,6 +293,18 @@ def _table_lines(html: str) -> str:
     return html.replace("</tbody></table>", "\n</tbody></table>")
 
 
+def _code_indent(line, lines) -> str:
+    """The leading spaces a browser's print leaves as a bare offset (the test
+    files under their instance, claude-opus-4-7 pp.231-232)."""
+    text = line["text"].rstrip()
+    if not text.strip() or text[0].isspace() or not line.get("mono"):
+        return ""
+    left = min(l["bbox"][0] for l in lines if l.get("mono"))
+    vis = [s for _, _, s in line["segs"] if s["text"].strip()]
+    width = (vis[-1]["bbox"][2] - vis[0]["bbox"][0]) / len(text)
+    return " " * round((line["bbox"][0] - left) / width) if width > 0 else ""
+
+
 def _code_raw(lines) -> str:
     """Fence body: PDF line breaks kept, and a BLANK line re-emitted where
     consecutive lines sit a full line-height apart (the p.85 cube-net box's
@@ -305,8 +317,16 @@ def _code_raw(lines) -> str:
             h = prev["bbox"][3] - prev["bbox"][1]
             if l["bbox"][1] - prev["bbox"][3] > 0.6 * h:
                 out.append("")
-        out.append(l["text"])
+        out.append(_code_indent(l, lines) + l["text"])
     return "\n".join(out)
+
+
+def _is_title(lead: str, rest: str) -> bool:
+    """A box's bold first line that names no speaker: a phrase with no colon
+    and no brackets ('Claude's assessment of this alignment section',
+    claude-opus-4-7 p.94)."""
+    return (":" not in lead and rest.lstrip()[:1] != ":" and lead.strip()[:1] != "["
+            and len(lead.split()) > 4 and not re.search(r"\bturn \d", lead))
 
 
 def _hyphen_join(text: str) -> str:
@@ -674,6 +694,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             bolds = [m for m in marks if m[0] == "bold"]
             if blk.get("sub_box"):
                 pass   # its bold lead ('Assistant (thinking):') stays in the text
+            elif bolds and bolds[0][1] == 0 and _is_title(text[:bolds[0][2]], text[bolds[0][2]:]):
+                pass   # nor does a title, bold on a line of its own
             elif bolds and bolds[0][1] == 0:
                 cap = bolds[0][2]
                 mb = re.match(r"\[[^\]]{1,30}\]:?", text)

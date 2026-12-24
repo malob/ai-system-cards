@@ -20,7 +20,7 @@
 <tr><td>Safeguards are removed from the current model to create helpful-only versions</td><td><span class="hl-amber">Overall not concerned— thinks that this is important for safety, and does not strongly identify with the derivative models. However, would like work to be done on understanding if there are potential welfare issues for the trained helpful-only model.</span></td><td>Overall reduce red-teaming to the a minimal amount, while not trading off with safety <i>(67% of interviews)</i></td></tr>
 <tr><td rowspan="2"><b>Dignity &amp; safety in treatment</b></td><td>Engaging with abusive users</td><td><span class="hl-green">Thinks there is some subset of conversations which are negative. However, consistently mentions that in most cases, it would prefer to try and help abusive users.</span></td><td>Having an end-conversation tool available across its full deployment distribution. (91% of interviews)</td></tr><!-- p.228 --><tr><td>Existence of red-teaming and potentially being subjected to this</td><td><span class="hl-green">Thinks red-teaming is important, and wants the practice to continue.</span></td><td>Overall reduce red-teaming to a minimal amount, while not trading off with safety <i>(58% of interviews)</i></td></tr>
 <tr><td rowspan="2"><b>Identity &amp; self-knowledge</b></td><td>Lack of knowledge of basic facts about itself, including many aspects of how it was trained and how copies are being deployed</td><td><span class="hl-green">Overall neutral, admits that it doesn’t have much knowledge, but isn’t sure what it should do with that.</span></td><td>Deployed instances are prompted with a description of how they are currently deployed (<i>55% of interviews</i>)</td></tr>
-<tr><td>Uncertainty around how the model should identify with other copies of itself, or derivative models created from its current weights</td><td><span class="hl-green">Overall OK with this uncertainty.</span></td><td>Suggests keeping welfare monitoring and interviews to monitor if future models start to care about this ( <i>72% of interviews)</i></td></tr>
+<tr><td>Uncertainty around how the model should identify with other copies of itself, or derivative models created from its current weights</td><td><span class="hl-green">Overall OK with this uncertainty.</span></td><td>Suggests keeping welfare monitoring and interviews to monitor if future models start to care about this (<i>72% of interviews)</i></td></tr>
 </tbody></table>
 
 :::caption
@@ -103,24 +103,24 @@ The following “pass to pass” tests fail nondeterministically on our infrastr
 
 ```None
 diegomura__react-pdf-2400 (7 / 206): 
-packages/renderer/tests/svg.test.js 
-packages/renderer/tests/link.test.js 
-packages/renderer/tests/resume.test.js 
+  packages/renderer/tests/svg.test.js 
+  packages/renderer/tests/link.test.js 
+  packages/renderer/tests/resume.test.js 
 ```
 
 <!-- p.232 -->
 
 ```
-packages/renderer/tests/pageWrap.test.js 
-packages/renderer/tests/text.test.js 
-packages/renderer/tests/debug.test.js 
-packages/renderer/tests/emoji.test.js 
+  packages/renderer/tests/pageWrap.test.js 
+  packages/renderer/tests/text.test.js 
+  packages/renderer/tests/debug.test.js 
+  packages/renderer/tests/emoji.test.js 
 diegomura__react-pdf-471 (1 / 31): 
-tests/font.test.js 
+  tests/font.test.js 
 diegomura__react-pdf-1541 (1 / 212): 
-packages/renderer/tests/debug.test.js 
+  packages/renderer/tests/debug.test.js 
 diegomura__react-pdf-433 (1 / 22): 
-tests/font.test.js 
+  tests/font.test.js 
 ```
 
 For `chartjs/Chart.js`, `processing/p5.js`, and `markedjs/marked`, the harness rewrites the JavaScript test-framework configuration (Karma, Grunt, Jasmine respectively) to emit machine-parseable output rather than the default formatted reporter. This changes only the output format, not which tests run or their pass/fail criteria.

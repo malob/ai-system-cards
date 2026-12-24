@@ -80,7 +80,15 @@ def join_wrap_hyphens(text: str) -> str:
 # assemble.block_text_and_marks, via this predicate.
 LEAD_HYPHEN = re.compile(r"^-[a-z]", re.I)
 OPEN_COMPOUND = re.compile(r"[A-Za-z]-$")
+OPEN_PATH = re.compile(r"[A-Za-z]/$")
 COMPOUND_REST = re.compile(r"(?!(?:and|or|to)\b)[a-z]")
+
+
+def open_compound(prev_line: str, next_line: str) -> bool:
+    """The line break falls after a compound's hyphen or inside a path."""
+    head = next_line.lstrip()
+    return bool(prev_line and (OPEN_COMPOUND.search(prev_line) and COMPOUND_REST.match(head)
+                               or OPEN_PATH.search(prev_line) and re.match(r"[\[A-Za-z]", head)))
 
 
 def wrap_joins_tight(prev_line: str, next_line: str) -> bool:
@@ -89,7 +97,7 @@ def wrap_joins_tight(prev_line: str, next_line: str) -> bool:
     previous line ends in a compound's own hyphen. A browser never hyphenates
     a word and prints no space after that hyphen ('evaluation-' | 'awareness',
     claude-opus-4-7 p.94); Google Docs' own renderer prints one."""
-    if prev_line and OPEN_COMPOUND.search(prev_line) and COMPOUND_REST.match(next_line.lstrip()):
+    if open_compound(prev_line, next_line):
         return True
     return bool(prev_line and prev_line.rstrip()[-1:].isalnum()
                 and LEAD_HYPHEN.match(next_line.lstrip()))

@@ -505,7 +505,7 @@
       "text": "Section 2.2"
     }
   ],
-  "canonical_sections_sha256": "50f14b306353df2e7c6ba1701a1d0a2591b8343fc85038bbfa646b0eb7ecaf92",
+  "canonical_sections_sha256": "98bb80eafb0860bcb990ee2ed78400f3534654b0163a1c38e1f8aea4a25afdde",
   "card_id": "anthropic/claude-opus-4-7",
   "exclusions": [
     {
@@ -2203,15 +2203,15 @@
   "section_sha256": {
     "00-executive-summary.md": "0e5e208fbc9a5713f6d4b2b828b1266671ba5beb68ee98d2a1688bf4f89158c7",
     "01-introduction.md": "74917e4013ce88f20f9767d68b60a5ebd945b4a2c637f6a7e542b996a75eb392",
-    "02-rsp-evaluations.md": "5db9c4d3cf5cddb423771bdb2df0ad10feea1f4f3ed69ebf5165a1f2af6e7dd6",
+    "02-rsp-evaluations.md": "3ebb2aed701a2e90855fb87570ff58e67d73e259c8bf26308a1905e5910fcbab",
     "03-cyber.md": "3f68a9c1faa0ca0bc057b87b5a29ad5b0bbdd9329ba8f41d8f3b72a3fb481f44",
     "04-safeguards-harmlessness.md": "becc89632becdd0ee2b2247f982d77332c53161bcf1a38a91d1b3cd619485cbb",
     "05-agentic-safety.md": "7324c5030e766bc0753efabeb48381c9ec7dbfc362320230a9a9df53e69585d8",
-    "06a-alignment-1.md": "6985a2dede68701a9bdeb08d2caf2837ac65e34dd5cdc49ee02bea0a6ca7dc05",
+    "06a-alignment-1.md": "7b3fe6541b89d093bfa59b4e3855d2d798feb06a18980a68a2f930d38e6125ce",
     "06b-alignment-2.md": "80b46f12605447e5c69338988e7b2fb28d8c0c679a33c420ad9abb91394e74fd",
-    "07-model-welfare.md": "58569a459765c278749121f3765141d8672241ddbc5847c62773c9727a58ac33",
-    "08-capabilities.md": "bd3301019ccfcf94e3f88efa6a53fb4c3dace3d09d76e2dad582de43ea767da1",
-    "09-appendix.md": "b9415aabb0ce6e7aa2a16304c7ae31a33bea762832b8a0c9153e44b46629f311"
+    "07-model-welfare.md": "032ca485282a3d7c91d19db2355461fa1dd1e6da3ef6e1244a5714c46bef3438",
+    "08-capabilities.md": "74f5bf085d4cb5e805e0ff424f5103a33507440a9e272cfd4b63917392ad7aed",
+    "09-appendix.md": "362d9bc11fd0c90295b081a8268a89178fc68551bdf9fd762e2221537fac1bde"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",

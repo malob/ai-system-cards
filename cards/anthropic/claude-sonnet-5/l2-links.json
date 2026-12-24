@@ -301,7 +301,7 @@
       "text": "Section 2.2"
     }
   ],
-  "canonical_sections_sha256": "f79765cd4e89c531b9e96ff03fe6b9df1891b6fd183b378c474e263827f292a9",
+  "canonical_sections_sha256": "1b7d6789dc0e9ac4bb23980272f650b28750e16855ab40420681c19da0ce2877",
   "card_id": "anthropic/claude-sonnet-5",
   "exclusions": [
     {
@@ -1458,7 +1458,7 @@
     "00a-changelog.md": "d4800fed72a6e09bd3d199bfa650004905c2762b96c12770b23ab383aac6b1f1",
     "00b-executive-summary.md": "01d971214d673e36eeceb513c25b0e8411dd445cd9d0491c1c580fc8e9595395",
     "01-introduction.md": "b566d7910cb4ba241c9eae3483c5836ff340ab5f196acf76a50449fe73de8d12",
-    "02-rsp-evaluations.md": "ccc7549ce60e4b48f6ab30451cf89ba4066a2167001e2df45d9abf12d1ef6bc5",
+    "02-rsp-evaluations.md": "7106c960228b09286547031c942fab2d8f067645b0eff7a7d2a6559343827d09",
     "03-cyber.md": "5015244e0b7f8f1f578e0a4930d7cb7d393b33ff074ccbb669876999fb9df9d8",
     "04-safeguards-harmlessness.md": "5fb0acf9a6af3934496c86cdda6faf9253d190fb33f2f1dafa4a426837d04c26",
     "05-agentic-safety.md": "2c7a378830d7715547ddc3ae3c9b466a7f6175593d635ccf23805eb4f4e2fd2a",

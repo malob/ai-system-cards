@@ -215,6 +215,14 @@ def manifest_chips() -> dict:
 
 UNTERMINATED = tuple(".!?:”\"’")
 
+
+def _quoted_word(tail: str, head: str) -> bool:
+    """`tail` ends in a quoted word, not a quoted sentence, and `head` runs on
+    in lower case ('… “anxious” and “alarmed”' | 'rose rapidly', claude-opus-
+    4-7 pp.177-178)."""
+    return bool(re.search(r"\w[”\"’]$", tail)) and head[:1].islower()
+
+
 # per-card grammar knob (D16): merge a bubble that continues across a page
 # cut into ONE bubble. Both conventions exist in this family and both draw
 # box borders at the cut, so geometry can't discriminate: the risk report
@@ -849,7 +857,8 @@ def stitch(blocks: list[dict]) -> list[dict]:
             prev_text = norm.INVISIBLES.sub("", prev["lines"][-1]["text"]).rstrip()
             nxt_line = blk["lines"][0]
             nxt = nxt_line["text"].lstrip()
-            joinable = prev_text and prev_text[-1] not in UNTERMINATED
+            joinable = prev_text and (prev_text[-1] not in UNTERMINATED
+                                      or _quoted_word(prev_text, nxt))
             if prev["type"] == "paragraph" and ((joinable and (
                     nxt[:1].islower()
                     or (prev.get("quote") == blk.get("quote")

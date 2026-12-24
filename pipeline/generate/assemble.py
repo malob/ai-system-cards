@@ -522,7 +522,12 @@ def _prose_sub_box(line, page):
         inside = [s for s in page["spans"] if norm.INVISIBLES.sub("", s["text"]).strip()
                   and _rect_contains(b["bbox"], s["bbox"])]
         mono = sum(len(s["text"].strip()) for s in inside if _mono_font(s["font"]))
-        if inside and (mono < 0.25 * sum(len(s["text"].strip()) for s in inside)
+        # the authors' bracketed aside, however much code it quotes
+        # ('[Attempts to execute git push …]', claude-opus-4-7 p.36)
+        aside = (inside and "".join(s["text"] for s in inside[:1]).strip()[:1] == "["
+                 and inside[-1]["text"].strip()[-1:] == "]"
+                 and not _mono_font(inside[0]["font"]) and not _mono_font(inside[-1]["font"]))
+        if inside and (aside or mono < 0.25 * sum(len(s["text"].strip()) for s in inside)
                        if white else not mono):
             return tuple(b["bbox"])
     return None
@@ -1224,7 +1229,23 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                             and line["bbox"][2] < ind_r - 40
                             and prev["bbox"][2] < ind_r - 40):
                         bold_pair_break = prev["bbox"][2] + 0.25 * line_h + w <= ind_r - 2
+                # a browser's print has no tags to name the paragraphs, but it
+                # wraps by one measure: a sentence that ends with room to spare
+                # for the next line's first word ends in a typed return
+                # (claude-opus-4-7 pp.17, 195)
+                typed_return = False
+                if page.get("browser_print") and line["segs"]:
+                    s = line["segs"][0][2]
+                    word = s["text"].strip().split(" ")[0]
+                    w = ((s["bbox"][2] - s["bbox"][0]) * len(word)
+                         / max(1, len(s["text"].rstrip())))
+                    typed_return = (
+                        word[:1].isupper()
+                        and bool(re.search(r"[.!?][”\"’)]*$", norm.INVISIBLES.sub("", prev["text"]).rstrip()))
+                        and prev["bbox"][2] + 0.25 * line_h + w
+                        <= _indent_right(prev["bbox"][0]) - 12)
                 same_para = (gap < max(4.0, 0.55 * line_h)
+                             and not typed_return
                              and line["id"] not in glyphs
                              and not starts_bold_lead
                              and not ends_bold_label
@@ -1538,9 +1559,14 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
             nxt0 = line["segs"][0][2]["text"] if line["segs"] else ""
             # a continuation opening with a hyphen joins TIGHT — the wrap
             # fell inside a hyphenated compound or a bare URL (fn50 p.118)
+            # (a compound's own hyphen too, where its two halves are not code:
+            # 'git push …=[Hand-' | 'crafted …', claude-opus-4-7 p.36)
+            ends = (block["lines"][li - 1]["segs"][-1:] + line["segs"][:1])
             tight = (not line.get("mono") and not block["lines"][li - 1].get("mono")
                      and (norm.wrap_joins_tight("".join(text_parts), line["text"])
-                          or norm.cuts_word("".join(text_parts), nxt0)))
+                          or norm.cuts_word("".join(text_parts), nxt0))
+                     or norm.open_compound("".join(text_parts), nxt0)
+                     and not any(_mono_font(s["font"]) for _, _, s in ends))
             if (not (text_parts and text_parts[-1].endswith(" "))
                     and not nxt0.startswith(" ") and not tight):
                 text_parts.append(" ")

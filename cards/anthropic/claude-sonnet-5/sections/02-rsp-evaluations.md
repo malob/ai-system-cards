@@ -225,7 +225,9 @@ Our current determination is that:
 
 The reasoning here is brief because Claude Sonnet 5’s AI R&D capabilities are well below those of Claude Mythos 5, which defines our current capability frontier. In the [Claude Mythos 5 System Card](https://anthropic.com/claude-mythos-5-system-card) we determined that Mythos 5 does not cross the automated AI R&D threshold, on the basis that (1) we did not observe a sustained AI-attributable 2× acceleration in capability progress, and (2) the model did not seem close to substituting for our Research Scientists and Research Engineers, especially relatively senior ones. Sonnet 5 is a Sonnet-class model whose capabilities on our suite of automated evaluations are lower than Claude Opus 4.7 and substantially below Mythos 5, so both conclusions carry over directly.
 
-We did not run a new internal survey on this model. We refer readers to Section 2.3 of the [Claude Mythos 5 System Card](https://anthropic.com/claude-mythos-5-system-card) for the full discussion of our operationalization of this threshold and the most recent direct evaluation of a frontier model against it. Similarly, we did not compile AECI for Sonnet 5, since it does not advance the frontier.
+We did not run a new internal survey on this model. We refer readers to Section 2.3 of the [Claude Mythos 5 System Card](https://anthropic.com/claude-mythos-5-system-card) for the full discussion of our operationalization of this threshold and the most recent direct evaluation of a frontier model against it.
+
+Similarly, we did not compile AECI for Sonnet 5, since it does not advance the frontier.
 
 <!-- p.26 -->
 
