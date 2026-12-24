@@ -416,7 +416,8 @@ def _toc_pages(manifest: Path) -> set[int]:
 
 
 def _in_contents_tail(annotation, tails: dict[int, float]) -> bool:
-    return (annotation.rect[1] + annotation.rect[3]) / 2 <= tails.get(annotation.page, 0)
+    end = tails.get(annotation.page)
+    return end is not None and (annotation.rect[1] + annotation.rect[3]) / 2 <= end
 
 
 def _contents(doc, annotations, toc_pages=(), tails=()) -> tuple[tuple[int, str], ...]:

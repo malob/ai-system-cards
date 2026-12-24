@@ -3073,3 +3073,35 @@ Tests: `test_d94_classes.py`. Experiment 37 has the sweep, and the PDF's own sli
 Gate: 0 majors, no acceptances, T1 minor 3, L2 55/55, inventory 207 pages / 89 figures,
 seams 0. Mutation 177 / 169 / 171 of 192 (five bold leads missed on table pages or where
 the same words stand in bold nearby, as S1 is written).
+
+## D95 — Claude Sonnet 4.6 converted, the last of the 2026 Anthropic queue (2026-12-24)
+
+Claude Sonnet 4.6 (135pp, February 17, 2026, changelog of March 6) is the twenty-fifth
+document, a Chrome print like D92–D94. No archived card cites an earlier print of it; the
+Google Docs export still online checked the words, the headings and two paragraphs. Knobs:
+the D94 ones. Nothing accepted, no dispositions. Classes added, all in shared code:
+
+- **Contents that end midway down a page** (p.7, 33 entries above '1 Introduction'): the
+  entries and their links are contents, not text, in the observer, the converter and L2.
+- **A chart the PDF crops** (p.119 shows the top row of a larger image): `figure_crops` in
+  `source-inventory.json` cuts the asset, and F3 refuses any pixels but those the page's own
+  clip shows. A generic exception stays impossible.
+- **Merged cells from the drawn rules** (`tables._cells_as_drawn`, prints only): where
+  docling's cells hold other words than the drawn ones, leave other header cells empty or
+  span a rule, the drawn grid is taken (pp.29, 30, 41, 43; every gate passed with a model's
+  name over the wrong column). On Sonnet 5 three row labels became header cells like their
+  siblings, the only published canon that moved.
+- **A paragraph cut by a page break in a print without tags** goes on where the last line was
+  full, the page had no line left and the next page opens at the margin (pp.92→93, 104→105).
+  Opus 4.6's earlier export showed that a full last line alone is not enough: four of its
+  seams are two paragraphs.
+- **Quotations inside a bullet**, between two of its paragraphs, stay in it (p.84); a line
+  left of its bullets leaves the list in a message (p.82).
+- **Words:** 'MMMU-' | 'Pro' is one name (p.15); code in a footnote is code (p.91); links in
+  two list items are two links in L2.
+
+Tests: `test_d95_classes.py`. Experiment 38 has the sweep, and the PDF's own slips.
+
+Gate: 0 majors, no acceptances, T1 minor 2, L2 36/36, inventory 131 pages / 68 figures,
+seams 0. Mutation 167 / 160 / 167 of 192 (the misses are structure: bold leads repeated
+nearby, split items and headings, links whose words repeat).
