@@ -36,6 +36,7 @@ try:  # PyMuPDF 1.24+
 except ImportError:  # pragma: no cover - compatibility with the repo's v1 env
     import fitz  # type: ignore[no-redef]
 
+import norm
 import pdftext
 
 
@@ -703,8 +704,11 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
             page_data.append((lines, float(page.rect.height), separator))
 
             for line in lines:
-                for span in line.spans:
+                for before, span in zip((None, *line.spans), line.spans):
                     text = span.text.strip()
+                    if (before and norm.POWER_BASE.search(before.text)
+                            and abs(span.bbox[0] - before.bbox[2]) <= 2):
+                        continue        # 'τ²-bench': a power, not a reference
                     # Superscript references are authoritative by shape, not
                     # by an absolute font-size cap.  A 9.13pt ``<sup>`` in an
                     # 11pt document is the same semantic observation as this

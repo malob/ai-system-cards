@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 2,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "4db67c6b6aea0a87e7f8a784b83fc05a0f1a61a3e87615fe7956e3486b951b3c",
+  "page_exclusions": [
+    {
+      "page": 1,
+      "kind": "cover",
+      "reason": "reviewed PDF title and artwork cover; no archive body content",
+      "observation": {
+        "page": 1,
+        "word_count": 8,
+        "text_chars": 57,
+        "internal_links": 0,
+        "uri_links": 1,
+        "drawing_count": 2,
+        "raster_count": 1
+      }
+    },
+    {
+      "page": 4,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 4,
+        "word_count": 162,
+        "text_chars": 1023,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 5,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 5,
+        "word_count": 169,
+        "text_chars": 1170,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 6,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 6,
+        "word_count": 220,
+        "text_chars": 1353,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 7,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 7,
+        "word_count": 226,
+        "text_chars": 1597,
+        "internal_links": 38,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 8,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 8,
+        "word_count": 184,
+        "text_chars": 1220,
+        "internal_links": 36,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    }
+  ],
+  "figure_exclusions": []
+}

@@ -269,9 +269,16 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
     # written in markdown). Each line start is guarded (\x08, removed at the
     # end) and the emphasis characters ride as the escaped-literal sentinels.
     def pre_literal(m):
+        # a list set in monospace keeps its markers there, and is a list still
+        # (claude-opus-4-6 p.130)
+        for line in RE_TAG.sub("", m.group(0)).split("\n"):
+            if norm.LIST_MARKER.match(line):
+                sec.items.append((line[:80], pg(m)))
         body = m.group(0).replace("*", "\x03").replace("`", "\x04")
         return re.sub(r"(?m)^", "\x08", body)
     seg = re.sub(r"<pre>.*?</pre>", pre_literal, seg, flags=re.S)
+    # nor is a fence's '2 * (recall * precision)' emphasis (claude-opus-4-6 p.33)
+    seg = re.sub(r"^```.*?^```", lambda m: m.group(0).replace("*", "\x03"), seg, flags=re.S | re.M)
 
     def figskip(m):
         # v1's declared-exclusion convention for deliberately omitted figures

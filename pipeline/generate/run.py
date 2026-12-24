@@ -269,7 +269,13 @@ def _merge_tables(prev_html: str, next_html: str, next_page: int = 0,
     if not r1 or not r2:
         return None
     ncols = lambda r: len(re.findall(r"<t[hd]", r))
-    if ncols(r2[0]) != ncols(r1[0]) and ncols(r2[0]) != ncols(r1[-1]):
+    # a grouped header's cells and a label spanning rows make the counts differ
+    # where the widths agree (claude-opus-4-6 Table 2.18.A pp.30-31); both rows
+    # open their fragment, so no earlier rowspan covers part of either
+    width = lambda r: sum(int((re.search(r'colspan="(\d+)"', t) or [0, 1])[1])
+                          for t in re.findall(r"<t[hd][^>]*>", r))
+    if (ncols(r2[0]) != ncols(r1[0]) and ncols(r2[0]) != ncols(r1[-1])
+            and not (width(r2[0]) == width(r1[0]) > 2 and ncols(r1[0]) < width(r1[0]))):
         return None
     # drop fragment-2 header rows that repeat fragment-1's
     i = 0
@@ -738,7 +744,11 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 and blk["type"] in ("example", "code")
                 and out[-1]["type"] == "turn" and out[-1].get("code_lines")
                 and not out[-1].get("code_cont")
-                and out[-1]["code_lines"][-1]["bbox"][3] >= 680
+                and (out[-1]["code_lines"][-1]["bbox"][3] >= 680
+                     # the code box's lower edge lies inside its turn's
+                     # (claude-opus-4-6 pp.128→129)
+                     or (blk["type"] == "code"
+                         and (out[-1].get("container") or (0, 0, 0, 0))[3] >= 670))
                 and blk["lines"][0]["bbox"][1] <= 120):
             # a labeled turn's code box continues on the next page as a bare
             # box (no label -> classified example/code): the p.107 puzzle box

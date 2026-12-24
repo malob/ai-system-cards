@@ -364,16 +364,20 @@ def _printed_outline(doc, tiers, chip_fills=frozenset()) -> tuple[OutlineItem, .
         for block in pdftext.page_dict(doc[pidx])["blocks"]:
             for line in block.get("lines", []):
                 spans = [s for s in line["spans"] if s["text"].strip()]
+                y0, y1 = line["bbox"][1], line["bbox"][3]
+                # the row goes on after a gap or a raised power ('2.7 τ' | '²-bench')
+                same_row = bool(prev and min(y1, prev[3]) - max(y0, prev[2]) > 0.5 * (y1 - y0))
+                power = (len(spans) > 1 and same_row and spans[0]["text"].strip().isdigit()
+                         and norm.POWER_BASE.search(prev[4]))
                 styles = {(round(s["size"] * 2) / 2, f"#{s['color']:06x}",
                            bool(s.get("flags", 0) & 2) or "Italic" in s.get("font", ""))
-                          for s in spans if not in_chip(s)}
+                          for s in spans[bool(power):] if not in_chip(s)}
                 bold = all(s.get("flags", 0) & 16 or "Bold" in s.get("font", "")
                            for s in spans if not in_chip(s))
-                y0, y1 = line["bbox"][1], line["bbox"][3]
                 text = "".join(f" {s['text']} " if in_chip(s) else s["text"]
                                for s in spans)
                 if not styles:      # chip labels alone, beside their heading or not
-                    if prev and min(y1, prev[3]) - max(y0, prev[2]) > 0.5 * (y1 - y0):
+                    if same_row:
                         prev[4] = f"{prev[4].rstrip()} {text.strip()}"
                     continue
                 number = re.match(r"(\d+(?:\.\d+)*)\.?\s+\S",
@@ -385,6 +389,9 @@ def _printed_outline(doc, tiers, chip_fills=frozenset()) -> tuple[OutlineItem, .
                              and (depth >= 4 or not t["numbered"])), None)
                 if tier is None:
                     prev = None
+                    continue
+                if power and tier is style:
+                    prev[4] = f"{prev[4].rstrip()}{text}"
                     continue
                 if prev and tier is style and abs(y0 - prev[3]) < 0.5 * (y1 - y0):
                     prev[4] = f"{prev[4].rstrip()} {text}"

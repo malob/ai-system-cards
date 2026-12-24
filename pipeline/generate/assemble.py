@@ -122,11 +122,11 @@ def _mono_font(font: str) -> bool:
 
 
 def side_by_side(page: dict) -> list[list[tuple]]:
-    """Groups of speech or quote boxes standing next to each other at one
+    """Groups of speech, quote or example boxes standing next to each other at one
     height: [(color, bbox), …] left to right. Their lines share baselines but
     are read one box after the other."""
     boxes = [(b["color"], tuple(b["bbox"])) for b in page.get("boxes", [])
-             if b["color"] in TURN_FILLS or b["color"] in QUOTE_BOXES]
+             if b["color"] in TURN_FILLS or b["color"] in QUOTE_BOXES | SUB_BOXES]
     groups = []
     for color, b in sorted(set(boxes), key=lambda x: (x[1][1], x[1][0])):
         for g in groups:
@@ -442,8 +442,10 @@ CODE_TEXT = _hexes(_TEXT_ROLES, "code-text")
 def _code_text_line(line) -> bool:
     """Every visible span of the line is monospace in a manifest code-text
     colour — a whole code line, not a mono placeholder pill ('[…]', fable-5
-    p.117, opus-5 p.98) or a mono run inside prose."""
-    vis = [s for _, _, s in line["segs"] if norm.INVISIBLES.sub("", s["text"]).strip()]
+    p.117, opus-5 p.98) or a mono run inside prose. An arrow the mono font
+    lacks is drawn from another and does not count (claude-opus-4-6 p.33)."""
+    vis = [s for _, _, s in line["segs"] if norm.INVISIBLES.sub("", s["text"]).strip()
+           and not (s["font"].startswith("Type3") and s.get("color") in CODE_TEXT)]
     return bool(vis) and all(_mono_font(s["font"]) and s.get("color") in CODE_TEXT
                              for s in vis)
 
@@ -1386,6 +1388,10 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                              and not _label_lead(blk["lines"][0])))):
                 blk["turn_cont"] = True
             prev_turn = blk
+        elif (blk["type"] == "table_html" and prev_turn is not None and prev_turn.get("box")
+              and _rect_contains(prev_turn["box"], blk["bbox"])):
+            # a table the speaker drew inside the message (claude-opus-4-6 p.64)
+            blk["in_turn"] = True
         else:
             prev_turn = None
     # a turn that is nothing but its sub-box has nothing to be set off from:

@@ -79,6 +79,9 @@ def join_wrap_hyphens(text: str) -> str:
 # LINE BOUNDARY is known — the join sites in oracle.page_body_text and
 # assemble.block_text_and_marks, via this predicate.
 LEAD_HYPHEN = re.compile(r"^-[a-z]", re.I)
+# a digit raised on a lone Greek letter is a power, part of a name ('τ²-bench',
+# claude-opus-4-6 p.21), never a footnote mark
+POWER_BASE = re.compile(r"(?<![^\W\d_])[\u0370-\u03ff][\s\u200b]*$")
 OPEN_WORD = re.compile(r"[A-Za-z][-/]$")         # …then U+200B, as pdftext marks it
 OPEN_COMPOUND = re.compile(r"[A-Za-z]-\u200b$")
 OPEN_PATH = re.compile(r"[A-Za-z]/\u200b$")
