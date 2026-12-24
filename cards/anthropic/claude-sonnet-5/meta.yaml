@@ -1,0 +1,26 @@
+title: "Claude Sonnet 5"
+slug: claude-sonnet-5
+vendor: Anthropic
+models:
+  - Claude Sonnet 5
+release_date: 2026-06-30
+source_url: https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf
+# The canonical pointer https://www.anthropic.com/document/claude-sonnet-5-system-card
+# redirects to this print (146 pages, cover dated June 30, 2026, changelog to
+# July 10, printed from Chrome by Skia/PDF m150, SHA-256 33573adb…0e41f7ed),
+# fetched 2026-12-24.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-24 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-sonnet-5-system-card
+source_pages: 146
+# docling pin: the table cache (gitignored) was built with docling 2.124.0 on
+# pp.15, 26, 31, 37-38, 41-42, 44-45, 47, 51-52, 55-57, 64-66, 115, 135 (every
+# page drawing a dark header band); rebuild with `--with docling==2.124.0`.
+description: >-
+  System card for Claude Sonnet 5. Covers RSP evaluations, cyber capabilities,
+  safeguards and harmlessness, agentic safety, alignment assessment, model
+  welfare, and capabilities.
+# No Google Docs "smart chip" labels in this document (census 2026-12-24).
+chips: {}

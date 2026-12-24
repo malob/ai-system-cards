@@ -14,10 +14,9 @@ first, then run this:
 This renames each image to pPPP-K.png (page, k-th figure on that page), composites any
 soft-mask (smask) as alpha, and writes extracted/figures-map.json (page → [filenames]).
 
-DCT (JPEG) images are decoded with PyMuPDF instead: poppler's libjpeg and MuPDF's
-decoder disagree on a few sample values, and F3 binds each asset to the source
-authority's PyMuPDF-decoded pixels (gemini-4-argon pp.177/204/217 — the corpus's
-first JPEGs). Flate images decode identically in both, so their path is unchanged.
+The colours are PyMuPDF's: poppler reads a few samples differently (every JPEG,
+gemini-4-argon pp.177/204/217, and an ICC-profiled title strip, claude-sonnet-5
+p.81), and F3 binds each asset to the source authority's PyMuPDF-decoded pixels.
 """
 import json
 import sys
@@ -68,15 +67,11 @@ while i < len(rows):
     page = r["page"]
     counters[page] = counters.get(page, 0) + 1
     k = counters[page]
-    src = figdir / "raw-{:03d}-{:03d}.png".format(page, r["num"])
     dst = figdir / "p{:03d}-{}.png".format(page, k)
     smask = None
     if i + 1 < len(rows) and rows[i + 1]["type"] == "smask" and rows[i + 1]["objid"] == r["objid"]:
         smask = figdir / "raw-{:03d}-{:03d}.png".format(rows[i + 1]["page"], rows[i + 1]["num"])
-    if r["enc"] == "jpeg":
-        img = _mupdf_rgb(r["xref"])
-    else:
-        img = Image.open(src).convert("RGB")
+    img = _mupdf_rgb(r["xref"])
     if smask and smask.exists():
         alpha = Image.open(smask).convert("L").resize(img.size)
         img = img.convert("RGBA")

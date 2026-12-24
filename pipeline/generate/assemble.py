@@ -36,7 +36,8 @@ def _hexes(rolemap: dict, *roles: str) -> set:
 
 def _heading_tiers() -> list[dict]:
     """Optional per-card heading TIERS (D16 grammar): each visual heading
-    style — size, color, optional italic — and the Markdown level it carries.
+    style — size, color, optional italic, bold, section number ("2.3.1.1") —
+    and the Markdown level it carries.
     A card that declares them classifies headings by tier alone. The
     Anthropic cards number every heading, so number depth gives their level;
     gemini-4-argon uses the Google Docs default heading styles with many
@@ -52,7 +53,13 @@ def _heading_tiers() -> list[dict]:
         tiers.append({"size": float(kv["size"]),
                       "color": kv["color"].strip().strip('"'),
                       "italic": kv.get("italic", "false").strip() == "true",
-                      "level": int(kv["level"])})
+                      # a heading set in body type: known by its weight and number
+                      "bold": kv.get("bold", "false").strip() == "true",
+                      "numbered": kv.get("numbered", "false").strip() == "true",
+                      # `level: number`: one style at two depths, the printed
+                      # section number tells which (claude-sonnet-5's gray 13pt)
+                      "level": (None if kv["level"].strip() == "number"
+                                else int(kv["level"]))})
     return tiers
 
 
@@ -560,7 +567,11 @@ def _heading_tier(line) -> dict | None:
         return None
     for t in HEADING_TIERS:
         if all(abs(s["size"] - t["size"]) <= 0.3 and s["color"] == t["color"]
-               and (s["italic"] or not t["italic"]) for s in spans):
+               and (s["italic"] or not t["italic"])
+               and (s["bold"] or not t["bold"]) for s in spans):
+            m = HEAD_NUM.match(line["text"])
+            if t["numbered"] and not (m and m.group(1).count(".") >= 2):
+                continue
             return t
     return None
 
@@ -887,7 +898,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             flush()
             m = HEAD_NUM.match(line["text"])
             tier = _heading_tier(line) if HEADING_TIERS else None
-            level = tier["level"] if tier else (m.group(1).count(".") + 2) if m else 2
+            level = ((tier and tier["level"])
+                     or ((m.group(1).count(".") + 2) if m else 2))
             if OUTLINE_HEADINGS and not tier and not m and line["id"] in outline_ids:
                 # an unnumbered head the publisher restyled off-tier: its
                 # outline depth (Google Docs nests one level per heading
