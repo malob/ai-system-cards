@@ -62,6 +62,8 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         entries = _add_drawn_boxes(entries, oracle_page)
     if oracle_page is not None:
         entries = _add_side_by_side_boxes(entries, oracle_page)
+    if (oracle_page or {}).get("browser_print"):
+        entries = [_cells_as_drawn(t, oracle_page) for t in entries]
     if oracle_page is not None and not TAGGED_TABLES:
         # on a fully ruled table the drawn grid settles each cell's READING
         # ORDER where docling scrambled it (alignment-risk-update-claude-
@@ -89,7 +91,8 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
     for t in entries:
         t = {**t, "html": _demote_data_th(t["html"])}
         t = {**t, "html": _promote_split_rowspan(t["html"])}
-        t = {**t, "html": _normalize_rowspan_subrows(t["html"])}
+        if not t.get("as_drawn"):   # whose empty cells the page draws
+            t = {**t, "html": _normalize_rowspan_subrows(t["html"])}
         t = {**t, "html": _dedup_cascaded_cells(t["html"], t["bbox"], oracle_page)}
         html = _strip_docling_extras(t["html"])
         if oracle_page is not None:
@@ -133,7 +136,8 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             html = _split_cell_paragraphs(html, t["bbox"], oracle_page)
             html = _inject_fnrefs(html, t["bbox"], oracle_page)
             html = _inject_links(html, t["bbox"], oracle_page)
-            html = _normalize_rowspan_subrows(html)
+            if not t.get("as_drawn"):
+                html = _normalize_rowspan_subrows(html)
             html = _cell_blank_lines(html, t["bbox"], oracle_page)
             html = _bullet_breaks(html)
             html = _demote_data_th(html)   # rebuilds can re-tag rows all-th
@@ -172,6 +176,13 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         if oracle_page is not None:
             for head, tail in _cut_words(oracle_page, t["bbox"]):
                 html = html.replace(f"{head} {tail} ", f"{head}{tail} ")
+            # a name wrapped after its own hyphen ('MMMU-' | 'Pro',
+            # claude-sonnet-4-6 p.15)
+            for head, tail in zip(oracle_page["spans"], oracle_page["spans"][1:]):
+                if norm.OPEN_COMPOUND.search(head["text"]) and norm.open_compound(
+                        head["text"], tail["text"]):
+                    a, b = (_INVISIBLE.sub("", x["text"]).strip() for x in (head, tail))
+                    html = html.replace(f"{a} {b}", a + b)
             # and a space the PDF prints mid-line after a hyphen is its own,
             # not a wrap ('altitude- time-dilation', opus-4-8 p.180)
             for s in _table_spans(oracle_page, t["bbox"]):
@@ -485,6 +496,113 @@ def _synthesize_ruled_table(oracle_page: dict, region: list | None = None) -> di
             for ci in range(len(xs) - 1)) + "</tr>")
     return {"bbox": bbox, "html": "<table><tbody>" + "".join(rows) + "</tbody></table>",
             "from_grid": True}
+
+
+def _letters(cell: str) -> str:
+    import html as _h
+    return "".join(sorted(_cell_sq(_INVISIBLE.sub("", _h.unescape(re.sub(r"<[^>]+>", " ", cell))))))
+
+
+def _spanned_grid(oracle_page: dict, region: list, labels: set = frozenset()) -> str | None:
+    """The table a browser print draws in `region`, merged cells included: a
+    rule stops where a cell spans it. None unless every cell comes out a
+    rectangle and every visible span sits in one. A first-column cell whose
+    letters are in `labels` is a <th>."""
+    import html as _h
+    x0, y0, x1, y1 = region
+    near = lambda r: (x0 - 4 <= r[0] and r[2] <= x1 + 4 and y0 - 4 <= r[1] and r[3] <= y1 + 4)
+
+    def lines(rules, pos, lo, hi):
+        out: dict = {}
+        for r in sorted(filter(near, rules), key=lambda r: r[pos]):
+            key = next((k for k in out if abs(k - r[pos]) <= 1.5), r[pos])
+            out.setdefault(key, []).append((r[lo], r[hi]))
+        return out
+
+    vert = lines(oracle_page.get("vrules", []), 0, 1, 3)
+    xs = sorted(vert)
+    # an underlined value's rule ends inside its cell, a border on a column line
+    hori = lines([r for r in oracle_page.get("hrules", [])
+                  if all(min((abs(x - e) for x in xs), default=9) <= 2 for e in (r[0], r[2]))],
+                 1, 0, 2)
+    ys = sorted(hori)
+    if len(xs) < 3 or len(ys) < 3:
+        return None
+    ncol, nrow = len(xs) - 1, len(ys) - 1
+    drawn = lambda ivs, at: any(a - 1 <= at <= b + 1 for a, b in ivs)
+    mid = lambda ps, i: (ps[i] + ps[i + 1]) / 2
+    # outer edges on all four sides, or the region is not one ruled table
+    if not (all(drawn(vert[x], mid(ys, r)) for x in (xs[0], xs[-1]) for r in range(nrow))
+            and all(drawn(hori[y], mid(xs, c)) for y in (ys[0], ys[-1]) for c in range(ncol))):
+        return None
+    owner = {(r, c): (r, c) for r in range(nrow) for c in range(ncol)}
+    for r in range(nrow):
+        for c in range(ncol):
+            for other, open_ in (
+                    ((r, c + 1), c + 1 < ncol and not drawn(vert[xs[c + 1]], mid(ys, r))),
+                    ((r + 1, c), r + 1 < nrow and not drawn(hori[ys[r + 1]], mid(xs, c)))):
+                if open_:
+                    a, b = sorted((owner[r, c], owner[other]))
+                    owner = {k: a if v == b else v for k, v in owner.items()}
+    cells: dict = {}
+    for at, own in owner.items():
+        cells.setdefault(own, []).append(at)
+    for own, at in cells.items():
+        rows, cols = {r for r, _ in at}, {c for _, c in at}
+        if len(at) != len(rows) * len(cols) or own != (min(rows), min(cols)):
+            return None
+    words: dict = {}
+    for sp in _table_spans(oracle_page, [xs[0], ys[0], xs[-1], ys[-1]]):
+        if not _INVISIBLE.sub("", sp["text"]).strip():
+            continue
+        if sp.get("zone") == "fnref":   # set apart, as docling writes a mark
+            sp = {**sp, "text": f" {sp['text'].strip()} "}
+        cx, cy = (sp["bbox"][0] + sp["bbox"][2]) / 2, (sp["bbox"][1] + sp["bbox"][3]) / 2
+        at = next(((r, c) for r in range(nrow) for c in range(ncol)
+                   if ys[r] <= cy <= ys[r + 1] and xs[c] <= cx <= xs[c + 1]), None)
+        if at is None:
+            return None
+        words.setdefault(owner[at], []).append(sp)
+    out = []
+    for r in range(nrow):
+        row = ""
+        for c in range(ncol):
+            if owner[r, c] != (r, c):
+                continue
+            rows = len({a for a, _ in cells[r, c]})
+            cols = len({b for _, b in cells[r, c]})
+            attrs = "".join(f' {n}="{k}"' for n, k in (("colspan", cols), ("rowspan", rows)) if k > 1)
+            text = re.sub(r"  +", " ", _spans_text(words.get((r, c), [])))
+            tag = "th" if c == 0 and _letters(text) in labels else "td"
+            row += f"<{tag}{attrs}>{_h.escape(text, quote=False)}</{tag}>"
+        out.append(f"<tr>{row}</tr>")
+    return "<table><tbody>" + "".join(out) + "</tbody></table>"
+
+
+def _cells_as_drawn(t: dict, oracle_page: dict) -> dict:
+    """Docling's cells do not hold the words of the drawn ones ('90.6 (64k)'
+    and '90.3 (max)', ruled apart, in one cell; 'Average gap' in the last
+    column and 'to English –' in the first: claude-sonnet-4-6 pp.29, 43), or
+    its header has other empty cells (p.41, where they moved a model's name
+    over the wrong column): take the drawn cells."""
+    cells = lambda markup: re.findall(r"<(t[dh])[^>]*>(.*?)</t[dh]>", markup, re.S)
+    ths = {_letters(c) for tag, c in cells(t["html"]) if tag == "th"}
+    tds = {_letters(c) for tag, c in cells(t["html"]) if tag == "td"}
+    drawn = _spanned_grid(oracle_page, t["bbox"], ths - tds - {""})
+    if not drawn:
+        return t
+    words = lambda markup: sorted(filter(None, (_letters(c) for _, c in cells(markup))))
+    # the header is as deep as its first cell
+    deep = int((re.match(r'<table><tbody><tr><t[dh][^>]*rowspan="(\d+)"', drawn) or [0, 1])[1])
+    blank = lambda markup, rows=None: sum(not _letters(c) for row in re.findall(
+        r"<tr>.*?</tr>", markup, re.S)[:rows] for _, c in cells(row))
+    ours, theirs = words(t["html"]), words(drawn)
+    if sorted("".join(ours)) != sorted("".join(theirs)):
+        return t
+    if (ours == theirs and blank(t["html"], deep) == blank(drawn, deep)
+            and blank(t["html"]) >= blank(drawn)):   # else a span crosses a rule (p.30)
+        return t
+    return {**t, "html": drawn, "grid_ordered": True, "as_drawn": True}
 
 
 def _lift_regular_sups(html: str, bbox: list, oracle_page: dict) -> str:

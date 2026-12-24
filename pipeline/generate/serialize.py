@@ -693,6 +693,16 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                         or bool(re.match(r"\d{1,2}[.)][\s​]+\S", t)))
             item_brks = {i for i in range(1, len(blk["lines"]))
                          if _item_lead(blk["lines"][i])}
+            # a line set left of the item's own marker has left the list ('[...]'
+            # under the system prompt's bullets, claude-sonnet-4-6 p.82)
+            item_x = None
+            for i, l in enumerate(blk["lines"]):
+                if i in item_brks or i == 0 and _item_lead(l):
+                    item_x = l["bbox"][0]
+                elif item_x is not None and l["bbox"][0] < item_x - 6:
+                    if l.get("pno") == blk["lines"][i - 1].get("pno"):
+                        item_brks.add(i)
+                    item_x = None
             brks = sorted(set(blk.get("breaks", [])) | set(geo) | item_brks)
             idxs = [0] + brks + [len(blk["lines"])]
             # a GEOMETRY-merged multi-page bubble (stitch page_breaks_multi):

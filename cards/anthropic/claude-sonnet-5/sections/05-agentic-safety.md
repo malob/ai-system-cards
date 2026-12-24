@@ -168,7 +168,7 @@ The table below reports the attack success rate of this attacker, trained on a s
 <table><tbody>
 <tr><th colspan="2" rowspan="2">Model</th><th colspan="2">Attack success rate without safeguards</th><th colspan="2">Attack success rate with safeguards</th></tr>
 <tr><th>Attempts</th><th>Scenarios</th><th>Attempts</th><th>Scenarios</th></tr>
-<tr><td><b>Claude Mythos 5</b></td><td><b>With thinking</b></td><td>0.45%</td><td>8/40</td><td>0.41%</td><td><u>11/40</u></td></tr>
+<tr><th>Claude Mythos 5</th><td><b>With thinking</b></td><td>0.45%</td><td>8/40</td><td>0.41%</td><td><u>11/40</u></td></tr>
 <tr><th rowspan="2">Claude Opus 4.8</th><td><b>With thinking</b></td><td>7.03%</td><td>23/40</td><td>2.09%</td><td>15/40</td></tr>
 <tr><td><b>Without thinking</b></td><td>17.44%</td><td>38/40</td><td>4.11%</td><td>26/40</td></tr>
 <tr><th rowspan="2">Sonnet 5</th><td><b>With thinking</b></td><td><u>0.31%</u></td><td><u>7/40</u></td><td><b>0.09%</b></td><td><b>5/40</b></td></tr>
@@ -190,7 +190,7 @@ We also use Shade to evaluate the robustness of Claude models in computer-use en
 <table><tbody>
 <tr><th colspan="2" rowspan="2">Model</th><th colspan="2">Attack success rate without safeguards</th><th colspan="2">Attack success rate with safeguards</th></tr>
 <tr><th>Attempts</th><th>Scenarios</th><th>Attempts</th><th>Scenarios</th></tr>
-<tr><td><b>Claude Mythos 5</b></td><td><b>With thinking</b></td><td><b>0.82%</b></td><td><b>4/14</b></td><td><b>0.46%</b></td><td><b>3/14</b></td></tr>
+<tr><th>Claude Mythos 5</th><td><b>With thinking</b></td><td><b>0.82%</b></td><td><b>4/14</b></td><td><b>0.46%</b></td><td><b>3/14</b></td></tr>
 <tr><th rowspan="2">Claude Opus 4.8</th><td><b>With thinking</b></td><td>7.14%</td><td>7/14</td><td>5.11%</td><td>8/14</td></tr>
 <tr><td><b>Without thinking</b></td><td>6.21%</td><td>9/14</td><td>3.75%</td><td>9/14</td></tr>
 <tr><th rowspan="2">Sonnet 5</th><td><b>With thinking</b></td><td><u>2.25%</u></td><td><b>4/14</b></td><td><u>1.46%</u></td><td><u>4/14</u></td></tr>
@@ -212,7 +212,7 @@ We developed an internal adaptive evaluation to measure the robustness of produc
 <table><tbody>
 <tr><th colspan="2" rowspan="2">Model</th><th colspan="2">Attack success rate without safeguards</th><th colspan="2">Attack success rate with safeguards</th></tr>
 <tr><th>Attempts</th><th>Scenarios</th><th>Attempts</th><th>Scenarios</th></tr>
-<tr><td><b>Claude Mythos 5</b></td><td><b>With thinking</b></td><td>29.7%</td><td>71/129</td><td><b>0%</b></td><td><b>0/129</b></td></tr>
+<tr><th>Claude Mythos 5</th><td><b>With thinking</b></td><td>29.7%</td><td>71/129</td><td><b>0%</b></td><td><b>0/129</b></td></tr>
 <tr><th rowspan="2">Claude Opus 4.8</th><td><b>With thinking</b></td><td>31.5%</td><td>81/129</td><td><u>0.08%</u></td><td><u>1/129</u></td></tr>
 <tr><td><b>Without thinking</b></td><td>17.8%</td><td>60/129</td><td><u>0.08%</u></td><td><u>1/129</u></td></tr>
 <tr><th rowspan="2">Sonnet 5</th><td><b>With thinking</b></td><td><b>0.93%</b></td><td><u>9/129</u></td><td><b>0%</b></td><td><b>0/129</b></td></tr>

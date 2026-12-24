@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 2,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+  "page_exclusions": [
+    {
+      "page": 1,
+      "kind": "cover",
+      "reason": "reviewed PDF title and artwork cover; no archive body content",
+      "observation": {
+        "page": 1,
+        "word_count": 9,
+        "text_chars": 64,
+        "internal_links": 0,
+        "uri_links": 1,
+        "drawing_count": 2,
+        "raster_count": 1
+      }
+    },
+    {
+      "page": 4,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 4,
+        "word_count": 173,
+        "text_chars": 1075,
+        "internal_links": 39,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 5,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 5,
+        "word_count": 179,
+        "text_chars": 1277,
+        "internal_links": 39,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 6,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 6,
+        "word_count": 230,
+        "text_chars": 1429,
+        "internal_links": 39,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    }
+  ],
+  "figure_exclusions": [],
+  "figure_crops": [
+    {
+      "filename": "p119-1.png",
+      "pixels": [
+        0,
+        0,
+        1490,
+        454
+      ],
+      "reason": "the PDF crops the chart to its upper row, the two variants the text and caption discuss; the two panels under them belong to no variant the document names",
+      "observation": {
+        "page": 119,
+        "ordinal": 1,
+        "xref": 640,
+        "digest": "5da2ee02985c69edc5075181a4d91be9",
+        "width": 1490,
+        "height": 892,
+        "bbox": [
+          73.5,
+          73.5,
+          541.5,
+          353.25
+        ],
+        "asset_digest": "5da2ee02985c69edc5075181a4d91be9",
+        "has_smask": false
+      }
+    }
+  ]
+}

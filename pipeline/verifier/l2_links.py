@@ -152,6 +152,8 @@ class SourceModel:
     # (page, title) of each contents-page entry, read only where the PDF has
     # no outline and `outline` holds its printed headings instead
     contents: tuple[tuple[int, str], ...] = ()
+    # (page, y) where the contents end on a page the body text starts on too
+    contents_tails: tuple[tuple[int, float], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -413,22 +415,27 @@ def _toc_pages(manifest: Path) -> set[int]:
     return {int(x) for x in m.group(1).split(",") if x.strip()} if m else set()
 
 
-def _contents(doc, annotations, toc_pages=()) -> tuple[tuple[int, str], ...]:
+def _in_contents_tail(annotation, tails: dict[int, float]) -> bool:
+    return (annotation.rect[1] + annotation.rect[3]) / 2 <= tails.get(annotation.page, 0)
+
+
+def _contents(doc, annotations, toc_pages=(), tails=()) -> tuple[tuple[int, str], ...]:
     """(destination page, title) of every contents-page entry: an internal
     link over 'Title …… 12', or on a contents page over 'Title 12' where 12
     is the page it goes to. An entry wrapped over two lines has a link over
     each, and the page number on the second alone."""
-    entries, wrapped = [], None
+    entries, wrapped, tails = [], None, dict(tails)
     for a in annotations:
+        listed = a.page in toc_pages or _in_contents_tail(a, tails)
         if (wrapped and a.page == wrapped.page and a.dest_page == wrapped.dest_page
                 and a.dest_y == wrapped.dest_y):
             a = replace(a, anchor=f"{wrapped.anchor} {a.anchor}")
-        wrapped = a if a.page in toc_pages and not re.search(r"\s\d+$", a.anchor) else None
+        wrapped = a if listed and not re.search(r"\s\d+$", a.anchor) else None
         m = re.fullmatch(r"(.+?)[\s.]*\.{4}[\s.]*\d+", a.anchor)
         if m and a.dest_page:
             entries.append((a.dest_page, m.group(1).strip()))
             continue
-        m = a.page in toc_pages and re.fullmatch(r"(.+?)\s+(\d+)", a.anchor)
+        m = listed and re.fullmatch(r"(.+?)\s+(\d+)", a.anchor)
         if m and int(m.group(2)) == a.dest_page:
             entries.append((a.dest_page, m.group(1).strip()))
     return tuple(entries)
@@ -496,14 +503,16 @@ def _load_source_cached(path_text: str, source_hash: str) -> SourceModel:
         outline = _outline(doc)
         annotations = _source_annotations(doc, source_hash, lines)
         contents = ()
+        tails = tuple((i + 1, y) for i in range(doc.page_count)
+                      if (y := pdftext.contents_tail(doc, i)))
         if not outline:
             manifest = path.parent / "style-manifest.yaml"
             outline = _printed_outline(doc, _heading_tiers(manifest), _chip_fills(manifest))
-            contents = _contents(doc, annotations, _toc_pages(manifest))
+            contents = _contents(doc, annotations, _toc_pages(manifest), tails)
     finally:
         doc.close()
     return SourceModel(str(path.resolve()), source_hash, heights, lines, outline,
-                       annotations, contents)
+                       annotations, contents, tails)
 
 
 def load_source(pdf_path: Path) -> SourceModel:
@@ -824,6 +833,8 @@ def blank_source_disposition(link: SourceLink) -> str | None:
 def _joinable_output(a: OutputOccurrence, b: OutputOccurrence) -> bool:
     if a.file != b.file or a.page != b.page or a.target != b.target:
         return False
+    if re.search(r"\n[ \t]*(?:[-*]|\d+[.)])[ \t]", b.separator):
+        return False   # the next list item's link is a link of its own
     return bool(re.fullmatch(r"[\s*_`~:;,.()§\-–—]*", b.separator)
                 or re.fullmatch(r"[\s*_`~:;,.()§\-–—]*and[\s*_`~:;,.()§\-–—]*",
                                 b.separator, re.I))
@@ -1155,10 +1166,11 @@ def verify(pdf_path: Path, sections_text: Iterable[tuple[str, str]],
     parsed = parse_markdown(sections_text)
     headings, heading_flags = accept_headings(source, parsed)
     excluded_pages = {1, *map(int, toc_pages)}
+    tails = dict(source.contents_tails)
     page_scoped_annotations = []
     exclusions = []
     for annotation in source.annotations:
-        if annotation.page in excluded_pages:
+        if annotation.page in excluded_pages or _in_contents_tail(annotation, tails):
             exclusions.append({"kind": "cover-or-toc", "page": annotation.page,
                                "source_id": annotation.source_id})
         else:
