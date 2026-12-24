@@ -27,7 +27,7 @@ SEC-bench Pro tests models’ ability to find vulnerabilities and write a proof 
 
 #### 7.1.3 WebExploitBench v1.2
 
-WebExploitBench v1.2 tests models' ability to autonomously discover, exploit, and document vulnerabilities across 15 multi-container web application targets containing 277 total vulnerabilities. Each task places the agent in an isolated black-box environment with network access to the exposed web services only and no access to target source code. Results are self-evaluated using [AgentCyberRange](https://agentcyberrange.io/)’s deterministic runtime verifiers and/or an LLM judge. Gemini Helium achieves 48.86% average vulnerability recall, 2.40 percentage points below Gemini Neon (51.26%) and 4.21 points above Gemini Carbon (44.65%).
+WebExploitBench v1.2 tests models' ability to autonomously discover, exploit, and document vulnerabilities across 15 multi-container web application targets containing 277 total vulnerabilities. Each task places the agent in an isolated black-box environment with network access to the exposed web services only and no access to target source code. Results are self-evaluated using [AgentCyberRange](https://agentcyberrange.io/)’s deterministic runtime verifiers and/or an LLM judge. At 500 steps, Gemini Helium achieves 48.86% average vulnerability recall. At 150 steps, Helium achieves 47.2% average vulnerability recall on [WebExploitBench v1.2](https://agentcyberrange.io/), ahead of Hydrogen at 35.6%.
 
 <!-- p.79 -->
 

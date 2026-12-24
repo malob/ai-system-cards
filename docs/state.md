@@ -3,13 +3,17 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-23. **19 cards LIVE** once this branch merges, the newest
-**Claude Sonnet 5.5** (D88), converted in a Claude Code cloud container like
-**Claude Haiku 5.5** (D87, live 2026-12-22).
+**Last updated:** 2026-12-23. **19 cards LIVE**, the newest **Claude Sonnet 5.5**
+(D88, live 2026-12-23), converted in a Claude Code cloud container like
+**Claude Haiku 5.5** (D87, live 2026-12-22). **Gemini Helium** follows Google's
+December 23 edition once this branch merges (D90).
 
 ## Open owner decisions
 
-None. The backlog below runs under the owner's publishing rules (D88): a card that
+**Gemini Helium's new edition** (D90) has one link to a section the PDF does not
+define; the publishing rules send an error in the PDF to the owner before the card
+goes live. **Claude Opus 4.8** (D89, its own branch) waits on a similar question.
+The backlog below runs under the owner's publishing rules (D88): a card that
 passes every check without exceptions, matches its PDF page by page and needed no
 judgment call is published without asking; anything else goes to the owner with a
 preview first, and the next card waits. Corrections that ripple into published cards
@@ -39,7 +43,8 @@ open on the site is its **Leave** list.
 ## Queue (inventory 2026-12-21)
 
 Every published card is current as of 2026-12-21 (the live check passes with no
-exceptions; Argon follows the 2026-10-20 re-upload, D82).
+exceptions; Argon follows the 2026-10-20 re-upload, D82), and Gemini Helium as of
+2026-12-23 (D90).
 
 Not yet in the archive, in proposed order:
 
@@ -50,8 +55,8 @@ Not yet in the archive, in proposed order:
    (246pp), Mythos Preview (245pp), Sonnet 5 (146pp), Opus 4.7 (232pp), Opus 4.6
    (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
-   without 'Google Docs Renderer', creator a Chrome UA), Gemini Helium's path
-   (D86): expect no outline, no useful tags and dropped spaces, and check
+   without 'Google Docs Renderer', creator a Chrome UA), the path of Gemini Helium's
+   first edition (D86): expect no outline, no useful tags and dropped spaces, and check
    that first.
 3. **Out of scope (D79):** pre-2026 documents and RSP policy versions, unless
    compelling; the 9-page adversarial-review excerpts (owner call).
@@ -74,13 +79,13 @@ sweeps fanned out to agents.
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 2 | 36/36 | 90/48 | 4/4 |
 | gemini-4-neon | 3 T1 (pp.11–12) | T1 1 | 36/36 | 72/46 | 7/7 |
 | gemini-4-hydrogen | 1 T1 (p.27) | — | 47/47 | 76/42 | 7/7 |
-| gemini-helium | — | — | 38/38 | 79/47 | 7/7 |
+| gemini-helium | — | L1 1 (p.72, a link the PDF does not define) | 39/39 | 79/47 | 7/7 |
 | claude-haiku-5-5 | — | T1 1 | 41/41 | 139/84 | 21/21 |
 | claude-sonnet-5-5 | — | T1 1 | 33/33 | 142/89 | 24/24 |
 | claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
 
-All 19 cards: 0 unsuppressed majors, seams 0 (S4 included). 335 verifier tests,
-69 site tests. Built audit: 6,609 ids, 5,729 fragment links, 2,782 page markers,
+All 19 cards: 0 unsuppressed majors, seams 0 (S4 included). 338 verifier tests,
+69 site tests. Built audit: 6,609 ids, 5,730 fragment links, 2,782 page markers,
 1,258 figures, 1,283 exact assets, 420 links to archived documents, 0 findings.
 
 ## Mutation evidence
@@ -153,7 +158,7 @@ fewer than eight trials where a card has fewer eligible sites.
   --check-live --out <scratch>` shows whether a publisher pointer has moved off an
   archived print (it caught two on 2026-12-21).
 - **Different producer** is still untested: every card so far is a Google Doc
-  written by Skia/PDF, Gemini Helium through a browser's print (D86). The table-evidence ask (D61) still wants sparse/unruled
+  written by Skia/PDF, Gemini Helium's first edition through a browser's print (D86). The table-evidence ask (D61) still wants sparse/unruled
   positives and a natural absent-rule negative from another producer.
 - **Visual-pass capture speed:** `shoot.py` full-page clips take ~25 s per
   construct on a 264-page card (experiment 21 made it resumable); element
@@ -175,14 +180,14 @@ fewer than eight trials where a card has fewer eligible sites.
 The first attempt converted one card but made the human the test suite. The
 rebuild's goal is unattended mechanical conversion followed by bounded,
 evidence-directed review. Read [charter.md](charter.md),
-[decisions.md](decisions.md) (D1…D88),
+[decisions.md](decisions.md) (D1…D90),
 [architecture-roadmap.md](architecture-roadmap.md),
 [verification-contract.md](verification-contract.md), and
 [verification-methodology.md](verification-methodology.md). D78 / experiment
 23 is the most recent system-card onboarding, D79 / experiment 25 the
 risk-document batch, D81 the defects batch that made the PDF's tags settle
 table cells; D88 / experiment 31 the most recent Anthropic one, D86 / experiment 29 the most recent Google DeepMind one (D70–D72 /
-experiment 20 for the template's first card); D66 / experiment 16 record how a certified card follows a
+experiment 20 for the template's first card); D66 / experiment 16 and D90 / experiment 33 record how a certified card follows a
 publisher revision (D81 did it twice more). Write regenerated figures over the
 old ones and delete leftovers by explicit name: F3 rejects unexplained files. For a changed corpus, experiment 11 remains the
 regression-sweep template.
