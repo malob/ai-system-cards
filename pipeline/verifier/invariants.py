@@ -692,6 +692,8 @@ def fn1_footnotes(sections, oracle_pages, page_range, toc_pages) -> list[dict]:
             continue
         for s in oracle_pages[pno - 1]["spans"]:
             if s["zone"] == "fnref":
+                if s.get("power"):       # 'τ²', no mark at all
+                    continue
                 if s.get("orphan"):
                     # oracle-tagged: no def anywhere in the source document —
                     # a source artifact (cf. source-defect-unresolvable-dest);

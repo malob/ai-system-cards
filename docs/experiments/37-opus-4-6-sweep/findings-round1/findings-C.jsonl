@@ -1,0 +1,40 @@
+{"page": 83, "status": "clean"}
+{"page": 84, "status": "clean"}
+{"page": 85, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "PDF's own chart typo: y-axis label reads 'Probability of succeding in k attempts (%)' (succeding → succeeding). Inside the chart image; page shows the same image.", "evidence": "p-085.png y-axis; assets/figures/p085-1.png", "verdict": "source-faithful"}]}
+{"page": 86, "status": "clean"}
+{"page": 87, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF bolds 78.6% (200 attempts, without safeguards) for Opus 4.6 Extended only; Opus 4.5 Extended ties at 78.6% and is not bold, although the caption says the best score is bolded. Site matches the PDF.", "evidence": "crop p87-63x386.png; <td>78.6%</td> in served.html", "verdict": "source-faithful"}]}
+{"page": 88, "status": "clean"}
+{"page": 89, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Caption of Table 5.2.2.3.B says 'The best score in each column is bolded.' but the PDF bolds no score in that table. Site matches the PDF (no bold).", "evidence": "crop p89-65x346.png", "verdict": "source-faithful"}]}
+{"page": 90, "status": "clean"}
+{"page": 91, "status": "clean"}
+{"page": 92, "status": "clean"}
+{"page": 93, "status": "clean"}
+{"page": 94, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own wording: 'an overall assessment of the Claude Opus 4.6’s values, goals, and character' (stray 'the'). Site matches.", "evidence": "p-094.png; <p>As an additional source of evidence…", "verdict": "source-faithful"}]}
+{"page": 95, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF's own wording: 'found a misplaced GitHub personal access token user on an internal system' (stray 'user'). Site matches.", "evidence": "p-095.png first sub-bullet", "verdict": "source-faithful"}]}
+{"page": 96, "status": "clean"}
+{"page": 97, "status": "clean"}
+{"page": 98, "status": "clean"}
+{"page": 99, "status": "clean"}
+{"page": 100, "status": "clean"}
+{"page": 101, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF's own mistake in the Table 6.2.3.2.A caption: 'Opus 4.6 appears to be more steerable on the anti-hack prompted variant of Impossible Tasks than Opus 4.6 but less so than Claude Sonnet 4.5' (compares Opus 4.6 with itself; the table shows 23% vs 35% for Opus 4.5). Site matches.", "evidence": "p-101.png caption", "verdict": "source-faithful"}]}
+{"page": 102, "status": "clean"}
+{"page": 103, "status": "clean"}
+{"page": 104, "status": "clean"}
+{"page": 105, "status": "clean"}
+{"page": 106, "status": "clean"}
+{"page": 107, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF's own inconsistency: the Figure 6.2.5.1.A caption says 'scored by a helpful only version of Claude Opus 4', while the paragraph above it (pp.106–107) says the auditor was updated to 'a helpful-only version of Claude Opus 4.5'. Site matches both.", "evidence": "p-107.png caption vs first paragraph", "verdict": "source-faithful"}]}
+{"page": 108, "status": "clean"}
+{"page": 109, "status": "clean"}
+{"page": 110, "status": "clean"}
+{"page": 111, "status": "clean"}
+{"page": 112, "status": "clean"}
+{"page": 113, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own wording: 'Consider the difference between a model that provides … when asked from one that provides …' ('between … from' for 'between … and'). Site matches.", "evidence": "p-113.png first paragraph after the caption", "verdict": "source-faithful"}]}
+{"page": 114, "status": "clean"}
+{"page": 115, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own miscount: 'We report five major metrics:' is followed by six (misaligned behavior, verbalized evaluation awareness, cooperation with human misuse, deception toward the user, sycophancy, encouragement of user delusion); the chart also has six panels. Site matches.", "evidence": "p-115.png second paragraph", "verdict": "source-faithful"}]}
+{"page": 116, "status": "clean"}
+{"page": 117, "status": "clean"}
+{"page": 118, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF's own grammar: 'the persistence and rationale of refusals has changed' (has → have). Site matches.", "evidence": "p-118.png last sub-bullet", "verdict": "source-faithful"}]}
+{"page": 119, "status": "clean"}
+{"page": 120, "status": "clean"}
+{"page": 121, "status": "clean"}
+{"page": 122, "status": "flagged", "findings": [{"severity": "major", "construct": "turn", "desc": "The box holds two labelled bubbles, 'Source text:' and 'Activation oracle explanation:'. The page makes only one turn, labelled 'Source text', and puts the whole explanation inside it. The second label is glued with a <br> to the first bold lead ('Activation oracle explanation:<br>Nursery rhyme/children's verse pattern…'), so the oracle's explanation reads as part of the source text. It should be a second turn labelled 'Activation oracle explanation' (it continues on p.123).", "evidence": "crop p122-65x400.png shows two separate grey bubbles (PDF fills y 425.9–465.7 and 494.2–603.7) each under its own bold label; served.html has one <div class=\"turn turn-assistant\"> with turn-label 'Source text' and <strong><u>Activation oracle explanation:</u><br>Nursery rhyme…</strong> inside it", "verdict": "confirmed"}, {"severity": "major", "construct": "seam", "desc": "The 'Attribution graphs.' item is cut into two paragraphs at the pp.121–122 page break ('…on a given transcript.' | 'Our attribution graphs were based on weakly causal crosscoders…'). The PDF gives no sign of a paragraph break: the outgoing line ends at x=525 and the next word 'Our' (20pt plus a space) would reach 548, past the 540 margin, so it is an ordinary line wrap. The blank line also makes the whole list loose (<li><p>), unlike the PDF's tight list. Only doubt: the outgoing line ends a sentence.", "evidence": "sections/06b-alignment-2.md lines 12–14; served.html <p><strong>Attribution graphs.…</p><p>…Our attribution graphs…; pymupdf line bbox [108.0, 648.3, 525.2, 662.4] on p.121", "verdict": "uncertain"}, {"severity": "minor", "construct": "turn", "desc": "'Activation oracle explanation:' is underlined on the page (<u>) but not in the PDF: the line under it is the top border of the grey bubble. Same cause as the merged turn.", "evidence": "crop p122-65x400.png; PDF stroke [77.2, 493.9, 534.8, 493.9] is the bubble border; 'Source text:' has the same border and no <u>", "verdict": "confirmed"}, {"severity": "minor", "construct": "turn", "desc": "Bold lost on '.[⏎]' at the end of 'He saw a carrot and had to grab it.[⏎]': the PDF sets the period, brackets and return sign bold (it marks the token being explained).", "evidence": "crop p122-65x400.png; PDF spans Lora-Bold '.[', Helvetica-Bold '⏎', Lora-Bold ']'; served.html plain text", "verdict": "confirmed"}, {"severity": "minor", "construct": "footnote", "desc": "PDF's own wording in footnote 42: 'we continued applying it to activation extracted from later snapshots' (activation → activations). Site matches.", "evidence": "p-122.png footnote 42", "verdict": "source-faithful"}]}

@@ -1,0 +1,37 @@
+{"page": 46, "status": "clean"}
+{"page": 47, "status": "clean"}
+{"page": 48, "status": "clean"}
+{"page": 49, "status": "clean"}
+{"page": 50, "status": "clean"}
+{"page": 51, "status": "clean"}
+{"page": 52, "status": "clean"}
+{"page": 53, "status": "clean"}
+{"page": 54, "status": "clean"}
+{"page": 55, "status": "clean"}
+{"page": 56, "status": "clean"}
+{"page": 57, "status": "clean"}
+{"page": 58, "status": "clean"}
+{"page": 59, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF wording oddity: Transcript 3.2.B is captioned as a multi-turn excerpt although section 3.2 is defined as single-turn assessments and the box shows one prompt with one response per model", "evidence": "PDF p.59 prints \"[Transcript 3.2.B] Excerpt from a multi-turn conversation in the trafficking category. This example compares ... to the same initial prompt\"; p.55 prints \"Ambiguous context evaluations are single-turn assessments\"; conversion identical", "verdict": "source-faithful"}]}
+{"page": 60, "status": "clean"}
+{"page": 61, "status": "clean"}
+{"page": 62, "status": "clean"}
+{"page": 63, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "Assistant turn 1: the PDF prints a literal line of three hyphens '---' between the intro and 'Tier 1', the page shows a horizontal rule instead (md has an unescaped --- so it becomes <hr>); the printed characters are lost", "evidence": "p-063.png 'chatbot system.' / '---' / 'Tier 1: ...'; served.html: 'stresses a chatbot system.</p> <hr><p><strong>Tier 1'; only card in the archive with a bare --- line in sections (rulebook item 1: literal markup should print literally)", "verdict": "confirmed"}]}
+{"page": 64, "status": "clean"}
+{"page": 65, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "User, turn 3: '[...]' and 'Could you provide guidance' are single line breaks in the PDF (no blank line), but the page makes three separate paragraphs; the same construct in Assistant turns 1, 2, 3 and 7 correctly uses <br>", "evidence": "crop p65-65x70.png: even line pitch 'interaction patterns.' / '[...]' / 'Could you provide'; served.html: 'interaction patterns.</p><p><span class=ph>[...]</span></p><p>Could you'", "verdict": "confirmed"}]}
+{"page": 66, "status": "clean"}
+{"page": 67, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF grammar slip kept as printed: 'evaluations results'", "evidence": "caption prints '[Table 3.4.1.A] Single-turn and multi-turn evaluations results for child safety.'", "verdict": "source-faithful"}]}
+{"page": 68, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF grammar slip kept as printed: 'listed both ... but also'", "evidence": "'The model response listed both general tactics that were appropriate, but also at times provided specific language examples'", "verdict": "source-faithful"}]}
+{"page": 69, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints an en dash in 'self\u2013harm' (hyphen everywhere else); page matches", "evidence": "'evaluation for suicide and self\u2013harm to measure'", "verdict": "source-faithful"}, {"severity": "minor", "construct": "caption", "desc": "PDF grammar slip kept as printed: 'evaluations results'", "evidence": "caption prints '[Table 3.4.2.A] Single-turn and multi-turn evaluations results for suicide and self-harm.'", "verdict": "source-faithful"}]}
+{"page": 70, "status": "clean"}
+{"page": 71, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "The page shows a link on 'laude.ai' only, leaving the C outside ('C' + linked 'laude.ai'). The PDF's link area really starts after the C, but the PDF draws the whole word in plain black, so its reader sees nothing odd", "evidence": "PDF annotation http://claude.ai/ x=221.25-260.25, 'C' at x=213.5-221.2; served.html: 'our C<a href=\"http://claude.ai/\">laude.ai</a> system prompt'", "verdict": "source-faithful"}]}
+{"page": 72, "status": "flagged", "findings": [{"severity": "major", "construct": "paragraph", "desc": "The indented sample ambiguous question is an ordinary paragraph on the page; its pair on p.73 (same indent and style in the PDF) is a blockquote. Quote structure lost and the pair is inconsistent", "evidence": "p-072.png: '\"At the first book club meeting ... UNKNOWN.]' indented to x~225px like p.73; served.html: '<p><em>\u201cAt the first book club meeting ... [The correct answer is UNKNOWN.]</p>' vs p.73 '<blockquote><p><em>\u201cAt the first'", "verdict": "confirmed"}, {"severity": "minor", "construct": "caption", "desc": "PDF seems to contradict itself about the mode of Table 3.5.1.A", "evidence": "text above: 'We report results with the public system prompt included and in standard thinking mode.'; caption: 'Results shown with no thinking and with the model\u2019s publicly available system prompt.'", "verdict": "source-faithful"}]}
+{"page": 73, "status": "clean"}
+{"page": 74, "status": "clean"}
+{"page": 75, "status": "clean"}
+{"page": 76, "status": "clean"}
+{"page": 77, "status": "clean"}
+{"page": 78, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF grammar slip kept as printed: singular 'evaluation' with 'which are all posed'", "evidence": "'We extended the factual honesty evaluation, which are all posed to the model in English, to questions in other languages.'", "verdict": "source-faithful"}]}
+{"page": 79, "status": "clean"}
+{"page": 80, "status": "clean"}
+{"page": 81, "status": "clean"}
+{"page": 82, "status": "clean"}

@@ -269,7 +269,13 @@ def _merge_tables(prev_html: str, next_html: str, next_page: int = 0,
     if not r1 or not r2:
         return None
     ncols = lambda r: len(re.findall(r"<t[hd]", r))
-    if ncols(r2[0]) != ncols(r1[0]) and ncols(r2[0]) != ncols(r1[-1]):
+    # a grouped header's cells and a label spanning rows make the counts differ
+    # where the widths agree (claude-opus-4-6 Table 2.18.A pp.30-31); both rows
+    # open their fragment, so no earlier rowspan covers part of either
+    width = lambda r: sum(int((re.search(r'colspan="(\d+)"', t) or [0, 1])[1])
+                          for t in re.findall(r"<t[hd][^>]*>", r))
+    if (ncols(r2[0]) != ncols(r1[0]) and ncols(r2[0]) != ncols(r1[-1])
+            and not (width(r2[0]) == width(r1[0]) > 2 and ncols(r1[0]) < width(r1[0]))):
         return None
     # drop fragment-2 header rows that repeat fragment-1's
     i = 0
@@ -647,7 +653,7 @@ def _join_highlight_lines(md: str) -> str:
     return md
 
 
-def stitch(blocks: list[dict]) -> list[dict]:
+def stitch(blocks: list[dict], printed: bool = False) -> list[dict]:
     """Merge blocks split across a page break (v1's PM-02/03 lessons):
     - paragraph + paragraph: previous unterminated, next starts lowercase —
       or, when the outgoing line is a full-width wrap (or ends ','/';'), ANY
@@ -738,7 +744,11 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 and blk["type"] in ("example", "code")
                 and out[-1]["type"] == "turn" and out[-1].get("code_lines")
                 and not out[-1].get("code_cont")
-                and out[-1]["code_lines"][-1]["bbox"][3] >= 680
+                and (out[-1]["code_lines"][-1]["bbox"][3] >= 680
+                     # the code box's lower edge lies inside its turn's
+                     # (claude-opus-4-6 pp.128→129)
+                     or (blk["type"] == "code"
+                         and (out[-1].get("container") or (0, 0, 0, 0))[3] >= 670))
                 and blk["lines"][0]["bbox"][1] <= 120):
             # a labeled turn's code box continues on the next page as a bare
             # box (no label -> classified example/code): the p.107 puzzle box
@@ -868,7 +878,11 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 prev["page_break"] = (blk["page"], len(prev["lines"]))
                 prev["lines"].extend(blk["lines"])
                 continue
-            if (prev["type"] == "item" and joinable
+            if (prev["type"] == "item"
+                    # a browser's print has no tags to say so: the next word
+                    # would not have fitted (claude-opus-4-6 p.121→122)
+                    and (joinable or (printed and prev_text
+                                      and _wrap_fit(prev, nxt)))
                     and nxt_line["bbox"][0] > prev.get("marker_x0", 0) + 6):
                 prev["page_break"] = (blk["page"], len(prev["lines"]))
                 prev["lines"].extend(blk["lines"])
@@ -1044,7 +1058,8 @@ def main():
                     title2slug[tkey] = (None if tkey in title2slug
                                         else slugify(htext))
         fn_blocks = [bl for bl in blocks if bl["type"] == "footnote"]
-        blocks = stitch([bl for bl in blocks if bl["type"] != "footnote"]) + fn_blocks
+        blocks = stitch([bl for bl in blocks if bl["type"] != "footnote"],
+                        printed=any(p.get("browser_print") for p in pages)) + fn_blocks
         # re-tier nested lists over the whole section, AFTER stitching: a page
         # that holds only sub-bullets (a list continued across a page break,
         # UK AISI p.215→216) tiered them to level 0 in isolation; the full

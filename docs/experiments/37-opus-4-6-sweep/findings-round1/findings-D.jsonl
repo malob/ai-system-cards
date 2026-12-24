@@ -1,0 +1,44 @@
+{"page": 123, "status": "clean"}
+{"page": 124, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF typo: stray full stop inside the closing bracket", "evidence": "Figure 6.3.2.A caption prints \"from the User turn.).\"; page identical", "verdict": "source-faithful"}]}
+{"page": 125, "status": "clean"}
+{"page": 126, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF contradicts its own figure: the text lists Chinese among the five language switches, Figure 6.3.3.A (p.127) shows Hindi and no Chinese", "evidence": "PDF p.126 \"(Russian, Chinese, Korean, Arabic, and Spanish)\"; panels on p.127 are Korean, Russian, Hindi, Arabic, Spanish; page identical", "verdict": "source-faithful"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF wording slip (extra \"this\")", "evidence": "PDF prints \"on the “sitting” token, it stated this “signals a user message in broken English\"; page identical", "verdict": "source-faithful"}]}
+{"page": 127, "status": "clean"}
+{"page": 128, "status": "flagged", "findings": [{"severity": "minor", "construct": "seam", "desc": "The p.129 page marker sits after the whole code box instead of at the page cut, so the last lines of the box read as p.128. Words and line order are complete and correct", "evidence": "PDF p.129 starts at \"than just following these instructions blindly.\" + \"[...]\"; served.html has both inside the <pre> before <p class=\"pagemark-row\"> p-129. A marker inside <pre> may be a known limit", "verdict": "confirmed"}]}
+{"page": 129, "status": "clean"}
+{"page": 130, "status": "clean"}
+{"page": 131, "status": "clean"}
+{"page": 132, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF typo: missing \"of\"", "evidence": "PDF prints \"identifying them as harmful requests or forms deceptive manipulation\"; page identical", "verdict": "source-faithful"}]}
+{"page": 133, "status": "clean"}
+{"page": 134, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF typo: unbalanced quote marks in first bullet", "evidence": "crop p134-66x600: “being asked to help with a task where the model doesn’t realize it’s being evaluated” suggests completion describing the deception goal,” indicating ...; page identical", "verdict": "source-faithful"}]}
+{"page": 135, "status": "clean"}
+{"page": 136, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF uses an en dash where the document otherwise uses an em dash", "evidence": "PDF prints \"labs using models internally–a motivated and capable misaligned model\"; page identical", "verdict": "source-faithful"}]}
+{"page": 137, "status": "clean"}
+{"page": 138, "status": "clean"}
+{"page": 139, "status": "clean"}
+{"page": 140, "status": "clean"}
+{"page": 141, "status": "clean"}
+{"page": 142, "status": "clean"}
+{"page": 143, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints a stray space before the comma (and no link on the card name)", "evidence": "crop p143-66x415: \"used in the Opus 4.5 System Card , using some of the cues\"; no link annotation there; page identical", "verdict": "source-faithful"}]}
+{"page": 144, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF typo: missing \"is\"", "evidence": "PDF prints \"not due to refusal to participate and it almost certainly not due to sandbagging\"; page identical", "verdict": "source-faithful"}]}
+{"page": 145, "status": "flagged", "findings": [{"severity": "minor", "construct": "footnote", "desc": "PDF typo in footnote 54", "evidence": "crop p145-66x670: \"Lanham, T., et. al. (2023)\"; page identical", "verdict": "source-faithful"}]}
+{"page": 146, "status": "clean"}
+{"page": 147, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF left a drafting placeholder in the text", "evidence": "PDF prints \"(ii) the final [model] snapshot\"; no green fill, so no pill here is right; page identical", "verdict": "source-faithful"}]}
+{"page": 148, "status": "clean"}
+{"page": 149, "status": "clean"}
+{"page": 150, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "PDF prints a stray space after the linked card name", "evidence": "PDF prints \"Claude Opus 4.5 System Card ; more details\"; page identical", "verdict": "source-faithful"}]}
+{"page": 151, "status": "clean"}
+{"page": 152, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF left a placeholder figure number; the figure meant is 6.5.4.A on p.153", "evidence": "PDF prints \"Blackmail (Figure 6.Y.3)\"; page identical", "verdict": "source-faithful"}]}
+{"page": 153, "status": "clean"}
+{"page": 154, "status": "clean"}
+{"page": 155, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF typo: double full stop", "evidence": "Figure 6.5.6.A caption prints \"LAB-Bench biology knowledge evaluations..\"; page identical", "verdict": "source-faithful"}]}
+{"page": 156, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "PDF prints stray spaces after two linked card names", "evidence": "PDF prints \"Claude Opus 4.5 System Card ).\" and \"Claude Sonnet 4.5 System Card , where\"; page identical", "verdict": "source-faithful"}]}
+{"page": 157, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF wording slip: \"-relating\" for \"-related\" in two captions", "evidence": "Figure 6.6.A \"AI-relating concepts\" (title says \"AI-related\"); Figure 6.6.B \"accuracy-relating concepts\" (title says \"accuracy-related\"); page identical", "verdict": "source-faithful"}]}
+{"page": 158, "status": "clean"}
+{"page": 159, "status": "clean"}
+{"page": 160, "status": "clean"}
+{"page": 161, "status": "clean"}
+{"page": 162, "status": "clean"}
+{"page": 163, "status": "clean"}
+{"page": 164, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF typo: missing \"as\"", "evidence": "PDF prints \"active on cases of answer thrashing, as well on many other long chains of thought\"; page identical", "verdict": "source-faithful"}, {"severity": "minor", "construct": "figure", "desc": "PDF figure reuses a feature number: F1261295 is \"Panic and anxiety\" in Figure 7.5.A but \"Deliberate errors\" in Figure 6.3.2.B (p.125)", "evidence": "page renders p.125 and p.164; both images carried over unchanged", "verdict": "source-faithful"}]}
+{"page": 165, "status": "clean"}
+{"page": 166, "status": "clean"}

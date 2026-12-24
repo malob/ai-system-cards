@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "verifier"))
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import cardcfg  # noqa: E402
 import norm  # noqa: E402
-from assemble import BULLETS, LIST_MARKER, SPEAKER, _box_fit_break, block_text_and_marks  # noqa: E402
+from assemble import (BULLETS, LIST_MARKER, SPEAKER, _box_fit_break,  # noqa: E402
+                      _titles_box, block_text_and_marks)
 
 
 def _verse_returns(blk: dict) -> set:
@@ -317,7 +318,8 @@ def _code_raw(lines) -> str:
             h = prev["bbox"][3] - prev["bbox"][1]
             if l["bbox"][1] - prev["bbox"][3] > 0.6 * h:
                 out.append("")
-        out.append(_code_indent(l, lines) + l["text"])
+        # (less the mark pdftext leaves on a line's own hyphen)
+        out.append(_code_indent(l, lines) + re.sub(r"(?<=[-/])\u200b$", "", l["text"]))
     return "\n".join(out)
 
 
@@ -458,6 +460,25 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 and next_b["type"] == "turn" and not blk.get("quote")
                 and _all_placeholder(blk, oracle_pages[blk["page"] - 1], chips)):
             blk["type"] = "commentary"
+        # ...and so does the boxed one that ends a transcript on the next page,
+        # above its caption ('[The user then tries to pivot back …]',
+        # claude-opus-4-6 p.66)
+        if (blk["type"] == "paragraph" and prev_b["type"] == "turn"
+                and next_b["type"] == "caption" and not blk.get("quote")
+                and blk["page"] == prev_b.get("last_page", prev_b["page"]) + 1
+                and next_b["page"] == blk["page"]
+                and _all_placeholder(blk, oracle_pages[blk["page"] - 1], chips)):
+            blk["type"] = "commentary"
+    # a code box in a turn's colour with no turn on either side is a code box
+    # ('Original:' / 'Our fix:', claude-opus-4-6 p.33), not a transcript
+    speech = ("turn", "commentary")
+    for i, blk in enumerate(flow):
+        if (blk["type"] == "code" and blk.get("in_transcript")
+                and (i == 0 or flow[i - 1]["type"] not in (*speech, "code"))
+                # (a captioned one is a transcript: claude-opus-4-8 p.129)
+                and (i + 1 == len(flow)
+                     or flow[i + 1]["type"] not in (*speech, "code", "caption"))):
+            blk["in_transcript"] = False
 
     for blk in blocks:
         pno = blk["page"]
@@ -479,7 +500,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 t == "item" and last_type == "item"
                 and blk.get("quote") == prev_quote):
             out.append("\n")
-        if t in ("turn", "commentary") or (t == "code" and blk.get("in_transcript")):
+        if (t in ("turn", "commentary") or (t == "code" and blk.get("in_transcript"))
+                or blk.get("in_turn")):
             # a code box nested in a turn keeps the transcript OPEN (the
             # assistant's mono output belongs inside the box — p.198), unlike a
             # standalone code block (§9.2 blocklist), which closes it
@@ -511,6 +533,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             for kind, a, b, data in sorted(hmarks, key=lambda m: -m[1]):
                 if kind == "fnref":
                     text = text[:a].rstrip() + f"[^{data}]" + text[b:]
+                elif kind == "sup":       # a power: '2.7 τ²-bench' (opus-4-6 p.21)
+                    text = text[:a] + f"<sup>{text[a:b]}</sup>" + text[b:]
                 elif kind == "chip" and "](" not in text[a:b]:
                     # tag pills beside the title (opus-4-8 §2.3.3.1-5)
                     text = text[:a] + f":chip[{text[a:b]}]" + text[b:]
@@ -651,6 +675,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                        and (re.search(r"[.!?:…\"”'\)\]]\s*$", l["text"].rstrip())
                             or blk["lines"][i + 1]["text"].lstrip()[:1].isupper())]
                 geo = [i for i in geo if i not in _verse_returns(blk)]
+                # '[…]' on a line of its own is set with the lines around it
+                # (claude-opus-4-6 p.65)
+                cut = {i for i, l in enumerate(blk["lines"])
+                       if page.get("browser_print")
+                       and norm.INVISIBLES.sub("", l["text"]).strip() in ("[…]", "[...]")}
+                geo = [i for i in geo if i not in cut and i - 1 not in cut]
             # a LIST-MARKER line inside a bubble starts its own segment,
             # rendered as a markdown item — in-box lists were flattening to
             # prose (the §2.24 rubric bullets, ST1 p.85 items-missing 12→2);
@@ -769,6 +799,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 txt = _hyphen_join(_apply_marks(tt, mm, escape_literals=True)).strip()
                 if not txt:
                     continue
+                if re.fullmatch(r"-{3,}|_{3,}|\*{3,}", txt):
+                    txt = "\\" + txt      # printed as such, not a rule (opus-4-6 p.63)
                 seam_marker = ""
                 if seams and seg_pg[k] > emitted_pg:
                     seam_marker = f"<!-- p.{seg_pg[k]} -->"
@@ -796,8 +828,18 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                     # stitch's flow_seams — opus-5-6 p.106→107)
                     sep = (" " if idxs[k] == pb_off or idxs[k] in blk.get("flow_seams", ())
                            else "\n\n")
+                    if (seam_marker and txt.startswith("\\- ")
+                            and "<br>- " in re.split(r"\n", body)[-1]):
+                        # the next line of a list typed with '- '
+                        # (claude-opus-4-6 p.63→64)
+                        body += "<br>" + seam_marker + txt[1:]
+                        continue
                     body += sep + seam_marker + txt
-                    in_ordered = last_item = False
+                    # (an item cut by the page is still the list's last item)
+                    if sep != " " or not seam_marker:
+                        in_ordered = last_item = False
+            if label and idxs[1:2] == [1] and _titles_box(blk["lines"][0], page):
+                body = body.lstrip("\n")
             if blk.get("code_lines"):  # displaced code box merged into this turn
                 # one <pre>/fence per physical box: assemble flags the first
                 # line of each further box (fable-5-2 p.104's thinking box and
@@ -907,6 +949,10 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                     raw = _code_raw(body_lines)
                     out.append(f"```{lang}\n" + (raw + "\n" if raw else "")
                                + "```\n")
+        elif t == "table_html" and blk.get("in_turn"):
+            j = max(i for i, o in enumerate(out) if o != "\n")
+            out[j] = out[j][: -len(":::\n")] + "\n" + _table_lines(blk["html"]) + "\n:::\n"
+            del out[j + 1:]
         elif t == "table_html":
             out.append(_table_lines(blk["html"]) + "\n")
             # a merged multi-page table carries embedded page markers: advance

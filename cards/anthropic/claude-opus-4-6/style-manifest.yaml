@@ -1,0 +1,71 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-24 signal census (pymupdf span/fill
+# probe over all 213 pages) + page-render inspection of the ambiguous signals
+# (pp.18-38, 48-73, 81-101, 117-142, 163-172, 212).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE: printed from Chrome (Skia/PDF m145) instead of exported by Google Docs:
+# no PDF outline and no table, paragraph, list or heading tags (D86, D92, D93).
+
+card: anthropic/claude-opus-4-6
+status: >-
+  roles seeded mechanically 2026-12-24; verified against page renders; closure
+  rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 94 pages
+  "#1264a3": {role: link}                      # pp.29, 118, links pasted from elsewhere
+  "#666666": {role: heading}                   # gray 13pt section headings, 72 pages
+  "#30302e": {role: body, note: paste-artifact}   # the contents pages (excluded)
+  "#1d1c1d": {role: body, note: paste-artifact}   # UK AISI's quoted summary, pp.118-119
+  "#616061": {role: body, note: paste-artifact}   # footnote p.121
+  "#455a64": {role: body, note: paste-artifact}   # the 2.22 heading, p.45
+  "#188038": {role: code-text}                 # inline code pp.33, 95-96, 128; blocklist pp.212-213
+  # syntax colours of the two code boxes on p.33
+  "#37474f": {role: code-text}
+  "#b80672": {role: code-text}
+  "#1967d2": {role: code-text}
+  "#c5221f": {role: code-text}
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 27 pages
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, p.212
+
+fills:
+  "#30302e": {role: table-header-fill, exclude: true}   # dark header rows
+  "#434343": {role: table-header-fill, exclude: true}   # same, pp.21, 26-27, 89, 141
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # language / model sub-header rows
+  "#d9d9d9": {role: table-header-fill, exclude: true}   # the small table inside a reply, p.64
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 [bracketed] redactions, 11 pages
+  "#f3f3f3": {role: transcript-container}      # prompt boxes pp.19, 53-57, 128, 132; 'Prompt:' p.141
+  "#e2decf": {role: turn-user}                 # 'User:' boxes; the right-hand box pp.51-59;
+                                               # row-label tint in tables (table-owned)
+  "#faf9f5": {role: turn-assistant}            # 'Assistant:' boxes pp.62-65, 128-165
+  "#f0eee6": {role: example-box}               # quoted reasoning inside a reply pp.128-133,
+                                               # 163-165; the left-hand box pp.51-59; table tint
+  "#fce5cd": {role: transcript-container}      # activation-oracle box pp.122-123
+  "#efefef": {role: quote-box}                 # its two inner boxes
+  "#f1f3f4": {role: code-block-bg}             # code box pp.212-213
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Every heading style (D86): with no outline to check against, the lines set in
+# them are cross-checked with the contents pages (pp.4-8), which list them all.
+headings:
+  - {size: 16, color: "#000000", level: 2}               # '1 Introduction'
+  - {size: 14, color: "#000000", level: 3}               # '2.1 Introduction'
+  - {size: 14, color: "#455a64", level: 3}               # '2.22 Life science capabilities'
+  - {size: 13, color: "#666666", level: 4}               # '1.1.1 …'
+  - {size: 11, color: "#000000", bold: true, numbered: true, level: 5}   # '1.2.4.1 …'
+
+# No smart-chip vocabulary in this document. meta.yaml chips: {}
+
+document:
+  toc_pages: [4, 5, 6, 7, 8]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  merge_cells_by_fill: true
+  header_rows_by_fill: true
+  cell_fit_breaks: true
+  bubble_page_continuation: true

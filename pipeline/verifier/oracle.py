@@ -525,6 +525,22 @@ def _mark_unflagged_refs(pages: list[dict]) -> None:
                     break
 
 
+def _mark_powers(pages: list[dict]) -> None:
+    """'τ²': printed as a superscript like an orphan ref, but no ref at all."""
+    for p in pages:
+        for s in p["spans"]:
+            if s["zone"] not in ("body", "fnref") or not s["text"].strip().isdigit():
+                continue
+            x0, y0, _, y1 = s["bbox"]
+            base = next((o for o in p["spans"]
+                         if o["zone"] == "body" and norm.POWER_BASE.search(o["text"])
+                         and s["size"] <= 0.7 * o["size"] and abs(x0 - o["bbox"][2]) <= 2
+                         and y0 < o["bbox"][3] and y1 < o["bbox"][3] - 1), None)
+            if base:
+                base["text"] = base["text"].rstrip()
+                s.update(zone="fnref", orphan=True, power=True)
+
+
 def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
     if cache and cache.exists():
         return json.loads(cache.read_text())
@@ -546,6 +562,7 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
     if pdftext.browser_print(doc):
         for p in pages:
             p["browser_print"] = True
+    _mark_powers(pages)
     _mark_unflagged_refs(pages)
     # ADJACENT refs: two markers set back to back ('CyScenarioBench⁷⁸',
     # gemini-4-argon p.34) arrive as ONE superscript span '78'. Where the
@@ -590,7 +607,8 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
         for n in p["footnotes"]:
             if str(n) != "cont":
                 all_defs.setdefault(int(n), pno)
-    page_refs = [{int(s["text"].strip()) for s in p["spans"] if s["zone"] == "fnref"}
+    page_refs = [{int(s["text"].strip()) for s in p["spans"]
+                  if s["zone"] == "fnref" and not s.get("power")}
                  for p in pages]
 
     def cited_later(n: int, pno: int) -> bool:

@@ -1,0 +1,39 @@
+{"page": 2, "status": "clean"}
+{"page": 3, "status": "clean"}
+{"page": 9, "status": "clean"}
+{"page": 10, "status": "clean"}
+{"page": 11, "status": "clean"}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints a stray comma: 'Models that cross the AI R&D-4 capability threshold, must have'", "evidence": "PDF render p.14 = slice = served", "verdict": "source-faithful"}]}
+{"page": 15, "status": "clean"}
+{"page": 16, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints a comma where a full stop belongs: 'misaligned goals in Opus 4.6, Nevertheless, we find it important'", "evidence": "PDF render p.16 = slice = served", "verdict": "source-faithful"}]}
+{"page": 17, "status": "clean"}
+{"page": 18, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF prints 'GPQA Diamond' Sonnet 4.5 as '83.40%' (two decimals; every other value has one or none). All values, bolds and merges in the table checked and match", "evidence": "crop p18-65x64.png vs served <tr>", "verdict": "source-faithful"}]}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 21, "status": "clean"}
+{"page": 22, "status": "clean"}
+{"page": 23, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF labels the figure '[Figure 2.9]' without the letter suffix the other figures carry", "evidence": "PDF render p.23 = served", "verdict": "source-faithful"}]}
+{"page": 24, "status": "clean"}
+{"page": 25, "status": "clean"}
+{"page": 26, "status": "clean"}
+{"page": 27, "status": "clean"}
+{"page": 28, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "Chart colours are duller than the PDF's: the image carries its own ICC colour profile and the extracted PNG has raw pixel values with no profile, so browsers show them as sRGB. Right chart, right caption, all labels intact. Two other images in the card also have a profile of their own and may be off the same way: pp.75 and 125 (not in my range, colours not compared)", "evidence": "bar colours PDF render vs assets/figures/p028-1.png: orange (217,119,87) vs (198,113,82); green (90,178,150) vs (99,166,140); blue (50,109,166) vs (58,96,152). Image xref 300 uses ICCBased 301; the card's other images use ICCBased 8, and the five I sampled match the render exactly", "verdict": "confirmed"}]}
+{"page": 29, "status": "clean"}
+{"page": 30, "status": "clean"}
+{"page": 31, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints '256k bin boundaries represents prompts', 'the “How to run” session' (section) and 'more than the 1,000,000 context window' (the word 'token' is missing)", "evidence": "PDF render p.31 = slice = served", "verdict": "source-faithful"}]}
+{"page": 32, "status": "clean"}
+{"page": 33, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "In both code boxes the last statement ('f1 = 2 * (recall * precision) / ... if recall + precision > 0' + 'else 0') is wrapped by the box edge in the PDF; the page keeps the wrap as a hard line break, so 'else 0' stands on its own line at column 0 (invalid Python if copied). It is what the PDF prints; ' else 0' would not have fitted on either line, so it is a soft wrap, not an authored break", "evidence": "crop p33-65x71.png vs served <pre><code>: '... precision > 0 \\nelse 0 '", "verdict": "uncertain"}, {"severity": "minor", "construct": "list", "desc": "The two bullet boxes look the same in the PDF (blank gap between bullets in both), but the 'Original:' box is served as a tight list (<li>text</li>) and the 'Our fix:' box as a loose one (<li><p>text</p></li>), so spacing differs between them", "evidence": "crops p33-65x371.png and p34-65x66.png vs served.html lists after 'Original:' / 'Our fix:'", "verdict": "confirmed"}]}
+{"page": 34, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF prints the opening bracket of '[Figure 2.18.2.A]' in regular weight and a larger size, the rest of the label bold; page has '[<strong>Figure 2.18.2.A]</strong>', matching", "evidence": "crop p34-65x396.png vs served caption", "verdict": "source-faithful"}]}
+{"page": 35, "status": "clean"}
+{"page": 36, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF text gives Opus 4.6 without tools '68.5% on CharXiv Reasoning'; the chart on p.37 (Figure 2.19.3.C) shows 68.7%", "evidence": "PDF renders p.36 and p.37; page keeps the PDF's 68.5%", "verdict": "source-faithful"}, {"severity": "minor", "construct": "caption", "desc": "PDF labels the only figure of 2.19.2 '[Figure 2.19.2.B]' (no .A exists)", "evidence": "PDF render p.36 = served", "verdict": "source-faithful"}]}
+{"page": 37, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF labels the only figure of 2.19.3 '[Figure 2.19.3.C]' (no .A or .B exists); its Opus 4.6 no-tools bar reads 68.7% against 68.5% in the text on p.36", "evidence": "PDF render p.37 = served", "verdict": "source-faithful"}]}
+{"page": 38, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'We also evaluated pass@k performance for Claude Opus 4.5:' but the table shows Opus 4.6 and 4.5 and its caption says 'Pass@k results for Claude Opus 4.6'", "evidence": "PDF render p.38, crop p38-65x421.png = served", "verdict": "source-faithful"}]}
+{"page": 39, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "Chart image labels two bars 'GPT-5.3 Pro' and 'GPT-5.x Thinking'; the HLE chart on p.42 uses 'GPT-5.2 Pro' and 'GPT-5.2 Thinking'. Possibly a publisher label slip; the right image is shown", "evidence": "crop p39-65x440.png; render p.42", "verdict": "source-faithful"}]}
+{"page": 40, "status": "clean"}
+{"page": 41, "status": "clean"}
+{"page": 42, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'to compile a list of exhaustive answer lists'", "evidence": "PDF render p.42 = slice = served", "verdict": "source-faithful"}]}
+{"page": 43, "status": "clean"}
+{"page": 44, "status": "clean"}
+{"page": 45, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'Claude Opus 4.6 achieved a score of 53.1.%' (extra full stop)", "evidence": "PDF render p.45 = slice = served", "verdict": "source-faithful"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'an F1 score of 92.5%, a 1.4 pp improvement over the best single-agent configuration (91.3%' ; 92.5 - 91.3 is 1.2", "evidence": "PDF render p.45 = slice = served", "verdict": "source-faithful"}]}

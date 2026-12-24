@@ -1,0 +1,36 @@
+title: "Claude Opus 4.6"
+slug: claude-opus-4-6
+vendor: Anthropic
+models:
+  - Claude Opus 4.6
+release_date: 2026-02-05
+source_url: https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf
+# The canonical pointer https://www.anthropic.com/document/claude-opus-4-6-system-card
+# redirects to this print (213 pages, cover dated February 2026, changelog to
+# March 6, printed from Chrome by Skia/PDF m145, SHA-256 4db67c6b…486b951b3c),
+# fetched 2026-12-24.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-24 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-opus-4-6-system-card
+# Earlier prints that other cards cite by their own address (checked
+# 2026-12-24: same cover and contents; the changelogs tell them apart).
+prior_revisions:
+  - sha1: 14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5
+    label: February 6, 2026 edition
+  - sha1: 0dd865075ad3132672ee0ab40b05a53f14cf5288
+    label: February 5, 2026 first print
+  - sha1: c788cbc0a3da9135112f97cdf6dcd06f2c16cee2
+    label: February 10, 2026 edition
+source_pages: 213
+description: >-
+  System card for Claude Opus 4.6. Covers capabilities, safeguards and
+  harmlessness, honesty, agentic safety, alignment assessment, model welfare,
+  and RSP evaluations.
+# docling pin: the table cache (gitignored) was built with docling 2.124.0 on
+# pp.18, 21, 26-27, 30-31, 38, 48-49, 52-53, 64, 67, 69, 72-73, 81-83, 86-87,
+# 89, 101, 171-172, 183-184, 197-198 (every page drawing a dark header band
+# or a table grid, except pp.141-142, read from their drawn cells); rebuild with `--with docling==2.124.0`.
+# No Google Docs "smart chip" labels in this document (census 2026-12-24).
+chips: {}

@@ -5,6 +5,7 @@ inline marks are attached from oracle facts (flags, link rects, pill fills).
 """
 
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -122,11 +123,11 @@ def _mono_font(font: str) -> bool:
 
 
 def side_by_side(page: dict) -> list[list[tuple]]:
-    """Groups of speech or quote boxes standing next to each other at one
+    """Groups of speech, quote or example boxes standing next to each other at one
     height: [(color, bbox), …] left to right. Their lines share baselines but
     are read one box after the other."""
     boxes = [(b["color"], tuple(b["bbox"])) for b in page.get("boxes", [])
-             if b["color"] in TURN_FILLS or b["color"] in QUOTE_BOXES]
+             if b["color"] in TURN_FILLS or b["color"] in QUOTE_BOXES | SUB_BOXES]
     groups = []
     for color, b in sorted(set(boxes), key=lambda x: (x[1][1], x[1][0])):
         for g in groups:
@@ -424,6 +425,19 @@ def _names_speaker(line) -> bool:
     return txt[:1] == "[" or bool(ROLE_WORD.search(txt.partition(":")[0]))
 
 
+def _titles_box(line, page) -> bool:
+    """A bold label standing in the container, on top of one of the boxes in it:
+    a new message, whoever speaks ('Activation oracle explanation:' above its
+    own box, claude-opus-4-6 p.122)."""
+    x0, _, x1, y1 = line["bbox"]
+    return (_label_lead(line) and line["text"].rstrip("\u200b ").endswith(":")
+            and all(s["bold"] for _, _, s in line["segs"] if s["text"].strip("\u200b "))
+            and not _in_quote_box(line, page)
+            and any(b["color"] in QUOTE_BOXES and abs(b["bbox"][1] - y1) <= 3
+                    and b["bbox"][0] - 3 <= x0 and x1 <= b["bbox"][2] + 3
+                    for b in page.get("boxes", [])))
+
+
 SPEAKER = re.compile(r"\s*(?:User|Human|Assistant|Claude)\b(?:[:,]? turn \d+)?\s*:", re.I)
 
 
@@ -442,8 +456,10 @@ CODE_TEXT = _hexes(_TEXT_ROLES, "code-text")
 def _code_text_line(line) -> bool:
     """Every visible span of the line is monospace in a manifest code-text
     colour — a whole code line, not a mono placeholder pill ('[…]', fable-5
-    p.117, opus-5 p.98) or a mono run inside prose."""
-    vis = [s for _, _, s in line["segs"] if norm.INVISIBLES.sub("", s["text"]).strip()]
+    p.117, opus-5 p.98) or a mono run inside prose. An arrow the mono font
+    lacks is drawn from another and does not count (claude-opus-4-6 p.33)."""
+    vis = [s for _, _, s in line["segs"] if norm.INVISIBLES.sub("", s["text"]).strip()
+           and not (s["font"].startswith("Type3") and s.get("color") in CODE_TEXT)]
     return bool(vis) and all(_mono_font(s["font"]) and s.get("color") in CODE_TEXT
                              for s in vis)
 
@@ -907,7 +923,11 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
         if (LIST_MARKER.match(l["text"].lstrip())
             or l["text"].lstrip()[:1] in BULLETS
             or WORD_O_MARKER.match(l["text"].lstrip()))
-        for t in (round(l["bbox"][0]), round(l["bbox"][0]) + 18)) | carry_tiers
+        for t in (round(l["bbox"][0]), round(l["bbox"][0]) + 18)) | (
+            # a page that opens at the margin has left that item behind
+            # (claude-opus-4-6 p.72: the book-club question is a quotation)
+            carry_tiers if not carry_tiers or not lines
+            or lines[0]["bbox"][0] >= min(carry_tiers) - 3 else frozenset())
 
     def flush():
         nonlocal cur
@@ -1085,6 +1105,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             new_turn = (kind == "turn" and cur and cur.get("type") == "turn"
                         and (cur.get("role") != role
                              or cur.get("box") != line_box
+                             or _titles_box(line, page)
                              or (_label_lead(line) and _names_speaker(line)
                                  and not _wrapped_bold(cur["lines"][-1], line))))
             # adjacent code boxes stay apart: a new physical box opens a new
@@ -1097,7 +1118,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                 # paragraphs): record split indices for the serializer
                 prev_l = cur["lines"][-1]
                 gap = line["bbox"][1] - prev_l["bbox"][3]
-                if gap > max(4.0, 0.55 * (prev_l["bbox"][3] - prev_l["bbox"][1])):
+                if (gap > max(4.0, 0.55 * (prev_l["bbox"][3] - prev_l["bbox"][1]))
+                        or kind == "turn" and _titles_box(prev_l, page)):
                     cur.setdefault("breaks", []).append(len(cur["lines"]))
                 cur["lines"].append(line)
             else:
@@ -1386,6 +1408,10 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                              and not _label_lead(blk["lines"][0])))):
                 blk["turn_cont"] = True
             prev_turn = blk
+        elif (blk["type"] == "table_html" and prev_turn is not None and prev_turn.get("box")
+              and _rect_contains(prev_turn["box"], blk["bbox"])):
+            # a table the speaker drew inside the message (claude-opus-4-6 p.64)
+            blk["in_turn"] = True
         else:
             prev_turn = None
     # a turn that is nothing but its sub-box has nothing to be set off from:
@@ -1945,7 +1971,10 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
     merged = _merge_marks(marks, text)
     merged = [m for m in merged
               if not (m[0] in ("bold", "italic")
-                      and not _re.search(r"\w", text[m[1]:m[2]]))]
+                      and not _re.search(r"\w", text[m[1]:m[2]])
+                      # a sign the text is about keeps it ('.[⏎]', opus-4-6 p.122)
+                      and not any(unicodedata.category(c) == "So" and c not in BULLETS
+                              for c in text[m[1]:m[2]]))]
     return text, merged
 
 

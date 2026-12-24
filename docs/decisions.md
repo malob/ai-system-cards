@@ -3035,3 +3035,41 @@ Tests: `test_d93_classes.py`. Experiment 36 has the sweep, and the PDF's own sli
 
 Gate: 0 majors, no acceptances, FN1 minor 1, T1 minor 18, TB2 minor 1, L2 42/42, inventory
 225 pages / 93 figures, seams 0. Mutation 186 / 178 / 180 of 200.
+
+## D94 — Claude Opus 4.6 converted, the third Anthropic card printed from a browser (2026-12-24)
+
+Claude Opus 4.6 (213pp, February 2026, changelog to March 6) is the twenty-fourth document,
+a Chrome print like D92 and D93. Three earlier Google Docs exports are declared as prior
+prints; the February 6 one checked the words and one paragraph. Knobs: the D93 ones and
+`header_rows_by_fill`. Nothing accepted, no dispositions. Classes added, all in shared code:
+
+- **Tables painted as filled cells, no rules** (Table 6.3.10.B, pp.141–142): touching cells
+  under a dark header row are a table, read across pages (`generate/columns.py`). Side-by-side
+  answers may use the example-box tint, and a table's own tinted cells are not answers.
+- **Powers:** a digit raised on a lone Greek letter ('τ²-bench') is part of the name, not a
+  footnote mark, in the converter, FN1, RF1 and L2's headings. A letter the print takes from
+  another font belongs to the word it opens (Table 2.3.A stood a column off, gates passing).
+- **Tables:** a rule drawn between two lines makes two rows (p.26); the same words in two
+  cells each take their own footnote (p.31); a grouped header continues over the page
+  when the widths agree (pp.30→31); a header cell with a footnote is still on its band.
+- **Messages:** a table drawn inside a message stays in it (p.64); a label on top of its own
+  box opens a message, whoever speaks (p.122); boxed narration at the top of the next page
+  ends the transcript (p.66); a code box's lower edge lies inside its message's, so the two
+  halves join over a page (pp.128→129); a code box with no message and no caption beside it
+  is a code box, not a transcript (p.33).
+- **Lists and paragraphs in a print without tags:** an item cut by the page after a full
+  line goes on (pp.121→122); a list typed with '- ' goes on over the page (pp.58→59, 63→64);
+  a list stays tight across a cut (Opus 4.7's p.168, the only other canon that moved);
+  '[…]' alone on a line is set with its neighbours (p.65); a page that opens at the margin
+  has left the last page's list, so its indented paragraph is a quotation (p.72).
+- **Literal marks:** '---' prints as such; '*' in a fence is no emphasis; an arrow from
+  another font does not end a line of code.
+- **Figures** drawn in a colour space of their own carry its profile, pixels unchanged
+  (pp.28, 75: the site showed them duller). Published cards were not re-extracted.
+- **Site:** a long inline code word breaks instead of widening a phone's page.
+
+Tests: `test_d94_classes.py`. Experiment 37 has the sweep, and the PDF's own slips.
+
+Gate: 0 majors, no acceptances, T1 minor 3, L2 55/55, inventory 207 pages / 89 figures,
+seams 0. Mutation 177 / 169 / 171 of 192 (five bold leads missed on table pages or where
+the same words stand in bold nearby, as S1 is written).

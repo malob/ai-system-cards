@@ -184,6 +184,9 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         # ('More below .', p.115; 'actors , but', p.12 — six instances,
         # owner-flagged). Only after a LINK close, where the artifact lives.
         html = re.sub(r"(</a>(?:</[a-z]+>)*)\s+([,.;:)])", r"\1\2", html)
+        # or after a footnote mark inside parentheses ('63.9 (70.0¹²)',
+        # claude-opus-4-6 Table 2.18.A)
+        html = re.sub(r"(</sup>(?:</[a-z]+>)*)\s+\)", r"\1)", html)
         # likewise an opening parenthesis set in its own run, when no run of
         # the table prints a space after one ('( 44% of interviews)',
         # claude-opus-4-7 p.225)
@@ -1077,12 +1080,18 @@ def _promote_filled_header_rows(html: str, bbox: list, oracle_page: dict) -> str
         cx, cy = (s["bbox"][0] + s["bbox"][2]) / 2, (s["bbox"][1] + s["bbox"][3]) / 2
         return any(f[0] - 1 <= cx <= f[2] + 1 and f[1] - 1 <= cy <= f[3] + 1 for f in fills)
 
+    def _runs(cell):
+        # the columns hold no footnote marks ('Other models¹⁰',
+        # claude-opus-4-6 Table 2.18.A)
+        return (_col_runs(_cell_sq(cell), cols)
+                or _col_runs(_cell_sq(re.sub(r"<sup>\[\^\d+\]</sup>", "", cell)), cols))
+
     out = html
     for r in re.findall(r"<tr>.*?</tr>", html, re.S):
         cells = re.findall(r"<(t[dh])([^>]*)>(.*?)</t[hd]>", r, re.S)
         # a repeated label ('Direct request' under both model groups) has
         # several runs: the row is on the band when EVERY run of every cell is
-        cand = [_col_runs(_cell_sq(c), cols) for _, _, c in cells if _cell_sq(c)]
+        cand = [_runs(c) for _, _, c in cells if _cell_sq(c)]
         if not cand or any(not runs or not all(on_band(s) for run in runs for s in run)
                            for runs in cand):
             break
@@ -1121,8 +1130,26 @@ def _header_blobs(hdr_spans: list) -> list:
     return blobs
 
 
+def _joins_next(s, nxt) -> bool:
+    """A letter set in a fallback font at the head of a word ('τ' before
+    '²-bench', claude-opus-4-6 Table 2.3.A) is part of that word."""
+    a, b = s["bbox"], nxt["bbox"]
+    return (len(s["text"]) == 1 and s["text"].isalpha() and s.get("font") != nxt.get("font")
+            and s.get("zone") == nxt.get("zone") and s.get("bold") == nxt.get("bold")
+            and s.get("color") == nxt.get("color") and not nxt["text"][:1].isspace()
+            and abs(b[0] - a[2]) <= 0.3 and b[1] < a[1] and a[3] < b[3])
+
+
 def _table_spans(oracle_page, bbox):
-    for s in oracle_page["spans"]:
+    spans, head = oracle_page["spans"], None
+    for s, nxt in zip(spans, [*spans[1:], None]):
+        if head is not None:
+            s = {**s, "text": head["text"] + s["text"],
+                 "bbox": [head["bbox"][0], *s["bbox"][1:]]}
+            head = None
+        elif nxt is not None and _joins_next(s, nxt):
+            head = s
+            continue
         sb = s["bbox"]
         if (bbox[0] - 3 <= sb[0] and sb[2] <= bbox[2] + 3
                 and bbox[1] - 3 <= sb[1] and sb[3] <= bbox[3] + 3):
@@ -2483,6 +2510,21 @@ def _rehome_across_row_rules(html: str, bbox: list, oracle_page: dict) -> str:
     return out
 
 
+def _cut_at_rules(chain: list, hrules: list) -> list[list]:
+    """The chain in pieces, cut where a drawn rule runs between two lines:
+    those are two rows, however close (claude-opus-4-6 p.26)."""
+    parts = [chain[:1]]
+    for a, b in zip(chain, chain[1:]):
+        mid = (a["bbox"][1] + b["bbox"][1] + b["bbox"][3] + a["bbox"][3]) / 4
+        x = (b["bbox"][0] + b["bbox"][2]) / 2
+        ruled = any(abs(r[1] - mid) < (b["bbox"][1] - a["bbox"][3]) / 2 + 2
+                    and r[0] <= x <= r[2] for r in hrules)
+        if ruled:
+            parts.append([])
+        parts[-1].append(b)
+    return parts
+
+
 def _merge_fragment_rows(html: str, bbox: list, oracle_page: dict) -> str:
     """Docling splits one tall logical row into several <tr>s (welfare
     interview tables: a 4-line question becomes a row + fragment rows, often
@@ -2491,7 +2533,8 @@ def _merge_fragment_rows(html: str, bbox: list, oracle_page: dict) -> str:
     the previous row: merge it into that cell and drop the fragment row."""
     spans = [s for s in _table_spans(oracle_page, bbox)
              if s["text"].strip() and s.get("zone") != "fnref"]
-    chains = _column_chains(spans, oracle_page.get("fills", []))
+    chains = [part for ch in _column_chains(spans, oracle_page.get("fills", []))
+              for part in _cut_at_rules(ch, oracle_page.get("hrules", []))]
     if not chains:
         return html
     rows = re.findall(r"<tr>.*?</tr>", html, re.S)
@@ -2631,8 +2674,15 @@ def _inject_fnrefs(html: str, bbox: list, oracle_page: dict) -> str:
         sup = f"<sup>{n}</sup>" if ref.get("orphan") else f"<sup>[^{n}]</sup>"
         # absorb a stray literal digit docling captured from the superscript
         # ('GDPval-AA 29' -> 'GDPval-AA<sup>[^29]</sup>')
-        pat = re.compile("(" + re.escape(anchor) + r")(\s*" + re.escape(n) + r"\b)?(?![^<]*</sup>)")
-        out, k = pat.subn(lambda m: m.group(1) + sup, out, count=1)
+        # the same words may stand in several cells, each with a ref of its own
+        # ('… subset of 1M 16' twice, claude-opus-4-6 p.31): the first that has
+        # none yet
+        words, digits, end = re.escape(anchor), re.escape(n), r"(?![^<]*</sup>)"
+        for pat in (rf"({words})\s*{digits}\b(?!\s*<sup>){end}", rf"({words})(?!\s*<sup>){end}",
+                    rf"({words})(?:\s*{digits}\b)?{end}"):
+            out, k = re.subn(pat, lambda m: m.group(1) + sup, out, count=1)
+            if k:
+                break
     # a stray literal digit can survive BEHIND a closing tag the absorb
     # above can't see ('<b>X<sup>[^3]</sup></b> 3'): drop it
     out = re.sub(r"(<sup>\[?\^?(\d+)\]?</sup>)((?:</\w+>)*)\s*\2\b", r"\1\3", out)
