@@ -546,6 +546,14 @@ def extract(pdf_path: Path, cache: Path | None = None) -> list[dict]:
         return json.loads(cache.read_text())
     doc = fitz.open(pdf_path)
     pages = [extract_page(doc[i]) for i in range(len(doc))]
+    # the contents' last entries above the first body text are contents, not text
+    for i, p in enumerate(pages):
+        tail = pdftext.contents_tail(doc, i)
+        if tail:
+            p["contents_tail"] = round(tail, 1)
+            p["spans"] = [s for s in p["spans"] if s["bbox"][3] > tail + 0.5]
+            p["links"]["goto"] = [g for g in p["links"]["goto"]
+                                  if (g["rects"][0][1] + g["rects"][0][3]) / 2 > tail]
     # additive OUTLINE key: the PDF's own bookmark entries on each page
     # (title, outline depth, destination y, top-left). Google Docs builds the
     # outline from exactly the heading-styled paragraphs, so a card that opts

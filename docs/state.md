@@ -3,12 +3,13 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-24. **24 cards LIVE**, the newest **Claude Opus 4.6** (D94).
+**Last updated:** 2026-12-24. **25 cards LIVE**, the newest **Claude Sonnet 4.6** (D95).
+The 2026 Anthropic queue is finished.
 **Gemini Helium** follows Google's December 23 edition (D90).
 
 ## Open owner decisions
 
-None. Mistakes the PDF itself prints are published as printed without asking (D92). The backlog below runs under the owner's publishing rules (D88): a card that
+None. Mistakes the PDF itself prints are published as printed without asking (D92). New cards run under the owner's publishing rules (D88): a card that
 passes every check without exceptions, matches its PDF page by page and needed no
 judgment call is published without asking; anything else goes to the owner with a
 preview first, and the next card waits. Corrections that ripple into published cards
@@ -46,11 +47,9 @@ Not yet in the archive, in proposed order:
 1. **Google DeepMind**: nothing queued. The owner passed on the shorter Frontier
    Safety Framework reports (2026-12-22): Gemini 3.7 Flash (41pp, Aug 2026) and
    Gemini 3 Pro (26pp, Nov 2025, before the 2026 cut).
-2. **Anthropic 2026 system cards**, in the owner's order (2026-12-22): Sonnet 4.6
-   (135pp), the last. It is a Chrome print of the Google Doc (producer `Skia/PDF`
-   without 'Google Docs Renderer', creator a Chrome UA), the path of Sonnet 5 (D92),
-   Opus 4.7 (D93), Opus 4.6 (D94) and Gemini Helium's first edition (D86): expect no outline, no useful tags and dropped spaces, and check
-   that first.
+2. **Anthropic 2026 system cards**: none left. The daily check (outside this repo) reports
+   new ones. A browser's print (D92–D95) has no outline, no useful tags and drops spaces:
+   check for that first.
 3. **Out of scope (D79):** pre-2026 documents and RSP policy versions, unless
    compelling; the 9-page adversarial-review excerpts (owner call).
 
@@ -81,10 +80,11 @@ sweeps fanned out to agents.
 | claude-sonnet-5 | — | L1 29 / T1 4 | 24/24 | 141/81 | 36/36 |
 | claude-opus-4-7 | — | FN1 1 / T1 18 / TB2 1 | 42/42 | 225/93 | 67/66 (p.211 disposition) |
 | claude-opus-4-6 | — | T1 3 | 55/55 | 207/89 | 64/61 (notes 14–16 are cited twice) |
+| claude-sonnet-4-6 | — | T1 2 | 36/36 | 131/68 | 38/35 (notes 3, 15 and 18 are cited twice) |
 
-All 24 cards: 0 unsuppressed majors, seams 0 (S4 included). 404 verifier tests,
-70 site tests. Built audit: 9,192 ids, 7,766 fragment links, 3,832 page markers,
-1,740 figures, 1,772 exact assets, 673 links to archived documents, 0 findings.
+All 25 cards: 0 unsuppressed majors, seams 0 (S4 included). 426 verifier tests,
+70 site tests. Built audit: 9,558 ids, 8,094 fragment links, 3,963 page markers,
+1,808 figures, 1,841 exact assets, 707 links to archived documents, 0 findings.
 
 ## Mutation evidence
 
@@ -112,6 +112,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Sonnet 5 | 24 | 192 | 176 | 168 | 173 |
 | Opus 4.7 | 25 | 200 | 186 | 178 | 180 |
 | Opus 4.6 | 24 | 192 | 177 | 169 | 171 |
+| Sonnet 4.6 | 24 | 192 | 167 | 160 | 167 |
 | Gemini 4 Neon | 24 | 192 | 179 | 170 | 173 |
 | Gemini 4 Hydrogen | 24 | 192 | 178 | 170 | 172 |
 | Gemini Helium | 23 | 184 | 175 | 167 | 169 |
@@ -121,6 +122,9 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Opus 4.6 Sabotage Report | 20 | 160 | 143 | 135 | 138 |
 | February 2026 Risk Report | 21 | 168 | 141 | 133 | 147 |
 
+D95 changed the verifier (contents that end mid-page, cropped figures, quotations in items,
+code in notes): Sonnet 4.6's baseline is new, Sonnet 5 and Opus 4.7 hold theirs exactly, and
+the hosted suite replays all 25.
 D94 changed the verifier (powers, fences, lists in code boxes): Opus 4.6's baseline is new,
 Opus 4.7 holds its own on its moved list, and the hosted suite replays all 24.
 D93 changed the verifier (hyphens at line ends, pills beside headings, footnote separators):
@@ -191,13 +195,13 @@ fewer than eight trials where a card has fewer eligible sites.
 The first attempt converted one card but made the human the test suite. The
 rebuild's goal is unattended mechanical conversion followed by bounded,
 evidence-directed review. Read [charter.md](charter.md),
-[decisions.md](decisions.md) (D1…D94),
+[decisions.md](decisions.md) (D1…D95),
 [architecture-roadmap.md](architecture-roadmap.md),
 [verification-contract.md](verification-contract.md), and
 [verification-methodology.md](verification-methodology.md). D78 / experiment
 23 is the most recent system-card onboarding, D79 / experiment 25 the
 risk-document batch, D81 the defects batch that made the PDF's tags settle
-table cells; D94 / experiment 37 the most recent Anthropic one, D86 / experiment 29 the most recent Google DeepMind one (D70–D72 /
+table cells; D95 / experiment 38 the most recent Anthropic one, D86 / experiment 29 the most recent Google DeepMind one (D70–D72 /
 experiment 20 for the template's first card); D66 / experiment 16 and D90 / experiment 33 record how a certified card follows a
 publisher revision (D81 did it twice more). Write regenerated figures over the
 old ones and delete leftovers by explicit name: F3 rejects unexplained files. For a changed corpus, experiment 11 remains the

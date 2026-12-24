@@ -85,7 +85,7 @@ POWER_BASE = re.compile(r"(?<![^\W\d_])[\u0370-\u03ff][\s\u200b]*$")
 OPEN_WORD = re.compile(r"[A-Za-z][-/]$")         # …then U+200B, as pdftext marks it
 OPEN_COMPOUND = re.compile(r"[A-Za-z]-\u200b$")
 OPEN_PATH = re.compile(r"[A-Za-z]/\u200b$")
-COMPOUND_REST = re.compile(r"(?!(?:and|or|to)\b)[a-z]")
+COMPOUND_REST = re.compile(r"(?!(?:and|or|to)\b)[A-Za-z]")
 
 
 def open_compound(prev_line: str, next_line: str) -> bool:

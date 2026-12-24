@@ -104,6 +104,9 @@ jobs:
           - card: anthropic/claude-opus-4-6
             baseline: results-anthropic-claude-opus-4-6.json
             result: mutation-anthropic-claude-opus-4-6.json
+          - card: anthropic/claude-sonnet-4-6
+            baseline: results-anthropic-claude-sonnet-4-6.json
+            result: mutation-anthropic-claude-sonnet-4-6.json
           - card: anthropic/claude-opus-5-6
             baseline: results-anthropic-claude-opus-5-6.json
             result: mutation-anthropic-claude-opus-5-6.json

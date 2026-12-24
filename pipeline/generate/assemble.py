@@ -294,27 +294,48 @@ def _claim_item_paragraphs(blocks: list[dict]) -> None:
     'However, we are only somewhat confident…', p.66 after two sub-bullets;
     owner-approved 2026-12-21). Rendered after the list it split one list in
     two. Sets `in_item` = the item's level; body text sits at the margin, so
-    nothing else shares the indent."""
+    nothing else shares the indent. Quotations between the two paragraphs, and
+    one closing the item at the same indent, are the item's too: a bullet that
+    quotes two stories (claude-sonnet-4-6 p.84)."""
     open_items: list[dict] = []      # the innermost open item of each level
+    quotes: list[dict] = []          # set in from an open item, not claimed yet
+    quote_x0 = None                  # where this item's claimed quotations start
     for b in blocks:
         b.pop("in_item", None)
         b.pop("item_paras", None)
+        b.pop("item_quote", None)
         if b["type"] == "item":
             if open_items and open_items[0].get("quote", False) != b.get("quote", False):
                 open_items = []
             open_items = [i for i in open_items if i["level"] < b["level"]] + [b]
+            quotes, quote_x0 = [], None
             continue
+        if b["type"] == "paragraph" and b.get("quote") and open_items \
+                and not open_items[-1].get("quote"):
+            x0 = b["lines"][0]["bbox"][0]
+            if quote_x0 is not None and abs(x0 - quote_x0) <= 3:
+                b["in_item"], b["item_quote"] = open_items[-1]["level"], True
+                open_items[-1]["item_paras"].append(b)
+                continue
+            if x0 > _item_text_x0(open_items[-1]) + 3:
+                quotes.append(b)
+                continue
         host = None
         if b["type"] == "paragraph" and open_items \
                 and b.get("quote", False) == open_items[-1].get("quote", False):
             x0 = b["lines"][0]["bbox"][0]
             host = next((i for i in reversed(open_items)
                          if abs(_item_text_x0(i) - x0) <= 3), None)
-        if host is None:
-            open_items = []
+        if host is None or quotes and host is not open_items[-1]:
+            open_items, quotes, quote_x0 = [], [], None
             continue
-        b["in_item"] = host["level"]
-        host.setdefault("item_paras", []).append(b)
+        for claimed in quotes + [b]:
+            claimed["in_item"] = host["level"]
+            if claimed is not b:
+                claimed["item_quote"] = True
+            host.setdefault("item_paras", []).append(claimed)
+        if quotes:
+            quote_x0, quotes = quotes[-1]["lines"][0]["bbox"][0], []
         open_items = open_items[:open_items.index(host) + 1]
 
 
@@ -1645,7 +1666,7 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                     and not s.get("super") and t.strip()
                     and line["size"] >= 10):
                 marks.append(("sub", m_start, m_end, None))
-            if (_mono_font(s.get("font", "")) and s["zone"] == "body"
+            if (_mono_font(s.get("font", "")) and s["zone"] in ("body", "fnbody")
                     and (_mostly_mono(line) or not STRAY_MONO.fullmatch(t.strip()))):
                 # monospace span = inline code (RobotoMono in this card) —
                 # but NOT an early-out: a mono span can also be bold and can

@@ -20,7 +20,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -51,6 +51,9 @@ INVENTORY_KEYS = {
 }
 PAGE_EXCLUSION_KEYS = {"page", "kind", "reason", "observation"}
 FIGURE_EXCLUSION_COMMON_KEYS = {"filename", "kind", "reason", "observation"}
+# optional: images the archive shows as the PDF crops them (D95)
+CROPS_KEY = "figure_crops"
+FIGURE_CROP_KEYS = {"filename", "pixels", "reason", "observation"}
 
 
 @dataclass(frozen=True)
@@ -108,6 +111,8 @@ class InventoryAuthority:
     page_exclusions: Mapping[int, tuple[str, str]]
     duplicate_draws: Mapping[str, tuple[str, str]]
     allowed_skips: Mapping[str, str]
+    # filename -> the figure as the PDF shows it: its visible pixels alone
+    crops: Mapping[str, FigureObservation] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -205,6 +210,17 @@ def _source_asset_identity(
     """
     if xref <= 0:
         return "", "", False
+    base, combined = _source_pixmaps(document, xref, smask_xref)
+    base_digest = hashlib.md5(base.samples).hexdigest()
+    if combined is None:
+        return base_digest, base_digest, False
+    return base_digest, hashlib.md5(combined.samples).hexdigest(), True
+
+
+def _source_pixmaps(
+    document: fitz.Document, xref: int, smask_xref: int
+) -> tuple[fitz.Pixmap, fitz.Pixmap | None]:
+    """An image's RGB samples, and the same with its soft mask if it has one."""
     base = fitz.Pixmap(document, xref)
     if base.colorspace is None:
         raise RuntimeError(f"source image xref {xref} has no color space")
@@ -212,17 +228,62 @@ def _source_asset_identity(
         base = fitz.Pixmap(fitz.csRGB, base)
     if base.alpha:
         base = fitz.Pixmap(base, 0)
-    base_digest = hashlib.md5(base.samples).hexdigest()
     if smask_xref <= 0:
-        return base_digest, base_digest, False
+        return base, None
 
     mask = fitz.Pixmap(document, smask_xref)
     if (mask.width, mask.height) != (base.width, base.height) or mask.n != 1:
         raise RuntimeError(
             f"source soft mask xref {smask_xref} has incompatible geometry"
         )
-    combined = fitz.Pixmap(base, mask)
-    return base_digest, hashlib.md5(combined.samples).hexdigest(), True
+    return base, fitz.Pixmap(base, mask)
+
+
+def visible_pixels(
+    page: fitz.Page, bbox: Sequence[float], width: int, height: int
+) -> tuple[int, int, int, int]:
+    """The pixels (left, top, right, bottom) of an image the page's clip shows.
+
+    A Google Docs crop draws the whole raster under a clip inside its box, so
+    the raster holds more than the reader of the PDF sees.
+    """
+    box = fitz.Rect(bbox)
+    clips = [
+        d["scissor"] & box
+        for d in page.get_drawings(extended=True)
+        if d["type"] == "clip"
+        and d["scissor"] in box + (-2, -2, 2, 2)
+        and (d["scissor"] & box).get_area() > 0
+    ]
+    if not clips:
+        return 0, 0, width, height
+    seen = max(clips, key=lambda clip: clip.get_area())
+    return (
+        round((seen.x0 - box.x0) / box.width * width),
+        round((seen.y0 - box.y0) / box.height * height),
+        round((seen.x1 - box.x0) / box.width * width),
+        round((seen.y1 - box.y0) / box.height * height),
+    )
+
+
+def _cropped_figure(source_pdf: str, figure: FigureObservation) -> tuple[list[int], FigureObservation]:
+    """The visible pixel box of a drawn image, and the figure cut to it."""
+    with fitz.open(source_pdf) as document:
+        page = document[figure.page - 1]
+        pixels = visible_pixels(page, figure.bbox, figure.width, figure.height)
+        smask = {int(i[0]): int(i[1] or 0) for i in page.get_images(full=True)}
+        base, combined = _source_pixmaps(document, figure.xref, smask.get(figure.xref, 0))
+        whole = combined or base
+        left, top, right, bottom = pixels
+        samples = whole.samples
+        rows = b"".join(
+            samples[y * whole.stride + left * whole.n : y * whole.stride + right * whole.n]
+            for y in range(top, bottom)
+        )
+    return list(pixels), replace(
+        figure, width=right - left, height=bottom - top,
+        asset_digest=hashlib.md5(rows).hexdigest(),
+    )
 
 
 @lru_cache(maxsize=8)
@@ -479,7 +540,7 @@ def _validate_inventory(
     if document is None:
         return empty, flags
 
-    if set(document) != INVENTORY_KEYS:
+    if set(document) - {CROPS_KEY} != INVENTORY_KEYS:
         flags.extend(
             _authority_pair(
                 "source-inventory-malformed",
@@ -531,7 +592,8 @@ def _validate_inventory(
         return empty, flags
     raw_pages = document.get("page_exclusions")
     raw_figures = document.get("figure_exclusions")
-    if not isinstance(raw_pages, list) or not isinstance(raw_figures, list):
+    raw_crops = document.get(CROPS_KEY, [])
+    if not all(isinstance(value, list) for value in (raw_pages, raw_figures, raw_crops)):
         flags.extend(
             _authority_pair(
                 "source-inventory-malformed",
@@ -693,8 +755,34 @@ def _validate_inventory(
         for name, kind, reason, _ in figure_candidates
         if name not in duplicate_names and kind == "allow-skip"
     }
+    crops: dict[str, FigureObservation] = {}
+    for index, entry in enumerate(raw_crops):
+        name = entry.get("filename") if isinstance(entry, Mapping) else None
+        figure = figure_by_name.get(name) if isinstance(name, str) else None
+        problem, cropped = None, None
+        if not isinstance(entry, Mapping) or set(entry) != FIGURE_CROP_KEYS:
+            problem = "malformed"
+        elif figure is None:
+            problem = "unknown-source-occurrence"
+        elif name in crops:
+            problem = "duplicate-crop"
+        elif not isinstance(entry["reason"], str) or not entry["reason"].strip():
+            problem = "empty-reason"
+        elif entry["observation"] != _figure_evidence(figure):
+            problem = "observation-mismatch"
+        else:
+            pixels, cropped = _cropped_figure(source.source_pdf, figure)
+            if entry["pixels"] != pixels or pixels == [0, 0, figure.width, figure.height]:
+                problem = "crop-not-supported-by-the-page-clip"
+        if problem:
+            flags.append(
+                _flag("F3", figure.page if figure else 0, "figure-crop-stale",
+                      index=index, filename=name, problem=problem)
+            )
+            continue
+        crops[name] = cropped
     return (
-        InventoryAuthority(page_authority, duplicate_authority, skip_authority),
+        InventoryAuthority(page_authority, duplicate_authority, skip_authority, crops),
         flags,
     )
 
@@ -1075,6 +1163,9 @@ def verify(
     """Validate source-bound page/figure authority and extraction claims."""
     source = observe_source(source_pdf)
     authority, inventory_flags = _validate_inventory(source, inventory)
+    if authority.crops:
+        source = replace(source, raw_figures=tuple(
+            authority.crops.get(figure.filename, figure) for figure in source.raw_figures))
     dispositions, page_flags, page_exclusions = verify_page_disposition(
         source, authority, claimed_toc_pages
     )

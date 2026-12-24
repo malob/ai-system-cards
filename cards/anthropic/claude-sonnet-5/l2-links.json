@@ -301,7 +301,7 @@
       "text": "Section 2.2"
     }
   ],
-  "canonical_sections_sha256": "1b7d6789dc0e9ac4bb23980272f650b28750e16855ab40420681c19da0ce2877",
+  "canonical_sections_sha256": "7ffd7f18bc5e3d29d274c9ade92ba2e766ffc29a5e1975de0d6afabde1539fb4",
   "card_id": "anthropic/claude-sonnet-5",
   "exclusions": [
     {
@@ -1461,7 +1461,7 @@
     "02-rsp-evaluations.md": "7106c960228b09286547031c942fab2d8f067645b0eff7a7d2a6559343827d09",
     "03-cyber.md": "5015244e0b7f8f1f578e0a4930d7cb7d393b33ff074ccbb669876999fb9df9d8",
     "04-safeguards-harmlessness.md": "5fb0acf9a6af3934496c86cdda6faf9253d190fb33f2f1dafa4a426837d04c26",
-    "05-agentic-safety.md": "2c7a378830d7715547ddc3ae3c9b466a7f6175593d635ccf23805eb4f4e2fd2a",
+    "05-agentic-safety.md": "d6e1880048f8978b1d43ffef99b398c8763b6478d6db421c2164645fd3699c90",
     "06-alignment.md": "69d47e67f4064311605ffffe21a054bfbabfaa63a47cf0c24f3ef918290045f7",
     "07-model-welfare.md": "5c56b39726dbe90dba99e87cb583bf18adc1d00df85eed2d3c2f32a5ea854d5b",
     "08-capabilities.md": "16923b5efaa664bda672c14a9b866afbe9b4b5bbedc61e60440fc84ff3f84b45",

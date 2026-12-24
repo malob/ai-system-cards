@@ -144,3 +144,51 @@ def clip_text(page, rect) -> str:
             if text.strip():
                 out.append(text)
     return "\n".join(out)
+
+
+def _contents_rows(page) -> tuple[float, bool]:
+    """(bottom of the contents rows this page opens with, whether text
+    follows them). A contents row is a printed line under a link that spans
+    it, whose text ends with the number of the page the link goes to; an entry
+    set on two lines has a link over each and the number on the second."""
+    rows = []
+    for link in page.get_links():
+        if link["kind"] not in (fitz.LINK_GOTO, fitz.LINK_NAMED):
+            continue
+        rect = fitz.Rect(link["from"])
+        number = re.search(r"\s(\d+)$", " " + norm.INVISIBLES.sub(
+            "", clip_text(page, rect)).strip())
+        rows.append((rect, bool(number) and int(number.group(1)) == link.get("page", -1) + 1))
+    if not any(numbered for _, numbered in rows):
+        return 0.0, True
+    end, last, footer = 0.0, True, page.rect.height - 72
+    for y0, y1, x0, x1 in sorted(
+            (l["bbox"][1], l["bbox"][3], l["bbox"][0], l["bbox"][2])
+            for b in page_dict(page)["blocks"] if b["type"] == 0 for l in b["lines"]
+            if norm.INVISIBLES.sub("", "".join(s["text"] for s in l["spans"])).strip()):
+        if y0 >= footer:
+            break
+        mid = (y0 + y1) / 2
+        over = [numbered for r, numbered in rows
+                if r.y0 <= mid <= r.y1 and r.x0 <= x0 + 2 and r.x1 >= x1 - 2]
+        if not over:
+            return end, True
+        if any(over):
+            end, last = max(end, y1), True
+        else:   # an entry's first line of two, or a number that is a slip
+            last = False
+    return end, not last
+
+
+def contents_tail(doc, index: int) -> float:
+    """Where the contents end on a page the body text starts on too
+    (claude-sonnet-4-6 p.7: the last 33 entries, then '1 Introduction'), else 0.
+    The page before must be all contents, so a linked 'Section 12' that opens
+    an ordinary page is never one."""
+    if index < 1:
+        return 0.0
+    end, body = _contents_rows(doc[index])
+    if not (end and body):
+        return 0.0
+    before, mixed = _contents_rows(doc[index - 1])
+    return end if before and not mixed else 0.0

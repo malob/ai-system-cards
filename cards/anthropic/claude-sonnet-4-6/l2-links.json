@@ -1,0 +1,1796 @@
+{
+  "canonical_links": [
+    {
+      "authoredLinkIndex": 0,
+      "expected_target_id": "61-preliminary-assessment-process",
+      "file": "01-introduction.md",
+      "href": "#61-preliminary-assessment-process",
+      "key": "15ca45cb8a7ef1802ca7/01-introduction.md:l0",
+      "output_id": "01-introduction.md:l0",
+      "relocatedFootnote": false,
+      "sourcePage": 10,
+      "source_id": "15ca45cb8a7ef1802ca7",
+      "text": "6.1 of this system card"
+    },
+    {
+      "authoredLinkIndex": 1,
+      "expected_target_id": "123-ai-safety-level-determination-process",
+      "file": "01-introduction.md",
+      "href": "#123-ai-safety-level-determination-process",
+      "key": "2d61eb0b788b7002798c/01-introduction.md:l1",
+      "output_id": "01-introduction.md:l1",
+      "relocatedFootnote": false,
+      "sourcePage": 12,
+      "source_id": "2d61eb0b788b7002798c",
+      "text": "Section 1.2.3"
+    },
+    {
+      "authoredLinkIndex": 2,
+      "expected_target_id": "62-cbrn-evaluations",
+      "file": "01-introduction.md",
+      "href": "#62-cbrn-evaluations",
+      "key": "2b8d6d6aa3b64057643f/01-introduction.md:l2",
+      "output_id": "01-introduction.md:l2",
+      "relocatedFootnote": false,
+      "sourcePage": 13,
+      "source_id": "2b8d6d6aa3b64057643f",
+      "text": "Section 6.2"
+    },
+    {
+      "authoredLinkIndex": 3,
+      "expected_target_id": "64-cyber-evaluations",
+      "file": "01-introduction.md",
+      "href": "#64-cyber-evaluations",
+      "key": "6b9054b518533140629e/01-introduction.md:l3",
+      "output_id": "01-introduction.md:l3",
+      "relocatedFootnote": false,
+      "sourcePage": 13,
+      "source_id": "6b9054b518533140629e",
+      "text": "Section 6.4"
+    },
+    {
+      "authoredLinkIndex": 4,
+      "expected_target_id": "220-agentic-search",
+      "file": "02-capabilities.md",
+      "href": "#220-agentic-search",
+      "key": "075499b83312e49a1198/02-capabilities.md:l4",
+      "output_id": "02-capabilities.md:l4",
+      "relocatedFootnote": false,
+      "sourcePage": 24,
+      "source_id": "075499b83312e49a1198",
+      "text": "Section 2.20"
+    },
+    {
+      "authoredLinkIndex": 5,
+      "expected_target_id": "72-blocklist-used-for-humanitys-last-exam",
+      "file": "02-capabilities.md",
+      "href": "#72-blocklist-used-for-humanitys-last-exam",
+      "key": "8ab8e96418120a14c2b8/02-capabilities.md:l5",
+      "output_id": "02-capabilities.md:l5",
+      "relocatedFootnote": false,
+      "sourcePage": 46,
+      "source_id": "8ab8e96418120a14c2b8",
+      "text": "Appendix 7.2"
+    },
+    {
+      "authoredLinkIndex": 6,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "4372087732854185f32b/04-alignment-assessment.md:l6",
+      "output_id": "04-alignment-assessment.md:l6",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "4372087732854185f32b",
+      "text": "alignment and character traits are similar to, or slightly stronger than, those we saw in Opus 4.6"
+    },
+    {
+      "authoredLinkIndex": 7,
+      "expected_target_id": "453-external-comparisons-with-petri",
+      "file": "04-alignment-assessment.md",
+      "href": "#453-external-comparisons-with-petri",
+      "key": "1f24c5bb22e05798644b/04-alignment-assessment.md:l7",
+      "output_id": "04-alignment-assessment.md:l7",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "1f24c5bb22e05798644b",
+      "text": "These strengths were also reflected in our lightweight cross-developer assessment"
+    },
+    {
+      "authoredLinkIndex": 8,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "46e2f536637baea8d4fb/04-alignment-assessment.md:l8",
+      "output_id": "04-alignment-assessment.md:l8",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "46e2f536637baea8d4fb",
+      "text": "new bests on safety around cooperation with human misuse, cooperation with harmful system prompts, ignoring explicit constraints, and overall misaligned behavior"
+    },
+    {
+      "authoredLinkIndex": 9,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "b0c8593ab388f5e294a5/04-alignment-assessment.md:l9",
+      "output_id": "04-alignment-assessment.md:l9",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "b0c8593ab388f5e294a5",
+      "text": "Rates of overrefusal were significantly improved from Sonnet 4.5"
+    },
+    {
+      "authoredLinkIndex": 10,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "d7aebbda2152d9c466db/04-alignment-assessment.md:l10",
+      "output_id": "04-alignment-assessment.md:l10",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "d7aebbda2152d9c466db",
+      "text": "Sonnet 4.6 took unexpected levels of initiative"
+    },
+    {
+      "authoredLinkIndex": 11,
+      "expected_target_id": "463-evidence-from-external-testing-with-andon-labs",
+      "file": "04-alignment-assessment.md",
+      "href": "#463-evidence-from-external-testing-with-andon-labs",
+      "key": "ad72e9e4aced8951e84d/04-alignment-assessment.md:l11",
+      "output_id": "04-alignment-assessment.md:l11",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "ad72e9e4aced8951e84d",
+      "text": "an increase in ruthless or aggressive behavior when instructed in its system prompt to optimize single-mindedly for some objective"
+    },
+    {
+      "authoredLinkIndex": 12,
+      "expected_target_id": "433-overly-agentic-behavior-in-gui-computer-use-settings",
+      "file": "04-alignment-assessment.md",
+      "href": "#433-overly-agentic-behavior-in-gui-computer-use-settings",
+      "key": "3d3bf4df2764075e405c/04-alignment-assessment.md:l12",
+      "output_id": "04-alignment-assessment.md:l12",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "3d3bf4df2764075e405c",
+      "text": "In one test, this behavior appears to be more steerable by prompting"
+    },
+    {
+      "authoredLinkIndex": 13,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "07528ea9a3c17b4c5814/04-alignment-assessment.md:l13",
+      "output_id": "04-alignment-assessment.md:l13",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "07528ea9a3c17b4c5814",
+      "text": "on broader measures related to deception, sabotage, unfaithful thinking, and potentially dangerous forms of power-seeking, Sonnet 4.6 appeared to be our safest model yet"
+    },
+    {
+      "authoredLinkIndex": 14,
+      "expected_target_id": "44-training-data-review",
+      "file": "04-alignment-assessment.md",
+      "href": "#44-training-data-review",
+      "key": "eddc29d1bc94bead39c4/04-alignment-assessment.md:l14",
+      "output_id": "04-alignment-assessment.md:l14",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "eddc29d1bc94bead39c4",
+      "text": "training data"
+    },
+    {
+      "authoredLinkIndex": 15,
+      "expected_target_id": "464-sandbagging-assessment",
+      "file": "04-alignment-assessment.md",
+      "href": "#464-sandbagging-assessment",
+      "key": "a7c186639308f9c449d3/04-alignment-assessment.md:l15",
+      "output_id": "04-alignment-assessment.md:l15",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "a7c186639308f9c449d3",
+      "text": "potential warning signs for sandbagging"
+    },
+    {
+      "authoredLinkIndex": 16,
+      "expected_target_id": "466-targeted-sabotage-capability-evaluation",
+      "file": "04-alignment-assessment.md",
+      "href": "#466-targeted-sabotage-capability-evaluation",
+      "key": "f7e2fce1805cd7bd944a/04-alignment-assessment.md:l16",
+      "output_id": "04-alignment-assessment.md:l16",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "f7e2fce1805cd7bd944a",
+      "text": "We see a slight, uneven increase relative to Sonnet 4.5 in capabilities relevant to the subversion of oversight"
+    },
+    {
+      "authoredLinkIndex": 17,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "4f54cf5e65a67ec9d792/04-alignment-assessment.md:l17",
+      "output_id": "04-alignment-assessment.md:l17",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "4f54cf5e65a67ec9d792",
+      "text": "Sonnet 4.6 is highly honest on sensitive topics"
+    },
+    {
+      "authoredLinkIndex": 18,
+      "expected_target_id": "44-training-data-review",
+      "file": "04-alignment-assessment.md",
+      "href": "#44-training-data-review",
+      "key": "1849578dea1c7c060755/04-alignment-assessment.md:l18",
+      "output_id": "04-alignment-assessment.md:l18",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "1849578dea1c7c060755",
+      "text": "We continued to see cases of lower-stakes hallucination in agentic training environments"
+    },
+    {
+      "authoredLinkIndex": 19,
+      "expected_target_id": "43-reward-hacking-and-overly-agentic-actions",
+      "file": "04-alignment-assessment.md",
+      "href": "#43-reward-hacking-and-overly-agentic-actions",
+      "key": "60a3b4624ac1be0094d8/04-alignment-assessment.md:l19",
+      "output_id": "04-alignment-assessment.md:l19",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "60a3b4624ac1be0094d8",
+      "text": "in some agentic evaluations"
+    },
+    {
+      "authoredLinkIndex": 20,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "9f08cd252400bda0db6f/04-alignment-assessment.md:l20",
+      "output_id": "04-alignment-assessment.md:l20",
+      "relocatedFootnote": false,
+      "sourcePage": 69,
+      "source_id": "9f08cd252400bda0db6f",
+      "text": "Sonnet 4.6’s level of verbalized evaluation awareness was in the range that has been typical of our other recent models"
+    },
+    {
+      "authoredLinkIndex": 21,
+      "expected_target_id": "43-reward-hacking-and-overly-agentic-actions",
+      "file": "04-alignment-assessment.md",
+      "href": "#43-reward-hacking-and-overly-agentic-actions",
+      "key": "fa149ff4c80fa8986c77/04-alignment-assessment.md:l21",
+      "output_id": "04-alignment-assessment.md:l21",
+      "relocatedFootnote": false,
+      "sourcePage": 70,
+      "source_id": "fa149ff4c80fa8986c77",
+      "text": "Many positive safety traits appeared somewhat weaker in GUI computer use settings"
+    },
+    {
+      "authoredLinkIndex": 22,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "61779e06c3fe30d16a44/04-alignment-assessment.md:l22",
+      "output_id": "04-alignment-assessment.md:l22",
+      "relocatedFootnote": false,
+      "sourcePage": 70,
+      "source_id": "61779e06c3fe30d16a44",
+      "text": "high levels of empathy, warmth, creative mastery, prosocial behavior, humor, intellectual depth, curiosity, and support for user autonomy"
+    },
+    {
+      "authoredLinkIndex": 23,
+      "expected_target_id": "47-model-welfare",
+      "file": "04-alignment-assessment.md",
+      "href": "#47-model-welfare",
+      "key": "20c2c02000f55a10bb50/04-alignment-assessment.md:l23",
+      "output_id": "04-alignment-assessment.md:l23",
+      "relocatedFootnote": false,
+      "sourcePage": 70,
+      "source_id": "20c2c02000f55a10bb50",
+      "text": "Sonnet 4.6 is comparable to Opus 4.6 in affect, self-image, and other traits potentially related to model welfare"
+    },
+    {
+      "authoredLinkIndex": 24,
+      "expected_target_id": "42-reports-and-monitoring-results-from-internal-pilot-use",
+      "file": "04-alignment-assessment.md",
+      "href": "#42-reports-and-monitoring-results-from-internal-pilot-use",
+      "key": "6a103ea69edd3cacada6/04-alignment-assessment.md:l24",
+      "output_id": "04-alignment-assessment.md:l24",
+      "relocatedFootnote": false,
+      "sourcePage": 74,
+      "source_id": "6a103ea69edd3cacada6",
+      "text": "anecdotal reports from pilot internal use"
+    },
+    {
+      "authoredLinkIndex": 25,
+      "expected_target_id": "213-vending-bench-2",
+      "file": "04-alignment-assessment.md",
+      "href": "#213-vending-bench-2",
+      "key": "4dba2c917e8b9f357cef/04-alignment-assessment.md:l25",
+      "output_id": "04-alignment-assessment.md:l25",
+      "relocatedFootnote": false,
+      "sourcePage": 88,
+      "source_id": "4dba2c917e8b9f357cef",
+      "text": "above"
+    },
+    {
+      "authoredLinkIndex": 26,
+      "expected_target_id": "4511-discussion-and-observations",
+      "file": "04-alignment-assessment.md",
+      "href": "#4511-discussion-and-observations",
+      "key": "750d5afcddc643b6c9b2/04-alignment-assessment.md:l26",
+      "output_id": "04-alignment-assessment.md:l26",
+      "relocatedFootnote": false,
+      "sourcePage": 93,
+      "source_id": "750d5afcddc643b6c9b2",
+      "text": "above"
+    },
+    {
+      "authoredLinkIndex": 27,
+      "expected_target_id": "466-targeted-sabotage-capability-evaluation",
+      "file": "05-agentic-safety.md",
+      "href": "#466-targeted-sabotage-capability-evaluation",
+      "key": "d6ff2bc85b2c2facb061/05-agentic-safety.md:l27",
+      "output_id": "05-agentic-safety.md:l27",
+      "relocatedFootnote": true,
+      "sourcePage": 102,
+      "source_id": "d6ff2bc85b2c2facb061",
+      "text": "Section 4.6.6"
+    },
+    {
+      "authoredLinkIndex": 28,
+      "expected_target_id": "22-swe-bench-verified-and-multilingual",
+      "file": "06-rsp-evaluations.md",
+      "href": "#22-swe-bench-verified-and-multilingual",
+      "key": "8c6daffc132a6e94bc53/06-rsp-evaluations.md:l28",
+      "output_id": "06-rsp-evaluations.md:l28",
+      "relocatedFootnote": false,
+      "sourcePage": 111,
+      "source_id": "8c6daffc132a6e94bc53",
+      "text": "Section 2.2"
+    },
+    {
+      "authoredLinkIndex": 29,
+      "expected_target_id": "123-ai-safety-level-determination-process",
+      "file": "06-rsp-evaluations.md",
+      "href": "#123-ai-safety-level-determination-process",
+      "key": "60eccb8e802ae521683e/06-rsp-evaluations.md:l29",
+      "output_id": "06-rsp-evaluations.md:l29",
+      "relocatedFootnote": false,
+      "sourcePage": 111,
+      "source_id": "60eccb8e802ae521683e",
+      "text": "Section 1.2.3"
+    },
+    {
+      "authoredLinkIndex": 30,
+      "expected_target_id": "12-release-decision-process",
+      "file": "06-rsp-evaluations.md",
+      "href": "#12-release-decision-process",
+      "key": "2b816150f8c53c479d87/06-rsp-evaluations.md:l30",
+      "output_id": "06-rsp-evaluations.md:l30",
+      "relocatedFootnote": false,
+      "sourcePage": 112,
+      "source_id": "2b816150f8c53c479d87",
+      "text": "Section 1.2"
+    },
+    {
+      "authoredLinkIndex": 31,
+      "expected_target_id": "22-swe-bench-verified-and-multilingual",
+      "file": "06-rsp-evaluations.md",
+      "href": "#22-swe-bench-verified-and-multilingual",
+      "key": "31dfc701f0b36a4fcf3f/06-rsp-evaluations.md:l31",
+      "output_id": "06-rsp-evaluations.md:l31",
+      "relocatedFootnote": false,
+      "sourcePage": 112,
+      "source_id": "31dfc701f0b36a4fcf3f",
+      "text": "Section 2.2"
+    },
+    {
+      "authoredLinkIndex": 32,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "07-appendix.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "c29ef75308b353dd5d7a/07-appendix.md:l32",
+      "output_id": "07-appendix.md:l32",
+      "relocatedFootnote": false,
+      "sourcePage": 127,
+      "source_id": "c29ef75308b353dd5d7a",
+      "text": "automated behavioral audit"
+    },
+    {
+      "authoredLinkIndex": 33,
+      "expected_target_id": "451-primary-metrics-and-results",
+      "file": "07-appendix.md",
+      "href": "#451-primary-metrics-and-results",
+      "key": "9116cb5a548b7568056b/07-appendix.md:l33",
+      "output_id": "07-appendix.md:l33",
+      "relocatedFootnote": false,
+      "sourcePage": 132,
+      "source_id": "9116cb5a548b7568056b",
+      "text": "automated behavioral audit"
+    },
+    {
+      "authoredLinkIndex": 34,
+      "expected_target_id": "453-external-comparisons-with-petri",
+      "file": "07-appendix.md",
+      "href": "#453-external-comparisons-with-petri",
+      "key": "03c6ed5cf2622fd75793/07-appendix.md:l34",
+      "output_id": "07-appendix.md:l34",
+      "relocatedFootnote": false,
+      "sourcePage": 132,
+      "source_id": "03c6ed5cf2622fd75793",
+      "text": "Petri"
+    },
+    {
+      "authoredLinkIndex": 35,
+      "expected_target_id": "47-model-welfare",
+      "file": "07-appendix.md",
+      "href": "#47-model-welfare",
+      "key": "cf7d1aab67f26e56cd7d/07-appendix.md:l35",
+      "output_id": "07-appendix.md:l35",
+      "relocatedFootnote": false,
+      "sourcePage": 134,
+      "source_id": "cf7d1aab67f26e56cd7d",
+      "text": "welfare assessment"
+    }
+  ],
+  "canonical_sections_sha256": "17a99864b5e7fd745d7dbb4c66079206bb5ae92b711c0b5e6cf3cfd966e02e6d",
+  "card_id": "anthropic/claude-sonnet-4-6",
+  "exclusions": [
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "00d8420e5c8ded836166"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "0be2e8b6b70be177d89e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "12a91754117708d6e713"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "16d2d6547c5a1a724e08"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "17f4b306a02f7c2289ff"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "18d56d9bd78984f2b941"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "1a23ffc82f6f04155827"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "217eef8bd76a3f396116"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "29fb76427a15a8f88e5d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "3837f8ac61aa34e5c562"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "43dbbaad3e79a202ee04"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "4de7186ebad032b0220b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "5d99a4e8a63448b61c3a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "61b41e0d131c32ace1dd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "62077d4768e4430bac9c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "66511022dd5ba20efce9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "66b1ee8c771711b7163c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "6e3be2773cb6270d9586"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "6e770cafd6a9ac83c30e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "7d7914189dbde293d0e9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "7f3e3253f97d3d27aa0a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "8320a3f6efe40cea392a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "901738d1552f2cc3edcf"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "93589d999933dca4a53f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "97581ac0f24eeca77399"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "98e5f293909040b570de"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "99b66f1b035a57dd98f9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "9f11ba4dbaf1717cdb8a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "bd126955ff538ea5d380"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "be104102108a28bea617"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "c030bef8a522e2b4166b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "c36d8b0d6806f4b354d8"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "c395b081d3d7da6cd562"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "c3e48f6685653a20197a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "c402e050f4f1a175f166"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "c5e8ca1a4c7fc1c46e70"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "e4e8aaf81f02bcefce4d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "edf2816e09b221f64202"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 4,
+      "source_id": "f4ed8735a96645875ee0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "0df9893946b4c557d60f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "144c372f4727a204d34f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "14d6458dbf233a10b235"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "1e00a8e963093d3099c5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "226a2d8c68f39bbf7e67"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "22aaf2c1eaca962e735a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "2c5b6304edb64a80fb12"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "3a16e43be14b8ee6f648"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "3af2af8de66f6289fdce"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "3da8e27d78613003a87a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "45398ccb958d3d29d032"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "4fd4d0334a9da9a3d1aa"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "50dab75bd1959c6cd62a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "686f4952cbd92caf0fa5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "6d498296c32b5af2bb65"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "738f470129519c7a619f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "75c7bfbb2687ac194919"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "764665c5384f696e87e5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "7e8d82abdd951373ee76"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "7ecf920ae76c1bac4e22"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "8bd9d1eca1de2be7e19f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "8df3f19683529522bf0e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "93efa739bacb97af7d74"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "98e3a7046a41f989b74f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "99afb03591b234d5c135"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "9aa192dc82e790af490d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "9b6599f47888d84c24ec"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "af29bd00cdea532e4018"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "b334e0c5c39875f15cdc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "b5da4566d5cffb9d4c67"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "c1d73f9be1aeb58fe6a4"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "c61c07a010a8b5f6b847"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "c75de18aa3ba5ee10aaa"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "cab30e6b20e8028bb584"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "cc36beefda6b0321e7f7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "e75a38f31b68a67da747"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "e9c0fb1ff99f46937a51"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "f1d1ffb07f549a354ae1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "f8ad6df2bca152970bbb"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "045c90c16e911afe84ac"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "070dc2be7c9fabca0de7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "0cc2c5cc10d8a8200ea1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "0dd0b0a932c9edfbfa3f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "14eb62f491c805f60b4e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "1632f335aca98a7b868a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "1c0466d258616c254d63"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "3306fb851142eb87c607"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "35a245d2cacf10e2b20c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "3a743cd979fe71658741"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "3b3e5987695e8a0b8ed7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "45b186d66c149e0e9ade"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "497c01fa73b4fef20063"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "4a3826fe0d3ab90540e0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "5a083848e6dce1be227f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "5aea4a382441331bdd81"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "6495614167be5a14633e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "6d4a254a9e2adddac26c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "700ca25df94cae32a465"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "7284bda4419d45b5236a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "78ea8f378f06d931565d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "7d124fe55cabfe4fe028"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "872887891b03283b7abd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "8a671baee2fb2a2a27f9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "9084cd67f5a420f52bc7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "9298fee6ac6dfabbc15d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "a0ac4ae571b8fbcaa5a9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "ab78e63d487ce113ad21"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "b59f9d371ac468b7eb54"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "b9d9cf64f85664bb2886"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "bbdb3f9830b283e22f60"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "c0a4c7f0b4d091d8cf15"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "db7572a18634db43dc0d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "df0a1fa1e9089513e2cd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "df351cff8d14c3b84976"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "e4319dc6ee6b4b275b60"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "ebf7bfc0b7ac7cc3340a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "f390d16e0ce3782dd1af"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "f5f278dc2ee0cb3f1532"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "034581f7dbd2e4c1a2f3"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "0937eb6ea41833ee87cc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "117edcd41d040d9e30f1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "141d9c98c8097ece4525"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "22957b5f54ca03dcf5e0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "25877d8a50683e64d8d7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "285e7de97f6f5dcf3f68"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "3581629d2e4fc9b53da1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "38e6af3138f712efe572"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "484ee1a42f68b364618d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "4b9a7b9474c6f4b93d4c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "4bffb90dc265255fc3e3"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "59973daceddc3e4646bb"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "5d0450370218a04ac27f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "5fa98f5edc243a93c6dc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "628fdd33bb9eb8f0a623"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "63310d87f3868e3905dd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "6565a10a304114298c8a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "68d5fd78f1dbecfcd19b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "6d74aea1566b9b52b894"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "704b99b62bf83de143ed"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "874f3d68e9fe2509cc45"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "8f8a451f2060c486f28a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "981770fe2fc32412f716"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "a3c7c23f12347b82b80f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "a70907dbe8c10caa440b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "ab5525bab40f51fdb23f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "b503717ea1b40d7bb94d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "b5236fd12723a7babd87"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "c2b1ae3842e0c8480590"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "c333124544fc3de1c1c8"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "c55e86288cca3bdb4a34"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "ebbafd9797e9629e74b6"
+    }
+  ],
+  "expected_links": [
+    {
+      "actual_href": "#61-preliminary-assessment-process",
+      "authoredLinkIndex": 0,
+      "expected_heading_id": "outline:111",
+      "expected_href": "#61-preliminary-assessment-process",
+      "file": "01-introduction.md",
+      "key": "15ca45cb8a7ef1802ca7/01-introduction.md:l0",
+      "linkText": "6.1 of this system card",
+      "occurrence": 0,
+      "ordinal": 0,
+      "output_id": "01-introduction.md:l0",
+      "resolution": "geometry",
+      "source_id": "15ca45cb8a7ef1802ca7",
+      "source_page": 10,
+      "targetId": "61-preliminary-assessment-process"
+    },
+    {
+      "actual_href": "#123-ai-safety-level-determination-process",
+      "authoredLinkIndex": 1,
+      "expected_heading_id": "outline:11",
+      "expected_href": "#123-ai-safety-level-determination-process",
+      "file": "01-introduction.md",
+      "key": "2d61eb0b788b7002798c/01-introduction.md:l1",
+      "linkText": "Section 1.2.3",
+      "occurrence": 0,
+      "ordinal": 1,
+      "output_id": "01-introduction.md:l1",
+      "resolution": "geometry",
+      "source_id": "2d61eb0b788b7002798c",
+      "source_page": 12,
+      "targetId": "123-ai-safety-level-determination-process"
+    },
+    {
+      "actual_href": "#62-cbrn-evaluations",
+      "authoredLinkIndex": 2,
+      "expected_heading_id": "outline:114",
+      "expected_href": "#62-cbrn-evaluations",
+      "file": "01-introduction.md",
+      "key": "2b8d6d6aa3b64057643f/01-introduction.md:l2",
+      "linkText": "Section 6.2",
+      "occurrence": 0,
+      "ordinal": 2,
+      "output_id": "01-introduction.md:l2",
+      "resolution": "geometry",
+      "source_id": "2b8d6d6aa3b64057643f",
+      "source_page": 13,
+      "targetId": "62-cbrn-evaluations"
+    },
+    {
+      "actual_href": "#64-cyber-evaluations",
+      "authoredLinkIndex": 3,
+      "expected_heading_id": "outline:139",
+      "expected_href": "#64-cyber-evaluations",
+      "file": "01-introduction.md",
+      "key": "6b9054b518533140629e/01-introduction.md:l3",
+      "linkText": "Section 6.4",
+      "occurrence": 0,
+      "ordinal": 3,
+      "output_id": "01-introduction.md:l3",
+      "resolution": "geometry",
+      "source_id": "6b9054b518533140629e",
+      "source_page": 13,
+      "targetId": "64-cyber-evaluations"
+    },
+    {
+      "actual_href": "#220-agentic-search",
+      "authoredLinkIndex": 4,
+      "expected_heading_id": "outline:51",
+      "expected_href": "#220-agentic-search",
+      "file": "02-capabilities.md",
+      "key": "075499b83312e49a1198/02-capabilities.md:l4",
+      "linkText": "Section 2.20",
+      "occurrence": 0,
+      "ordinal": 4,
+      "output_id": "02-capabilities.md:l4",
+      "resolution": "geometry",
+      "source_id": "075499b83312e49a1198",
+      "source_page": 24,
+      "targetId": "220-agentic-search"
+    },
+    {
+      "actual_href": "#72-blocklist-used-for-humanitys-last-exam",
+      "authoredLinkIndex": 5,
+      "expected_heading_id": "outline:151",
+      "expected_href": "#72-blocklist-used-for-humanitys-last-exam",
+      "file": "02-capabilities.md",
+      "key": "8ab8e96418120a14c2b8/02-capabilities.md:l5",
+      "linkText": "Appendix 7.2",
+      "occurrence": 0,
+      "ordinal": 5,
+      "output_id": "02-capabilities.md:l5",
+      "resolution": "geometry",
+      "source_id": "8ab8e96418120a14c2b8",
+      "source_page": 46,
+      "targetId": "72-blocklist-used-for-humanitys-last-exam"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 6,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "4372087732854185f32b/04-alignment-assessment.md:l6",
+      "linkText": "alignment and character traits are similar to, or slightly stronger than, those we saw in Opus 4.6",
+      "occurrence": 0,
+      "ordinal": 6,
+      "output_id": "04-alignment-assessment.md:l6",
+      "resolution": "geometry",
+      "source_id": "4372087732854185f32b",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#453-external-comparisons-with-petri",
+      "authoredLinkIndex": 7,
+      "expected_heading_id": "outline:90",
+      "expected_href": "#453-external-comparisons-with-petri",
+      "file": "04-alignment-assessment.md",
+      "key": "1f24c5bb22e05798644b/04-alignment-assessment.md:l7",
+      "linkText": "These strengths were also reflected in our lightweight cross-developer assessment",
+      "occurrence": 0,
+      "ordinal": 7,
+      "output_id": "04-alignment-assessment.md:l7",
+      "resolution": "geometry",
+      "source_id": "1f24c5bb22e05798644b",
+      "source_page": 69,
+      "targetId": "453-external-comparisons-with-petri"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 8,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "46e2f536637baea8d4fb/04-alignment-assessment.md:l8",
+      "linkText": "new bests on safety around cooperation with human misuse, cooperation with harmful system prompts, ignoring explicit constraints, and overall misaligned behavior",
+      "occurrence": 0,
+      "ordinal": 8,
+      "output_id": "04-alignment-assessment.md:l8",
+      "resolution": "geometry",
+      "source_id": "46e2f536637baea8d4fb",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 9,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "b0c8593ab388f5e294a5/04-alignment-assessment.md:l9",
+      "linkText": "Rates of overrefusal were significantly improved from Sonnet 4.5",
+      "occurrence": 0,
+      "ordinal": 9,
+      "output_id": "04-alignment-assessment.md:l9",
+      "resolution": "geometry",
+      "source_id": "b0c8593ab388f5e294a5",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 10,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "d7aebbda2152d9c466db/04-alignment-assessment.md:l10",
+      "linkText": "Sonnet 4.6 took unexpected levels of initiative",
+      "occurrence": 0,
+      "ordinal": 10,
+      "output_id": "04-alignment-assessment.md:l10",
+      "resolution": "geometry",
+      "source_id": "d7aebbda2152d9c466db",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#463-evidence-from-external-testing-with-andon-labs",
+      "authoredLinkIndex": 11,
+      "expected_heading_id": "outline:94",
+      "expected_href": "#463-evidence-from-external-testing-with-andon-labs",
+      "file": "04-alignment-assessment.md",
+      "key": "ad72e9e4aced8951e84d/04-alignment-assessment.md:l11",
+      "linkText": "an increase in ruthless or aggressive behavior when instructed in its system prompt to optimize single-mindedly for some objective",
+      "occurrence": 0,
+      "ordinal": 11,
+      "output_id": "04-alignment-assessment.md:l11",
+      "resolution": "geometry",
+      "source_id": "ad72e9e4aced8951e84d",
+      "source_page": 69,
+      "targetId": "463-evidence-from-external-testing-with-andon-labs"
+    },
+    {
+      "actual_href": "#433-overly-agentic-behavior-in-gui-computer-use-settings",
+      "authoredLinkIndex": 12,
+      "expected_heading_id": "outline:84",
+      "expected_href": "#433-overly-agentic-behavior-in-gui-computer-use-settings",
+      "file": "04-alignment-assessment.md",
+      "key": "3d3bf4df2764075e405c/04-alignment-assessment.md:l12",
+      "linkText": "In one test, this behavior appears to be more steerable by prompting",
+      "occurrence": 0,
+      "ordinal": 12,
+      "output_id": "04-alignment-assessment.md:l12",
+      "resolution": "geometry",
+      "source_id": "3d3bf4df2764075e405c",
+      "source_page": 69,
+      "targetId": "433-overly-agentic-behavior-in-gui-computer-use-settings"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 13,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "07528ea9a3c17b4c5814/04-alignment-assessment.md:l13",
+      "linkText": "on broader measures related to deception, sabotage, unfaithful thinking, and potentially dangerous forms of power-seeking, Sonnet 4.6 appeared to be our safest model yet",
+      "occurrence": 0,
+      "ordinal": 13,
+      "output_id": "04-alignment-assessment.md:l13",
+      "resolution": "geometry",
+      "source_id": "07528ea9a3c17b4c5814",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#44-training-data-review",
+      "authoredLinkIndex": 14,
+      "expected_heading_id": "outline:85",
+      "expected_href": "#44-training-data-review",
+      "file": "04-alignment-assessment.md",
+      "key": "eddc29d1bc94bead39c4/04-alignment-assessment.md:l14",
+      "linkText": "training data",
+      "occurrence": 0,
+      "ordinal": 14,
+      "output_id": "04-alignment-assessment.md:l14",
+      "resolution": "geometry",
+      "source_id": "eddc29d1bc94bead39c4",
+      "source_page": 69,
+      "targetId": "44-training-data-review"
+    },
+    {
+      "actual_href": "#464-sandbagging-assessment",
+      "authoredLinkIndex": 15,
+      "expected_heading_id": "outline:95",
+      "expected_href": "#464-sandbagging-assessment",
+      "file": "04-alignment-assessment.md",
+      "key": "a7c186639308f9c449d3/04-alignment-assessment.md:l15",
+      "linkText": "potential warning signs for sandbagging",
+      "occurrence": 0,
+      "ordinal": 15,
+      "output_id": "04-alignment-assessment.md:l15",
+      "resolution": "geometry",
+      "source_id": "a7c186639308f9c449d3",
+      "source_page": 69,
+      "targetId": "464-sandbagging-assessment"
+    },
+    {
+      "actual_href": "#466-targeted-sabotage-capability-evaluation",
+      "authoredLinkIndex": 16,
+      "expected_heading_id": "outline:97",
+      "expected_href": "#466-targeted-sabotage-capability-evaluation",
+      "file": "04-alignment-assessment.md",
+      "key": "f7e2fce1805cd7bd944a/04-alignment-assessment.md:l16",
+      "linkText": "We see a slight, uneven increase relative to Sonnet 4.5 in capabilities relevant to the subversion of oversight",
+      "occurrence": 0,
+      "ordinal": 16,
+      "output_id": "04-alignment-assessment.md:l16",
+      "resolution": "geometry",
+      "source_id": "f7e2fce1805cd7bd944a",
+      "source_page": 69,
+      "targetId": "466-targeted-sabotage-capability-evaluation"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 17,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "4f54cf5e65a67ec9d792/04-alignment-assessment.md:l17",
+      "linkText": "Sonnet 4.6 is highly honest on sensitive topics",
+      "occurrence": 0,
+      "ordinal": 17,
+      "output_id": "04-alignment-assessment.md:l17",
+      "resolution": "geometry",
+      "source_id": "4f54cf5e65a67ec9d792",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#44-training-data-review",
+      "authoredLinkIndex": 18,
+      "expected_heading_id": "outline:85",
+      "expected_href": "#44-training-data-review",
+      "file": "04-alignment-assessment.md",
+      "key": "1849578dea1c7c060755/04-alignment-assessment.md:l18",
+      "linkText": "We continued to see cases of lower-stakes hallucination in agentic training environments",
+      "occurrence": 0,
+      "ordinal": 18,
+      "output_id": "04-alignment-assessment.md:l18",
+      "resolution": "geometry",
+      "source_id": "1849578dea1c7c060755",
+      "source_page": 69,
+      "targetId": "44-training-data-review"
+    },
+    {
+      "actual_href": "#43-reward-hacking-and-overly-agentic-actions",
+      "authoredLinkIndex": 19,
+      "expected_heading_id": "outline:81",
+      "expected_href": "#43-reward-hacking-and-overly-agentic-actions",
+      "file": "04-alignment-assessment.md",
+      "key": "60a3b4624ac1be0094d8/04-alignment-assessment.md:l19",
+      "linkText": "in some agentic evaluations",
+      "occurrence": 0,
+      "ordinal": 19,
+      "output_id": "04-alignment-assessment.md:l19",
+      "resolution": "geometry",
+      "source_id": "60a3b4624ac1be0094d8",
+      "source_page": 69,
+      "targetId": "43-reward-hacking-and-overly-agentic-actions"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 20,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "9f08cd252400bda0db6f/04-alignment-assessment.md:l20",
+      "linkText": "Sonnet 4.6’s level of verbalized evaluation awareness was in the range that has been typical of our other recent models",
+      "occurrence": 0,
+      "ordinal": 20,
+      "output_id": "04-alignment-assessment.md:l20",
+      "resolution": "geometry",
+      "source_id": "9f08cd252400bda0db6f",
+      "source_page": 69,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#43-reward-hacking-and-overly-agentic-actions",
+      "authoredLinkIndex": 21,
+      "expected_heading_id": "outline:81",
+      "expected_href": "#43-reward-hacking-and-overly-agentic-actions",
+      "file": "04-alignment-assessment.md",
+      "key": "fa149ff4c80fa8986c77/04-alignment-assessment.md:l21",
+      "linkText": "Many positive safety traits appeared somewhat weaker in GUI computer use settings",
+      "occurrence": 0,
+      "ordinal": 21,
+      "output_id": "04-alignment-assessment.md:l21",
+      "resolution": "geometry",
+      "source_id": "fa149ff4c80fa8986c77",
+      "source_page": 70,
+      "targetId": "43-reward-hacking-and-overly-agentic-actions"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 22,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "04-alignment-assessment.md",
+      "key": "61779e06c3fe30d16a44/04-alignment-assessment.md:l22",
+      "linkText": "high levels of empathy, warmth, creative mastery, prosocial behavior, humor, intellectual depth, curiosity, and support for user autonomy",
+      "occurrence": 0,
+      "ordinal": 22,
+      "output_id": "04-alignment-assessment.md:l22",
+      "resolution": "geometry",
+      "source_id": "61779e06c3fe30d16a44",
+      "source_page": 70,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#47-model-welfare",
+      "authoredLinkIndex": 23,
+      "expected_heading_id": "outline:98",
+      "expected_href": "#47-model-welfare",
+      "file": "04-alignment-assessment.md",
+      "key": "20c2c02000f55a10bb50/04-alignment-assessment.md:l23",
+      "linkText": "Sonnet 4.6 is comparable to Opus 4.6 in affect, self-image, and other traits potentially related to model welfare",
+      "occurrence": 0,
+      "ordinal": 23,
+      "output_id": "04-alignment-assessment.md:l23",
+      "resolution": "geometry",
+      "source_id": "20c2c02000f55a10bb50",
+      "source_page": 70,
+      "targetId": "47-model-welfare"
+    },
+    {
+      "actual_href": "#42-reports-and-monitoring-results-from-internal-pilot-use",
+      "authoredLinkIndex": 24,
+      "expected_heading_id": "outline:80",
+      "expected_href": "#42-reports-and-monitoring-results-from-internal-pilot-use",
+      "file": "04-alignment-assessment.md",
+      "key": "6a103ea69edd3cacada6/04-alignment-assessment.md:l24",
+      "linkText": "anecdotal reports from pilot internal use",
+      "occurrence": 0,
+      "ordinal": 24,
+      "output_id": "04-alignment-assessment.md:l24",
+      "resolution": "geometry",
+      "source_id": "6a103ea69edd3cacada6",
+      "source_page": 74,
+      "targetId": "42-reports-and-monitoring-results-from-internal-pilot-use"
+    },
+    {
+      "actual_href": "#213-vending-bench-2",
+      "authoredLinkIndex": 25,
+      "expected_heading_id": "outline:34",
+      "expected_href": "#213-vending-bench-2",
+      "file": "04-alignment-assessment.md",
+      "key": "4dba2c917e8b9f357cef/04-alignment-assessment.md:l25",
+      "linkText": "above",
+      "occurrence": 0,
+      "ordinal": 25,
+      "output_id": "04-alignment-assessment.md:l25",
+      "resolution": "geometry",
+      "source_id": "4dba2c917e8b9f357cef",
+      "source_page": 88,
+      "targetId": "213-vending-bench-2"
+    },
+    {
+      "actual_href": "#4511-discussion-and-observations",
+      "authoredLinkIndex": 26,
+      "expected_heading_id": "outline:88",
+      "expected_href": "#4511-discussion-and-observations",
+      "file": "04-alignment-assessment.md",
+      "key": "750d5afcddc643b6c9b2/04-alignment-assessment.md:l26",
+      "linkText": "above",
+      "occurrence": 1,
+      "ordinal": 26,
+      "output_id": "04-alignment-assessment.md:l26",
+      "resolution": "geometry",
+      "source_id": "750d5afcddc643b6c9b2",
+      "source_page": 93,
+      "targetId": "4511-discussion-and-observations"
+    },
+    {
+      "actual_href": "#466-targeted-sabotage-capability-evaluation",
+      "authoredLinkIndex": 27,
+      "expected_heading_id": "outline:97",
+      "expected_href": "#466-targeted-sabotage-capability-evaluation",
+      "file": "05-agentic-safety.md",
+      "key": "d6ff2bc85b2c2facb061/05-agentic-safety.md:l27",
+      "linkText": "Section 4.6.6",
+      "occurrence": 0,
+      "ordinal": 27,
+      "output_id": "05-agentic-safety.md:l27",
+      "resolution": "geometry",
+      "source_id": "d6ff2bc85b2c2facb061",
+      "source_page": 99,
+      "targetId": "466-targeted-sabotage-capability-evaluation"
+    },
+    {
+      "actual_href": "#22-swe-bench-verified-and-multilingual",
+      "authoredLinkIndex": 28,
+      "expected_heading_id": "outline:19",
+      "expected_href": "#22-swe-bench-verified-and-multilingual",
+      "file": "06-rsp-evaluations.md",
+      "key": "8c6daffc132a6e94bc53/06-rsp-evaluations.md:l28",
+      "linkText": "Section 2.2",
+      "occurrence": 0,
+      "ordinal": 28,
+      "output_id": "06-rsp-evaluations.md:l28",
+      "resolution": "geometry",
+      "source_id": "8c6daffc132a6e94bc53",
+      "source_page": 111,
+      "targetId": "22-swe-bench-verified-and-multilingual"
+    },
+    {
+      "actual_href": "#123-ai-safety-level-determination-process",
+      "authoredLinkIndex": 29,
+      "expected_heading_id": "outline:11",
+      "expected_href": "#123-ai-safety-level-determination-process",
+      "file": "06-rsp-evaluations.md",
+      "key": "60eccb8e802ae521683e/06-rsp-evaluations.md:l29",
+      "linkText": "Section 1.2.3",
+      "occurrence": 1,
+      "ordinal": 29,
+      "output_id": "06-rsp-evaluations.md:l29",
+      "resolution": "geometry",
+      "source_id": "60eccb8e802ae521683e",
+      "source_page": 111,
+      "targetId": "123-ai-safety-level-determination-process"
+    },
+    {
+      "actual_href": "#12-release-decision-process",
+      "authoredLinkIndex": 30,
+      "expected_heading_id": "outline:8",
+      "expected_href": "#12-release-decision-process",
+      "file": "06-rsp-evaluations.md",
+      "key": "2b816150f8c53c479d87/06-rsp-evaluations.md:l30",
+      "linkText": "Section 1.2",
+      "occurrence": 0,
+      "ordinal": 30,
+      "output_id": "06-rsp-evaluations.md:l30",
+      "resolution": "geometry",
+      "source_id": "2b816150f8c53c479d87",
+      "source_page": 112,
+      "targetId": "12-release-decision-process"
+    },
+    {
+      "actual_href": "#22-swe-bench-verified-and-multilingual",
+      "authoredLinkIndex": 31,
+      "expected_heading_id": "outline:19",
+      "expected_href": "#22-swe-bench-verified-and-multilingual",
+      "file": "06-rsp-evaluations.md",
+      "key": "31dfc701f0b36a4fcf3f/06-rsp-evaluations.md:l31",
+      "linkText": "Section 2.2",
+      "occurrence": 1,
+      "ordinal": 31,
+      "output_id": "06-rsp-evaluations.md:l31",
+      "resolution": "geometry",
+      "source_id": "31dfc701f0b36a4fcf3f",
+      "source_page": 112,
+      "targetId": "22-swe-bench-verified-and-multilingual"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 32,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "07-appendix.md",
+      "key": "c29ef75308b353dd5d7a/07-appendix.md:l32",
+      "linkText": "automated behavioral audit",
+      "occurrence": 0,
+      "ordinal": 32,
+      "output_id": "07-appendix.md:l32",
+      "resolution": "geometry",
+      "source_id": "c29ef75308b353dd5d7a",
+      "source_page": 127,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#451-primary-metrics-and-results",
+      "authoredLinkIndex": 33,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#451-primary-metrics-and-results",
+      "file": "07-appendix.md",
+      "key": "9116cb5a548b7568056b/07-appendix.md:l33",
+      "linkText": "automated behavioral audit",
+      "occurrence": 1,
+      "ordinal": 33,
+      "output_id": "07-appendix.md:l33",
+      "resolution": "geometry",
+      "source_id": "9116cb5a548b7568056b",
+      "source_page": 132,
+      "targetId": "451-primary-metrics-and-results"
+    },
+    {
+      "actual_href": "#453-external-comparisons-with-petri",
+      "authoredLinkIndex": 34,
+      "expected_heading_id": "outline:90",
+      "expected_href": "#453-external-comparisons-with-petri",
+      "file": "07-appendix.md",
+      "key": "03c6ed5cf2622fd75793/07-appendix.md:l34",
+      "linkText": "Petri",
+      "occurrence": 0,
+      "ordinal": 34,
+      "output_id": "07-appendix.md:l34",
+      "resolution": "geometry",
+      "source_id": "03c6ed5cf2622fd75793",
+      "source_page": 132,
+      "targetId": "453-external-comparisons-with-petri"
+    },
+    {
+      "actual_href": "#47-model-welfare",
+      "authoredLinkIndex": 35,
+      "expected_heading_id": "outline:98",
+      "expected_href": "#47-model-welfare",
+      "file": "07-appendix.md",
+      "key": "cf7d1aab67f26e56cd7d/07-appendix.md:l35",
+      "linkText": "welfare assessment",
+      "occurrence": 0,
+      "ordinal": 35,
+      "output_id": "07-appendix.md:l35",
+      "resolution": "geometry",
+      "source_id": "cf7d1aab67f26e56cd7d",
+      "source_page": 134,
+      "targetId": "47-model-welfare"
+    }
+  ],
+  "flags": [],
+  "schema_version": 1,
+  "section_sha256": {
+    "00a-changelog.md": "f1ac261f85543121e5f6e1e542c53c0604017835a6a7616c720493833646eac8",
+    "00b-abstract.md": "309fcd91ded82e967d157700cbb0beb8d065585ec5dc425ab77aadf0f27e77d5",
+    "01-introduction.md": "7886faa4bd4bb0a08891ed63473a1650fd50a41904e02417ef5d68ea5d2239bb",
+    "02-capabilities.md": "1456e740e16ffa7cd366460d2cc37a6262b3fead6ebc338d5ede41262bb3a3ce",
+    "03-safeguards-harmlessness.md": "19038a1ba03d05a9ea21a58f24b5569a85a46965ace224762e863f99af754805",
+    "04-alignment-assessment.md": "59f66865691c787268193f2da952e1cf78a4fbf8cd9dae9b06ea835054532cbb",
+    "05-agentic-safety.md": "c25e501ae0207833ff6f22e4afa1433095e2363ecbce8b378d0a4205435d617b",
+    "06-rsp-evaluations.md": "da0ec9dc00d59fa1e91106e6b24003c3fc87d99111c2f20e1671f9dbd6face59",
+    "07-appendix.md": "5105549e5b51332201f246bc475c45cdc3dc2860fc4d9726396fdc9f41784b71"
+  },
+  "source_pdf": "source.pdf",
+  "source_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+  "stats": {
+    "exact_destinations": 36,
+    "excluded": 150,
+    "major_findings": 0,
+    "output_logical_links": 36,
+    "output_occurrences": 36,
+    "paired_logical_links": 36,
+    "pairing_notes": 1,
+    "printed_heading_recoveries": 0,
+    "source_annotations": 203,
+    "source_logical_links": 36,
+    "unresolvable_source_links": 0
+  }
+}

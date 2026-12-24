@@ -555,9 +555,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 continue
             body = blk.get("lead", "") + body
             if blk.get("in_item") is not None:
-                # a further paragraph of the list item above it
-                out.append(q + ("   " if q else "    ") * (blk["in_item"] + 1)
-                           + inline_marker + body + "\n")
+                # a further paragraph of the list item above it, or a
+                # quotation inside that item
+                if q and not blk.get("item_quote"):
+                    out.append(q + "   " * (blk["in_item"] + 1) + inline_marker + body + "\n")
+                else:
+                    out.append("    " * (blk["in_item"] + 1) + q + inline_marker + body + "\n")
             else:
                 out.append(q + body + "\n")
         elif t == "item":
@@ -693,6 +696,16 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                         or bool(re.match(r"\d{1,2}[.)][\s​]+\S", t)))
             item_brks = {i for i in range(1, len(blk["lines"]))
                          if _item_lead(blk["lines"][i])}
+            # a line set left of the item's own marker has left the list ('[...]'
+            # under the system prompt's bullets, claude-sonnet-4-6 p.82)
+            item_x = None
+            for i, l in enumerate(blk["lines"]):
+                if i in item_brks or i == 0 and _item_lead(l):
+                    item_x = l["bbox"][0]
+                elif item_x is not None and l["bbox"][0] < item_x - 6:
+                    if l.get("pno") == blk["lines"][i - 1].get("pno"):
+                        item_brks.add(i)
+                    item_x = None
             brks = sorted(set(blk.get("breaks", [])) | set(geo) | item_brks)
             idxs = [0] + brks + [len(blk["lines"])]
             # a GEOMETRY-merged multi-page bubble (stitch page_breaks_multi):

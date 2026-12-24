@@ -1,0 +1,66 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-24 signal census (pymupdf span/fill
+# probe over all 135 pages) + page-render inspection of the ambiguous signals
+# (pp.7, 15-30, 38-43, 53-72, 82-84, 97-102, 134-135).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE: printed from Chrome (Skia/PDF m145) instead of exported by Google Docs:
+# no PDF outline and no table, paragraph, list or heading tags (D86, D92, D93).
+
+card: anthropic/claude-sonnet-4-6
+status: >-
+  roles seeded mechanically 2026-12-24; verified against page renders; closure
+  rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1a1a1a": {role: body, note: paste-artifact}   # §2.12 finance prose, pp.23-27
+  "#1155cc": {role: link}                      # 66 pages
+  "#666666": {role: heading}                   # gray 13pt section headings, 54 pages
+  "#1d1c1d": {role: body, note: paste-artifact}   # pp.11, 12, 35
+  "#444444": {role: body, note: paste-artifact}   # two table captions, pp.24, 25
+  "#455a64": {role: body, note: paste-artifact}   # the 2.21 heading, p.49
+  "#188038": {role: code-text}                 # inline code p.91; blocklist pp.134-135
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 27 pages
+  "#f3f3f3": {role: table-header-text}         # same, sub-header row p.43
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, p.134
+
+fills:
+  "#30302e": {role: table-header-fill, exclude: true}   # dark header rows
+  "#434343": {role: table-header-fill, exclude: true}   # same, pp.18, 102
+  "#2e3436": {role: table-header-fill, exclude: true}   # same, p.24
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # model sub-header rows
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # '[…]' marks pp.82-84
+  "#f3f3f3": {role: transcript-container}      # prompt box p.16; system prompt p.82
+  "#e2decf": {role: turn-user}                 # 'User:' boxes p.83
+  "#faf9f5": {role: turn-assistant}            # 'Assistant:' boxes pp.83-84
+  "#f0eee6": {role: example-box}               # quoted reasoning inside a reply p.83;
+                                               # row-label tint in tables (table-owned)
+  "#f1f3f4": {role: code-block-bg}             # code box pp.134-135
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Every heading style (D86): with no outline to check against, the lines set in
+# them are cross-checked with the contents pages (pp.4-7), which list them all.
+headings:
+  - {size: 16, color: "#000000", level: 2}               # '2 Capabilities'
+  - {size: 14, color: "#000000", level: 3}               # '2.1 Introduction …'
+  - {size: 14, color: "#455a64", level: 3}               # '2.21 Healthcare …'
+  - {size: 13, color: "#666666", level: 4}               # '1.1.1 …'
+  - {size: 13, color: "#000000", bold: true, numbered: true, level: 4}   # '2.19.1 GMMLU results'
+  - {size: 11, color: "#000000", bold: true, numbered: true, level: 5}   # '1.2.5.1 …'
+
+# No smart-chip vocabulary in this document. meta.yaml chips: {}
+
+document:
+  toc_pages: [4, 5, 6]           # site generates its own TOC; excluded. The last
+                                 # entries sit on p.7 above '1 Introduction' and
+                                 # are recognised as such (D95)
+  page_number_footer: bottom-right bare integer, excluded
+  merge_cells_by_fill: true
+  header_rows_by_fill: true
+  cell_fit_breaks: true
+  bubble_page_continuation: true

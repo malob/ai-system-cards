@@ -74,6 +74,12 @@ def _own_profile(img: Image.Image, xref: int) -> bytes | None:
     return icc if max(ImageStat.Stat(ImageChops.difference(img, shown)).mean) > 1 else None
 
 
+# images shown as the PDF crops them: declared in the source inventory, whose
+# gate reads the visible pixels from the PDF itself (D95)
+inventory = CARD / "source-inventory.json"
+crops = {c["filename"]: c["pixels"] for c in
+         (json.loads(inventory.read_text()).get("figure_crops", []) if inventory.exists() else [])}
+
 mapping = {}
 counters = {}
 i = 0
@@ -96,6 +102,8 @@ while i < len(rows):
         img = img.convert("RGBA")
         img.putalpha(alpha)
         i += 1
+    if dst.name in crops:
+        img = img.crop(crops[dst.name])
     img.save(dst, **({"icc_profile": icc} if icc else {}))
     mapping.setdefault(str(page), []).append(dst.name)
     i += 1

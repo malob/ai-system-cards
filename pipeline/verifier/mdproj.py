@@ -313,6 +313,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
         body_text = re.sub(r"<br\s*/?>", " ", body_text, flags=re.I)  # line breaks in a note
         body_text = RE_AUTOLINK.sub(r"\1", body_text)
         body_text = re.sub(r"</?[bi]>", "", body_text)   # emphasis Markdown cannot set
+        body_text = re.sub(r"(?<![\\`])`(?!`)", "", body_text)   # inline code (sonnet-4-6 fn 32)
         body_text = re.sub(r"(?m)^\s*[-*+][ \t]+", " ", body_text)  # list markers in defs
         n = int(m.group(1))
         sec.fn_defs[n] = _strip_sentinels(body_text)
@@ -416,7 +417,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
         # masked a dropped one (ST1 mutation recall 2/8 on gemini-4-carbon)
         return "‌" + m.group(1)
     seg = re.sub(r"^#{1,6}\s+(.*)$", heading, seg, flags=re.M)
-    seg = re.sub(r"^(?:>[ \t]?)+", "", seg, flags=re.M)      # blockquotes, nested too
+    seg = re.sub(r"^[ \t]*(?:>[ \t]?)+", "", seg, flags=re.M)   # blockquotes, nested too, in items too
     # unordered bullets: require same-line whitespace so a LONE "-" line (the
     # CA-01 artifact class!) is NOT consumed — it must surface as an extra token.
     # Records list items (ST1) and ordered items by line shape.
