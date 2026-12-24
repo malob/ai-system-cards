@@ -26,7 +26,7 @@ process rules. `docs/` holds the design notes and decision log.
 ## Where this is headed
 
 The D35 question — one shared pipeline vs per-document pipelines — now has a
-twenty-one-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
+twenty-two-document answer: **Claude Fable 5 & Claude Mythos 5** (317pp), **Claude Opus 5**
 (198pp), **Risk Report: August 2026** (186pp), **Claude Fable 5.1 & Claude
 Mythos 5.1** (212pp), **Claude Opus 5.5** (230pp), and Google DeepMind's **Gemini 4
 Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70–D71),
@@ -36,13 +36,13 @@ Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76)
 Hydrogen Safety & Security Report** (78pp, `google-deepmind/gemini-4-hydrogen`, D85), **Gemini Helium Safety & Security
 Report** (81pp, `google-deepmind/gemini-helium`, D86, first printed from a browser; its December 23
 edition is an ordinary export, D90),
-**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78), **Claude Haiku 5.5** (144pp, D87), **Claude Sonnet 5.5** (148pp, D88), **Claude Opus 4.8** (246pp, D89) and **Claude Mythos Preview** (245pp, D91) all convert through the shared pipeline,
+**Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78), **Claude Haiku 5.5** (144pp, D87), **Claude Sonnet 5.5** (148pp, D88), **Claude Opus 4.8** (246pp, D89), **Claude Mythos Preview** (245pp, D91) and **Claude Sonnet 5** (146pp, D92, printed from a browser) all convert through the shared pipeline,
 and so do five Anthropic risk documents (D79): the December
 2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos
 Preview Alignment Risk Update** (59pp), the **Claude Opus 4.6 Sabotage Risk Report** (53pp)
 and the **February 2026 Risk Report** (106pp, its July 8 revision). Per-document config supplies manifest roles, section stubs, and narrowly
 scoped grammar knobs; generalization fixes live as classes in `pipeline/`, never as
-document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79, D84–D91). The Gemini card is the first
+document-instance patches (D38–D48, D62, D67–D68, D70–D71, D75–D79, D84–D92). The Gemini card is the first
 DIFFERENT VENDOR and visual grammar (Google Sans, unnumbered style-tier headings,
 light header bands, bold `Figure N:` captions, fully ruled tables) — but the SAME
 producer (Skia/PDF Google Docs Renderer), so a different producer remains
@@ -182,6 +182,9 @@ env CARD=anthropic/claude-opus-4-8 uv run --with pymupdf python pipeline/verifie
 env CARD=anthropic/claude-mythos-preview uv run --with pymupdf python pipeline/generate/run.py --all
 env CARD=anthropic/claude-mythos-preview uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
 
+env CARD=anthropic/claude-sonnet-5 uv run --with pymupdf python pipeline/generate/run.py --all
+env CARD=anthropic/claude-sonnet-5 uv run --with pymupdf python pipeline/verifier/calibrate.py WORKTREE
+
 # the five D79 risk documents, same two commands each
 for c in alignment-risk-update-2026-12 aird-risk-update-2026-12 \
          alignment-risk-update-claude-mythos-preview \
@@ -200,7 +203,7 @@ and seams in parallel, then runs the production renderer tests and clean build.
 uv run --python 3.12 --with 'pymupdf==1.28.2' python pipeline/verify_release.py
 ```
 
-All twenty-one gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
+All twenty-two gates pass at **0 unsuppressed majors**, and each has a 0-seam baseline.
 The five risk documents' exact acceptances are seam classes only (aird Table 5.A
 pp.30–31 ×2, Sabotage Table 6.A pp.31–32, February repeated header pp.11–12 ×2);
 every card's current typed minors are in docs/state.md. The figures below describe
@@ -275,7 +278,7 @@ event stream; stale, malformed, or incomplete artifacts fail closed.
 
 **Regression scope is the target plus every non-target certified document.** For the
 current corpus, a shared-pipeline change therefore requires regenerating and gating
-all twenty-one documents. Each non-target's `sections/` must remain byte-identical (`git
+all twenty-two documents. Each non-target's `sections/` must remain byte-identical (`git
 diff`) unless a PDF-verified fidelity improvement intentionally moves its canon: the
 owner approves those in general (D81) — check every moved hunk against the PDF, revert
 any that is not better, and report them before a deploy. This regression net has repeatedly caught real cross-document damage.
@@ -386,7 +389,7 @@ table task and not a mandate to automate editorial decisions.
    a separate workflow literal. Record the publisher's pointers as `canonical_urls`
    (every `anthropic.com/<doc-slug>` that redirects to these bytes; required for a
    CDN-hosted source, `[]` if none) and, when other cards cite an earlier print, its
-   SHA-1 under `prior_revisions`: links between archived documents open the
+   SHA-1 under `prior_revisions` (look for them among `inventory.md`'s unresolved prints, D92): links between archived documents open the
    archive's pages from these facts and the bytes' SHA-1 (D80; step 6 checks them).
 2. **Census the signals** (pymupdf probe over all pages: text colors, fill colors,
    fonts, per-page counts) and author `style-manifest.yaml`: every recurring hex gets a
@@ -414,6 +417,9 @@ table task and not a mandate to automate editorial decisions.
    without 'Google Docs Renderer') has no outline and no tags beyond links and figures: leave
    out `heading_source` and `tagged_tables`, and give every heading style a `headings:` tier,
    which L2 then reads its heading inventory from (D86).
+   A tier can require `bold: true` and `numbered: true` (a heading in body type) and take its
+   depth from the printed number with `level: number` (D92). An earlier Google Docs export of
+   the same document, if one is still online, is an independent check of words and headings.
 3. Extract candidate observations: oracle (auto-cached per-document on first run), page renders
    (`pdftoppm -png -r 150 source.pdf extracted/pages/p`), figures (`pdfimages -p -png`
    + `extract_figures.py` — note the `-p`), docling tables (`tables.py <pages>` with
@@ -481,7 +487,7 @@ table task and not a mandate to automate editorial decisions.
    its final canon and needs its own row in `.github/workflows/mutations.yml` (the one
    per-card workflow literal). Compare each class with the sibling cards' baselines: a class
    far below them means a gate is blind to this source, not that the card is clean (D86). Then run the two agent sweeps (latest rulebooks: Anthropic system
-   cards `docs/experiments/34-mythos-preview-sweep/rulebook.md`; Anthropic risk documents
+   cards `docs/experiments/34-mythos-preview-sweep/rulebook.md`, or `docs/experiments/35-sonnet-5-sweep/rulebook.md` for a browser print; Anthropic risk documents
    `docs/experiments/25-risk-batch-sweep/rulebook.md`; Google DeepMind cards
    `docs/experiments/29-gemini-helium-sweep/rulebook.md`) to convergence.
 8. Verify the production preview: the hash-bound article-DOM lane must preserve every

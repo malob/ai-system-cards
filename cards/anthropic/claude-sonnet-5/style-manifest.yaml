@@ -1,0 +1,68 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-24 signal census (pymupdf span/fill/
+# stroke probe over all 146 pages) + page-render inspection of the ambiguous
+# signals (pp.15, 26, 37, 41, 59, 64, 69-73, 84, 95, 114-115, 121, 145-146).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE: the ordinary Anthropic template, but printed from Chrome (Skia/PDF
+# m150) instead of exported by Google Docs: no PDF outline and no table,
+# paragraph, list or heading tags (D86), so `headings:` declares every heading
+# style and `tagged_tables` cannot apply.
+
+card: anthropic/claude-sonnet-5
+status: >-
+  roles seeded mechanically 2026-12-24; verified against page renders; closure
+  rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 67 pages
+  "#0b57d0": {role: link}                      # fn 3's arXiv link, p.59
+  "#666666": {role: heading}   # gray 13pt section headings, 69 pages
+  "#188038": {role: code-text}                 # green RobotoMono: pp.116-117, blocklists
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#121212": {role: body, note: paste-artifact}   # 23 pages
+  "#1d1c1d": {role: body, note: paste-artifact}   # caption body p.114, p.15
+  "#222222": {role: body, note: paste-artifact}   # thinking text p.73
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 20 pages
+  "#faf9f5": {role: table-header-text}         # header text on #141413, pp.37-38, 115
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, pp.145-146
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # dark header rows
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # surface / model sub-header rows
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint
+  "#f3f3f3": {role: table-cell-bg, exclude: true}       # N/A cells pp.37-52
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 [bracketed] redactions and
+                                                        # narration, pp.72-73, 84, 95
+  "#faf9f5": {role: transcript-container}   # prompt / review boxes pp.69-70, 'Assistant:'
+                                            # boxes pp.72-73, 84, 95
+  "#f0eee6": {role: example-box}            # monospace thinking sub-boxes, same pages
+  "#fff9c4": {role: page-furniture, exclude: true}   # pale highlight left on 'system card', p.69
+  "#fdfdfc": {role: page-furniture, exclude: true}   # patch behind ProgramBench's first line, p.121
+  "#f1f3f4": {role: code-block-bg}          # appendix 9.1-9.2 blocklist boxes pp.145-146
+  "#f8f8f8": {role: inline-code-bg}         # one blocklist line, p.146
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Every heading style (D86): with no outline to check against, the lines set in
+# them are cross-checked with the contents pages (pp.4-8), which list them all.
+headings:
+  - {size: 16, color: "#000000", level: 2}               # '1 Introduction'
+  - {size: 14, color: "#000000", level: 3}               # '1.1 Training data and process'
+  # gray 13pt is both '1.1 …' (§1) and '2.1.1 …'; black 13pt is §6's '6.1.1 …'
+  - {size: 13, color: "#666666", level: number}
+  - {size: 13, color: "#000000", level: number}
+  - {size: 11, color: "#000000", bold: true, numbered: true, level: 5}   # '2.1.2.1 On autonomy risks'
+
+# No smart-chip vocabulary in this document. meta.yaml chips: {}
+
+document:
+  toc_pages: [5, 6, 7, 8]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63/D65): one drawn fill under a non-empty cell
+  # that also covers an empty neighbour proves colspan/rowspan
+  merge_cells_by_fill: true

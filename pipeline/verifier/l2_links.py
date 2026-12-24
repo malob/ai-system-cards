@@ -317,8 +317,10 @@ def _outline(doc) -> tuple[OutlineItem, ...]:
     return tuple(items)
 
 
-def _heading_tiers(manifest: Path) -> list[tuple[float, str, bool, int]]:
-    """(size, colour, italic, level) of the card's reviewed heading styles."""
+def _heading_tiers(manifest: Path) -> list[dict]:
+    """The card's reviewed heading styles: size, colour and level, and whether
+    the style is italic, or bold and numbered ('2.3.1.1 …' in body type).
+    Level 0 is `level: number`: the depth of the printed section number."""
     if not manifest.exists():
         return []
     block = re.search(r"^headings:\n((?:[ \t]+.*\n)+)", manifest.read_text(), re.M)
@@ -326,8 +328,9 @@ def _heading_tiers(manifest: Path) -> list[tuple[float, str, bool, int]]:
     for row in re.finditer(r"^  - \{(.*)\}", block.group(1) if block else "", re.M):
         kv = {k: v.strip().strip('"') for k, v in
               re.findall(r'(\w+):\s*("[^"]*"|[^,}]+)', row.group(1))}
-        tiers.append((float(kv["size"]), kv["color"], kv.get("italic") == "true",
-                      int(kv["level"])))
+        tiers.append({"size": float(kv["size"]), "color": kv["color"],
+                      "level": 0 if kv["level"] == "number" else int(kv["level"]),
+                      **{k: kv.get(k) == "true" for k in ("italic", "bold", "numbered")}})
     return tiers
 
 
@@ -338,25 +341,32 @@ def _printed_outline(doc, tiers) -> tuple[OutlineItem, ...]:
     the Markdown under test; the contents page checks it (`_contents`)."""
     rows = []       # [level, page, y0, y1, title]
     for pidx in range(1, doc.page_count):       # the cover is not an article page
-        prev = None
+        prev = style = None
         for block in pdftext.page_dict(doc[pidx])["blocks"]:
             for line in block.get("lines", []):
                 spans = [s for s in line["spans"] if s["text"].strip()]
                 styles = {(round(s["size"] * 2) / 2, f"#{s['color']:06x}",
                            bool(s.get("flags", 0) & 2) or "Italic" in s.get("font", ""))
                           for s in spans}
-                level = next((lv for size, color, italic, lv in tiers
-                              if styles == {(size, color, italic)}), None)
-                if level is None:
+                bold = all(s.get("flags", 0) & 16 or "Bold" in s.get("font", "")
+                           for s in spans)
+                number = re.match(r"(\d+(?:\.\d+)*)\.?\s+\S",
+                                  "".join(s["text"] for s in spans).strip("\u200b "))
+                depth = number.group(1).count(".") + 2 if number else 2
+                tier = next((t for t in tiers
+                             if styles == {(t["size"], t["color"], t["italic"])}
+                             and (bold or not t["bold"])
+                             and (depth >= 4 or not t["numbered"])), None)
+                if tier is None:
                     prev = None
                     continue
                 y0, y1 = line["bbox"][1], line["bbox"][3]
                 text = "".join(s["text"] for s in spans)
-                if prev and prev[0] == level and abs(y0 - prev[3]) < 0.5 * (y1 - y0):
+                if prev and tier is style and abs(y0 - prev[3]) < 0.5 * (y1 - y0):
                     prev[4] = f"{prev[4].rstrip()} {text}"
                     prev[3] = y1
                     continue
-                prev = [level, pidx + 1, y0, y1, text]
+                prev, style = [tier["level"] or depth, pidx + 1, y0, y1, text], tier
                 rows.append(prev)
     items, ancestors = [], {}
     for ordinal, (level, page, y0, _, title) in enumerate(rows):
@@ -366,13 +376,24 @@ def _printed_outline(doc, tiers) -> tuple[OutlineItem, ...]:
     return tuple(items)
 
 
-def _contents(doc, annotations) -> tuple[tuple[int, str], ...]:
+def _toc_pages(manifest: Path) -> set[int]:
+    m = manifest.exists() and re.search(r"^\s*toc_pages:\s*\[([^\]]*)\]",
+                                        manifest.read_text(), re.M)
+    return {int(x) for x in m.group(1).split(",") if x.strip()} if m else set()
+
+
+def _contents(doc, annotations, toc_pages=()) -> tuple[tuple[int, str], ...]:
     """(destination page, title) of every contents-page entry: an internal
-    link over 'Title …… 12'."""
+    link over 'Title …… 12', or on a contents page over 'Title 12' where 12
+    is the page it goes to."""
     entries = []
     for a in annotations:
         m = re.fullmatch(r"(.+?)[\s.]*\.{4}[\s.]*\d+", a.anchor)
         if m and a.dest_page:
+            entries.append((a.dest_page, m.group(1).strip()))
+            continue
+        m = a.page in toc_pages and re.fullmatch(r"(.+?)\s+(\d+)", a.anchor)
+        if m and int(m.group(2)) == a.dest_page:
             entries.append((a.dest_page, m.group(1).strip()))
     return tuple(entries)
 
@@ -440,8 +461,9 @@ def _load_source_cached(path_text: str, source_hash: str) -> SourceModel:
         annotations = _source_annotations(doc, source_hash, lines)
         contents = ()
         if not outline:
-            outline = _printed_outline(doc, _heading_tiers(path.parent / "style-manifest.yaml"))
-            contents = _contents(doc, annotations)
+            manifest = path.parent / "style-manifest.yaml"
+            outline = _printed_outline(doc, _heading_tiers(manifest))
+            contents = _contents(doc, annotations, _toc_pages(manifest))
     finally:
         doc.close()
     return SourceModel(str(path.resolve()), source_hash, heights, lines, outline,

@@ -95,6 +95,9 @@ jobs:
           - card: anthropic/claude-mythos-preview
             baseline: results-anthropic-claude-mythos-preview.json
             result: mutation-anthropic-claude-mythos-preview.json
+          - card: anthropic/claude-sonnet-5
+            baseline: results-anthropic-claude-sonnet-5.json
+            result: mutation-anthropic-claude-sonnet-5.json
           - card: anthropic/claude-opus-5-6
             baseline: results-anthropic-claude-opus-5-6.json
             result: mutation-anthropic-claude-opus-5-6.json

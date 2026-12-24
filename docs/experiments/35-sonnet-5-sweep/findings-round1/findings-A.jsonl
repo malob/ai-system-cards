@@ -1,0 +1,34 @@
+{"page": 2, "status": "clean"}
+{"page": 3, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "The full stop after 'previous Sonnet models' is bold in the PDF (a stray bold period between two regular sentences) and regular in the conversion.", "evidence": "PDF span at x195 y235 is Lora-Bold '.'; served <p> has plain 'previous Sonnet models. On automated'", "verdict": "confirmed"}]}
+{"page": 4, "status": "clean"}
+{"page": 9, "status": "clean"}
+{"page": 10, "status": "clean"}
+{"page": 11, "status": "clean"}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "clean"}
+{"page": 15, "status": "clean"}
+{"page": 16, "status": "clean"}
+{"page": 17, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "Caption of Figure 2.2.4.A says it shows 'Long-form virology tasks, VCT, and Synthesis Screening Evasion evaluation results.' but the PDF prints only the 'Long-form virology tasks' chart; no VCT or synthesis-screening panel exists.", "evidence": "p-017.png shows one image; conversion has the same one image and the caption verbatim", "verdict": "source-faithful"}]}
+{"page": 18, "status": "clean"}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 21, "status": "clean"}
+{"page": 22, "status": "clean"}
+{"page": 23, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "Caption of Figure 2.2.5.2.A says 'across five resource conditions (see Details)' but the document has no part called 'Details'.", "evidence": "p-023.png and served caption agree", "verdict": "source-faithful"}]}
+{"page": 24, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "The closing parenthesis is inside the link text: 'our most recent Risk Report)' followed by a full stop outside it.", "evidence": "p-024.png shows ')' blue and underlined; md '[our most recent Risk Report)](…)' matches", "verdict": "source-faithful"}]}
+{"page": 25, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "The last paragraph of 2.3.2 has a line break in the PDF after 'the most recent direct evaluation of a frontier model against it.'; 'Similarly, we did not compile AECI…' starts a new line. The conversion runs the two on as one paragraph with no break.", "evidence": "Line ends at x=470pt of a 540pt column and 'Similarly,' is only 46pt wide, so it would have fitted: looks like a deliberate return. No extra vertical space, so no separate paragraph; words are intact.", "verdict": "uncertain"}]}
+{"page": 26, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "Caption of Table 2.3.3.A says 'All recent models cross rule-out thresholds for all except one evaluation', but in the table Claude Sonnet 5 also misses the 40-hour marks for the Kernel task (284.52× vs 300×) and Time Series Forecasting (5.80 vs <5.3).", "evidence": "crop p26-70x300.png; every table value matches the served <tr>s", "verdict": "source-faithful"}]}
+{"page": 27, "status": "clean"}
+{"page": 28, "status": "clean"}
+{"page": 29, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "Printed number disagreement: 'cyber capabilities of Sonnet 5 … not as strong as those of Opus 4.8 and substantially lower than that of Mythos 5' ('that' for 'those').", "evidence": "p-029.png, slice identical", "verdict": "source-faithful"}]}
+{"page": 30, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "Printed pronoun slip: 'The model is given a vulnerable build of V8 and a patch that fixes them.' ('them' has no plural antecedent in the sentence).", "evidence": "p-030.png, slice identical; footnote 1 reference and body verified in served.html", "verdict": "source-faithful"}]}
+{"page": 31, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "The ExploitBench results are a table but the PDF labels them '[Figure 3.2.1.A]'.", "evidence": "crop p31-70x205.png; every value matches the served <tr>s", "verdict": "source-faithful"}]}
+{"page": 32, "status": "clean"}
+{"page": 33, "status": "clean"}
+{"page": 34, "status": "clean"}
+{"page": 35, "status": "clean"}
+{"page": 36, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "Printed syntax slip: 'results for both the core model alone (…) and as the model with a near-final version of Sonnet 5’s claude.ai system prompt' (stray 'as').", "evidence": "p-036.png, slice identical", "verdict": "source-faithful"}]}
+{"page": 37, "status": "clean"}
+{"page": 38, "status": "clean"}
+{"page": 39, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "Straight quotes around \"n/a\" in the Figure 4.1.3.A caption where the rest of the document uses curly quotes; the conversion keeps them.", "evidence": "PDF text layer and md both have U+0022", "verdict": "source-faithful"}]}

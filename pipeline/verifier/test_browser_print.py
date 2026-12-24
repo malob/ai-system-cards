@@ -119,7 +119,7 @@ class PrintedOutlineTests(unittest.TestCase):
 
     def test_contents_entries_lose_their_leaders(self):
         def ann(text, page):
-            return SimpleNamespace(anchor=text, dest_page=page)
+            return SimpleNamespace(anchor=text, dest_page=page, page=2)
         self.assertEqual(((7, "2.1 Model Training"),), l2_links._contents(None, [
             ann("2.1 Model Training" + "." * 40 + "6", 7), ann("Section 2", 7)]))
 

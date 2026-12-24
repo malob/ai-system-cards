@@ -121,6 +121,9 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             # Treutlein 2026 (conversation)' at its link)
             if not (t.get("from_tags") or t.get("grid_ordered")):
                 html = _repair_rotation(html, t["bbox"], oracle_page)
+                synth = not TAGGED_TABLES and _synthesize_ruled_table(oracle_page, t["bbox"])
+                if synth:
+                    html = _rows_from_grid(html, synth["html"])
             # AFTER rotation: the pp.78/80 label-cell split (an extra cell
             # per row) is produced by the earlier repairs, not raw docling
             html = _merge_overflow_cells(html, t["bbox"], oracle_page)
@@ -373,6 +376,30 @@ def _reorder_from_grid(doc_html: str, grid_html: str) -> tuple[str | None, bool]
     if not changed:
         return None, True
     return "<table><tbody>" + "".join(out) + "</tbody></table>", True
+
+
+def _rows_from_grid(doc_html: str, grid_html: str) -> str:
+    """Docling read a body row's words into the wrong cells ('5 89%' | '(± 5%)'
+    | 'Claude Mythos N/A', claude-sonnet-5 p.42): a row of plain cells holding
+    exactly the characters of one drawn row, in other cells, takes the drawn
+    cells, unless that empties one (rules drawn short: risk-report-2026-02
+    p.106). Header rows stay docling's: a drawn row can hold two of them."""
+    import html as _h
+    fold = lambda x: sorted(_cell_sq(_INVISIBLE.sub("", _h.unescape(re.sub(r"<[^>]+>", " ", x)))))
+    rx = r"<td>(.*?)</td>"
+    drawn = [re.findall(rx, r, re.S) for r in re.findall(r"<tr>.*?</tr>", grid_html, re.S)]
+    for row in re.findall(r"<tr>.*?</tr>", doc_html, re.S):
+        cells = re.findall(rx, row, re.S)
+        if "<th" in row or "span=" in row or "<" in "".join(cells):
+            continue
+        same = [g for g in drawn if len(g) == len(cells)
+                and fold(" ".join(g)) == fold(" ".join(cells))]
+        if (len(same) == 1 and doc_html.count(row) == 1
+                and [fold(c) for c in same[0]] != [fold(c) for c in cells]
+                and sum(not fold(c) for c in same[0]) == sum(not fold(c) for c in cells)):
+            doc_html = doc_html.replace(row, "<tr>" + "".join(
+                f"<td>{_INVISIBLE.sub('', c).strip()}</td>" for c in same[0]) + "</tr>")
+    return doc_html
 
 
 def _synthesize_ruled_table(oracle_page: dict, region: list | None = None) -> dict | None:
@@ -3069,7 +3096,10 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                             # mid-cell ('Voter Suppression scenario' 11pt |
                             # '(median campaign…)' 9pt; '(Helpful-only)'
                             # 10pt) — hard break, no reflow test needed
-                            elif inst.get("size", 0) <= prev_inst.get("size", 0) - 0.5:
+                            # — and so is the return to full size ('(single
+                            # agent)' | '86.6', claude-sonnet-5 p.115)
+                            elif (inst.get("size", 0) <= prev_inst.get("size", 0) - 0.5
+                                  or inst.get("size", 0) >= prev_inst.get("size", 0) + 1.5):
                                 tier_breaks.append(len(pieces))
                             # INTENTIONAL stack vs width wrap (D42, p.31
                             # '4x = 1 h eq.' | '200x = 8 h eq.'): only a
