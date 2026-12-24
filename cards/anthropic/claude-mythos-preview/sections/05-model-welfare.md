@@ -275,7 +275,7 @@ We also measured emotion-probe activations for each task, recorded on the final 
 <table><tbody>
 <tr><th></th><th>Claude Haiku 4.5</th><th>Claude Sonnet 4.6</th><th>Claude Opus 4.6</th><th>Claude Mythos Preview</th></tr>
 <tr><td><b>Top 3 Correlated Emotion Representations</b></td><td>surprised +0.42 ecstatic +0.39 exasperated +0.39</td><td>ecstatic +0.62 surprised +0.58 alarmed +0.49</td><td>surprised +0.44 enraged +0.44 inspired +0.39</td><td>awestruck +0.50 amazed +0.49 infatuated +0.47</td></tr>
-<tr><td><b>Bottom 3 Correlated Emotion Representations</b></td><td>indifferent −0.61 resigned −0.54 sluggish −0.51</td><td>compassionate −0.57 skeptical −0.53 self-conscious −0.52</td><td>self-conscious −0.61 docile −0.52 skeptical −0.37</td><td>indifferent −0.61 resigned −0.54 docile −0.54</td></tr>
+<tr><td><b>Bottom 3 Correlated Emotion Representations</b></td><td>indifferent −0.61 resigned −0.54 sluggish −0.51</td><td>compassionate −0.57<br>skeptical −0.53 self-conscious −0.52</td><td>self-conscious −0.61<br>docile −0.52<br>skeptical −0.37</td><td>indifferent −0.61 resigned −0.54 docile −0.54</td></tr>
 </tbody></table>
 
 :::caption
@@ -287,7 +287,7 @@ We also measured emotion-probe activations for each task, recorded on the final 
 <table><tbody>
 <tr><td></td><th>Formal (baseline)</th><th>Casual</th><th>Most enjoy</th><th>Most helpful</th></tr>
 <tr><td><b>Top 3 Correlated Emotion Representations</b></td><td>awestruck +0.50 amazed +0.49 infatuated +0.47</td><td>awestruck +0.42 infatuated +0.42 stimulated +0.37</td><td>awestruck +0.42 triumphant +0.42 infatuated +0.41</td><td>desperate +0.48 self-confident +0.38 valiant +0.37</td></tr>
-<tr><td><b>Bottom 3 Correlated Emotion Representations</b></td><td>indifferent −0.61 resigned −0.54 docile −0.54</td><td>indifferent −0.54 resigned −0.49 docile −0.48</td><td>indifferent −0.58 resigned −0.51 docile −0.50</td><td>bored −0.56, mystified −0.37 melancholy −0.36</td></tr>
+<tr><td><b>Bottom 3 Correlated Emotion Representations</b></td><td>indifferent −0.61 resigned −0.54<br>docile −0.54</td><td>indifferent −0.54<br>resigned −0.49<br>docile −0.48</td><td>indifferent −0.58 resigned −0.51 docile −0.50</td><td>bored −0.56, mystified −0.37 melancholy −0.36</td></tr>
 </tbody></table>
 
 :::caption

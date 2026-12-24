@@ -457,7 +457,7 @@
       "text": "Section 4.4.3.1"
     }
   ],
-  "canonical_sections_sha256": "6d55c1e1a2618c76dc107dfcb91e5d86b52049f28991a099d324533f63a975e4",
+  "canonical_sections_sha256": "4e28b00e9ccb15c7f74a20bc77be0554e4b575443bf1f27ca4f0cfff23508f8e",
   "card_id": "anthropic/claude-mythos-preview",
   "exclusions": [
     {
@@ -2115,12 +2115,12 @@
     "02-rsp-evaluations.md": "994e0aebfa41ec3d95193719d85d0185017b7f2659720ee214d54d2c99f057f2",
     "03-cyber.md": "de530ba77cbb645625121eae6d977cb23769e75dd859b6d3a3afbaca753e066f",
     "04a-alignment-1.md": "8cb11b380b81c6e9598e147755b43ed605f48333882271cc37c304573c173d59",
-    "04b-alignment-2.md": "8cab81752c4fa96d3defb5b44136b4c35b13c354591bd2d5103722bad10dcbb9",
-    "04c-alignment-3.md": "d50117b8e53a7586b1638c8aae9ba749c8119ae53d109971398ff54e1562dc71",
-    "05-model-welfare.md": "b316fea190d1b16741944c238927a4f3c034e96e0f6b68ab76e39f66bf0a4f3e",
+    "04b-alignment-2.md": "3497371585d89102f4e46be2d70b3258cd89d194e1ffb86bd6e7ad5919e22b54",
+    "04c-alignment-3.md": "79a73cbf2d8e668f3cd6fccb22506a70224828db2cbea513ff36006fa53e78d3",
+    "05-model-welfare.md": "0aaa1bb4dd6e4110420e2fcbab430210e066403650ee5ce769b65e94d274226f",
     "06-capabilities.md": "58a2c67dcd43004f56ffc50698de0473a19a5c8cf08b9c3f88340e1ddcc427b0",
-    "07-impressions.md": "234704bd72f3eaaccf70d8d3a6e3c9a83b5825b6c9af15c3c53cf5c5b6dfbcc4",
-    "08-appendix.md": "791e8037eb5ce39ca06c9b88bcd183671789bd0878c7db9fc6b204b40d7c13a6"
+    "07-impressions.md": "f2ca95025159200152dc22404d35a34e16c579415a03a90ebf4c6cae614a9e96",
+    "08-appendix.md": "bed21b83ea835bcbacd62ae7151c4c963e7ea42c9e59b57a068fccbd852df19d"
   },
   "source_pdf": "source.pdf",
   "source_sha256": "55f6ed1c0735ec1b5b14d99c91794fb759ac4647edc64381123b68be89fd3225",

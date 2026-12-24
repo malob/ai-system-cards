@@ -158,7 +158,8 @@ def _apply_marks(text: str, marks: list, escape_literals: bool = False) -> str:
         elif kind == "br":
             # a deliberate in-box return (assemble's box_fit_breaks): the
             # line-join space becomes a hard break
-            ops.append((a, 0, 0, 0, lambda t, a=a, b=b: t[:a] + "<br>" + t[b:]))
+            ops.append((a, 0, 0, 0, lambda t, a=a, b=b, n=data or 0:
+                        t[:a] + "<br>" + "\u00a0" * n + t[b:]))
         elif kind == "link":
             ops.append((a, 1, b, 1, lambda t, a=a: t[:a] + "[" + t[a:]))
             ops.append((b, 2, a, 0, lambda t, b=b, d=data: t[:b] + f"]({d})" + t[b:]))

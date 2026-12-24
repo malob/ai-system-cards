@@ -1311,6 +1311,12 @@ def _mostly_mono(line: dict) -> bool:
 CUT_MARK = re.compile(r"\[\s*(?:…|\.\.\.)\s*\]")
 
 
+# one mark of the sentence's own punctuation left in the code font: the stop
+# after a green file name (claude-mythos-preview p.143), a pasted opening quote
+# (p.96). It is not code
+STRAY_MONO = re.compile(r"[.,“”\"‘’]")
+
+
 def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     """A turn/transcript line whose successor's first word would have fit on
     it ends in a deliberate return (the cell_fit_breaks test, measured
@@ -1423,7 +1429,12 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                                    or _caption_fit_break(block, block["lines"][li - 1], line)):
                 # the separator space (or the span's own trailing space)
                 # becomes a hard return
-                marks.append(("br", pos - 1, pos, None))
+                # with the indent the author typed (claude-mythos-preview p.217,
+                # 'K T V T K' / '    G G', a hairpin drawn in letters)
+                lead = len(nxt0) - len(nxt0.lstrip(" "))
+                spaced = bool(text_parts) and text_parts[-1].endswith(" ")
+                marks.append(("br", pos - spaced, pos + (lead if lead > 1 or not spaced else 0),
+                              lead if lead > 1 else 0))
         prev_span = None
         for a, b, s in line["segs"]:
             # a >=1pt x-gap between same-line spans is a word space the
@@ -1462,7 +1473,8 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                     and not s.get("super") and t.strip()
                     and line["size"] >= 10):
                 marks.append(("sub", m_start, m_end, None))
-            if _mono_font(s.get("font", "")) and s["zone"] == "body":
+            if (_mono_font(s.get("font", "")) and s["zone"] == "body"
+                    and (_mostly_mono(line) or not STRAY_MONO.fullmatch(t.strip()))):
                 # monospace span = inline code (RobotoMono in this card) —
                 # but NOT an early-out: a mono span can also be bold and can
                 # sit under a green placeholder pill (the code boxes on

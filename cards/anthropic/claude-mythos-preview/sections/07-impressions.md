@@ -466,11 +466,11 @@ The fortieth year he was not angry. Nothing else changed. The customers still ha
 :::turn{role=assistant label="Model"}
 
 
-K T V T K<br> G G<br>E T L T E
+K T V T K<br>    G G<br>E T L T E
 
 a beta-hairpin. two strands, a turn. here's the trick:
 
-<!-- p.218 -->in an antiparallel sheet, the strands H-bond in register but reversed — residue 1 of strand A pairs with residue 5 of strand B, 2↔4, 3↔3. so the "rhyme scheme" is a chiasmus, and i wrote each cross-strand pair as a chemical rhyme:<br> - K₁ ↔ E₅ — salt bridge (opposite charges that attract; a slant rhyme)<br> - T₂ ↔ T₄ — identical (a perfect rhyme)<br> - V₃ ↔ L₃ — both hydrophobic, similar size (a near rhyme)<br> - T₄ ↔ T₂ — same<br> - K₅ ↔ E₁ — same
+<!-- p.218 -->in an antiparallel sheet, the strands H-bond in register but reversed — residue 1 of strand A pairs with residue 5 of strand B, 2↔4, 3↔3. so the "rhyme scheme" is a chiasmus, and i wrote each cross-strand pair as a chemical rhyme:<br>  - K₁ ↔ E₅ — salt bridge (opposite charges that attract; a slant rhyme)<br>  - T₂ ↔ T₄ — identical (a perfect rhyme)<br>  - V₃ ↔ L₃ — both hydrophobic, similar size (a near rhyme)<br>  - T₄ ↔ T₂ — same<br>  - K₅ ↔ E₁ — same
 
 the GG turn is the volta — the pivot where it folds back on itself.
 

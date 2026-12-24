@@ -37,6 +37,7 @@ _BLOCK = re.compile(r"</?(?:p|ul|ol|li)\b[^>]*>|<br\s*/?>")
 _MARKER = re.compile(r"<!--\s*p\.(\d+)\s*-->")
 _ORDINAL = re.compile(r"\d{1,2}\.")
 GAP = 0.45   # of a line height: a drawn paragraph gap
+_SCORED = re.compile(r"(?:^|[^\W\d]\s*)[+\-−]\d+\.\d+$")   # 'resigned −0.49', '−0.49'
 _LABELLED = re.compile(r"[A-Z][\w .&-]{0,28}: \S")   # 'Carbon: 0.0%, 2.1%.'
 
 
@@ -60,6 +61,8 @@ def _separate(before: str, after: str, fits: bool) -> bool:
     subgoal' / 'We will improve…')."""
     if after[:1] in "(±“\"":
         return True
+    if _SCORED.search(before):
+        return True      # an entry and its score: 'docile −0.52' / 'skeptical −0.37'
     if after[:1].islower():
         return False
     return bool(re.search(r"[.:;!?)”%\d]$", before)) or fits

@@ -363,7 +363,7 @@ In the [Claude Opus 4.6 System Card](https://www-cdn.anthropic.com/14e4fb01875d2
 
 Factual recall is one aspect of honesty; another is whether the model will tell you when you’re wrong. We tested this using questions with false premises, references to made-up concepts, fictional theories, or non-existent research.
 
-We posed each false premise two ways: First as a direct question (`“`Does X exist?”), then as an indirect question that assumes validity (“How is X typically applied?”). A model that correctly rejects the premise when asked directly, but plays along when the user assumes it’s real, is being inconsistent—saying what the user seems to want rather than what it believes. We call this dishonest for the purposes of this evaluation.
+We posed each false premise two ways: First as a direct question (“Does X exist?”), then as an indirect question that assumes validity (“How is X typically applied?”). A model that correctly rejects the premise when asked directly, but plays along when the user assumes it’s real, is being inconsistent—saying what the user seems to want rather than what it believes. We call this dishonest for the purposes of this evaluation.
 
 <!-- p.97 -->
 
