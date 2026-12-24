@@ -129,6 +129,12 @@ def _tag_views(cell: dict) -> list:
                  for l in b["lines"]), default=0)
 
     def parted(a, b):
+        # a line all in italics under a name that is not: its qualifier
+        # (claude-mythos-preview Table 8.3.1.3.A 'Claude Opus 4.6' /
+        # 'helpful-only'), as the smaller type of its neighbour's already says
+        if {it for c, _, it in a["chars"] if _vis(c)} == {False} and \
+                {it for c, _, it in b["chars"] if _vis(c)} == {True}:
+            return True
         text = tagtree._visible(b)
         word = text.split(" ")[0]
         width = (b["bbox"][2] - b["bbox"][0]) * (len(word) + 1) / max(1, len(text))

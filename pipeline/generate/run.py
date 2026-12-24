@@ -612,6 +612,14 @@ def _tag_continues(prev: dict, blk: dict) -> bool:
             and nxt[-1][1] == a[-1][1] + 1)
 
 
+def _join_highlight_lines(md: str) -> str:
+    """'<span class="hl-x">a</span> <span class="hl-x">b</span>' -> one span."""
+    pair = re.compile(r'(<span class="(hl[\w-]*)">(?:(?!</?span)[^\n])*)</span> <span class="\2">')
+    while (joined := pair.sub(r"\1 ", md)) != md:
+        md = joined
+    return md
+
+
 def stitch(blocks: list[dict]) -> list[dict]:
     """Merge blocks split across a page break (v1's PM-02/03 lessons):
     - paragraph + paragraph: previous unterminated, next starts lowercase —
@@ -1023,6 +1031,9 @@ def main():
         md_cur = md
         md = re.sub(r'</span>(\s*<!-- p\.\d+ -->\s*)<span class="hl">',
                     _hl_seam, md)
+        # a filled cell is highlighted line by line: one passage, one span
+        # (claude-mythos-preview Table 8.4.A)
+        md = _join_highlight_lines(md)
         # the inline-hyphen guard is restored by every A1 join; one surviving
         # in a section means an output path skipped that join
         assert norm.INLINE_HYPHEN_GUARD not in md, f"{name}: unrestored hyphen guard"
