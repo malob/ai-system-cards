@@ -9,15 +9,18 @@ models:
 release_date: 2026-12-18
 source_url: https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf
 # Release date: the model card https://deepmind.google/models/model-cards/gemini-helium/
-# ("Published 18 December 2026"). Cover-dated "December 2026", 81 pages. A
-# browser's print of the Google Doc (Chrome 160, Skia/PDF m160): no outline, no
-# structure tags beyond links and figures, run boundaries bracketed in U+200B
-# (pipeline/verifier/pdftext.py). The storage object fetched 2026-12-22 is
-# generation 1797642783666176 (last-modified 2026-12-19 01:13:03 GMT),
-# 5,244,699 bytes; SHA-256 6bd88ff9…492f8d. The archive is faithful to these
-# bytes; compare the live object's generation/hash to detect a later revision.
+# ("Published 18 December 2026"). Cover-dated "December 2026", 81 pages. This is
+# the 2026-12-23 re-upload (storage generation 1798045393352236, last-modified
+# 2026-12-23 17:03:13 GMT, 5,896,325 bytes, SHA-256 065dbe16…, SHA-1 584f40b3…),
+# re-onboarded 2026-12-23 (D66, D90). It re-reports Helium on WebExploitBench
+# (§7.1.3, p.78, and Figure 7.3, p.79: 47.2% at 150 steps, 48.86% at 500; Gemini
+# 4 Hydrogen added). Exported by the Google Docs renderer (Skia/PDF m162), so it
+# has an outline and tags; the first archived upload, generation
+# 1797642783666176 (2026-12-19), was a browser's print with neither (D86). A
+# storage object has no per-print URL: compare its generation/hash to detect a
+# later revision.
 source_pages: 81
-# docling pin: the table cache (gitignored) was built 2026-12-22 with docling
+# docling pin: the table cache (gitignored) was rebuilt 2026-12-23 with docling
 # 2.124.0 on the reviewed table-page set (pp.13-14, 16, 18, 35, 50, 54 — every
 # page drawing a table grid or a bordered definition box); rebuild with
 # `--with docling==2.124.0` on that set (D66).

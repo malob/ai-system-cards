@@ -37,7 +37,7 @@ class DestinationResolutionTests(unittest.TestCase):
         return generate_run.resolve_destination_placeholders(
             md,
             anchor_for=lambda _page, _y: anchor,
-            text_resolution=text_resolution or (lambda _text: None),
+            text_resolution=text_resolution or (lambda _text, broken=False: None),
             pooled={},
         )
 
@@ -52,13 +52,27 @@ class DestinationResolutionTests(unittest.TestCase):
         )
 
     def test_page_zero_unique_numeric_heading_is_recovered(self):
-        def unique_heading(text):
+        def unique_heading(text, broken=False):
             return "6-5-4-3-stealthiness" if text.strip() == "6.5.4.3" else None
 
         self.assertEqual(
             self.resolve("[6.5.4.3](DEST:0:-1)", text_resolution=unique_heading),
             "[6.5.4.3](#6-5-4-3-stealthiness)",
         )
+
+    def test_only_a_broken_destination_is_told_so(self):
+        # a `link_text_resolution: geometry` card reads the anchor's own number
+        # for a destination the PDF does not define, and for no other
+        # (gemini-helium p.72 'Section 6.1.2'; gemini-4-argon p.6)
+        def only_broken(text, broken=False):
+            return "by-text" if broken else None
+
+        self.assertEqual("[Section 6.1.2](#by-text)",
+                         self.resolve("[Section 6.1.2](DEST:0:-1)", text_resolution=only_broken))
+        self.assertEqual("[Section 2](#heading-from-geometry)",
+                         self.resolve("[Section 2](DEST:7:90)", text_resolution=only_broken))
+        self.assertEqual('<a href="#by-text">6.1.2</a>',
+                         self.resolve('<a href="DEST:0:-1">6.1.2</a>', text_resolution=only_broken))
 
     def test_nested_markdown_placeholder_fails_closed(self):
         with self.assertRaisesRegex(

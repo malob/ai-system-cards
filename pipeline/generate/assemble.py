@@ -1220,6 +1220,12 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             prev_turn = blk
         else:
             prev_turn = None
+    # a turn that is nothing but its sub-box has nothing to be set off from:
+    # the bubble already is that box (fable-5 p.117 'error: gh …')
+    for blk, after in zip(blocks, blocks[1:] + [{}]):
+        if (blk.get("sub_box") and not blk.get("turn_cont")
+                and not after.get("turn_cont")):
+            del blk["sub_box"]
 
     figures = figures[len(figures_emitted):] if figures else figures
     if not fig_done and figures:

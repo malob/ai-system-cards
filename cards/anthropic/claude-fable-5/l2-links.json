@@ -1309,7 +1309,7 @@
       "text": "6.2.5"
     }
   ],
-  "canonical_sections_sha256": "1d872b9ce68c698376a848ff68e7b29de026bdcfd20c485e1c317ec57191bb26",
+  "canonical_sections_sha256": "e64e4262f2c15e8bf1edf4fb3b31ccca287004c3566fa449bd913ed90c20f3a5",
   "card_id": "anthropic/claude-fable-5",
   "exclusions": [
     {
@@ -4381,7 +4381,7 @@
     "04-safeguards-harmlessness.md": "0e0df8da5e62dc50333c8c052730dbb38ebca38cdc013e15272a8905ef39d032",
     "05-agentic-safety.md": "9ed7fff30b5e644ad46cfd6592cffca915b2b944347616d51d5adff54c57ce09",
     "06a-alignment-intro-behavioral.md": "fea2734d2f08a5d73aea481d0c2fd8545ac48b10f03e4dbcb5bf330b1e050db5",
-    "06b-alignment-audit-external.md": "7a6f568ac2b30f7d991b6e6c166fe7a160112137be2ba42d6147fdd1411e4122",
+    "06b-alignment-audit-external.md": "74c8326f1be58ec643a47e971dee5ccfee73912cc3ab7f9db0de739082ebd1fd",
     "06c-targeted-evaluations-1.md": "a66c079e9a3a49abd5e4cd067294f92419b52efa84d1f1d71bbc78fef802b97b",
     "06d-targeted-evaluations-2.md": "28878afce533d0d58a784c382b75d41425164eaa0351e613c23a4fb81e5a4854",
     "06e-whitebox-analyses.md": "05421287516170ef00ed97a710310980c6f6b01aa33af9f69d1af09cf7cf2c20",

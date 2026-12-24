@@ -2844,9 +2844,8 @@ goes to the owner first.
 
 Anthropic's Claude Opus 4.8 system card (246pp, May 28, 2026), a Google Docs export and
 the longest card since Fable 5. Gate: 0 majors and **no accepted entries**; minors FN1 1 /
-L1 29 / T1 10 / TB2 1; L2 80/80; inventory 239 pages / 111 figures; seams 0. One published
-card moved, by one line: fable-5 p.117's white 'error: gh …' box is set off inside its
-turn, as the PDF draws it.
+L1 29 / T1 10 / TB2 1; L2 80/80; inventory 239 pages / 111 figures; seams 0. No published
+card's text or layout moved.
 
 **Fewer entries accepted by hand.** Two classes that used to need them are now checked:
 
@@ -2862,7 +2861,9 @@ turn, as the PDF draws it.
 
 **Transcripts** (pp.33–42, 129–130, 171): label-less text between tinted bubbles is the
 narrator's; a panel inside a bubble belongs to that turn, whose label is no longer
-repeated; a white box of prose inside a bubble is set off as a quote; the second line of a
+repeated; a white box of prose inside a bubble is set off as a quote, unless it is the
+whole turn (fable-5 p.117: the bubble already is that box, and a quote inside it, first taken
+for an improvement, was not; the owner's question caught it); the second line of a
 wrapped bold sentence ending in a colon is not a new speaker; a typed '2.' after a label is
 text, not a list; a typed '## ' is not a heading; a pill takes the bracket pair that spells
 its text. Coloured tags beside a heading are kept as chips.
@@ -2880,4 +2881,37 @@ is rejoined ('reasoning-independen|t', p.191); a space printed after a hyphen is
 
 **An error in the PDF, kept as printed:** p.226 prints a superscript 60 after 'GDPval gold
 database', but note 60 is AutomationBench's, on p.227. It shows as a plain superscript and
-is declared in `source-footnote-dispositions.json`.
+is declared in `source-footnote-dispositions.json`. Owner, 2026-12-24: publish as
+printed. That answers this card only; the rule that sends PDF errors to the owner stands.
+
+## D90 — Gemini Helium's December 23 edition, now a Google Docs export (2026-12-23)
+
+Google replaced the Gemini Helium report on
+2026-12-23 (D66: storage generation 1798045393352236; still 81 pages).
+It re-reports the WebExploitBench result: §7.1.3 (p.78) gives 48.86% at 500
+steps and 47.2% at 150, and Figure 7.3 (p.79) shows the latter and adds Gemini 4
+Hydrogen at 35.6%. Nothing else in the text, type or images changed
+(experiment 33 compares the two editions character by character).
+
+The first edition was a browser's print (D86); this one comes from the Google
+Docs renderer (Skia/PDF m162) with an outline and tags, so the card takes
+gemini-4-neon's settings (`heading_source: outline`, `tagged_tables`). The
+browser-print path stays: four Anthropic cards in the queue need it. Read from
+the tags, the document converts to the same headings, paragraphs and lists that
+D86 read from geometry. Table 3.1 and Table 5.2 only spell their breaks
+differently.
+
+Two classes, neither moving any other published card:
+
+- **A link to a destination the PDF does not define** (p.72 'Section 6.1.2')
+  opens the section its text names, if exactly one heading has that number. That
+  is R2, which cards with `link_text_resolution: geometry` had been skipping:
+  the knob keeps text from overriding a working destination, and there is none
+  here. The first edition had no link there at all. Counted as L1 minor 1.
+- **A return typed only to fit a name to its column** ('Gemini' / 'Neon', Table
+  5.1's header) is not a break. That is the owner's D81 rule; the pass that
+  rebuilds breaks from the tags did not apply it.
+
+Gate: 0 majors, no acceptances, L1 minor 1, L2 39/39, inventory 79 pages / 47
+figures, RF1 7/7, seams 0. Mutation counts are unchanged (175 / 167 / 169 of
+184).

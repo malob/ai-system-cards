@@ -200,7 +200,7 @@
     },
     {
       "id": "google-deepmind/gemini-helium",
-      "sha1": "276a4852c1c29b9b89883df5ad44e42b31043f15",
+      "sha1": "584f40b375fe2faf228b8c7eba45ce8457c477c8",
       "sourceUrl": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
       "canonicalUrls": [],
       "priorRevisions": []

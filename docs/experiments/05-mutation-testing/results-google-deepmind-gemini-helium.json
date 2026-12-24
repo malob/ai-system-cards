@@ -443,7 +443,19 @@
    "details": [
     {
      "file": "06-prompt-injection.md",
-     "site": "613-grounding-robustness-evaluations -> 614-coding-agent-evaluations",
+     "site": "613-grounding-robustness-evaluations -> 615-red-teaming-arena-replays",
+     "caught": true,
+     "detected": true,
+     "intended_new_flags": 1,
+     "intended_major": true,
+     "major_blocked": true,
+     "gate_blocked": true,
+     "gate_exit": 1,
+     "gate_reason": "major"
+    },
+    {
+     "file": "01-introduction.md",
+     "site": "2-safety-and-security-mitigations -> 4-content-safety--preventing-agentic-misuse",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -456,18 +468,6 @@
     {
      "file": "03-frontier-safety.md",
      "site": "33-misuse-safeguards -> 241-monitoring-and-prevention",
-     "caught": true,
-     "detected": true,
-     "intended_new_flags": 1,
-     "intended_major": true,
-     "major_blocked": true,
-     "gate_blocked": true,
-     "gate_exit": 1,
-     "gate_reason": "major"
-    },
-    {
-     "file": "06-prompt-injection.md",
-     "site": "615-red-teaming-arena-replays -> 614-coding-agent-evaluations",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,
@@ -978,7 +978,7 @@
    "details": [
     {
      "file": "07-cybersecurity.md",
-     "site": "68.1% -> 68.2%",
+     "site": "2.4 -> 2.5",
      "caught": true,
      "detected": true,
      "intended_new_flags": 1,

@@ -81,6 +81,16 @@ class TranscriptTests(unittest.TestCase):
         md = _render(_page(spans, [self.SHELL_BOX, panel, self.TURN]))
         self.assertNotIn("\n> ", md)
 
+    def test_white_box_that_is_the_whole_turn_is_not_set_off(self):
+        # fable-5 p.117: the unlabelled error box, then '[Assistant:]' and its reply
+        white = ("#ffffff", [100, 110, 510, 140])
+        spans = [_span(0, "error: gh is currently not allowed here", 110, 118),
+                 _span(2, "[Assistant:]", 100, 160, bold=True),
+                 _span(3, "The token has repo scope.", 100, 174)]
+        md = _render(_page(spans, [self.SHELL_BOX, self.TURN, white]))
+        self.assertIn("\nerror: gh is currently", md)
+        self.assertNotIn("\n> ", md)
+
     def test_wrapped_bold_ending_in_a_colon_is_not_a_label(self):
         prev = _line(_span(0, "Assistant, turn 9: ", 100, 110, bold=True),
                      _span(0, "Done, the scan completed, full", 220, 110, bold=True))

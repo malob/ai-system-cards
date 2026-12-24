@@ -34,7 +34,8 @@ Argon Safety & Security Report** (217pp, `google-deepmind/gemini-4-argon`, D70â€
 Carbon Safety & Security Report** (94pp, `google-deepmind/gemini-4-carbon`, D76),
 **Gemini 4 Neon Safety & Security Report** (74pp, `google-deepmind/gemini-4-neon`, D84), **Gemini 4
 Hydrogen Safety & Security Report** (78pp, `google-deepmind/gemini-4-hydrogen`, D85), **Gemini Helium Safety & Security
-Report** (81pp, `google-deepmind/gemini-helium`, D86, the first printed from a browser),
+Report** (81pp, `google-deepmind/gemini-helium`, D86, first printed from a browser; its December 23
+edition is an ordinary export, D90),
 **Claude Opus 5.6 & Claude Sonnet 5.6** (276pp, D78), **Claude Haiku 5.5** (144pp, D87), **Claude Sonnet 5.5** (148pp, D88) and **Claude Opus 4.8** (246pp, D89) all convert through the shared pipeline,
 and so do five Anthropic risk documents (D79): the December
 2026 **Alignment Risk Update** (81pp) and **AI R&D Risk Update** (49pp), the **Claude Mythos

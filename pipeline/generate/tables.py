@@ -613,6 +613,16 @@ def _tag_cell_sq(cell: dict) -> str:
     return _squash(_INVISIBLE.sub("", "".join(l[4] for pa in cell["paras"] for l in pa["lines"])))
 
 
+def _fitting_return(a: list, b: list, right: float) -> bool:
+    """A return typed only to make a phrase fit its column ('Gemini' / 'Neon',
+    gemini-helium Table 5.1): not a break (owner, D81; `cellstruct._separate`)."""
+    from cellstruct import _separate
+    before, after = (_INVISIBLE.sub("", l[4]).strip() for l in (a, b))
+    word = after.split(" ")[0]
+    width = (b[2] - b[0]) * (len(word) + 1) / max(1, len(after))
+    return not _separate(before, after, a[2] + width <= right)
+
+
 def _tag_cell_breaks(cell: dict) -> dict:
     """{visible-char ordinal: break} for a tag cell: '<br>' before each later
     P (or '<br><br>' across a paragraph GAP) and after a line ending in
@@ -623,13 +633,15 @@ def _tag_cell_breaks(cell: dict) -> dict:
     # the cell's MEDIAN line height is the yardstick: a superscript inflates
     # its own line's box (fn 14 in the p.41 definition box)
     lh = heights[len(heights) // 2] if heights else 12.0
+    right = max((l[2] for pa in cell["paras"] for l in pa["lines"]), default=0)
     prev_bottom = None
     for pi, pa in enumerate(cell["paras"]):
         for li, (x0, y0, x1, y1, text) in enumerate(pa["lines"]):
             if k and li == 0 and pi:
                 gap = y0 - prev_bottom
                 breaks[k] = "<br><br>" if gap > 0.45 * lh else "<br>"
-            elif k and li and pa["lines"][li - 1][4].rstrip(" ").endswith("\u200b"):
+            elif (k and li and pa["lines"][li - 1][4].rstrip(" ").endswith("\u200b")
+                  and not _fitting_return(pa["lines"][li - 1], pa["lines"][li], right)):
                 breaks[k] = "<br>"
             k += sum(1 for ch in _INVISIBLE.sub("", text) if not ch.isspace())
             prev_bottom = y1
