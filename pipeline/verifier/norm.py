@@ -86,6 +86,19 @@ def wrap_joins_tight(prev_line: str, next_line: str) -> bool:
     return bool(prev_line and prev_line.rstrip()[-1:].isalnum()
                 and LEAD_HYPHEN.match(next_line.lstrip()))
 
+
+# a word too long for its line: Google Docs cuts it before its last letter
+# ('reasoning-independen' | 't commitment', opus-4-8 p.191). A line that ends
+# between words keeps its trailing space, so its absence is the signal; 'a' is
+# a word of its own.
+_CUT_TAIL = re.compile(r"[b-z] ")
+
+
+def cuts_word(prev_line: str, next_line: str) -> bool:
+    """True when the line break falls inside a word, before its last letter."""
+    return bool(prev_line and prev_line[-1].isalpha() and prev_line[-1].islower()
+                and _CUT_TAIL.match(next_line))
+
 # Google Docs exports mark list markers with a zero-width space after the
 # glyph/number ("●​Text", "1.​Text") — the shared mechanical signature used by
 # both the generator (assemble) and the ST structural invariant.

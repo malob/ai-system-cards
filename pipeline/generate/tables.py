@@ -14,7 +14,9 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verifier"))
 import cardcfg  # noqa: E402
+import norm  # noqa: E402
 
 REPO = cardcfg.REPO
 CARD = cardcfg.CARD
@@ -58,6 +60,8 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         entries = _reconcile_tag_tables(entries, oracle_page)
     if str(page_no) in cache and (oracle_page or {}).get("browser_print"):
         entries = _add_drawn_boxes(entries, oracle_page)
+    if oracle_page is not None:
+        entries = _add_side_by_side_boxes(entries, oracle_page)
     if oracle_page is not None and not TAGGED_TABLES:
         # on a fully ruled table the drawn grid settles each cell's READING
         # ORDER where docling scrambled it (alignment-risk-update-claude-
@@ -159,6 +163,18 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         # That test keeps 'sed -i' and 'and -staffed' — plain preceding
         # tokens — exactly as they are.
         html = re.sub(r"(\w+-\w+) (-[a-z])", r"\1\2", html)
+        # a word too long for its column is cut between two letters
+        # ('reasoning-independen' | 't commitment', opus-4-8 p.191)
+        if oracle_page is not None:
+            for head, tail in _cut_words(oracle_page, t["bbox"]):
+                html = html.replace(f"{head} {tail} ", f"{head}{tail} ")
+            # and a space the PDF prints mid-line after a hyphen is its own,
+            # not a wrap ('altitude- time-dilation', opus-4-8 p.180)
+            for s in _table_spans(oracle_page, t["bbox"]):
+                for m in re.finditer(r"\w+- [a-z]+", s["text"]):
+                    tight = m.group().replace("- ", "-")
+                    if m.group() not in html and html.count(tight) == 1:
+                        html = html.replace(tight, m.group())
         # docling emits punctuation as its own run, so a link anchor is
         # joined to a following ',' / '.' / ')' by a space the PDF never has
         # ('More below .', p.115; 'actors , but', p.12 — six instances,
@@ -181,6 +197,51 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             if ends:
                 entry["tag_rows"] = ends
         out.append(entry)
+    return out
+
+
+def _add_side_by_side_boxes(entries: list, oracle_page: dict) -> list:
+    """Two or more filled boxes standing side by side — in the PDF's tags one
+    table row, one cell per box, an unfilled spacer cell between them — as
+    that one-row table (the old and new CB-2 thresholds, claude-opus-4-8
+    p.14). There are no rules to find it by, and read as page lines the two
+    texts interleave."""
+    out = list(entries)
+    boxes = [b["bbox"] for b in oracle_page.get("boxes", []) if b["color"] != "#ffffff"]
+    for t in _page_tags(oracle_page):
+        rows = [r for r in t["rows"] if r["cells"]]
+        tb = _tag_table_bbox(t)
+        if len(rows) != 1 or not tb:
+            continue
+        cells = [c for c in rows[0]["cells"] if _tag_cell_sq(c)]
+        held = []
+        for c in cells:
+            ls = [l for pa in c["paras"] for l in pa["lines"]]
+            held.append(next((tuple(b) for b in boxes
+                              if b[3] - b[1] < 600 and all(
+                                  b[0] - 1 <= l[0] and l[2] <= b[2] + 8
+                                  and b[1] - 1 <= l[1] and l[3] <= b[3] + 1 for l in ls)), None))
+        if (len(cells) < 2 or None in held
+                or any(b[0] - a[2] < 6 for a, b in zip(held, held[1:]))
+                or any(e["bbox"][1] < tb[3] and tb[1] < e["bbox"][3] for e in out)):
+            continue
+        html = _html_from_tag_table({"rows": [{"cells": cells}]})
+        out.append({"bbox": [min(b[0] for b in held), min(b[1] for b in held),
+                             max(b[2] for b in held), max(b[3] for b in held)],
+                    "html": html, "from_tags": True, "grid_ordered": True})
+    return sorted(out, key=lambda e: e["bbox"][1])
+
+
+def _cut_words(oracle_page: dict, bbox: list) -> list[tuple[str, str]]:
+    """[(first line's last word, the letter that fell to the next line)]."""
+    spans = [s for s in _table_spans(oracle_page, bbox) if s["text"].strip()]
+    out = []
+    for a in spans:
+        for b in spans:
+            if (abs(a["bbox"][0] - b["bbox"][0]) < 1.5
+                    and 0 <= b["bbox"][1] - a["bbox"][3] + 2 < 6
+                    and norm.cuts_word(a["text"], b["text"])):
+                out.append((a["text"].split()[-1], b["text"][0]))
     return out
 
 
@@ -2711,7 +2772,11 @@ def _restyle_cells(html: str, bbox: list, oracle_page: dict) -> str:
                     # a rule overhanging the span >12pt on BOTH sides is a
                     # CELL border under a dense row (the p.182 'Mythos
                     # Preview' false underline), never a word underline
-                    and not (rb[0] < sb[0] - 12 and rb[2] > sb[2] + 12)):
+                    and not (rb[0] < sb[0] - 12 and rb[2] > sb[2] + 12)
+                    # likewise a rule well BELOW the baseline that starts at
+                    # the cell's edge, an inset left of its text (opus-4-8
+                    # p.18 'synthesizing a virus?' over the row border)
+                    and not (rb[0] < sb[0] - 4 and rb[1] > sb[3] + 2)):
                 # width guard: word underlines hug their word; a table-width
                 # row border under a TALL row false-fired ('2/14' on p.96)
                 return True
@@ -3656,6 +3721,11 @@ def _resplit_misjoined_cells(html: str, bbox: list, oracle_page: dict) -> str:
     spans_xy = _row_spans_xy(oracle_page, bbox)
     sq2text = {_squash(s["text"]): s["text"].strip()
                for s in _table_spans(oracle_page, bbox)}
+    # a footnote reference belongs to the word it follows, never to a cell of
+    # its own: 'BrowseComp 27' beside the empty half of a merged label
+    # (claude-opus-4-8 Table 8.1.A) is not two cells glued
+    refs = {_squash(s["text"]) for s in _table_spans(oracle_page, bbox)
+            if s.get("zone") == "fnref"}
     out = html
     for r in re.findall(r"<tr>.*?</tr>", html, re.S):
         tags = re.findall(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", r, re.S)
@@ -3675,7 +3745,8 @@ def _resplit_misjoined_cells(html: str, bbox: list, oracle_page: dict) -> str:
                 # ('Claude' / 'Haiku 5.5', fable-5-2 §4) has no one span
                 # text to write back
                 if (joined.startswith(k1) and joined[len(k1):] in banded
-                        and k1 in sq2text and joined[len(k1):] in sq2text):
+                        and k1 in sq2text and joined[len(k1):] in sq2text
+                        and not (joined[len(k1):] in refs and not plain[i + 1])):
                     import html as _h
                     cells[i] = _h.escape(sq2text[k1], quote=False)
                     cells[i + 1] = _h.escape(sq2text[joined[len(k1):]], quote=False)

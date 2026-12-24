@@ -327,6 +327,19 @@ def _container_box(line, page):
     return best[1] if best else None
 
 
+def _between_bubbles(line, page) -> bool:
+    """A line with no speaker label, on a transcript container that holds
+    tinted turn bubbles but in none of them."""
+    if _label_lead(line):
+        return False
+    holders = [b for b in page.get("boxes", [])
+               if b["color"] in TRANSCRIPT_BOXES and _is_container(b)
+               and _rect_contains(b["bbox"], line["bbox"], slack=4.0)]
+    return any(o["color"] in TURN_FILLS and _is_container(o)
+               and _rect_contains(b["bbox"], o["bbox"], slack=1.0)
+               for b in holders for o in page["boxes"])
+
+
 def _label_lead(line) -> bool:
     """Does the line START with something that reads as a turn label?
     Bracket labels ('[Assistant]:', '[User, turn 425]') or a short bold
@@ -346,6 +359,18 @@ def _label_lead(line) -> bool:
     colon = txt.find(":")
     off = len(line["text"]) - len(txt)
     return 0 <= colon <= 40 and cap <= off + colon + 2
+
+
+SPEAKER = re.compile(r"\s*(?:User|Human|Assistant|Claude)\b(?:[:,]? turn \d+)?\s*:", re.I)
+
+
+def _wrapped_bold(prev, line) -> bool:
+    """`line` continues a bold run `prev` left open: `prev` ends in body text
+    set bold (not in a label's colon) and `line` names no speaker."""
+    if SPEAKER.match(line["text"]) or line["text"].lstrip()[:1] == "[":
+        return False
+    vis = [s for _, _, s in prev["segs"] if norm.INVISIBLES.sub("", s["text"]).strip()]
+    return bool(vis) and vis[-1]["bold"] and not vis[-1]["text"].rstrip().endswith(":")
 
 
 CODE_TEXT = _hexes(_TEXT_ROLES, "code-text")
@@ -388,18 +413,25 @@ def _code_box(line, page):
 def _prose_sub_box(line, page):
     """bbox of a prose example-box nested in a turn/transcript box and holding
     the line, or None. Its text is part of that turn, set off from the rest;
-    it wraps like any paragraph, so it is not code."""
+    it wraps like any paragraph, so it is not code. A WHITE box counts only
+    inside a turn bubble — inside a transcript it is the page's own panel —
+    and may hold a mono word (the authors' '[spot-verifies only … [run_id]',
+    opus-4-8 p.39)."""
     for b in page.get("boxes", []):
-        if not (b["color"] in SUB_BOXES and _is_container(b)
+        white = b["color"] == NESTED_PANEL
+        if not ((white or b["color"] in SUB_BOXES) and _is_container(b)
                 and _rect_contains(b["bbox"], line["bbox"], slack=4.0)):
             continue
-        if not any(o["color"] in _TURN_OR_TRANSCRIPT and _is_container(o)
+        if not any(o["color"] in (TURN_FILLS if white else _TURN_OR_TRANSCRIPT)
+                   and _is_container(o)
                    and _rect_contains(o["bbox"], b["bbox"], slack=1.0)
                    for o in page["boxes"]):
             continue
         inside = [s for s in page["spans"] if norm.INVISIBLES.sub("", s["text"]).strip()
                   and _rect_contains(b["bbox"], s["bbox"])]
-        if inside and not any(_mono_font(s["font"]) for s in inside):
+        mono = sum(len(s["text"].strip()) for s in inside if _mono_font(s["font"]))
+        if inside and (mono < 0.25 * sum(len(s["text"].strip()) for s in inside)
+                       if white else not mono):
             return tuple(b["bbox"])
     return None
 
@@ -435,7 +467,7 @@ def _box_role(line, page):
             return ("turn", TURN_FILLS[c], in_transcript)
         if c in EXAMPLE_BOXES:
             return ("example", None, in_transcript)
-        if c in SUB_BOXES and _prose_sub_box(line, page):
+        if (c in SUB_BOXES or c == NESTED_PANEL) and _prose_sub_box(line, page):
             outer = next((TURN_FILLS[o["color"]] for o in containing
                           if o["color"] in TURN_FILLS), "assistant")
             return ("turn", outer, in_transcript)
@@ -543,7 +575,7 @@ def outline_heading_lines(lines: list, page: dict) -> dict:
     return claimed
 
 
-def _classify(line, page, in_figure, outline_ids=None):
+def _classify(line, page, in_figure, outline_ids=None, manifest_chips=()):
     if line["fnbody"]:
         return "fnbody"
     if OUTLINE_HEADINGS:
@@ -559,10 +591,13 @@ def _classify(line, page, in_figure, outline_ids=None):
     # deep headings (h5/h6, e.g. "2.3.4.1 Example 1: …") are bold body-size
     # black text — heading iff the whole line is bold AND it leads with a
     # multi-component section number (≥3 components; bold leads have no number,
-    # ordered items carry the ZWSP marker)
+    # ordered items carry the ZWSP marker). A chip pill's label has its own
+    # weight ('2.3.3.5 Example 5 [Instruction following failure]', opus-4-8
+    # p.41, regular where its siblings' labels are bold)
     m = HEAD_NUM.match(line["text"])
     if (not HEADING_TIERS and not OUTLINE_HEADINGS and m and m.group(1).count(".") >= 2
-            and all(s["bold"] for _, _, s in line["segs"] if s["zone"] == "body")):
+            and all(s["bold"] for _, _, s in line["segs"] if s["zone"] == "body"
+                    and not _in_chip(s, page, manifest_chips))):
         return "heading"
     role, _, in_transcript = _box_role(line, page)
     if role == "turn":
@@ -571,8 +606,13 @@ def _classify(line, page, in_figure, outline_ids=None):
         return role
     if role == "transcript":
         # inside the container but not in a bubble: gray = narrator commentary,
-        # black = an untinted turn (rare; treated as its own turn block)
-        return "commentary" if COMMENTARY_GRAY in body_colors else "turn"
+        # black = an untinted turn (rare; treated as its own turn block) —
+        # unless the container's turns are the tinted bubbles it holds: then
+        # the label-less text between them is the narrator's, whatever its
+        # colour (claude-opus-4-8 pp.33-42)
+        if COMMENTARY_GRAY in {s["color"] for _, _, s in line["segs"] if s["zone"] == "body"}:
+            return "commentary"
+        return "commentary" if _between_bubbles(line, page) else "turn"
     # captions are a first-class construct (D23): the bracket-lead signature
     # ([Figure|Table|Transcript N…]) at line start is a caption at ANY size
     # (Figure 6.5.4.2.A on p.205 is set at body size), or small text inside a
@@ -584,6 +624,12 @@ def _classify(line, page, in_figure, outline_ids=None):
     if WORD_O_MARKER.match(line["text"].lstrip()) and line["bbox"][0] >= 100:
         return "item"
     return "prose"
+
+
+def _in_chip(span, page, manifest_chips) -> bool:
+    return any(p.get("color") in manifest_chips
+               and _rect_contains(p["bbox"], span["bbox"], slack=2.5)
+               for p in page.get("pills", []))
 
 
 def _chip_only(line, page, manifest_chips) -> bool:
@@ -765,7 +811,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             flush()
             cur = None
             continue
-        kind = _classify(line, page, in_figure, outline_ids)
+        kind = _classify(line, page, in_figure, outline_ids, manifest_chips)
         # figure blocks are emitted once, when we first pass their region
         # emit each figure AS ITS REGION IS PASSED (interleaved with its own
         # caption) — emitting all at once put both captions below both
@@ -889,10 +935,14 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             # old any-bold trigger shredded them into label-only turns (p.85).
             sub_box = _prose_sub_box(line, page) if kind == "turn" else None
             line_box = sub_box or _turn_box(line, page) if kind == "turn" else None
+            # nor is the second line of a wrapped bold run that happens to end
+            # in a colon ('✅ **Done — your scan completed successfully, full' |
+            # 'lifecycle end-to-end:**', opus-4-8 p.42)
             new_turn = (kind == "turn" and cur and cur.get("type") == "turn"
                         and (cur.get("role") != role
                              or cur.get("box") != line_box
-                             or _label_lead(line)))
+                             or (_label_lead(line)
+                                 and not _wrapped_bold(cur["lines"][-1], line))))
             # adjacent code boxes stay apart: a new physical box opens a new
             # block (fable-5-2 p.104's thinking box and two tool-call panels)
             code_box = _code_box(line, page) if kind in ("code", "example") else None
@@ -1107,7 +1157,12 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                      # (opus-5-6 p.114 'Write it:' + two green lines)
                      or (blk["type"] == "code" and blk.get("code_box") is None
                          and blk.get("container") is not None
-                         and blk.get("container") == merged[-1].get("container")))):
+                         and blk.get("container") == merged[-1].get("container"))
+                     # a panel inside the very bubble the turn's text sits in
+                     # is that turn's output (opus-4-8 pp.35-36, 39, 130);
+                     # re-printing the speaker label for it says it twice
+                     or (merged[-1].get("box") is not None
+                         and _turn_box(blk["lines"][0], page) == merged[-1]["box"]))):
             # APPEND: a box can split into several code/example blocks (the
             # '<thinking>' opener/closer rows) — overwrite lost all but the last.
             # A block from a DIFFERENT physical box flags its first line so the
@@ -1165,6 +1220,12 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             prev_turn = blk
         else:
             prev_turn = None
+    # a turn that is nothing but its sub-box has nothing to be set off from:
+    # the bubble already is that box (fable-5 p.117 'error: gh …')
+    for blk, after in zip(blocks, blocks[1:] + [{}]):
+        if (blk.get("sub_box") and not blk.get("turn_cont")
+                and not after.get("turn_cont")):
+            del blk["sub_box"]
 
     figures = figures[len(figures_emitted):] if figures else figures
     if not fig_done and figures:
@@ -1206,6 +1267,16 @@ def _extend(cur, kind, line, pno, flush_cb):
     return {"type": kind, "lines": [line], "page": pno}
 
 
+def _mostly_mono(line: dict) -> bool:
+    """A mono line — not a prose line holding a mono pill ('Ugh. […]',
+    opus-4-8 p.171)."""
+    if not line.get("mono"):
+        return False
+    vis = [s for _, _, s in line["segs"]]
+    n = sum(len(s["text"].strip()) for s in vis)
+    return sum(len(s["text"].strip()) for s in vis if _mono_font(s["font"])) >= 0.5 * n
+
+
 def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     """A turn/transcript line whose successor's first word would have fit on
     it ends in a deliberate return (the cell_fit_breaks test, measured
@@ -1213,7 +1284,7 @@ def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     box = block.get("box") or block.get("container")
     if block.get("type") not in ("turn", "commentary") or not box or not line["segs"]:
         return False
-    if prev.get("mono") or line.get("mono"):
+    if _mostly_mono(prev) or _mostly_mono(line):
         return False  # mono lines keep their own line structure
     inset = min(ln["bbox"][0] for ln in block["lines"]) - box[0]
     right = box[2] - max(inset, 0)
@@ -1307,7 +1378,8 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
             # a continuation opening with a hyphen joins TIGHT — the wrap
             # fell inside a hyphenated compound or a bare URL (fn50 p.118)
             tight = (not line.get("mono") and not block["lines"][li - 1].get("mono")
-                     and norm.wrap_joins_tight("".join(text_parts), line["text"]))
+                     and (norm.wrap_joins_tight("".join(text_parts), line["text"])
+                          or norm.cuts_word("".join(text_parts), nxt0)))
             if (not (text_parts and text_parts[-1].endswith(" "))
                     and not nxt0.startswith(" ") and not tight):
                 text_parts.append(" ")
@@ -1355,9 +1427,7 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                     and not s.get("super") and t.strip()
                     and line["size"] >= 10):
                 marks.append(("sub", m_start, m_end, None))
-            if (("Mono" in s.get("font", "") or "Inconsolata" in s.get("font", "")
-                 or "Consolas" in s.get("font", ""))  # '--bare', opus-5.5 p.179
-                    and s["zone"] == "body"):
+            if _mono_font(s.get("font", "")) and s["zone"] == "body":
                 # monospace span = inline code (RobotoMono in this card) —
                 # but NOT an early-out: a mono span can also be bold and can
                 # sit under a green placeholder pill (the code boxes on
@@ -1496,8 +1566,17 @@ def block_text_and_marks(block: dict, page: dict, manifest_chips: dict) -> tuple
                         first_close = t.find("]", 0, min(len(t), i1 + 5))
                         rb_only = (first_close if lb < 0 and first_close >= 0
                                    and "[" not in t[:first_close] else -1)
+                        # the estimate drifts where capitals precede the pill
+                        # ('…an ALREADY ASSEMBLED [object], isn't it', opus-4-8
+                        # p.35): take the one bracket pair that spells the
+                        # characters read under the pill
+                        near = [] if lb >= 0 and rb > lb else [
+                            g for g in re.finditer(r"\[[^\[\]]*\]", t)
+                            if g.group() == (pill.get("text") or "").strip()]
                         if lb >= 0 and rb >= 0 and rb > lb:
                             i0, i1 = lb, rb + 1
+                        elif len(near) == 1:
+                            i0, i1 = near[0].span()
                         else:
                             while i0 > 0 and not t[i0 - 1].isspace():
                                 i0 -= 1

@@ -19,7 +19,17 @@ whatever the earlier passes chose.
 import html as _h
 import re
 
+import cardcfg
 import tagtree
+
+# per-card knob: a row cut by a page break is cut in EVERY column, but the one
+# page label can sit in only one cell. With this on, each other cut cell
+# carries an invisible '<!-- cell p.N -->' where its own text turns the page,
+# so T1 can compare both pages' halves with the PDF exactly (mdproj) instead
+# of leaving a reading-order residual for a person to accept (D89). A wrong
+# mark is a T1 finding: the gate checks the text against the page it names.
+CELL_PAGE_MARKS = bool(re.search(
+    r"^\s*cell_page_marks:\s*true", (cardcfg.CARD / "style-manifest.yaml").read_text(), re.M))
 
 _FOLD = str.maketrans({c: '"' for c in "'\"“”‘’"}) | {ord("‚"): ","}
 _TOKEN = re.compile(r"<!--.*?-->|<[^>]+>|&[a-zA-Z0-9#]{1,8};|\[\^\d+\]|.", re.S)
@@ -169,6 +179,13 @@ def _tag_views(cell: dict) -> list:
                     # the tags file an item's own paragraphs under one LI: the
                     # drawn gap parts them (risk-report-2026-08 Table 3.10.A)
                     breaks[k] = "LBB"
+                elif (li and b["lines"][li - 1]["soft"] and b["k"] == "p"
+                        and prev["page"] == line["page"]
+                        and line["bbox"][1] - prev["bbox"][3]
+                        > GAP * (prev["bbox"][3] - prev["bbox"][1])):
+                    # two soft returns: a blank line typed inside one paragraph
+                    # (opus-4-8 Table 7.4.3.A, '§ Being helpful' above its quote)
+                    breaks[k] = "BB"
                 elif li and b["lines"][li - 1]["soft"]:
                     breaks[k] = (("LB" if b["k"] == "li" else "B")
                                  if parted(prev, line) else "either")
@@ -182,7 +199,9 @@ def _tag_views(cell: dict) -> list:
                 flags += [(bo, it) for _, bo, it in cs]
                 prev = line
             blank, prev_li = False, b["k"] == "li"
-        out.append((chars, flags, breaks, seams, unsure))
+        first = next((l["page"] for b in cell["blocks"] if b["k"] != "blank"
+                      for l in b["lines"]), None)
+        out.append((chars, flags, breaks, seams, unsure, first))
         if not dropped:
             break
     return out
@@ -192,7 +211,7 @@ def _settle_unsure(views: list) -> None:
     """A paragraph boundary at a page cut takes the gap its cell's other
     boundaries have, else the table's."""
     def share(vs):
-        kinds = [k for _, _, br, _, un in vs for at, k in br.items()
+        kinds = [k for _, _, br, _, un, _ in vs for at, k in br.items()
                  if at not in un and k in ("B", "BB")]
         return (kinds.count("BB") > len(kinds) / 2) if kinds else None
     table = share(views)
@@ -338,7 +357,7 @@ def _rebuild(cell: Cell, breaks: dict) -> str:
     return re.sub(r"<(\w+)(?: [^>]*)?></\1>", "", "".join(out)).strip()
 
 
-def _place_marker(inner: str, page: int, ordinal: int) -> str:
+def _place_marker(inner: str, page: int, ordinal: int, kind: str = "") -> str:
     """Put the page marker at the cell's `ordinal`-th visible character: right
     after the word it follows, or after the break that ends the previous
     page's text."""
@@ -355,7 +374,7 @@ def _place_marker(inner: str, page: int, ordinal: int) -> str:
                     at -= 1
                 while at and out[at - 1].isspace():
                     at -= 1
-                out.insert(at, f"<!-- p.{page} -->")
+                out.insert(at, f"<!-- {kind}p.{page} -->")
                 done = True
             k += 1
         out.append(t)
@@ -381,6 +400,8 @@ def apply(html: str, parts: list, oracle_pages: list) -> str:
     _settle_unsure(views)
 
     seam_at = {}      # page -> (cell match index, ordinal): its first cut cell
+    cuts = {}         # cell match index -> {page: ordinal}, every cut cell
+    starts = {}       # cell match index -> the page its text begins on
     cells = list(re.finditer(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", html, re.S))
     new = [m.group(3) for m in cells]
     for i, m in enumerate(cells):
@@ -399,10 +420,14 @@ def apply(html: str, parts: list, oracle_pages: list) -> str:
             if all(any(a[ix] != b[ix] for a, b in zip(now.flags, v[1])) for v in hits):
                 new[i] = "".join(_style_runs(now.toks, hits[0][1], tag, ix))
         if len({tuple(sorted(v[3].items())) for v in hits}) == 1:
+            cuts[i] = hits[0][3]
+            if len({v[5] for v in hits}) == 1:
+                starts[i] = hits[0][5]
             for page, at in hits[0][3].items():
                 seam_at.setdefault(page, (i, at))
 
     # a row cut by a page break carries the label at the cut
+    row_of = [html.count("<tr", 0, m.start()) for m in cells]
     out, pos = [], 0
     markers = {int(p) for p in _MARKER.findall(html)}
     move = {p: w for p, w in seam_at.items() if p in markers}
@@ -416,6 +441,14 @@ def apply(html: str, parts: list, oracle_pages: list) -> str:
         for p, (ci, at) in move.items():
             if ci == i:
                 inner = _place_marker(inner, p, at)
+        if CELL_PAGE_MARKS:
+            row = [j for j in range(len(cells)) if j in starts and row_of[j] == row_of[i]]
+            for p, at in cuts.get(i, {}).items():
+                if p in move and move[p][0] != i:
+                    inner = _place_marker(inner, p, at, "cell ")
+            # a cell the cut left empty on the row's first page
+            if i in starts and starts[i] > min(starts[j] for j in row) and starts[i] in move:
+                inner = f"<!-- cell p.{starts[i]} -->" + inner
         out.append(f"<{m.group(1)}{m.group(2)}>{inner}</{m.group(1)}>")
         pos = m.end()
     out.append(between.sub("", html[pos:]))

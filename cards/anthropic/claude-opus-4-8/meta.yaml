@@ -1,0 +1,33 @@
+title: "Claude Opus 4.8"
+slug: claude-opus-4-8
+vendor: Anthropic
+models:
+  - Claude Opus 4.8
+release_date: 2026-05-28
+source_url: https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf
+# The canonical pointer https://www.anthropic.com/document/claude-opus-4-8-system-card
+# redirects to this print (246 pages, cover dated May 28, 2026, Skia/PDF
+# m151 Google Docs Renderer, SHA-256 0df5d061…8ab76d8f), fetched 2026-12-23.
+# The publisher's pointers to the current revision (each also served as
+# anthropic.com/document/<slug>); links naming one open this archive's page
+# (D80). Verified 2026-12-23 to redirect to the archived bytes.
+canonical_urls:
+  - https://anthropic.com/claude-opus-4-8-system-card
+source_pages: 246
+# docling pin: the table cache (gitignored) was built with docling 2.124.0 on
+# pp.18-19, 56-57, 61-62, 64, 66, 69-70, 73, 75, 80-82, 138, 167, 180-182,
+# 191-195, 200, 206, 227, 230-231, 238-244; rebuild with
+# `--with docling==2.124.0`.
+description: >-
+  System card for Claude Opus 4.8. Covers RSP evaluations, cyber capabilities,
+  safeguards and harmlessness, agentic safety, alignment assessment, model
+  welfare, and capabilities.
+# Controlled vocabulary of Google Docs "smart chip" labels and their colors,
+# reproduced as inline :chip[…] pills. One color per label across the document.
+chips:
+  Fabrication: red
+  Instruction following failure: orange
+  Cheap verification skipped: yellow
+  Ignored correction: peach
+  Moderate Mitigating Factor: green
+  Weak Mitigating Factor: blue

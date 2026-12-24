@@ -3,17 +3,13 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-23. **19 cards LIVE**, the newest **Claude Sonnet 5.5**
-(D88, live 2026-12-23), converted in a Claude Code cloud container like
-**Claude Haiku 5.5** (D87, live 2026-12-22). **Gemini Helium** follows Google's
-December 23 edition once this branch merges (D90).
+**Last updated:** 2026-12-24. **20 cards LIVE**, the newest **Claude Opus 4.8** (D89).
+**Gemini Helium** follows Google's December 23 edition (D90).
 
 ## Open owner decisions
 
-**Gemini Helium's new edition** (D90) has one link to a section the PDF does not
-define; the publishing rules send an error in the PDF to the owner before the card
-goes live. **Claude Opus 4.8** (D89, its own branch) waits on a similar question.
-The backlog below runs under the owner's publishing rules (D88): a card that
+None. The owner answered the last one, Opus 4.8's stray footnote number on p.226: publish
+as printed (D89). The backlog below runs under the owner's publishing rules (D88): a card that
 passes every check without exceptions, matches its PDF page by page and needed no
 judgment call is published without asking; anything else goes to the owner with a
 preview first, and the next card waits. Corrections that ripple into published cards
@@ -28,7 +24,7 @@ carries both.
 | --- | ---: | --- | --- | ---: | --- |
 | alignment-risk-update-2026-12 | 82 | — | — | 89/89 | 80/27 |
 | aird-risk-update-2026-12 | 49 | 2 T1 (Table 5.A seam, pp.30–31) | — | 27/27 | 47/6 |
-| alignment-risk-update-claude-mythos-preview | 61 | — | FN1 1 / T1 2 | 28/28 | 58/0 |
+| alignment-risk-update-claude-mythos-preview | 61 | — | FN1 1 / T1 1 | 28/28 | 58/0 |
 | sabotage-risk-report-claude-opus-4-6 | 53 | 1 T1 (Table 6.A seam, pp.31–32) | T1 4 | 57/57 | 50/0 |
 | risk-report-2026-02 | 106 | 2 T1 (repeated header, pp.11–12) | T1 6 / TB2 1 | 98/98 | 101/0 |
 
@@ -51,8 +47,7 @@ Not yet in the archive, in proposed order:
 1. **Google DeepMind**: nothing queued. The owner passed on the shorter Frontier
    Safety Framework reports (2026-12-22): Gemini 3.7 Flash (41pp, Aug 2026) and
    Gemini 3 Pro (26pp, Nov 2025, before the 2026 cut).
-2. **Anthropic 2026 system cards**, in the owner's order (2026-12-22): Opus 4.8
-   (246pp), Mythos Preview (245pp), Sonnet 5 (146pp), Opus 4.7 (232pp), Opus 4.6
+2. **Anthropic 2026 system cards**, in the owner's order (2026-12-22): Mythos Preview (245pp), Sonnet 5 (146pp), Opus 4.7 (232pp), Opus 4.6
    (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
    without 'Google Docs Renderer', creator a Chrome UA), the path of Gemini Helium's
@@ -69,24 +64,25 @@ sweeps fanned out to agents.
 
 | card | accepted majors | typed minors | L2 | P2/F3 | RF1 |
 | --- | --- | --- | --- | --- | --- |
-| fable-5 | 18 T1 | L1 34 / T1 10 | 109/109 | 309/151 | 76/76 |
-| opus-5 | 4 T1 | T1 4 | 54/54 | 192/100 | 36/36 |
-| risk-report-2026-08 | 1 T1 | FN1 1 / T1 4 | 121/121 | 180/14 | 93/92 (p.126 disposition) |
+| fable-5 | 16 T1 | L1 34 / T1 12 | 109/109 | 309/151 | 76/76 |
+| opus-5 | 3 T1 | T1 5 | 54/54 | 192/100 | 36/36 |
+| risk-report-2026-08 | — | FN1 1 / T1 5 | 121/121 | 180/14 | 93/92 (p.126 disposition) |
 | claude-fable-5-1 | 5 T1 | T1 3 | 66/66 | 206/103 | 30/30 |
 | claude-opus-5-5 | 2 T1 (p.226) | T1 3 | 84/84 | 223/109 | 32/32 |
 | gemini-4-argon | 3 T1 (pp.184–185) | T1 6 / TB2 3 | 23/23 | 212/85 | 28/28 |
 | claude-fable-5-2 | 2 T1 (p.259) | T1 3 | 96/96 | 257/132 | 25/25 |
 | gemini-4-carbon | 3 T1 (pp.33–34) | T1 2 | 36/36 | 90/48 | 4/4 |
 | gemini-4-neon | 3 T1 (pp.11–12) | T1 1 | 36/36 | 72/46 | 7/7 |
-| gemini-4-hydrogen | 1 T1 (p.27) | — | 47/47 | 76/42 | 7/7 |
+| gemini-4-hydrogen | — | T1 1 | 47/47 | 76/42 | 7/7 |
 | gemini-helium | — | L1 1 (p.72, a link the PDF does not define) | 39/39 | 79/47 | 7/7 |
 | claude-haiku-5-5 | — | T1 1 | 41/41 | 139/84 | 21/21 |
 | claude-sonnet-5-5 | — | T1 1 | 33/33 | 142/89 | 24/24 |
-| claude-opus-5-6 | 1 T1 (p.219) | T1 6 / TB2 1 | 130/130 | 269/175 | 12/12 |
+| claude-opus-5-6 | — | T1 7 / TB2 1 | 130/130 | 269/175 | 12/12 |
+| claude-opus-4-8 | — | FN1 1 / L1 29 / T1 10 / TB2 1 | 80/80 | 239/111 | 66/65 (p.226 disposition) |
 
-All 19 cards: 0 unsuppressed majors, seams 0 (S4 included). 338 verifier tests,
-69 site tests. Built audit: 6,609 ids, 5,730 fragment links, 2,782 page markers,
-1,258 figures, 1,283 exact assets, 420 links to archived documents, 0 findings.
+All 20 cards: 0 unsuppressed majors, seams 0 (S4 included). 353 verifier tests,
+69 site tests. Built audit: 7,200 ids, 6,215 fragment links, 3,021 page markers,
+1,369 figures, 1,395 exact assets, 437 links to archived documents, 0 findings.
 
 ## Mutation evidence
 
@@ -109,6 +105,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Haiku 5.5 | 24 | 192 | 176 | 168 | 171 |
 | Sonnet 5.5 | 24 | 192 | 175 | 167 | 172 |
 | Opus 5.6 | 24 | 192 | 182 | 174 | 175 |
+| Opus 4.8 | 25 | 200 | 186 | 178 | 180 |
 | Gemini 4 Neon | 24 | 192 | 179 | 170 | 173 |
 | Gemini 4 Hydrogen | 24 | 192 | 178 | 170 | 172 |
 | Gemini Helium | 23 | 184 | 175 | 167 | 169 |
@@ -118,7 +115,11 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Opus 4.6 Sabotage Report | 20 | 160 | 143 | 135 | 138 |
 | February 2026 Risk Report | 21 | 168 | 141 | 133 | 147 |
 
-D88 changed no verifier code and no other card's text, so only Sonnet 5.5 is new.
+D89 changed the verifier (repeated headers, cut rows, chips in headings): Opus 4.8's baseline is new,
+and the six baselines replayed before the pull request (the three Fable cards, both
+December updates and the Mythos Preview update) are byte-identical; the hosted suite replays
+all 20.
+D88 changed no verifier code and no other card's text, so only Sonnet 5.5 was new.
 Every other card holds its counts on the D87 code (2026-12-22); Argon re-sampled some
 sites because its text moved (baseline refreshed). D81 batch: all 14 pass. Every published card's counts held
 exactly; fable-5, opus-5-5 and the AI R&D update re-sampled some sites because
@@ -186,7 +187,7 @@ evidence-directed review. Read [charter.md](charter.md),
 [verification-methodology.md](verification-methodology.md). D78 / experiment
 23 is the most recent system-card onboarding, D79 / experiment 25 the
 risk-document batch, D81 the defects batch that made the PDF's tags settle
-table cells; D88 / experiment 31 the most recent Anthropic one, D86 / experiment 29 the most recent Google DeepMind one (D70–D72 /
+table cells; D89 / experiment 32 the most recent Anthropic one, D86 / experiment 29 the most recent Google DeepMind one (D70–D72 /
 experiment 20 for the template's first card); D66 / experiment 16 and D90 / experiment 33 record how a certified card follows a
 publisher revision (D81 did it twice more). Write regenerated figures over the
 old ones and delete leftovers by explicit name: F3 rejects unexplained files. For a changed corpus, experiment 11 remains the

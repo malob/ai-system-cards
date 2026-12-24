@@ -87,7 +87,13 @@ def _flags_for(sections, pages, figures_map, limited: bool, only_pages=None,
     md_chips = [c for sec in sections for c in sec.chips]
 
     flags = []
-    flags += invariants.t1_text(md_tokens, pages, page_range, TOC_PAGES, table_pages)
+    table_headers = {}
+    for sec in sections:
+        for p, heads in sec.table_headers.items():
+            table_headers.setdefault(p, []).extend(heads)
+    flags += invariants.settle_running_headers(
+        invariants.t1_text(md_tokens, pages, page_range, TOC_PAGES, table_pages),
+        table_headers)
     flags += invariants.l1_links(md_links, pages, page_range, TOC_PAGES, table_pages)
     flags += invariants.fn1_footnotes(sections, pages, page_range, TOC_PAGES)
     # Independent output-side closure: a definition with no reference is not a
@@ -95,7 +101,7 @@ def _flags_for(sections, pages, figures_map, limited: bool, only_pages=None,
     # interpretation wrongly removes the same prose from both T1 projections.
     flags += dangling_footnotes.check(sections)
     flags += invariants.s1_bold(md_emphasis, pages, page_range, TOC_PAGES, table_pages,
-                                body_colors=body_colors)
+                                body_colors=body_colors, chip_colors=chip_colors)
     flags += invariants.s2_chips(md_chips, pages, page_range, chip_colors, registry)
     flags += invariants.st_structure(sections, pages, page_range, TOC_PAGES, table_pages)
     if l2_flags:

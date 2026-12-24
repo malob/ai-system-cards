@@ -23,6 +23,9 @@ SECTIONS_DIR = f"cards/{cardcfg.CARD_ID}/sections"
 RE_HEADER = re.compile(r"<!--\s*source: source\.pdf pages (\d+)-(\d+)\s*-->")
 RE_MARKER = re.compile(r"<!--\s*p\.(\d+)\s*-->")
 RE_FIGSKIP = re.compile(r"<!--\s*figure (p(\d+)-\d+\.png) skipped: ([^>]*?)\s*-->")
+# where a further cell of a row cut by a page break turns the page (the page's
+# one marker sits in the row's first cut cell; generate/cellstruct.py)
+RE_CELL_MARK = re.compile(r"<!--\s*cell p\.(\d+)\s*-->")
 RE_COMMENT = re.compile(r"<!--.*?-->", re.S)
 RE_FNDEF = re.compile(
     r"^\[\^(\d+)\]:[ \t]*(.*(?:\n(?:[ ]{4}.*|[ \t]*(?=\n[ ]{4}\S)))*)", re.M
@@ -82,6 +85,8 @@ class Section:
     turn_labels: list = field(default_factory=list)   # [(label, page)]
     items: list = field(default_factory=list)         # [(first-80-chars, page)]
     block_starts: list = field(default_factory=list)  # [(first-80-chars, page)] per md block
+    # source page -> header-row text of the table that runs ON to that page
+    table_headers: dict = field(default_factory=dict)
 
 
 def sections_at_ref(repo: Path, ref: str) -> list[tuple[str, str]]:
@@ -125,6 +130,53 @@ def _number_cell_lists(t: str) -> str:
             out.append(f"{stack[-1][1]}. ")
     out.append(t[pos:])
     return "".join(out)
+
+
+RE_CODE_BOX = re.compile(r"<pre>.*?</pre>|^```.*?^```", re.S | re.M)
+RE_TABLE_ROW = re.compile(r"<tr>(?:(?!</tr>).)*<!--\s*cell p\.\d+\s*-->.*?</tr>", re.S)
+_ROW_CUT = re.compile(r"XQPAGEQX(\d+)XQX|<!--\s*cell p\.(\d+)\s*-->")
+
+
+def _row_by_page(m: re.Match) -> str:
+    """A table row cut by page breaks, in the order the PDF prints it: every
+    cell's text on the first page, then every cell's text on the next. Cut
+    marks inside a link, footnote reference or chip leave the row as it is."""
+    row, parts, pages = m.group(0), {}, []
+    for cell in re.finditer(r"(<t[hd][^>]*>)(.*?)(</t[hd]>)", row, re.S):
+        inner, pos, page = cell.group(2), 0, 0
+        for cut in list(_ROW_CUT.finditer(inner)) + [None]:
+            piece = inner[pos:cut.start() if cut else len(inner)]
+            if any(len(re.findall(rf"<{t}\b", piece)) != piece.count(f"</{t}>")
+                   for t in ("a", "sup", "span")):
+                return RE_CELL_MARK.sub("", row)
+            parts.setdefault(page, []).append(cell.group(1) + piece + cell.group(3))
+            if cut:
+                pos, page = cut.end(), int(cut.group(1) or cut.group(2))
+                if page not in pages:
+                    pages.append(page)
+    if pages != sorted(pages):
+        return RE_CELL_MARK.sub("", row)
+    return "<tr>" + "".join(parts.get(0, [])) + "".join(
+        f"<td> {SENTINEL.format(n=p)} </td>" + "".join(parts.get(p, [])) for p in pages) + "</tr>"
+
+
+def _record_running_header(t: str, sec: "Section") -> None:
+    """The leading all-<th> rows of a table that crosses pages, keyed by each
+    page it continues on: Google Docs prints a repeating header row again at
+    the top of every such page, the web table has it once
+    (invariants.settle_running_headers)."""
+    pages = [int(p) for p in RE_SENTINEL.findall(t)]
+    if not pages:
+        return
+    head = []
+    for row in re.findall(r"<tr>.*?</tr>", t, re.S):
+        if re.search(r"<td[ >]", row) or RE_SENTINEL.search(row):
+            break
+        head.append(re.sub(r"<[^>]+>", " ", RE_SUP.sub(" ", row)))
+    text = " ".join(norm.tokens(html.unescape(" ".join(head)), calibration=False))
+    if text:
+        for p in pages:
+            sec.table_headers.setdefault(p, []).append(text)
 
 
 def _table_to_text(m: re.Match, sec: "Section", page: int) -> str:
@@ -172,6 +224,7 @@ def _table_to_text(m: re.Match, sec: "Section", page: int) -> str:
             chip_page = int(cm.group("page"))
             continue
         sec.chips.append((_strip_sentinels(cm.group("body")), chip_page))
+    _record_running_header(t, sec)
     t = RE_SUP.sub(" ", t)
     # an in-cell NUMBERED list (<ol>, tables._cell_lists): the browser draws
     # each item's 'N.' — the PDF's printed marker — so project it as text
@@ -418,6 +471,15 @@ def project(name: str, text: str) -> Section:
         sec.markers.append(int(m.group(1)))
         return f" {SENTINEL.format(n=m.group(1))} "
     text = RE_MARKER.sub(marker, text)
+    text = RE_TABLE_ROW.sub(_row_by_page, text)
+
+    # a list inside a code box keeps its printed glyphs, line by line: those
+    # lines are the source's list items too (ST1; claude-opus-4-8 p.129's
+    # thinking box)
+    for box in RE_CODE_BOX.finditer(text):
+        for ln in re.finditer(r"^(?:<[^>]+>)*\s*([●•○◦■▪□].*)$", box.group(0), re.M):
+            sec.items.append((_strip_sentinels(ln.group(1)),
+                              _page_at(text, box.start() + ln.start(), start)))
 
     cleaned = _clean_segment(text, sec, start)
 

@@ -452,7 +452,7 @@ def page_body_text(p: dict) -> str:
     buf = ""
     for i, (ln, mono) in enumerate(zip(rendered, mono_flags)):
         if i and not (not mono and not mono_flags[i - 1]
-                      and norm.wrap_joins_tight(buf, ln)):
+                      and (norm.wrap_joins_tight(buf, ln) or norm.cuts_word(buf, ln))):
             buf += " "
         buf += ln
     text = buf

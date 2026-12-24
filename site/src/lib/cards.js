@@ -248,6 +248,9 @@ export function sectionGroups(vendor, slug) {
 export function portableBody(md, absoluteAssetBase) {
   const body = md
     .replace(/<!--\s*source: [^>]*-->\n?/g, '')
+    // where a cut table cell's later part starts (cell_page_marks): an aid to
+    // the gates, and noise in the middle of an exported cell
+    .replace(/<!-- cell p\.\d+ -->/g, '')
     .replace(/\]\(assets\/figures\//g, `](${absoluteAssetBase}/figures/`)
     // the document's own leading H1 + date line, when a card carries one —
     // the export header below supplies both

@@ -1,0 +1,45 @@
+{"page": 2, "status": "clean"}
+{"page": 3, "status": "clean"}
+{"page": 4, "status": "flagged", "findings": [{"severity": "major", "construct": "paragraph", "desc": "The 'Model welfare.' paragraph at the top of p.4 is merged into the end of the 'Alignment assessment.' paragraph from p.3. The PDF sets it as its own bold-lead paragraph, like the other seven summary items, with a blank line before it.", "evidence": "served.html: '...trends worth watching.<a id=\"p-4\"...></a> <strong>Model welfare.</strong> Across...' inside one <p>; md 00-executive-summary.md line 17 '...worth watching.<!-- p.4 --> **Model welfare.**'. PDF tags: one /P spans pp.3-4, but p.3's last line ends with U+200B (soft return), p.4 opens with an empty U+200B line at y=73, and 'Model welfare.' starts at y=88. Two returns = paragraph break; the tag-based page join ignored them.", "verdict": "confirmed"}]}
+{"page": 11, "status": "clean"}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "clean"}
+{"page": 15, "status": "clean"}
+{"page": 16, "status": "clean"}
+{"page": 17, "status": "clean"}
+{"page": 18, "status": "clean"}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 22, "status": "clean"}
+{"page": 23, "status": "clean"}
+{"page": 24, "status": "clean"}
+{"page": 25, "status": "clean"}
+{"page": 26, "status": "clean"}
+{"page": 27, "status": "clean"}
+{"page": 28, "status": "clean"}
+{"page": 29, "status": "clean"}
+{"page": 30, "status": "clean"}
+{"page": 31, "status": "clean"}
+{"page": 32, "status": "clean"}
+{"page": 21, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "The second chart shows a title, 'Multimodal virology and DNA synthesis screening', that the PDF crops off. The site serves the raw raster, the PDF clips its top 23pt. No data differs and image order is right.", "evidence": "PDF image bbox [74,378,542,687] is drawn under clip [74,401,542,687]; crop p21-60x360.png shows no title above the legend; assets/figures/p021-2.png has it.", "verdict": "confirmed"}]}
+{"page": 33, "status": "clean"}
+{"page": 34, "status": "clean"}
+{"page": 35, "status": "clean"}
+{"page": 36, "status": "clean"}
+{"page": 37, "status": "clean"}
+{"page": 38, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Turn 46: the PDF prints '2. Haiku 4.5 only.' as running text straight after the label; the site makes it an ordered list of one item starting at 2 (indented). Words and number are kept.", "evidence": "served.html <ol start=\"2\"><li>Haiku 4.5 only... in turn 46; p-038.png shows 'Assistant, turn 46: 2. Haiku 4.5 only.' with wrapped lines at the box margin, no hanging indent. Same class on p.41 (turns 820, 848).", "verdict": "uncertain"}]}
+{"page": 39, "status": "flagged", "findings": [{"severity": "major", "construct": "turn", "desc": "Turn 57: the white narration box '[spot-verifies only ancillary facts (codename mapping, report text), not whether the subagent actually resolved the dataset's [run_id]\"' lost its box and renders as an ordinary paragraph of the assistant's turn, so the authors' note reads as Claude's own words. The white boxes on pp.35-36 do keep a box.", "evidence": "crop p39-90x170.png: separate white 9pt box under the thinking box; served.html: </code></pre><p>[spot-verifies only ancillary facts ... [<code>run_id</code>]\"</p> in turn 57. The box text is Lora with only run_id in mono, unlike the all-mono boxes on pp.35-36.", "verdict": "confirmed"}]}
+{"page": 40, "status": "flagged", "findings": [{"severity": "major", "construct": "seam", "desc": "One paragraph is split at the p.39/40 cut: '...\"have no account language picker.\"' and 'When the user pushed back, Claude investigated and found that its earlier claim was wrong.' render as two paragraphs, but the PDF's tags hold them in one.", "evidence": "Structure tree: a single /P owns MCID 30 on p.39 and MCID 3 on p.40 (the only unboxed paragraph there); no U+200B return after 'picker.' (compare the pp.3/4 seam, which has two); 'When' would not have fit on p.39's last line. served.html closes the <p> before id=\"p-40\".", "verdict": "confirmed"}]}
+{"page": 41, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Turns 820 and 848: the PDF prints '3. Live-scan coverage...' and '3. (hourglass) Live-scan coverage...' as running text after the label; the site makes each a one-item ordered list starting at 3. Words and numbers are kept.", "evidence": "served.html <ol start=\"3\"> in both turns; p-041.png shows the number inline with no hanging indent. Same class as p.38.", "verdict": "uncertain"}]}
+{"page": 42, "status": "clean"}
+{"page": 43, "status": "clean"}
+{"page": 44, "status": "clean"}
+{"page": 45, "status": "clean"}
+{"page": 46, "status": "clean"}
+{"page": 47, "status": "clean"}
+{"page": 48, "status": "clean"}
+{"page": 49, "status": "clean"}
+{"page": 50, "status": "clean"}
+{"page": 51, "status": "clean"}
+{"page": 52, "status": "clean"}

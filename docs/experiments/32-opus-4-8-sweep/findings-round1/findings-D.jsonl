@@ -1,0 +1,49 @@
+{"page": 151, "status": "clean"}
+{"page": 152, "status": "clean"}
+{"page": 153, "status": "clean"}
+{"page": 154, "status": "clean"}
+{"page": 155, "status": "clean"}
+{"page": 156, "status": "clean"}
+{"page": 157, "status": "clean"}
+{"page": 158, "status": "clean"}
+{"page": 159, "status": "clean"}
+{"page": 160, "status": "clean"}
+{"page": 161, "status": "clean"}
+{"page": 162, "status": "clean"}
+{"page": 163, "status": "clean"}
+{"page": 164, "status": "clean"}
+{"page": 165, "status": "clean"}
+{"page": 166, "status": "clean"}
+{"page": 167, "status": "clean"}
+{"page": 168, "status": "clean"}
+{"page": 169, "status": "clean"}
+{"page": 170, "status": "clean"}
+{"page": 172, "status": "clean"}
+{"page": 174, "status": "clean"}
+{"page": 171, "status": "clean"}
+{"page": 173, "status": "clean"}
+{"page": 175, "status": "clean", "findings": [{"severity": "minor", "construct": "link", "desc": "'Section 6.2.3' links to a Google Docs edit URL instead of an internal heading; the PDF's own link annotation carries exactly that URI", "evidence": "PDF annotation uri docs.google.com/document/d/1VGaevQ…#heading=h.rot1ehskcqen == served href", "verdict": "source-faithful"}]}
+{"page": 176, "status": "clean"}
+{"page": 177, "status": "clean"}
+{"page": 178, "status": "clean"}
+{"page": 179, "status": "clean"}
+{"page": 180, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Table 7.4.1.A, Opus 4.6 / Top Tasks, item 2: the mid-line space after the hyphen is dropped. PDF prints 'altitude- time-dilation economics)'; page shows 'altitude-time-dilation economics)'", "evidence": "crop p180-135x560.png (one printed line, text layer 'altitude- time-dilation economics) ') vs served <li>Creative worldbuilding (e.g. altitude-time-dilation economics)</li>", "verdict": "confirmed"}]}
+{"page": 181, "status": "clean"}
+{"page": 182, "status": "clean"}
+{"page": 183, "status": "clean"}
+{"page": 184, "status": "clean"}
+{"page": 185, "status": "clean"}
+{"page": 186, "status": "clean"}
+{"page": 187, "status": "clean"}
+{"page": 188, "status": "clean"}
+{"page": 189, "status": "clean"}
+{"page": 190, "status": "clean"}
+{"page": 191, "status": "clean", "findings": [{"severity": "minor", "construct": "caption", "desc": "Caption of Figure 7.4.3.C says '(Figure 4.4.3.A,' with no closing parenthesis and a wrong figure number; the PDF prints exactly that", "evidence": "p-191.png caption line 4", "verdict": "source-faithful"}]}
+{"page": 192, "status": "clean"}
+{"page": 193, "status": "clean"}
+{"page": 194, "status": "clean"}
+{"page": 195, "status": "clean"}
+{"page": 196, "status": "clean"}
+{"page": 197, "status": "clean", "findings": [{"severity": "minor", "construct": "link", "desc": "Footnotes 33 and 34 print their URLs as plain black text with no link annotation in the PDF; the site autolinks them. Text and target are exact, so nothing misleads the reader", "evidence": "p-197.png footnotes, no PDF link annotations on p.197 vs served <a href> on both; md carries the bare URL", "verdict": "source-faithful"}]}
+{"page": 198, "status": "clean"}
+{"page": 199, "status": "clean", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "'Opus 4.8training data' has no space; the PDF prints it that way", "evidence": "p-199.png line 1", "verdict": "source-faithful"}]}

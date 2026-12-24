@@ -1,0 +1,83 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-23 signal census (pymupdf span/fill/
+# stroke probe over all 246 pages) + page-render inspection of the ambiguous
+# signals (pp.14, 18, 32-42, 46-47, 56, 86-87, 108, 129-130, 167, 171, 180, 194,
+# 227, 230, 245).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE vs the later cards: Fable 5's vocabulary. The §2.3.3 session excerpts
+# (pp.33-42) sit in #f3f3f3 containers with '**Assistant, turn N:**' on #ebc9b7
+# and '**User, turn N:**' on #e2decf; the authors' narration between them is
+# plain black text on the container itself. #faf9f5 is the assistant tint of
+# pp.86-87, 129-130 and 171 (as on opus-5).
+
+card: anthropic/claude-opus-4-8
+status: >-
+  roles seeded mechanically 2026-12-23; verified against page renders (pp.14,
+  18, 32-42, 46-47, 56, 86-87, 108, 129-130, 167, 171, 180, 194, 227, 230,
+  245); closure rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 252 spans / 111 pages
+  "#666666": {role: heading}   # 113 spans — gray section headings
+  "#188038": {role: code-text}                 # green RobotoMono spans, blocklists
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#222222": {role: body, note: paste-artifact}   # narration pp.35, 37, 39-41
+  "#1d1c1d": {role: body, note: paste-artifact}   # pp.177, 198, 235
+  "#111111": {role: body, note: paste-artifact}   # turn text pp.33-41
+  "#444746": {role: body, note: paste-artifact}   # openings of fns 27-28, p.194
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 30 pages
+  "#faf9f5": {role: table-header-text}         # header text on #141413, pp.56-57, 191, 194
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, pp.245-246
+  # chip label text colors are contrast pairs of the pill fills; mapped via chips
+  "#753800": {role: chip-text}
+  "#11734b": {role: chip-text}
+  "#ffcfc9": {role: chip-text}
+  "#473821": {role: chip-text}
+  "#215a6c": {role: chip-text}
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # dark header rows
+  "#30302e": {role: table-header-fill, exclude: true}   # same, pp.18, 227
+  "#434343": {role: table-header-fill, exclude: true}   # same, pp.167, 180
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # surface / model sub-header rows
+  "#dedcd1": {role: table-cell-bg, exclude: true}       # row-label tint
+  "#fefdfb": {role: table-cell-bg, exclude: true}       # body cells pp.167, 180-182
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 [bracketed] redactions
+  "#f3f3f3": {role: transcript-container, note: also N/A cells of the pp.56-70 tables (table-owned)}
+  "#ebc9b7": {role: turn-assistant}            # 'Assistant, turn 1426: …' pp.33-42
+  "#e2decf": {role: turn-user}                 # 'User, turn 1463: …' pp.33-42; prompt p.129
+  "#faf9f5": {role: turn-assistant}            # Claude's words pp.86-87, 129-130, 171
+  "#e2a087": {role: example-box}               # verbatim thinking block, p.39
+  "#f0eee6": {role: example-box}               # thinking sub-boxes pp.129-130; threshold box p.14
+  "#f1f3f4": {role: code-block-bg}             # appendix 9.2-9.3 blocklist boxes pp.245-246
+  "#f8f8f8": {role: inline-code-bg}            # one blocklist line, p.245
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Chip vocabulary: label ↔ pill fill hex (registry color names live in meta.yaml
+# `chips:`). Their dropdown carets are drawn in the label's own text colour.
+chips:
+  Fabrication:                     "#b10202"
+  Instruction following failure:   "#ec7513"
+  Cheap verification skipped:      "#ffe5a0"
+  Ignored correction:              "#ffc8aa"
+  Moderate Mitigating Factor:      "#d4edbc"
+  Weak Mitigating Factor:          "#c6dbe1"
+
+document:
+  toc_pages: [5, 6, 7, 8, 9, 10]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  # fill-geometry cell merges (D63/D65): one drawn fill under a non-empty cell
+  # that also covers an empty neighbour proves colspan/rowspan
+  merge_cells_by_fill: true
+  # every cut cell of a row split by a page break names the page its text
+  # turns to (D89): Tables 7.4.3.A pp.191-193 and 9.1.A pp.238-244
+  cell_page_marks: true
+  # one prompt box holds two paragraphs across pp.86-87, one user turn runs
+  # over pp.129-130
+  bubble_page_continuation: true

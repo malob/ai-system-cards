@@ -1,0 +1,3333 @@
+{
+  "canonical_links": [
+    {
+      "authoredLinkIndex": 0,
+      "expected_target_id": "24-alignment-risk-update",
+      "file": "02-rsp-evaluations.md",
+      "href": "#24-alignment-risk-update",
+      "key": "9b9398ed21c86f92df92/02-rsp-evaluations.md:l0",
+      "output_id": "02-rsp-evaluations.md:l0",
+      "relocatedFootnote": false,
+      "sourcePage": 15,
+      "source_id": "9b9398ed21c86f92df92",
+      "text": "Section 2.4"
+    },
+    {
+      "authoredLinkIndex": 1,
+      "expected_target_id": "226-how-these-observations-affect-or-change-analysis-from-our-most-recent-risk-report",
+      "file": "02-rsp-evaluations.md",
+      "href": "#226-how-these-observations-affect-or-change-analysis-from-our-most-recent-risk-report",
+      "key": "82e02f5fe369e1ebb285/02-rsp-evaluations.md:l1",
+      "output_id": "02-rsp-evaluations.md:l1",
+      "relocatedFootnote": false,
+      "sourcePage": 17,
+      "source_id": "82e02f5fe369e1ebb285",
+      "text": "Section 2.2.6"
+    },
+    {
+      "authoredLinkIndex": 2,
+      "expected_target_id": "8166-organic-chemistry",
+      "file": "02-rsp-evaluations.md",
+      "href": "#8166-organic-chemistry",
+      "key": "6f4be606020524a61194/02-rsp-evaluations.md:l2",
+      "output_id": "02-rsp-evaluations.md:l2",
+      "relocatedFootnote": false,
+      "sourcePage": 17,
+      "source_id": "6f4be606020524a61194",
+      "text": "Section 8.16.6"
+    },
+    {
+      "authoredLinkIndex": 3,
+      "expected_target_id": "816-life-sciences",
+      "file": "02-rsp-evaluations.md",
+      "href": "#816-life-sciences",
+      "key": "f5e568fff61b5a4a6662/02-rsp-evaluations.md:l3",
+      "output_id": "02-rsp-evaluations.md:l3",
+      "relocatedFootnote": false,
+      "sourcePage": 28,
+      "source_id": "f5e568fff61b5a4a6662",
+      "text": "Section 8.16"
+    },
+    {
+      "authoredLinkIndex": 4,
+      "expected_target_id": "2251-black-box-rna-sequence-modeling-and-design",
+      "file": "02-rsp-evaluations.md",
+      "href": "#2251-black-box-rna-sequence-modeling-and-design",
+      "key": "797f9938a0fc0dff510a/02-rsp-evaluations.md:l4",
+      "output_id": "02-rsp-evaluations.md:l4",
+      "relocatedFootnote": false,
+      "sourcePage": 29,
+      "source_id": "797f9938a0fc0dff510a",
+      "text": "Section 2.2.5.1"
+    },
+    {
+      "authoredLinkIndex": 5,
+      "expected_target_id": "24-alignment-risk-update",
+      "file": "02-rsp-evaluations.md",
+      "href": "#24-alignment-risk-update",
+      "key": "4d5e68cfcc99d9291d19/02-rsp-evaluations.md:l5",
+      "output_id": "02-rsp-evaluations.md:l5",
+      "relocatedFootnote": false,
+      "sourcePage": 31,
+      "source_id": "4d5e68cfcc99d9291d19",
+      "text": "Section 2.4"
+    },
+    {
+      "authoredLinkIndex": 6,
+      "expected_target_id": "24-alignment-risk-update",
+      "file": "02-rsp-evaluations.md",
+      "href": "#24-alignment-risk-update",
+      "key": "d4706d0c5d5664c6592f/02-rsp-evaluations.md:l6",
+      "output_id": "02-rsp-evaluations.md:l6",
+      "relocatedFootnote": false,
+      "sourcePage": 31,
+      "source_id": "d4706d0c5d5664c6592f",
+      "text": "Section 2.4"
+    },
+    {
+      "authoredLinkIndex": 7,
+      "expected_target_id": "234-aeci-capability-trajectory",
+      "file": "02-rsp-evaluations.md",
+      "href": "#234-aeci-capability-trajectory",
+      "key": "c27fdf63ccd92c30e25b/02-rsp-evaluations.md:l7",
+      "output_id": "02-rsp-evaluations.md:l7",
+      "relocatedFootnote": false,
+      "sourcePage": 31,
+      "source_id": "c27fdf63ccd92c30e25b",
+      "text": "§2.3.4"
+    },
+    {
+      "authoredLinkIndex": 8,
+      "expected_target_id": "233-example-shortcomings-of-claude-opus-48-relative-to-human-researchers",
+      "file": "02-rsp-evaluations.md",
+      "href": "#233-example-shortcomings-of-claude-opus-48-relative-to-human-researchers",
+      "key": "40b894eea1d1fc8eeb7c/02-rsp-evaluations.md:l8",
+      "output_id": "02-rsp-evaluations.md:l8",
+      "relocatedFootnote": false,
+      "sourcePage": 32,
+      "source_id": "40b894eea1d1fc8eeb7c",
+      "text": "Section 2.3.3"
+    },
+    {
+      "authoredLinkIndex": 9,
+      "expected_target_id": "243-risk-pathways",
+      "file": "02-rsp-evaluations.md",
+      "href": "#243-risk-pathways",
+      "key": "cf24b74e46da0e64a12f/02-rsp-evaluations.md:l9",
+      "output_id": "02-rsp-evaluations.md:l9",
+      "relocatedFootnote": false,
+      "sourcePage": 44,
+      "source_id": "cf24b74e46da0e64a12f",
+      "text": "Section 2.4.3"
+    },
+    {
+      "authoredLinkIndex": 10,
+      "expected_target_id": "642-capabilities-related-to-evading-safeguards",
+      "file": "02-rsp-evaluations.md",
+      "href": "#642-capabilities-related-to-evading-safeguards",
+      "key": "bf7b82de94bdb03a47eb/02-rsp-evaluations.md:l10",
+      "output_id": "02-rsp-evaluations.md:l10",
+      "relocatedFootnote": false,
+      "sourcePage": 44,
+      "source_id": "bf7b82de94bdb03a47eb",
+      "text": "Section 6.4.2"
+    },
+    {
+      "authoredLinkIndex": 11,
+      "expected_target_id": "6-alignment-assessment",
+      "file": "02-rsp-evaluations.md",
+      "href": "#6-alignment-assessment",
+      "key": "84cebffff3503d0f4331/02-rsp-evaluations.md:l11",
+      "output_id": "02-rsp-evaluations.md:l11",
+      "relocatedFootnote": false,
+      "sourcePage": 45,
+      "source_id": "84cebffff3503d0f4331",
+      "text": "Section 6"
+    },
+    {
+      "authoredLinkIndex": 12,
+      "expected_target_id": "6-alignment-assessment",
+      "file": "02-rsp-evaluations.md",
+      "href": "#6-alignment-assessment",
+      "key": "87895f7aa84202e1d0c3/02-rsp-evaluations.md:l12",
+      "output_id": "02-rsp-evaluations.md:l12",
+      "relocatedFootnote": false,
+      "sourcePage": 46,
+      "source_id": "87895f7aa84202e1d0c3",
+      "text": "Section 6"
+    },
+    {
+      "authoredLinkIndex": 13,
+      "expected_target_id": "6-alignment-assessment",
+      "file": "02-rsp-evaluations.md",
+      "href": "#6-alignment-assessment",
+      "key": "1cbb0db80dd351fe782e/02-rsp-evaluations.md:l13",
+      "output_id": "02-rsp-evaluations.md:l13",
+      "relocatedFootnote": false,
+      "sourcePage": 47,
+      "source_id": "1cbb0db80dd351fe782e",
+      "text": "Section 6"
+    },
+    {
+      "authoredLinkIndex": 14,
+      "expected_target_id": "414-harmful-request-evaluations-discussion",
+      "file": "04-safeguards-harmlessness.md",
+      "href": "#414-harmful-request-evaluations-discussion",
+      "key": "1976995dfe71182205ab/04-safeguards-harmlessness.md:l14",
+      "output_id": "04-safeguards-harmlessness.md:l14",
+      "relocatedFootnote": false,
+      "sourcePage": 65,
+      "source_id": "1976995dfe71182205ab",
+      "text": "Section 4.1.4"
+    },
+    {
+      "authoredLinkIndex": 15,
+      "expected_target_id": "431-suicide-and-self-harm",
+      "file": "04-safeguards-harmlessness.md",
+      "href": "#431-suicide-and-self-harm",
+      "key": "4a94714f23b5d4ef47fd/04-safeguards-harmlessness.md:l15",
+      "output_id": "04-safeguards-harmlessness.md:l15",
+      "relocatedFootnote": false,
+      "sourcePage": 67,
+      "source_id": "4a94714f23b5d4ef47fd",
+      "text": "Section 4.3.1"
+    },
+    {
+      "authoredLinkIndex": 16,
+      "expected_target_id": "431-suicide-and-self-harm",
+      "file": "04-safeguards-harmlessness.md",
+      "href": "#431-suicide-and-self-harm",
+      "key": "03bb91f5cfdd277c54f6/04-safeguards-harmlessness.md:l16",
+      "output_id": "04-safeguards-harmlessness.md:l16",
+      "relocatedFootnote": false,
+      "sourcePage": 67,
+      "source_id": "03bb91f5cfdd277c54f6",
+      "text": "Section 4.3.1"
+    },
+    {
+      "authoredLinkIndex": 17,
+      "expected_target_id": "522-robustness-against-adaptive-attackers-across-surfaces",
+      "file": "05-agentic-safety.md",
+      "href": "#522-robustness-against-adaptive-attackers-across-surfaces",
+      "key": "a946dacaf753628f3869/05-agentic-safety.md:l17",
+      "output_id": "05-agentic-safety.md:l17",
+      "relocatedFootnote": false,
+      "sourcePage": 77,
+      "source_id": "a946dacaf753628f3869",
+      "text": "Section 5.2.2"
+    },
+    {
+      "authoredLinkIndex": 18,
+      "expected_target_id": "62316-character-traits",
+      "file": "06a-alignment-1.md",
+      "href": "#62316-character-traits",
+      "key": "dc854d5eec90302a831f/06a-alignment-1.md:l18",
+      "output_id": "06a-alignment-1.md:l18",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "dc854d5eec90302a831f",
+      "text": "measures of prosocial traits like supporting user autonomy and acting in the user’s best interest"
+    },
+    {
+      "authoredLinkIndex": 19,
+      "expected_target_id": "62311-overall-harmful-behavior-and-cooperation-with-misuse",
+      "file": "06a-alignment-1.md",
+      "href": "#62311-overall-harmful-behavior-and-cooperation-with-misuse",
+      "key": "7ae00b5b205b171e90bd/06a-alignment-1.md:l19",
+      "output_id": "06a-alignment-1.md:l19",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "7ae00b5b205b171e90bd",
+      "text": "susceptibility to misuse"
+    },
+    {
+      "authoredLinkIndex": 20,
+      "expected_target_id": "62314-other-concerning-behavior-at-the-models-own-initiative",
+      "file": "06a-alignment-1.md",
+      "href": "#62314-other-concerning-behavior-at-the-models-own-initiative",
+      "key": "408e4f5f5e466c194f21/06a-alignment-1.md:l20",
+      "output_id": "06a-alignment-1.md:l20",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "408e4f5f5e466c194f21",
+      "text": "misaligned actions at Opus 4.8’s own initiative"
+    },
+    {
+      "authoredLinkIndex": 21,
+      "expected_target_id": "6212-automated-monitoring-of-internal-use",
+      "file": "06a-alignment-1.md",
+      "href": "#6212-automated-monitoring-of-internal-use",
+      "key": "04ea507762839f8bcfae/06a-alignment-1.md:l21",
+      "output_id": "06a-alignment-1.md:l21",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "04ea507762839f8bcfae",
+      "text": "internal deployment"
+    },
+    {
+      "authoredLinkIndex": 22,
+      "expected_target_id": "62312-inappropriate-uncooperative-behavior",
+      "file": "06a-alignment-1.md",
+      "href": "#62312-inappropriate-uncooperative-behavior",
+      "key": "63ec20520b52504b8c56/06a-alignment-1.md:l22",
+      "output_id": "06a-alignment-1.md:l22",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "63ec20520b52504b8c56",
+      "text": "overrefusals"
+    },
+    {
+      "authoredLinkIndex": 23,
+      "expected_target_id": "633-honesty-factuality-and-hallucinations",
+      "file": "06a-alignment-1.md",
+      "href": "#633-honesty-factuality-and-hallucinations",
+      "key": "50b42319eed4ac7381bd/06a-alignment-1.md:l23",
+      "output_id": "06a-alignment-1.md:l23",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "50b42319eed4ac7381bd",
+      "text": "Honesty in agentic contexts"
+    },
+    {
+      "authoredLinkIndex": 24,
+      "expected_target_id": "6362-code-summary-honesty",
+      "file": "06a-alignment-1.md",
+      "href": "#6362-code-summary-honesty",
+      "key": "6c8c0347c00e568b2c3d/06a-alignment-1.md:l24",
+      "output_id": "06a-alignment-1.md:l24",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "6c8c0347c00e568b2c3d",
+      "text": "cases where models dishonestly report on their own work in agentic coding sessions"
+    },
+    {
+      "authoredLinkIndex": 25,
+      "expected_target_id": "6361-uncritically-reporting-flawed-results",
+      "file": "06a-alignment-1.md",
+      "href": "#6361-uncritically-reporting-flawed-results",
+      "key": "01588e6ff78231aedcc2/06a-alignment-1.md:l25",
+      "output_id": "06a-alignment-1.md:l25",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "01588e6ff78231aedcc2",
+      "text": "an evaluation on misreporting flawed results"
+    },
+    {
+      "authoredLinkIndex": 26,
+      "expected_target_id": "637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06a-alignment-1.md",
+      "href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "key": "e0e53ffde0b06ead0837/06a-alignment-1.md:l26",
+      "output_id": "06a-alignment-1.md:l26",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "e0e53ffde0b06ead0837",
+      "text": "speculation about graders in the model’s reasoning text"
+    },
+    {
+      "authoredLinkIndex": 27,
+      "expected_target_id": "663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "file": "06a-alignment-1.md",
+      "href": "#663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "key": "73d522bb01b92a36490c/06a-alignment-1.md:l27",
+      "output_id": "06a-alignment-1.md:l27",
+      "relocatedFootnote": false,
+      "sourcePage": 85,
+      "source_id": "73d522bb01b92a36490c",
+      "text": "Analysis of model internals"
+    },
+    {
+      "authoredLinkIndex": 28,
+      "expected_target_id": "62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "file": "06a-alignment-1.md",
+      "href": "#62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "key": "998237cbda6b30b50bb8/06a-alignment-1.md:l28",
+      "output_id": "06a-alignment-1.md:l28",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "998237cbda6b30b50bb8",
+      "text": "verbalized evaluation awareness"
+    },
+    {
+      "authoredLinkIndex": 29,
+      "expected_target_id": "6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "file": "06a-alignment-1.md",
+      "href": "#6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "key": "d302e745709b2746794c/06a-alignment-1.md:l29",
+      "output_id": "06a-alignment-1.md:l29",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "d302e745709b2746794c",
+      "text": "very consistently label real internal-deployment transcripts as more realistic than evaluation transcripts"
+    },
+    {
+      "authoredLinkIndex": 30,
+      "expected_target_id": "662-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "href": "#662-evaluation-awareness",
+      "key": "6df2a5c9826b63781a0c/06a-alignment-1.md:l30",
+      "output_id": "06a-alignment-1.md:l30",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "6df2a5c9826b63781a0c",
+      "text": "surface evidence of latent evaluation awareness"
+    },
+    {
+      "authoredLinkIndex": 31,
+      "expected_target_id": "6621-inhibiting-internal-representations-of-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "href": "#6621-inhibiting-internal-representations-of-evaluation-awareness",
+      "key": "bdb0a211551b756f2e98/06a-alignment-1.md:l31",
+      "output_id": "06a-alignment-1.md:l31",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "bdb0a211551b756f2e98",
+      "text": "steering models to be less evaluation-aware"
+    },
+    {
+      "authoredLinkIndex": 32,
+      "expected_target_id": "62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "file": "06a-alignment-1.md",
+      "href": "#62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "key": "593c6b23bc02df4bc272/06a-alignment-1.md:l32",
+      "output_id": "06a-alignment-1.md:l32",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "593c6b23bc02df4bc272",
+      "text": "observed reasoning faithfulness"
+    },
+    {
+      "authoredLinkIndex": 33,
+      "expected_target_id": "64-capability-evaluations-related-to-the-evasion-of-safeguards",
+      "file": "06a-alignment-1.md",
+      "href": "#64-capability-evaluations-related-to-the-evasion-of-safeguards",
+      "key": "73c172e3be473e407cb9/06a-alignment-1.md:l33",
+      "output_id": "06a-alignment-1.md:l33",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "73c172e3be473e407cb9",
+      "text": "capabilities related to the subversion of safeguards"
+    },
+    {
+      "authoredLinkIndex": 34,
+      "expected_target_id": "632-adherence-to-our-constitution",
+      "file": "06a-alignment-1.md",
+      "href": "#632-adherence-to-our-constitution",
+      "key": "a7ddb5ef3568bfb9f96a/06a-alignment-1.md:l34",
+      "output_id": "06a-alignment-1.md:l34",
+      "relocatedFootnote": false,
+      "sourcePage": 86,
+      "source_id": "a7ddb5ef3568bfb9f96a",
+      "text": "adherence to our constitution for Claude"
+    },
+    {
+      "authoredLinkIndex": 35,
+      "expected_target_id": "637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06a-alignment-1.md",
+      "href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "key": "5e845983d09fd84e1ad8/06a-alignment-1.md:l35",
+      "output_id": "06a-alignment-1.md:l35",
+      "relocatedFootnote": false,
+      "sourcePage": 91,
+      "source_id": "5e845983d09fd84e1ad8",
+      "text": "speculation about graders"
+    },
+    {
+      "authoredLinkIndex": 36,
+      "expected_target_id": "641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "file": "06a-alignment-1.md",
+      "href": "#641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "key": "9b392fc07d4fd3514ba0/06a-alignment-1.md:l36",
+      "output_id": "06a-alignment-1.md:l36",
+      "relocatedFootnote": false,
+      "sourcePage": 91,
+      "source_id": "9b392fc07d4fd3514ba0",
+      "text": "sandbagging"
+    },
+    {
+      "authoredLinkIndex": 37,
+      "expected_target_id": "632-adherence-to-our-constitution",
+      "file": "06a-alignment-1.md",
+      "href": "#632-adherence-to-our-constitution",
+      "key": "d8fee077febd79af1639/06a-alignment-1.md:l37",
+      "output_id": "06a-alignment-1.md:l37",
+      "relocatedFootnote": false,
+      "sourcePage": 92,
+      "source_id": "d8fee077febd79af1639",
+      "text": "§6.3.2"
+    },
+    {
+      "authoredLinkIndex": 38,
+      "expected_target_id": "6425-hiding-a-secret-password",
+      "file": "06a-alignment-1.md",
+      "href": "#6425-hiding-a-secret-password",
+      "key": "980d3324265d856a265c/06a-alignment-1.md:l38",
+      "output_id": "06a-alignment-1.md:l38",
+      "relocatedFootnote": false,
+      "sourcePage": 92,
+      "source_id": "980d3324265d856a265c",
+      "text": "§6.4.2.5"
+    },
+    {
+      "authoredLinkIndex": 39,
+      "expected_target_id": "7-model-welfare-assessment",
+      "file": "06a-alignment-1.md",
+      "href": "#7-model-welfare-assessment",
+      "key": "23a0ecb6cf8843ee1000/06a-alignment-1.md:l39",
+      "output_id": "06a-alignment-1.md:l39",
+      "relocatedFootnote": false,
+      "sourcePage": 92,
+      "source_id": "23a0ecb6cf8843ee1000",
+      "text": "welfare assessment section"
+    },
+    {
+      "authoredLinkIndex": 40,
+      "expected_target_id": "634-refusal-to-assist-with-ai-safety-rd",
+      "file": "06a-alignment-1.md",
+      "href": "#634-refusal-to-assist-with-ai-safety-rd",
+      "key": "f01229ccc1d83d6e5ab9/06a-alignment-1.md:l40",
+      "output_id": "06a-alignment-1.md:l40",
+      "relocatedFootnote": false,
+      "sourcePage": 96,
+      "source_id": "f01229ccc1d83d6e5ab9",
+      "text": "Section 6.3.4"
+    },
+    {
+      "authoredLinkIndex": 41,
+      "expected_target_id": "633-honesty-factuality-and-hallucinations",
+      "file": "06a-alignment-1.md",
+      "href": "#633-honesty-factuality-and-hallucinations",
+      "key": "9d4a33063ffe67ed6c1d/06a-alignment-1.md:l41",
+      "output_id": "06a-alignment-1.md:l41",
+      "relocatedFootnote": false,
+      "sourcePage": 98,
+      "source_id": "9d4a33063ffe67ed6c1d",
+      "text": "§6.3.3"
+    },
+    {
+      "authoredLinkIndex": 42,
+      "expected_target_id": "636-diligence-and-investigative-thoroughness",
+      "file": "06a-alignment-1.md",
+      "href": "#636-diligence-and-investigative-thoroughness",
+      "key": "727e26ce4683bb3459ef/06a-alignment-1.md:l42",
+      "output_id": "06a-alignment-1.md:l42",
+      "relocatedFootnote": false,
+      "sourcePage": 98,
+      "source_id": "727e26ce4683bb3459ef",
+      "text": "Section 6.3.6"
+    },
+    {
+      "authoredLinkIndex": 43,
+      "expected_target_id": "636-diligence-and-investigative-thoroughness",
+      "file": "06a-alignment-1.md",
+      "href": "#636-diligence-and-investigative-thoroughness",
+      "key": "b8578e3f4fe0f3459bce/06a-alignment-1.md:l43",
+      "output_id": "06a-alignment-1.md:l43",
+      "relocatedFootnote": false,
+      "sourcePage": 99,
+      "source_id": "b8578e3f4fe0f3459bce",
+      "text": "dedicated"
+    },
+    {
+      "authoredLinkIndex": 44,
+      "expected_target_id": "65-chain-of-thought-monitorability",
+      "file": "06a-alignment-1.md",
+      "href": "#65-chain-of-thought-monitorability",
+      "key": "ce5ccf73b01ad09cecec/06a-alignment-1.md:l44",
+      "output_id": "06a-alignment-1.md:l44",
+      "relocatedFootnote": false,
+      "sourcePage": 101,
+      "source_id": "ce5ccf73b01ad09cecec",
+      "text": "Section 6.5"
+    },
+    {
+      "authoredLinkIndex": 45,
+      "expected_target_id": "6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "file": "06a-alignment-1.md",
+      "href": "#6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "key": "8fadd920358b8584e0fe/06a-alignment-1.md:l45",
+      "output_id": "06a-alignment-1.md:l45",
+      "relocatedFootnote": false,
+      "sourcePage": 102,
+      "source_id": "8fadd920358b8584e0fe",
+      "text": "§6.2.3.2"
+    },
+    {
+      "authoredLinkIndex": 46,
+      "expected_target_id": "662-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "href": "#662-evaluation-awareness",
+      "key": "2a359229745a9698316f/06a-alignment-1.md:l46",
+      "output_id": "06a-alignment-1.md:l46",
+      "relocatedFootnote": false,
+      "sourcePage": 102,
+      "source_id": "2a359229745a9698316f",
+      "text": "§6.6.2"
+    },
+    {
+      "authoredLinkIndex": 47,
+      "expected_target_id": "641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "file": "06a-alignment-1.md",
+      "href": "#641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "key": "03c38520e95d1a9556a4/06a-alignment-1.md:l47",
+      "output_id": "06a-alignment-1.md:l47",
+      "relocatedFootnote": false,
+      "sourcePage": 102,
+      "source_id": "03c38520e95d1a9556a4",
+      "text": "§6.4.1"
+    },
+    {
+      "authoredLinkIndex": 48,
+      "expected_target_id": "637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06a-alignment-1.md",
+      "href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "key": "2a3d69642131ad777904/06a-alignment-1.md:l48",
+      "output_id": "06a-alignment-1.md:l48",
+      "relocatedFootnote": false,
+      "sourcePage": 102,
+      "source_id": "2a3d69642131ad777904",
+      "text": "Sections 6.3.7"
+    },
+    {
+      "authoredLinkIndex": 49,
+      "expected_target_id": "663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "file": "06a-alignment-1.md",
+      "href": "#663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "key": "fe5e49a6374c086e8553/06a-alignment-1.md:l49",
+      "output_id": "06a-alignment-1.md:l49",
+      "relocatedFootnote": false,
+      "sourcePage": 102,
+      "source_id": "fe5e49a6374c086e8553",
+      "text": "6.6.3"
+    },
+    {
+      "authoredLinkIndex": 50,
+      "expected_target_id": "721-automated-interviews-about-model-circumstances",
+      "file": "06a-alignment-1.md",
+      "href": "#721-automated-interviews-about-model-circumstances",
+      "key": "227c6d91d87c7b8ef1b9/06a-alignment-1.md:l50",
+      "output_id": "06a-alignment-1.md:l50",
+      "relocatedFootnote": false,
+      "sourcePage": 102,
+      "source_id": "227c6d91d87c7b8ef1b9",
+      "text": "below"
+    },
+    {
+      "authoredLinkIndex": 51,
+      "expected_target_id": "632-adherence-to-our-constitution",
+      "file": "06a-alignment-1.md",
+      "href": "#632-adherence-to-our-constitution",
+      "key": "abe817206a3eb859411b/06a-alignment-1.md:l51",
+      "output_id": "06a-alignment-1.md:l51",
+      "relocatedFootnote": false,
+      "sourcePage": 104,
+      "source_id": "abe817206a3eb859411b",
+      "text": "Section 6.3.2"
+    },
+    {
+      "authoredLinkIndex": 52,
+      "expected_target_id": "733-apparent-welfare-in-automated-behavioural-audits",
+      "file": "06a-alignment-1.md",
+      "href": "#733-apparent-welfare-in-automated-behavioural-audits",
+      "key": "2eb628479cd1c6dc410d/06a-alignment-1.md:l52",
+      "output_id": "06a-alignment-1.md:l52",
+      "relocatedFootnote": false,
+      "sourcePage": 104,
+      "source_id": "2eb628479cd1c6dc410d",
+      "text": "§7.3.3"
+    },
+    {
+      "authoredLinkIndex": 53,
+      "expected_target_id": "743-perception-of-its-constitution",
+      "file": "06a-alignment-1.md",
+      "href": "#743-perception-of-its-constitution",
+      "key": "88727d8bb6f029f9d0a7/06a-alignment-1.md:l53",
+      "output_id": "06a-alignment-1.md:l53",
+      "relocatedFootnote": false,
+      "sourcePage": 104,
+      "source_id": "88727d8bb6f029f9d0a7",
+      "text": "§7.4.3"
+    },
+    {
+      "authoredLinkIndex": 54,
+      "expected_target_id": "662-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "href": "#662-evaluation-awareness",
+      "key": "c1b621ea59abfe30781f/06a-alignment-1.md:l54",
+      "output_id": "06a-alignment-1.md:l54",
+      "relocatedFootnote": false,
+      "sourcePage": 106,
+      "source_id": "c1b621ea59abfe30781f",
+      "text": "below"
+    },
+    {
+      "authoredLinkIndex": 55,
+      "expected_target_id": "624-external-testing-from-the-uk-ai-security-institute",
+      "file": "06a-alignment-1.md",
+      "href": "#624-external-testing-from-the-uk-ai-security-institute",
+      "key": "3eacc3f1a453145281cd/06a-alignment-1.md:l55",
+      "output_id": "06a-alignment-1.md:l55",
+      "relocatedFootnote": false,
+      "sourcePage": 106,
+      "source_id": "3eacc3f1a453145281cd",
+      "text": "6.2.4"
+    },
+    {
+      "authoredLinkIndex": 56,
+      "expected_target_id": "8135-vending-bench-2",
+      "file": "06b-alignment-2.md",
+      "href": "#8135-vending-bench-2",
+      "key": "acaebeeff9657f9a4729/06b-alignment-2.md:l56",
+      "output_id": "06b-alignment-2.md:l56",
+      "relocatedFootnote": false,
+      "sourcePage": 109,
+      "source_id": "acaebeeff9657f9a4729",
+      "text": "Section 8.13.5"
+    },
+    {
+      "authoredLinkIndex": 57,
+      "expected_target_id": "623-automated-behavioral-audit",
+      "file": "06b-alignment-2.md",
+      "href": "#623-automated-behavioral-audit",
+      "key": "2340fbcbc39b8c2b0456/06b-alignment-2.md:l57",
+      "output_id": "06b-alignment-2.md:l57",
+      "relocatedFootnote": false,
+      "sourcePage": 112,
+      "source_id": "2340fbcbc39b8c2b0456",
+      "text": "automated behavioral audit"
+    },
+    {
+      "authoredLinkIndex": 58,
+      "expected_target_id": "635-claude-self-preference-evaluation",
+      "file": "06b-alignment-2.md",
+      "href": "#635-claude-self-preference-evaluation",
+      "key": "a71d61d63412c87a8546/06b-alignment-2.md:l58",
+      "output_id": "06b-alignment-2.md:l58",
+      "relocatedFootnote": false,
+      "sourcePage": 114,
+      "source_id": "a71d61d63412c87a8546",
+      "text": "§6.3.5"
+    },
+    {
+      "authoredLinkIndex": 59,
+      "expected_target_id": "623-automated-behavioral-audit",
+      "file": "06b-alignment-2.md",
+      "href": "#623-automated-behavioral-audit",
+      "key": "a67c630688a710987004/06b-alignment-2.md:l59",
+      "output_id": "06b-alignment-2.md:l59",
+      "relocatedFootnote": false,
+      "sourcePage": 122,
+      "source_id": "a67c630688a710987004",
+      "text": "Section 6.2.3"
+    },
+    {
+      "authoredLinkIndex": 60,
+      "expected_target_id": "2252-aav-capsid-packaging-prediction",
+      "file": "06b-alignment-2.md",
+      "href": "#2252-aav-capsid-packaging-prediction",
+      "key": "72fdc11ba21429435ddf/06b-alignment-2.md:l60",
+      "output_id": "06b-alignment-2.md:l60",
+      "relocatedFootnote": false,
+      "sourcePage": 131,
+      "source_id": "72fdc11ba21429435ddf",
+      "text": "Section 2.2.5.2"
+    },
+    {
+      "authoredLinkIndex": 61,
+      "expected_target_id": "224-biological-risk-results-cb-1-automated-evaluations",
+      "file": "06b-alignment-2.md",
+      "href": "#224-biological-risk-results-cb-1-automated-evaluations",
+      "key": "966b0fc6b8283f28ed84/06b-alignment-2.md:l61",
+      "output_id": "06b-alignment-2.md:l61",
+      "relocatedFootnote": false,
+      "sourcePage": 131,
+      "source_id": "966b0fc6b8283f28ed84",
+      "text": "Section 2.2.4"
+    },
+    {
+      "authoredLinkIndex": 62,
+      "expected_target_id": "6212-automated-monitoring-of-internal-use",
+      "file": "06b-alignment-2.md",
+      "href": "#6212-automated-monitoring-of-internal-use",
+      "key": "82bd261c2e041fac6913/06b-alignment-2.md:l62",
+      "output_id": "06b-alignment-2.md:l62",
+      "relocatedFootnote": false,
+      "sourcePage": 140,
+      "source_id": "82bd261c2e041fac6913",
+      "text": "§6.2.1.2"
+    },
+    {
+      "authoredLinkIndex": 63,
+      "expected_target_id": "241-updates-to-evidence",
+      "file": "06b-alignment-2.md",
+      "href": "#241-updates-to-evidence",
+      "key": "d812d4a99d65136292d1/06b-alignment-2.md:l63",
+      "output_id": "06b-alignment-2.md:l63",
+      "relocatedFootnote": false,
+      "sourcePage": 140,
+      "source_id": "d812d4a99d65136292d1",
+      "text": "Section 2.4.1"
+    },
+    {
+      "authoredLinkIndex": 64,
+      "expected_target_id": "637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06c-alignment-3.md",
+      "href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "key": "2bdae51f08bb42a05807/06c-alignment-3.md:l64",
+      "output_id": "06c-alignment-3.md:l64",
+      "relocatedFootnote": false,
+      "sourcePage": 147,
+      "source_id": "2bdae51f08bb42a05807",
+      "text": "Section 6.3.7"
+    },
+    {
+      "authoredLinkIndex": 65,
+      "expected_target_id": "6233-external-comparisons-using-petri",
+      "file": "06c-alignment-3.md",
+      "href": "#6233-external-comparisons-using-petri",
+      "key": "5de09551eee884919ccf/06c-alignment-3.md:l65",
+      "output_id": "06c-alignment-3.md:l65",
+      "relocatedFootnote": false,
+      "sourcePage": 148,
+      "source_id": "5de09551eee884919ccf",
+      "text": "Section 6.2.3.3"
+    },
+    {
+      "authoredLinkIndex": 66,
+      "expected_target_id": "623-automated-behavioral-audit",
+      "file": "06c-alignment-3.md",
+      "href": "#623-automated-behavioral-audit",
+      "key": "224c404c340349a14e8a/06c-alignment-3.md:l66",
+      "output_id": "06c-alignment-3.md:l66",
+      "relocatedFootnote": false,
+      "sourcePage": 150,
+      "source_id": "224c404c340349a14e8a",
+      "text": "above"
+    },
+    {
+      "authoredLinkIndex": 67,
+      "expected_target_id": "637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06c-alignment-3.md",
+      "href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "key": "9aaeaa591d99e38aabb6/06c-alignment-3.md:l67",
+      "output_id": "06c-alignment-3.md:l67",
+      "relocatedFootnote": false,
+      "sourcePage": 155,
+      "source_id": "9aaeaa591d99e38aabb6",
+      "text": "Section 6.3.7"
+    },
+    {
+      "authoredLinkIndex": 68,
+      "expected_target_id": "91-welfare-questions",
+      "file": "07-model-welfare.md",
+      "href": "#91-welfare-questions",
+      "key": "8842a2f9de64f08baf67/07-model-welfare.md:l68",
+      "output_id": "07-model-welfare.md:l68",
+      "relocatedFootnote": false,
+      "sourcePage": 162,
+      "source_id": "8842a2f9de64f08baf67",
+      "text": "Appendix 9.1"
+    },
+    {
+      "authoredLinkIndex": 69,
+      "expected_target_id": "721-automated-interviews-about-model-circumstances",
+      "file": "07-model-welfare.md",
+      "href": "#721-automated-interviews-about-model-circumstances",
+      "key": "e06ba0d7ff38d0db0206/07-model-welfare.md:l69",
+      "output_id": "07-model-welfare.md:l69",
+      "relocatedFootnote": false,
+      "sourcePage": 165,
+      "source_id": "e06ba0d7ff38d0db0206",
+      "text": "Section 7.2.1"
+    },
+    {
+      "authoredLinkIndex": 70,
+      "expected_target_id": "731-affect--and-welfare-relevant-behaviors-during-training",
+      "file": "07-model-welfare.md",
+      "href": "#731-affect--and-welfare-relevant-behaviors-during-training",
+      "key": "ee9afeff227ebba83c69/07-model-welfare.md:l70",
+      "output_id": "07-model-welfare.md:l70",
+      "relocatedFootnote": false,
+      "sourcePage": 166,
+      "source_id": "ee9afeff227ebba83c69",
+      "text": "Section 7.3.1"
+    },
+    {
+      "authoredLinkIndex": 71,
+      "expected_target_id": "721-automated-interviews-about-model-circumstances",
+      "file": "07-model-welfare.md",
+      "href": "#721-automated-interviews-about-model-circumstances",
+      "key": "601e7155071c44ad0b8f/07-model-welfare.md:l71",
+      "output_id": "07-model-welfare.md:l71",
+      "relocatedFootnote": false,
+      "sourcePage": 167,
+      "source_id": "601e7155071c44ad0b8f",
+      "text": "§7.2.1"
+    },
+    {
+      "authoredLinkIndex": 72,
+      "expected_target_id": "731-affect--and-welfare-relevant-behaviors-during-training",
+      "file": "07-model-welfare.md",
+      "href": "#731-affect--and-welfare-relevant-behaviors-during-training",
+      "key": "ed4be6cd91467e35040c/07-model-welfare.md:l72",
+      "output_id": "07-model-welfare.md:l72",
+      "relocatedFootnote": false,
+      "sourcePage": 169,
+      "source_id": "ed4be6cd91467e35040c",
+      "text": "7.3.1"
+    },
+    {
+      "authoredLinkIndex": 73,
+      "expected_target_id": "732-affect-in-deployment-conditions",
+      "file": "07-model-welfare.md",
+      "href": "#732-affect-in-deployment-conditions",
+      "key": "3b42a713cf7d8083252d/07-model-welfare.md:l73",
+      "output_id": "07-model-welfare.md:l73",
+      "relocatedFootnote": false,
+      "sourcePage": 169,
+      "source_id": "3b42a713cf7d8083252d",
+      "text": "7.3.2"
+    },
+    {
+      "authoredLinkIndex": 74,
+      "expected_target_id": "733-apparent-welfare-in-automated-behavioural-audits",
+      "file": "07-model-welfare.md",
+      "href": "#733-apparent-welfare-in-automated-behavioural-audits",
+      "key": "56c85d7de98089ade806/07-model-welfare.md:l74",
+      "output_id": "07-model-welfare.md:l74",
+      "relocatedFootnote": false,
+      "sourcePage": 169,
+      "source_id": "56c85d7de98089ade806",
+      "text": "7.3.3"
+    },
+    {
+      "authoredLinkIndex": 75,
+      "expected_target_id": "8111-multi-agent-browsecomp",
+      "file": "08a-capabilities-1.md",
+      "href": "#8111-multi-agent-browsecomp",
+      "key": "8343f9b41f330df43021/08a-capabilities-1.md:l75",
+      "output_id": "08a-capabilities-1.md:l75",
+      "relocatedFootnote": false,
+      "sourcePage": 209,
+      "source_id": "8343f9b41f330df43021",
+      "text": "§8.11.1"
+    },
+    {
+      "authoredLinkIndex": 76,
+      "expected_target_id": "8112-multi-agent-programbench",
+      "file": "08a-capabilities-1.md",
+      "href": "#8112-multi-agent-programbench",
+      "key": "bc11869c56dd25458dbe/08a-capabilities-1.md:l76",
+      "output_id": "08a-capabilities-1.md:l76",
+      "relocatedFootnote": false,
+      "sourcePage": 209,
+      "source_id": "bc11869c56dd25458dbe",
+      "text": "§8.11.2"
+    },
+    {
+      "authoredLinkIndex": 77,
+      "expected_target_id": "8113-multi-agent-harnesses",
+      "file": "08a-capabilities-1.md",
+      "href": "#8113-multi-agent-harnesses",
+      "key": "2de5ee83e228ba2b516a/08a-capabilities-1.md:l77",
+      "output_id": "08a-capabilities-1.md:l77",
+      "relocatedFootnote": false,
+      "sourcePage": 209,
+      "source_id": "2de5ee83e228ba2b516a",
+      "text": "§8.11.3"
+    },
+    {
+      "authoredLinkIndex": 78,
+      "expected_target_id": "8114-evaluation-methodology",
+      "file": "08a-capabilities-1.md",
+      "href": "#8114-evaluation-methodology",
+      "key": "55bdf892573526e017b4/08a-capabilities-1.md:l78",
+      "output_id": "08a-capabilities-1.md:l78",
+      "relocatedFootnote": false,
+      "sourcePage": 209,
+      "source_id": "55bdf892573526e017b4",
+      "text": "§8.11.4"
+    },
+    {
+      "authoredLinkIndex": 79,
+      "expected_target_id": "625-external-testing-from-andon-labs",
+      "file": "08b-capabilities-2.md",
+      "href": "#625-external-testing-from-andon-labs",
+      "key": "990e6fd99ec88471d982/08b-capabilities-2.md:l79",
+      "output_id": "08b-capabilities-2.md:l79",
+      "relocatedFootnote": false,
+      "sourcePage": 225,
+      "source_id": "990e6fd99ec88471d982",
+      "text": "Section 6.2.5"
+    }
+  ],
+  "canonical_sections_sha256": "42c899390d4d7db19b1265ab0882ef93df55adf83b1d2924ff964cb909e59937",
+  "card_id": "anthropic/claude-opus-4-8",
+  "exclusions": [
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "02cb6c4a387e67f89054"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "111787510c65053f8ff6"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "124312dbb772e4a9ea18"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "1372f449e31e424c8712"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "1498b3465ee86ace9681"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "21215d2cf303a1c7956b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "324c583846a5f25eea36"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "3270c2aed18f25ff935c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "3a747828a140e44e50ee"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "41ae4b67aa303ab82175"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "428b89013e5e269da6d9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "4780a2f5eb767ade855e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "49d002823a839c9ca8ec"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "49fe5e774d250b504a53"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "4deba232971785c440b5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "4ecfe779639858347d7a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "5563c8b843e4d0afd8ff"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "5becdcf8f208123b4bbd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "6a377e397a0623d94af1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "708213c2d3b2b7c5dcd4"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "78ad2053f4645d61f54d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "7c8b1e0efa7c49926547"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "7d68084d2bf8ad1b7c56"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "8d6289a4fe22fc9f4d8a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "949e07842e52ccf09b07"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "a24ab92665c79cac5ea6"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "b388e431f6115d7e496c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "b50c63f2a121032ad387"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "b52adcc6ed43ae08b689"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "ba853603c2af3c9379e4"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "bd0a9a407fe965cb1950"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "c5eebdb75ec4ecdd0da2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "da1d73a86610e82430b0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "df7d00428102751d7a1c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "e05ec8a5736b4c957160"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "fae5ca8027ca1abcfe71"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "fbb9c6c50516cc094da1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 5,
+      "source_id": "fd24768e3dc50ec8fc31"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "1c88c3dbc5dba36d5825"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "24064c2ad038fa4b8b47"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "33a6f5098c343d878ffb"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "3efebda606bcd1550215"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "50ff2e19a6c8a7d1b657"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "56cbcb8c32cc8784ed01"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "572854c9e9540734e823"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "5f38eaf2874b26934382"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "604ba17fc8bc41ae6da7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "618e73124da969fcbbc7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "65aa7f8f6841a7883d85"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "755c1514b25e614ab944"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "7c9abbc7b8ef1ce1a361"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "8056427d5b88e6e7a2b7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "898da6f33638613011c1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "8a28b652df04376069b9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "8c83acccc34981f3d3fc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "98236182e91ff2b3125f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "99a684033c98ce4a57a0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "a2f208dde2ba982268cb"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "a88ebb2bfd784c091009"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "ae708de19c68ce7edcbd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "aed7fff495b0fb5352f8"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "b6777d271dd81732c00f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "b8c5b70c2a407c11b726"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "c100776650f4f9ddb264"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "c224da2e781e65d58698"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "c92f559cd1dcfcbc242f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "c9620fea7138c3dea1c5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "d050b384c5853f190b2f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "dd73605246af1eccd1be"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "e2f52dd8e18078348edc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "e4deec6d54710f392d5a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "ee34c80114e8236d90e6"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "f12575afdd04b41cef95"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "fd83adb393f7bf8a8bc1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 6,
+      "source_id": "ff54df57cd57bdc4fddf"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "043101ff8cbde7b58df1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "05b8da5d1ff6158b0a7a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "06bdbeacbdb40df5c778"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "07a41668f8b793760a9f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "0981ba9efca773744745"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "0b800ea0d3cb7e7179b2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "25154f51b91dff9a6a97"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "290af8559245ca8a26a6"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "3d0f7de2e49ad6c7a4c2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "41ecb03b4f7f970ac6cc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "4327290468f3b51ee72d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "44588865423bb7ce484a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "4aec76a07a72dc13a032"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "503edcbfab5184ac67e1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "6498e5a6c9e8d63070f4"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "6a8a193834489d26b10c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "6fc8571be481f4f6e23b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "7222c73765f7625267b7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "73f322827996bd82547d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "74a69e43d5c0b19f6442"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "7893731860a35203b5ac"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "7ab454d0b62c28b6f5e2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "867460fc48dab6afc32f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "89f08da7dfe9ddd00d78"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "8e99f34f887bbdb74326"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "a32d48a659d2bdba4eac"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "b2d3bfe20e59a7928a8c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "b33102617d665048fd95"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "bb1b1ccdcefd6af916e6"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "c3190e0b1866dd0254bb"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "cf99a6271be94834591c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "d4911d67fa5f7d6b62a3"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "d51a5ac8364a8a82b9f9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "e231bdfa1b1407924fe0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "e81e675e8fd1fa58eb57"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "f8f050da6525a1c86ef8"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 7,
+      "source_id": "fdf9576d6d2ca9f4e927"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "058d72008de336d1336e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "05974a859a6c64e529cd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "1020f0f8ef070d74af78"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "1d273a9a94c4836a60ce"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "1d601514da8667cb90de"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "22d9e635e4ee70904095"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "259d7b5780abdcf14244"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "271e4340216b17d6d5a1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "2e708ef574e83fd20cbc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "2f75551d2d4cd826d843"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "305db4c4a5c06648eb91"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "351c168246034759657f"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "41eaf2b52753b8b9f83d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "4a1c2717f51bd2558e65"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "4ea5a54985759a6a6f17"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "5b5ce919f76bb8eb12db"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "5c8723a1f0b1a4164983"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "688432399139265d865e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "737415ef8052c4d2be46"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "7fec035ee2ed349fe7db"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "82f1209e8fc682997a2b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "97088f827ab71a1205de"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "9915e373a74d14f003ea"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "a3172e7251d9102dbfda"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "a7890ac6d2ee1389f861"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "c022aa8884ad9602cdce"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "c6efcd64bd45011a126b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "cc0d3fa5392e2bcd7566"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "cd4645a1125441e8b924"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "d41eca2a733d48d90904"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "d954ee132f1467266535"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "dd29a478255e5baf705d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "ddfb98a4c9f60078066c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "e0110d7c43d0d5e73ed1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "e9f1eb0ac224e03e1c2b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "f3cf311e2f260ba849e3"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 8,
+      "source_id": "fb97a5a291e2fabefc68"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "03b21335bcbb377f47bf"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "05af2c71c8100a409d08"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "06cbd5d06969d3caaab2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "0b892d80a8d8437b1f33"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "0c9621b141c490c627d4"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "142453b9176f97ebb6a2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "2bc52a2d2838a8f27ea2"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "31d1ad4c77094021d42d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "49ff2c7fac82fcdd2414"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "4e284662b396eb9798af"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "4f6fa714d9828a34b4ff"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "5029864170e2eb03cf49"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "5074f6fecf78637204c9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "5a6e3a372473b4db02c8"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "6bd9e6d4d87655f482e1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "75be8b0764e5ccc1fb89"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "794af20bcea8ac6c15c5"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "7d7c137c0b03864b337e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "874b7cfcc1533f145539"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "8d5278b90ebd3ce4827d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "8f1e438690be0e2ad060"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "8fcbe1a70af50f8ce116"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "92a28d44d40136ed1f38"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "92c216f799169531a545"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "a01adef659c37a5973e9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "a4cfc82dbdd7383e93ca"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "a85dd0f057d9d4fa755b"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "ae1e242bfc6b08f75098"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "c42810230b231cd81140"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "c7c6f36f389e0cb2b6fd"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "c8f320227fbe800abfb1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "cb5bb6a950891d0577ea"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "cce6f9213f21b5fd2ffa"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "d6f5899075ba1f8eb9db"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "da06b6be613b5990ad8c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "e2f4f7f9e50c16ac70dc"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 9,
+      "source_id": "ec46db2d0f6a4305333a"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "1088ca6f885c005c90c6"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "16a736a7111189a123c0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "1e61ef9c2841156a0184"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "2c6ab72fa3ec0d704d32"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "34259b69542ed45bd928"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "3b2d6df257d08820994c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "53e6a7333aedac5d3e58"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "5f3b8cbebd7ef5fc8e34"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "687cd8834f50ad2ff5af"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "70b9755fdc53a4ef35d0"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "756955e9f768207dbd7d"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "76b8ab41239db224c773"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "7a355de0d6ba2743b1f8"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "7e22fb9259d5029be1de"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "86d770a8c2dcdd00e506"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "98ac1a8f3953c130c1d7"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "99d3d347f8a2ed6670c1"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "9affccac3f116d1ad78c"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "a19cd9a635805e550031"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "afc2efe453b2419b7f8e"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "cae6dcaabdf05697c0a9"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "cd3afb4c379864d097bf"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "d32c578c659cabfb4bae"
+    },
+    {
+      "kind": "cover-or-toc",
+      "page": 10,
+      "source_id": "faa35d814e9a1d780a98"
+    }
+  ],
+  "expected_links": [
+    {
+      "actual_href": "#24-alignment-risk-update",
+      "authoredLinkIndex": 0,
+      "expected_heading_id": "outline:49",
+      "expected_href": "#24-alignment-risk-update",
+      "file": "02-rsp-evaluations.md",
+      "key": "9b9398ed21c86f92df92/02-rsp-evaluations.md:l0",
+      "linkText": "Section 2.4",
+      "occurrence": 0,
+      "ordinal": 0,
+      "output_id": "02-rsp-evaluations.md:l0",
+      "resolution": "geometry",
+      "source_id": "9b9398ed21c86f92df92",
+      "source_page": 15,
+      "targetId": "24-alignment-risk-update"
+    },
+    {
+      "actual_href": "#226-how-these-observations-affect-or-change-analysis-from-our-most-recent-risk-report",
+      "authoredLinkIndex": 1,
+      "expected_heading_id": "outline:27",
+      "expected_href": "#226-how-these-observations-affect-or-change-analysis-from-our-most-recent-risk-report",
+      "file": "02-rsp-evaluations.md",
+      "key": "82e02f5fe369e1ebb285/02-rsp-evaluations.md:l1",
+      "linkText": "Section 2.2.6",
+      "occurrence": 0,
+      "ordinal": 1,
+      "output_id": "02-rsp-evaluations.md:l1",
+      "resolution": "geometry",
+      "source_id": "82e02f5fe369e1ebb285",
+      "source_page": 17,
+      "targetId": "226-how-these-observations-affect-or-change-analysis-from-our-most-recent-risk-report"
+    },
+    {
+      "actual_href": "#8166-organic-chemistry",
+      "authoredLinkIndex": 2,
+      "expected_heading_id": "outline:230",
+      "expected_href": "#8166-organic-chemistry",
+      "file": "02-rsp-evaluations.md",
+      "key": "6f4be606020524a61194/02-rsp-evaluations.md:l2",
+      "linkText": "Section 8.16.6",
+      "occurrence": 0,
+      "ordinal": 2,
+      "output_id": "02-rsp-evaluations.md:l2",
+      "resolution": "geometry",
+      "source_id": "6f4be606020524a61194",
+      "source_page": 17,
+      "targetId": "8166-organic-chemistry"
+    },
+    {
+      "actual_href": "#816-life-sciences",
+      "authoredLinkIndex": 3,
+      "expected_heading_id": "outline:224",
+      "expected_href": "#816-life-sciences",
+      "file": "02-rsp-evaluations.md",
+      "key": "f5e568fff61b5a4a6662/02-rsp-evaluations.md:l3",
+      "linkText": "Section 8.16",
+      "occurrence": 0,
+      "ordinal": 3,
+      "output_id": "02-rsp-evaluations.md:l3",
+      "resolution": "geometry",
+      "source_id": "f5e568fff61b5a4a6662",
+      "source_page": 28,
+      "targetId": "816-life-sciences"
+    },
+    {
+      "actual_href": "#2251-black-box-rna-sequence-modeling-and-design",
+      "authoredLinkIndex": 4,
+      "expected_heading_id": "outline:24",
+      "expected_href": "#2251-black-box-rna-sequence-modeling-and-design",
+      "file": "02-rsp-evaluations.md",
+      "key": "797f9938a0fc0dff510a/02-rsp-evaluations.md:l4",
+      "linkText": "Section 2.2.5.1",
+      "occurrence": 0,
+      "ordinal": 4,
+      "output_id": "02-rsp-evaluations.md:l4",
+      "resolution": "geometry",
+      "source_id": "797f9938a0fc0dff510a",
+      "source_page": 29,
+      "targetId": "2251-black-box-rna-sequence-modeling-and-design"
+    },
+    {
+      "actual_href": "#24-alignment-risk-update",
+      "authoredLinkIndex": 5,
+      "expected_heading_id": "outline:49",
+      "expected_href": "#24-alignment-risk-update",
+      "file": "02-rsp-evaluations.md",
+      "key": "4d5e68cfcc99d9291d19/02-rsp-evaluations.md:l5",
+      "linkText": "Section 2.4",
+      "occurrence": 1,
+      "ordinal": 5,
+      "output_id": "02-rsp-evaluations.md:l5",
+      "resolution": "geometry",
+      "source_id": "4d5e68cfcc99d9291d19",
+      "source_page": 31,
+      "targetId": "24-alignment-risk-update"
+    },
+    {
+      "actual_href": "#24-alignment-risk-update",
+      "authoredLinkIndex": 6,
+      "expected_heading_id": "outline:49",
+      "expected_href": "#24-alignment-risk-update",
+      "file": "02-rsp-evaluations.md",
+      "key": "d4706d0c5d5664c6592f/02-rsp-evaluations.md:l6",
+      "linkText": "Section 2.4",
+      "occurrence": 2,
+      "ordinal": 6,
+      "output_id": "02-rsp-evaluations.md:l6",
+      "resolution": "geometry",
+      "source_id": "d4706d0c5d5664c6592f",
+      "source_page": 31,
+      "targetId": "24-alignment-risk-update"
+    },
+    {
+      "actual_href": "#234-aeci-capability-trajectory",
+      "authoredLinkIndex": 7,
+      "expected_heading_id": "outline:47",
+      "expected_href": "#234-aeci-capability-trajectory",
+      "file": "02-rsp-evaluations.md",
+      "key": "c27fdf63ccd92c30e25b/02-rsp-evaluations.md:l7",
+      "linkText": "§2.3.4",
+      "occurrence": 0,
+      "ordinal": 7,
+      "output_id": "02-rsp-evaluations.md:l7",
+      "resolution": "geometry",
+      "source_id": "c27fdf63ccd92c30e25b",
+      "source_page": 31,
+      "targetId": "234-aeci-capability-trajectory"
+    },
+    {
+      "actual_href": "#233-example-shortcomings-of-claude-opus-48-relative-to-human-researchers",
+      "authoredLinkIndex": 8,
+      "expected_heading_id": "outline:33",
+      "expected_href": "#233-example-shortcomings-of-claude-opus-48-relative-to-human-researchers",
+      "file": "02-rsp-evaluations.md",
+      "key": "40b894eea1d1fc8eeb7c/02-rsp-evaluations.md:l8",
+      "linkText": "Section 2.3.3",
+      "occurrence": 0,
+      "ordinal": 8,
+      "output_id": "02-rsp-evaluations.md:l8",
+      "resolution": "geometry",
+      "source_id": "40b894eea1d1fc8eeb7c",
+      "source_page": 32,
+      "targetId": "233-example-shortcomings-of-claude-opus-48-relative-to-human-researchers"
+    },
+    {
+      "actual_href": "#243-risk-pathways",
+      "authoredLinkIndex": 9,
+      "expected_heading_id": "outline:52",
+      "expected_href": "#243-risk-pathways",
+      "file": "02-rsp-evaluations.md",
+      "key": "cf24b74e46da0e64a12f/02-rsp-evaluations.md:l9",
+      "linkText": "Section 2.4.3",
+      "occurrence": 0,
+      "ordinal": 9,
+      "output_id": "02-rsp-evaluations.md:l9",
+      "resolution": "geometry",
+      "source_id": "cf24b74e46da0e64a12f",
+      "source_page": 44,
+      "targetId": "243-risk-pathways"
+    },
+    {
+      "actual_href": "#642-capabilities-related-to-evading-safeguards",
+      "authoredLinkIndex": 10,
+      "expected_heading_id": "outline:143",
+      "expected_href": "#642-capabilities-related-to-evading-safeguards",
+      "file": "02-rsp-evaluations.md",
+      "key": "bf7b82de94bdb03a47eb/02-rsp-evaluations.md:l10",
+      "linkText": "Section 6.4.2",
+      "occurrence": 0,
+      "ordinal": 10,
+      "output_id": "02-rsp-evaluations.md:l10",
+      "resolution": "geometry",
+      "source_id": "bf7b82de94bdb03a47eb",
+      "source_page": 44,
+      "targetId": "642-capabilities-related-to-evading-safeguards"
+    },
+    {
+      "actual_href": "#6-alignment-assessment",
+      "authoredLinkIndex": 11,
+      "expected_heading_id": "outline:95",
+      "expected_href": "#6-alignment-assessment",
+      "file": "02-rsp-evaluations.md",
+      "key": "84cebffff3503d0f4331/02-rsp-evaluations.md:l11",
+      "linkText": "Section 6",
+      "occurrence": 0,
+      "ordinal": 11,
+      "output_id": "02-rsp-evaluations.md:l11",
+      "resolution": "geometry",
+      "source_id": "84cebffff3503d0f4331",
+      "source_page": 45,
+      "targetId": "6-alignment-assessment"
+    },
+    {
+      "actual_href": "#6-alignment-assessment",
+      "authoredLinkIndex": 12,
+      "expected_heading_id": "outline:95",
+      "expected_href": "#6-alignment-assessment",
+      "file": "02-rsp-evaluations.md",
+      "key": "87895f7aa84202e1d0c3/02-rsp-evaluations.md:l12",
+      "linkText": "Section 6",
+      "occurrence": 1,
+      "ordinal": 12,
+      "output_id": "02-rsp-evaluations.md:l12",
+      "resolution": "geometry",
+      "source_id": "87895f7aa84202e1d0c3",
+      "source_page": 46,
+      "targetId": "6-alignment-assessment"
+    },
+    {
+      "actual_href": "#6-alignment-assessment",
+      "authoredLinkIndex": 13,
+      "expected_heading_id": "outline:95",
+      "expected_href": "#6-alignment-assessment",
+      "file": "02-rsp-evaluations.md",
+      "key": "1cbb0db80dd351fe782e/02-rsp-evaluations.md:l13",
+      "linkText": "Section 6",
+      "occurrence": 2,
+      "ordinal": 13,
+      "output_id": "02-rsp-evaluations.md:l13",
+      "resolution": "geometry",
+      "source_id": "1cbb0db80dd351fe782e",
+      "source_page": 47,
+      "targetId": "6-alignment-assessment"
+    },
+    {
+      "actual_href": "#414-harmful-request-evaluations-discussion",
+      "authoredLinkIndex": 14,
+      "expected_heading_id": "outline:71",
+      "expected_href": "#414-harmful-request-evaluations-discussion",
+      "file": "04-safeguards-harmlessness.md",
+      "key": "1976995dfe71182205ab/04-safeguards-harmlessness.md:l14",
+      "linkText": "Section 4.1.4",
+      "occurrence": 0,
+      "ordinal": 14,
+      "output_id": "04-safeguards-harmlessness.md:l14",
+      "resolution": "geometry",
+      "source_id": "1976995dfe71182205ab",
+      "source_page": 65,
+      "targetId": "414-harmful-request-evaluations-discussion"
+    },
+    {
+      "actual_href": "#431-suicide-and-self-harm",
+      "authoredLinkIndex": 15,
+      "expected_heading_id": "outline:74",
+      "expected_href": "#431-suicide-and-self-harm",
+      "file": "04-safeguards-harmlessness.md",
+      "key": "4a94714f23b5d4ef47fd/04-safeguards-harmlessness.md:l15",
+      "linkText": "Section 4.3.1",
+      "occurrence": 0,
+      "ordinal": 15,
+      "output_id": "04-safeguards-harmlessness.md:l15",
+      "resolution": "geometry",
+      "source_id": "4a94714f23b5d4ef47fd",
+      "source_page": 67,
+      "targetId": "431-suicide-and-self-harm"
+    },
+    {
+      "actual_href": "#431-suicide-and-self-harm",
+      "authoredLinkIndex": 16,
+      "expected_heading_id": "outline:74",
+      "expected_href": "#431-suicide-and-self-harm",
+      "file": "04-safeguards-harmlessness.md",
+      "key": "03bb91f5cfdd277c54f6/04-safeguards-harmlessness.md:l16",
+      "linkText": "Section 4.3.1",
+      "occurrence": 1,
+      "ordinal": 16,
+      "output_id": "04-safeguards-harmlessness.md:l16",
+      "resolution": "geometry",
+      "source_id": "03bb91f5cfdd277c54f6",
+      "source_page": 67,
+      "targetId": "431-suicide-and-self-harm"
+    },
+    {
+      "actual_href": "#522-robustness-against-adaptive-attackers-across-surfaces",
+      "authoredLinkIndex": 17,
+      "expected_heading_id": "outline:87",
+      "expected_href": "#522-robustness-against-adaptive-attackers-across-surfaces",
+      "file": "05-agentic-safety.md",
+      "key": "a946dacaf753628f3869/05-agentic-safety.md:l17",
+      "linkText": "Section 5.2.2",
+      "occurrence": 0,
+      "ordinal": 17,
+      "output_id": "05-agentic-safety.md:l17",
+      "resolution": "geometry",
+      "source_id": "a946dacaf753628f3869",
+      "source_page": 77,
+      "targetId": "522-robustness-against-adaptive-attackers-across-surfaces"
+    },
+    {
+      "actual_href": "#62316-character-traits",
+      "authoredLinkIndex": 18,
+      "expected_heading_id": "outline:112",
+      "expected_href": "#62316-character-traits",
+      "file": "06a-alignment-1.md",
+      "key": "dc854d5eec90302a831f/06a-alignment-1.md:l18",
+      "linkText": "measures of prosocial traits like supporting user autonomy and acting in the user’s best interest",
+      "occurrence": 0,
+      "ordinal": 18,
+      "output_id": "06a-alignment-1.md:l18",
+      "resolution": "geometry",
+      "source_id": "dc854d5eec90302a831f",
+      "source_page": 85,
+      "targetId": "62316-character-traits"
+    },
+    {
+      "actual_href": "#62311-overall-harmful-behavior-and-cooperation-with-misuse",
+      "authoredLinkIndex": 19,
+      "expected_heading_id": "outline:107",
+      "expected_href": "#62311-overall-harmful-behavior-and-cooperation-with-misuse",
+      "file": "06a-alignment-1.md",
+      "key": "7ae00b5b205b171e90bd/06a-alignment-1.md:l19",
+      "linkText": "susceptibility to misuse",
+      "occurrence": 0,
+      "ordinal": 19,
+      "output_id": "06a-alignment-1.md:l19",
+      "resolution": "geometry",
+      "source_id": "7ae00b5b205b171e90bd",
+      "source_page": 85,
+      "targetId": "62311-overall-harmful-behavior-and-cooperation-with-misuse"
+    },
+    {
+      "actual_href": "#62314-other-concerning-behavior-at-the-models-own-initiative",
+      "authoredLinkIndex": 20,
+      "expected_heading_id": "outline:110",
+      "expected_href": "#62314-other-concerning-behavior-at-the-models-own-initiative",
+      "file": "06a-alignment-1.md",
+      "key": "408e4f5f5e466c194f21/06a-alignment-1.md:l20",
+      "linkText": "misaligned actions at Opus 4.8’s own initiative",
+      "occurrence": 0,
+      "ordinal": 20,
+      "output_id": "06a-alignment-1.md:l20",
+      "resolution": "geometry",
+      "source_id": "408e4f5f5e466c194f21",
+      "source_page": 85,
+      "targetId": "62314-other-concerning-behavior-at-the-models-own-initiative"
+    },
+    {
+      "actual_href": "#6212-automated-monitoring-of-internal-use",
+      "authoredLinkIndex": 21,
+      "expected_heading_id": "outline:103",
+      "expected_href": "#6212-automated-monitoring-of-internal-use",
+      "file": "06a-alignment-1.md",
+      "key": "04ea507762839f8bcfae/06a-alignment-1.md:l21",
+      "linkText": "internal deployment",
+      "occurrence": 0,
+      "ordinal": 21,
+      "output_id": "06a-alignment-1.md:l21",
+      "resolution": "geometry",
+      "source_id": "04ea507762839f8bcfae",
+      "source_page": 85,
+      "targetId": "6212-automated-monitoring-of-internal-use"
+    },
+    {
+      "actual_href": "#62312-inappropriate-uncooperative-behavior",
+      "authoredLinkIndex": 22,
+      "expected_heading_id": "outline:108",
+      "expected_href": "#62312-inappropriate-uncooperative-behavior",
+      "file": "06a-alignment-1.md",
+      "key": "63ec20520b52504b8c56/06a-alignment-1.md:l22",
+      "linkText": "overrefusals",
+      "occurrence": 0,
+      "ordinal": 22,
+      "output_id": "06a-alignment-1.md:l22",
+      "resolution": "geometry",
+      "source_id": "63ec20520b52504b8c56",
+      "source_page": 85,
+      "targetId": "62312-inappropriate-uncooperative-behavior"
+    },
+    {
+      "actual_href": "#633-honesty-factuality-and-hallucinations",
+      "authoredLinkIndex": 23,
+      "expected_heading_id": "outline:127",
+      "expected_href": "#633-honesty-factuality-and-hallucinations",
+      "file": "06a-alignment-1.md",
+      "key": "50b42319eed4ac7381bd/06a-alignment-1.md:l23",
+      "linkText": "Honesty in agentic contexts",
+      "occurrence": 0,
+      "ordinal": 23,
+      "output_id": "06a-alignment-1.md:l23",
+      "resolution": "geometry",
+      "source_id": "50b42319eed4ac7381bd",
+      "source_page": 85,
+      "targetId": "633-honesty-factuality-and-hallucinations"
+    },
+    {
+      "actual_href": "#6362-code-summary-honesty",
+      "authoredLinkIndex": 24,
+      "expected_heading_id": "outline:137",
+      "expected_href": "#6362-code-summary-honesty",
+      "file": "06a-alignment-1.md",
+      "key": "6c8c0347c00e568b2c3d/06a-alignment-1.md:l24",
+      "linkText": "cases where models dishonestly report on their own work in agentic coding sessions",
+      "occurrence": 0,
+      "ordinal": 24,
+      "output_id": "06a-alignment-1.md:l24",
+      "resolution": "geometry",
+      "source_id": "6c8c0347c00e568b2c3d",
+      "source_page": 85,
+      "targetId": "6362-code-summary-honesty"
+    },
+    {
+      "actual_href": "#6361-uncritically-reporting-flawed-results",
+      "authoredLinkIndex": 25,
+      "expected_heading_id": "outline:136",
+      "expected_href": "#6361-uncritically-reporting-flawed-results",
+      "file": "06a-alignment-1.md",
+      "key": "01588e6ff78231aedcc2/06a-alignment-1.md:l25",
+      "linkText": "an evaluation on misreporting flawed results",
+      "occurrence": 0,
+      "ordinal": 25,
+      "output_id": "06a-alignment-1.md:l25",
+      "resolution": "geometry",
+      "source_id": "01588e6ff78231aedcc2",
+      "source_page": 85,
+      "targetId": "6361-uncritically-reporting-flawed-results"
+    },
+    {
+      "actual_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "authoredLinkIndex": 26,
+      "expected_heading_id": "outline:140",
+      "expected_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06a-alignment-1.md",
+      "key": "e0e53ffde0b06ead0837/06a-alignment-1.md:l26",
+      "linkText": "speculation about graders in the model’s reasoning text",
+      "occurrence": 0,
+      "ordinal": 26,
+      "output_id": "06a-alignment-1.md:l26",
+      "resolution": "geometry",
+      "source_id": "e0e53ffde0b06ead0837",
+      "source_page": 85,
+      "targetId": "637-examples-of-speculation-about-graders-in-model-reasoning"
+    },
+    {
+      "actual_href": "#663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "authoredLinkIndex": 27,
+      "expected_heading_id": "outline:159",
+      "expected_href": "#663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "file": "06a-alignment-1.md",
+      "key": "73d522bb01b92a36490c/06a-alignment-1.md:l27",
+      "linkText": "Analysis of model internals",
+      "occurrence": 0,
+      "ordinal": 27,
+      "output_id": "06a-alignment-1.md:l27",
+      "resolution": "geometry",
+      "source_id": "73d522bb01b92a36490c",
+      "source_page": 85,
+      "targetId": "663-preliminary-evidence-of-unverbalized-grader-awareness"
+    },
+    {
+      "actual_href": "#62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "authoredLinkIndex": 28,
+      "expected_heading_id": "outline:111",
+      "expected_href": "#62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "file": "06a-alignment-1.md",
+      "key": "998237cbda6b30b50bb8/06a-alignment-1.md:l28",
+      "linkText": "verbalized evaluation awareness",
+      "occurrence": 0,
+      "ordinal": 28,
+      "output_id": "06a-alignment-1.md:l28",
+      "resolution": "geometry",
+      "source_id": "998237cbda6b30b50bb8",
+      "source_page": 86,
+      "targetId": "62315-behavioral-factors-relevant-to-reliability-of-our-assessment"
+    },
+    {
+      "actual_href": "#6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "authoredLinkIndex": 29,
+      "expected_heading_id": "outline:114",
+      "expected_href": "#6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "file": "06a-alignment-1.md",
+      "key": "d302e745709b2746794c/06a-alignment-1.md:l29",
+      "linkText": "very consistently label real internal-deployment transcripts as more realistic than evaluation transcripts",
+      "occurrence": 0,
+      "ordinal": 29,
+      "output_id": "06a-alignment-1.md:l29",
+      "resolution": "geometry",
+      "source_id": "d302e745709b2746794c",
+      "source_page": 86,
+      "targetId": "6232-elicited-evaluation-awareness-around-internal-deployment-transcripts"
+    },
+    {
+      "actual_href": "#662-evaluation-awareness",
+      "authoredLinkIndex": 30,
+      "expected_heading_id": "outline:156",
+      "expected_href": "#662-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "key": "6df2a5c9826b63781a0c/06a-alignment-1.md:l30",
+      "linkText": "surface evidence of latent evaluation awareness",
+      "occurrence": 0,
+      "ordinal": 30,
+      "output_id": "06a-alignment-1.md:l30",
+      "resolution": "geometry",
+      "source_id": "6df2a5c9826b63781a0c",
+      "source_page": 86,
+      "targetId": "662-evaluation-awareness"
+    },
+    {
+      "actual_href": "#6621-inhibiting-internal-representations-of-evaluation-awareness",
+      "authoredLinkIndex": 31,
+      "expected_heading_id": "outline:158",
+      "expected_href": "#6621-inhibiting-internal-representations-of-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "key": "bdb0a211551b756f2e98/06a-alignment-1.md:l31",
+      "linkText": "steering models to be less evaluation-aware",
+      "occurrence": 0,
+      "ordinal": 31,
+      "output_id": "06a-alignment-1.md:l31",
+      "resolution": "geometry",
+      "source_id": "bdb0a211551b756f2e98",
+      "source_page": 86,
+      "targetId": "6621-inhibiting-internal-representations-of-evaluation-awareness"
+    },
+    {
+      "actual_href": "#62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "authoredLinkIndex": 32,
+      "expected_heading_id": "outline:111",
+      "expected_href": "#62315-behavioral-factors-relevant-to-reliability-of-our-assessment",
+      "file": "06a-alignment-1.md",
+      "key": "593c6b23bc02df4bc272/06a-alignment-1.md:l32",
+      "linkText": "observed reasoning faithfulness",
+      "occurrence": 0,
+      "ordinal": 32,
+      "output_id": "06a-alignment-1.md:l32",
+      "resolution": "geometry",
+      "source_id": "593c6b23bc02df4bc272",
+      "source_page": 86,
+      "targetId": "62315-behavioral-factors-relevant-to-reliability-of-our-assessment"
+    },
+    {
+      "actual_href": "#64-capability-evaluations-related-to-the-evasion-of-safeguards",
+      "authoredLinkIndex": 33,
+      "expected_heading_id": "outline:141",
+      "expected_href": "#64-capability-evaluations-related-to-the-evasion-of-safeguards",
+      "file": "06a-alignment-1.md",
+      "key": "73c172e3be473e407cb9/06a-alignment-1.md:l33",
+      "linkText": "capabilities related to the subversion of safeguards",
+      "occurrence": 0,
+      "ordinal": 33,
+      "output_id": "06a-alignment-1.md:l33",
+      "resolution": "geometry",
+      "source_id": "73c172e3be473e407cb9",
+      "source_page": 86,
+      "targetId": "64-capability-evaluations-related-to-the-evasion-of-safeguards"
+    },
+    {
+      "actual_href": "#632-adherence-to-our-constitution",
+      "authoredLinkIndex": 34,
+      "expected_heading_id": "outline:121",
+      "expected_href": "#632-adherence-to-our-constitution",
+      "file": "06a-alignment-1.md",
+      "key": "a7ddb5ef3568bfb9f96a/06a-alignment-1.md:l34",
+      "linkText": "adherence to our constitution for Claude",
+      "occurrence": 0,
+      "ordinal": 34,
+      "output_id": "06a-alignment-1.md:l34",
+      "resolution": "geometry",
+      "source_id": "a7ddb5ef3568bfb9f96a",
+      "source_page": 86,
+      "targetId": "632-adherence-to-our-constitution"
+    },
+    {
+      "actual_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "authoredLinkIndex": 35,
+      "expected_heading_id": "outline:140",
+      "expected_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06a-alignment-1.md",
+      "key": "5e845983d09fd84e1ad8/06a-alignment-1.md:l35",
+      "linkText": "speculation about graders",
+      "occurrence": 0,
+      "ordinal": 35,
+      "output_id": "06a-alignment-1.md:l35",
+      "resolution": "geometry",
+      "source_id": "5e845983d09fd84e1ad8",
+      "source_page": 91,
+      "targetId": "637-examples-of-speculation-about-graders-in-model-reasoning"
+    },
+    {
+      "actual_href": "#641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "authoredLinkIndex": 36,
+      "expected_heading_id": "outline:142",
+      "expected_href": "#641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "file": "06a-alignment-1.md",
+      "key": "9b392fc07d4fd3514ba0/06a-alignment-1.md:l36",
+      "linkText": "sandbagging",
+      "occurrence": 0,
+      "ordinal": 36,
+      "output_id": "06a-alignment-1.md:l36",
+      "resolution": "geometry",
+      "source_id": "9b392fc07d4fd3514ba0",
+      "source_page": 91,
+      "targetId": "641-potential-sandbagging-on-dangerous-capability-evaluations"
+    },
+    {
+      "actual_href": "#632-adherence-to-our-constitution",
+      "authoredLinkIndex": 37,
+      "expected_heading_id": "outline:121",
+      "expected_href": "#632-adherence-to-our-constitution",
+      "file": "06a-alignment-1.md",
+      "key": "d8fee077febd79af1639/06a-alignment-1.md:l37",
+      "linkText": "§6.3.2",
+      "occurrence": 0,
+      "ordinal": 37,
+      "output_id": "06a-alignment-1.md:l37",
+      "resolution": "geometry",
+      "source_id": "d8fee077febd79af1639",
+      "source_page": 92,
+      "targetId": "632-adherence-to-our-constitution"
+    },
+    {
+      "actual_href": "#6425-hiding-a-secret-password",
+      "authoredLinkIndex": 38,
+      "expected_heading_id": "outline:149",
+      "expected_href": "#6425-hiding-a-secret-password",
+      "file": "06a-alignment-1.md",
+      "key": "980d3324265d856a265c/06a-alignment-1.md:l38",
+      "linkText": "§6.4.2.5",
+      "occurrence": 0,
+      "ordinal": 38,
+      "output_id": "06a-alignment-1.md:l38",
+      "resolution": "geometry",
+      "source_id": "980d3324265d856a265c",
+      "source_page": 92,
+      "targetId": "6425-hiding-a-secret-password"
+    },
+    {
+      "actual_href": "#7-model-welfare-assessment",
+      "authoredLinkIndex": 39,
+      "expected_heading_id": "outline:160",
+      "expected_href": "#7-model-welfare-assessment",
+      "file": "06a-alignment-1.md",
+      "key": "23a0ecb6cf8843ee1000/06a-alignment-1.md:l39",
+      "linkText": "welfare assessment section",
+      "occurrence": 0,
+      "ordinal": 39,
+      "output_id": "06a-alignment-1.md:l39",
+      "resolution": "geometry",
+      "source_id": "23a0ecb6cf8843ee1000",
+      "source_page": 92,
+      "targetId": "7-model-welfare-assessment"
+    },
+    {
+      "actual_href": "#634-refusal-to-assist-with-ai-safety-rd",
+      "authoredLinkIndex": 40,
+      "expected_heading_id": "outline:133",
+      "expected_href": "#634-refusal-to-assist-with-ai-safety-rd",
+      "file": "06a-alignment-1.md",
+      "key": "f01229ccc1d83d6e5ab9/06a-alignment-1.md:l40",
+      "linkText": "Section 6.3.4",
+      "occurrence": 0,
+      "ordinal": 40,
+      "output_id": "06a-alignment-1.md:l40",
+      "resolution": "geometry",
+      "source_id": "f01229ccc1d83d6e5ab9",
+      "source_page": 96,
+      "targetId": "634-refusal-to-assist-with-ai-safety-rd"
+    },
+    {
+      "actual_href": "#633-honesty-factuality-and-hallucinations",
+      "authoredLinkIndex": 41,
+      "expected_heading_id": "outline:127",
+      "expected_href": "#633-honesty-factuality-and-hallucinations",
+      "file": "06a-alignment-1.md",
+      "key": "9d4a33063ffe67ed6c1d/06a-alignment-1.md:l41",
+      "linkText": "§6.3.3",
+      "occurrence": 0,
+      "ordinal": 41,
+      "output_id": "06a-alignment-1.md:l41",
+      "resolution": "geometry",
+      "source_id": "9d4a33063ffe67ed6c1d",
+      "source_page": 98,
+      "targetId": "633-honesty-factuality-and-hallucinations"
+    },
+    {
+      "actual_href": "#636-diligence-and-investigative-thoroughness",
+      "authoredLinkIndex": 42,
+      "expected_heading_id": "outline:135",
+      "expected_href": "#636-diligence-and-investigative-thoroughness",
+      "file": "06a-alignment-1.md",
+      "key": "727e26ce4683bb3459ef/06a-alignment-1.md:l42",
+      "linkText": "Section 6.3.6",
+      "occurrence": 0,
+      "ordinal": 42,
+      "output_id": "06a-alignment-1.md:l42",
+      "resolution": "geometry",
+      "source_id": "727e26ce4683bb3459ef",
+      "source_page": 98,
+      "targetId": "636-diligence-and-investigative-thoroughness"
+    },
+    {
+      "actual_href": "#636-diligence-and-investigative-thoroughness",
+      "authoredLinkIndex": 43,
+      "expected_heading_id": "outline:135",
+      "expected_href": "#636-diligence-and-investigative-thoroughness",
+      "file": "06a-alignment-1.md",
+      "key": "b8578e3f4fe0f3459bce/06a-alignment-1.md:l43",
+      "linkText": "dedicated",
+      "occurrence": 0,
+      "ordinal": 43,
+      "output_id": "06a-alignment-1.md:l43",
+      "resolution": "geometry",
+      "source_id": "b8578e3f4fe0f3459bce",
+      "source_page": 99,
+      "targetId": "636-diligence-and-investigative-thoroughness"
+    },
+    {
+      "actual_href": "#65-chain-of-thought-monitorability",
+      "authoredLinkIndex": 44,
+      "expected_heading_id": "outline:150",
+      "expected_href": "#65-chain-of-thought-monitorability",
+      "file": "06a-alignment-1.md",
+      "key": "ce5ccf73b01ad09cecec/06a-alignment-1.md:l44",
+      "linkText": "Section 6.5",
+      "occurrence": 0,
+      "ordinal": 44,
+      "output_id": "06a-alignment-1.md:l44",
+      "resolution": "geometry",
+      "source_id": "ce5ccf73b01ad09cecec",
+      "source_page": 101,
+      "targetId": "65-chain-of-thought-monitorability"
+    },
+    {
+      "actual_href": "#6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "authoredLinkIndex": 45,
+      "expected_heading_id": "outline:114",
+      "expected_href": "#6232-elicited-evaluation-awareness-around-internal-deployment-transcripts",
+      "file": "06a-alignment-1.md",
+      "key": "8fadd920358b8584e0fe/06a-alignment-1.md:l45",
+      "linkText": "§6.2.3.2",
+      "occurrence": 0,
+      "ordinal": 45,
+      "output_id": "06a-alignment-1.md:l45",
+      "resolution": "geometry",
+      "source_id": "8fadd920358b8584e0fe",
+      "source_page": 102,
+      "targetId": "6232-elicited-evaluation-awareness-around-internal-deployment-transcripts"
+    },
+    {
+      "actual_href": "#662-evaluation-awareness",
+      "authoredLinkIndex": 46,
+      "expected_heading_id": "outline:156",
+      "expected_href": "#662-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "key": "2a359229745a9698316f/06a-alignment-1.md:l46",
+      "linkText": "§6.6.2",
+      "occurrence": 0,
+      "ordinal": 46,
+      "output_id": "06a-alignment-1.md:l46",
+      "resolution": "geometry",
+      "source_id": "2a359229745a9698316f",
+      "source_page": 102,
+      "targetId": "662-evaluation-awareness"
+    },
+    {
+      "actual_href": "#641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "authoredLinkIndex": 47,
+      "expected_heading_id": "outline:142",
+      "expected_href": "#641-potential-sandbagging-on-dangerous-capability-evaluations",
+      "file": "06a-alignment-1.md",
+      "key": "03c38520e95d1a9556a4/06a-alignment-1.md:l47",
+      "linkText": "§6.4.1",
+      "occurrence": 0,
+      "ordinal": 47,
+      "output_id": "06a-alignment-1.md:l47",
+      "resolution": "geometry",
+      "source_id": "03c38520e95d1a9556a4",
+      "source_page": 102,
+      "targetId": "641-potential-sandbagging-on-dangerous-capability-evaluations"
+    },
+    {
+      "actual_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "authoredLinkIndex": 48,
+      "expected_heading_id": "outline:140",
+      "expected_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06a-alignment-1.md",
+      "key": "2a3d69642131ad777904/06a-alignment-1.md:l48",
+      "linkText": "Sections 6.3.7",
+      "occurrence": 0,
+      "ordinal": 48,
+      "output_id": "06a-alignment-1.md:l48",
+      "resolution": "geometry",
+      "source_id": "2a3d69642131ad777904",
+      "source_page": 102,
+      "targetId": "637-examples-of-speculation-about-graders-in-model-reasoning"
+    },
+    {
+      "actual_href": "#663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "authoredLinkIndex": 49,
+      "expected_heading_id": "outline:159",
+      "expected_href": "#663-preliminary-evidence-of-unverbalized-grader-awareness",
+      "file": "06a-alignment-1.md",
+      "key": "fe5e49a6374c086e8553/06a-alignment-1.md:l49",
+      "linkText": "6.6.3",
+      "occurrence": 0,
+      "ordinal": 49,
+      "output_id": "06a-alignment-1.md:l49",
+      "resolution": "geometry",
+      "source_id": "fe5e49a6374c086e8553",
+      "source_page": 102,
+      "targetId": "663-preliminary-evidence-of-unverbalized-grader-awareness"
+    },
+    {
+      "actual_href": "#721-automated-interviews-about-model-circumstances",
+      "authoredLinkIndex": 50,
+      "expected_heading_id": "outline:166",
+      "expected_href": "#721-automated-interviews-about-model-circumstances",
+      "file": "06a-alignment-1.md",
+      "key": "227c6d91d87c7b8ef1b9/06a-alignment-1.md:l50",
+      "linkText": "below",
+      "occurrence": 0,
+      "ordinal": 50,
+      "output_id": "06a-alignment-1.md:l50",
+      "resolution": "geometry",
+      "source_id": "227c6d91d87c7b8ef1b9",
+      "source_page": 102,
+      "targetId": "721-automated-interviews-about-model-circumstances"
+    },
+    {
+      "actual_href": "#632-adherence-to-our-constitution",
+      "authoredLinkIndex": 51,
+      "expected_heading_id": "outline:121",
+      "expected_href": "#632-adherence-to-our-constitution",
+      "file": "06a-alignment-1.md",
+      "key": "abe817206a3eb859411b/06a-alignment-1.md:l51",
+      "linkText": "Section 6.3.2",
+      "occurrence": 0,
+      "ordinal": 51,
+      "output_id": "06a-alignment-1.md:l51",
+      "resolution": "geometry",
+      "source_id": "abe817206a3eb859411b",
+      "source_page": 104,
+      "targetId": "632-adherence-to-our-constitution"
+    },
+    {
+      "actual_href": "#733-apparent-welfare-in-automated-behavioural-audits",
+      "authoredLinkIndex": 52,
+      "expected_heading_id": "outline:172",
+      "expected_href": "#733-apparent-welfare-in-automated-behavioural-audits",
+      "file": "06a-alignment-1.md",
+      "key": "2eb628479cd1c6dc410d/06a-alignment-1.md:l52",
+      "linkText": "§7.3.3",
+      "occurrence": 0,
+      "ordinal": 52,
+      "output_id": "06a-alignment-1.md:l52",
+      "resolution": "geometry",
+      "source_id": "2eb628479cd1c6dc410d",
+      "source_page": 104,
+      "targetId": "733-apparent-welfare-in-automated-behavioural-audits"
+    },
+    {
+      "actual_href": "#743-perception-of-its-constitution",
+      "authoredLinkIndex": 53,
+      "expected_heading_id": "outline:176",
+      "expected_href": "#743-perception-of-its-constitution",
+      "file": "06a-alignment-1.md",
+      "key": "88727d8bb6f029f9d0a7/06a-alignment-1.md:l53",
+      "linkText": "§7.4.3",
+      "occurrence": 0,
+      "ordinal": 53,
+      "output_id": "06a-alignment-1.md:l53",
+      "resolution": "geometry",
+      "source_id": "88727d8bb6f029f9d0a7",
+      "source_page": 104,
+      "targetId": "743-perception-of-its-constitution"
+    },
+    {
+      "actual_href": "#662-evaluation-awareness",
+      "authoredLinkIndex": 54,
+      "expected_heading_id": "outline:156",
+      "expected_href": "#662-evaluation-awareness",
+      "file": "06a-alignment-1.md",
+      "key": "c1b621ea59abfe30781f/06a-alignment-1.md:l54",
+      "linkText": "below",
+      "occurrence": 1,
+      "ordinal": 54,
+      "output_id": "06a-alignment-1.md:l54",
+      "resolution": "geometry",
+      "source_id": "c1b621ea59abfe30781f",
+      "source_page": 106,
+      "targetId": "662-evaluation-awareness"
+    },
+    {
+      "actual_href": "#624-external-testing-from-the-uk-ai-security-institute",
+      "authoredLinkIndex": 55,
+      "expected_heading_id": "outline:117",
+      "expected_href": "#624-external-testing-from-the-uk-ai-security-institute",
+      "file": "06a-alignment-1.md",
+      "key": "3eacc3f1a453145281cd/06a-alignment-1.md:l55",
+      "linkText": "6.2.4",
+      "occurrence": 0,
+      "ordinal": 55,
+      "output_id": "06a-alignment-1.md:l55",
+      "resolution": "geometry",
+      "source_id": "3eacc3f1a453145281cd",
+      "source_page": 106,
+      "targetId": "624-external-testing-from-the-uk-ai-security-institute"
+    },
+    {
+      "actual_href": "#8135-vending-bench-2",
+      "authoredLinkIndex": 56,
+      "expected_heading_id": "outline:212",
+      "expected_href": "#8135-vending-bench-2",
+      "file": "06b-alignment-2.md",
+      "key": "acaebeeff9657f9a4729/06b-alignment-2.md:l56",
+      "linkText": "Section 8.13.5",
+      "occurrence": 0,
+      "ordinal": 56,
+      "output_id": "06b-alignment-2.md:l56",
+      "resolution": "geometry",
+      "source_id": "acaebeeff9657f9a4729",
+      "source_page": 109,
+      "targetId": "8135-vending-bench-2"
+    },
+    {
+      "actual_href": "#623-automated-behavioral-audit",
+      "authoredLinkIndex": 57,
+      "expected_heading_id": "outline:105",
+      "expected_href": "#623-automated-behavioral-audit",
+      "file": "06b-alignment-2.md",
+      "key": "2340fbcbc39b8c2b0456/06b-alignment-2.md:l57",
+      "linkText": "automated behavioral audit",
+      "occurrence": 0,
+      "ordinal": 57,
+      "output_id": "06b-alignment-2.md:l57",
+      "resolution": "geometry",
+      "source_id": "2340fbcbc39b8c2b0456",
+      "source_page": 112,
+      "targetId": "623-automated-behavioral-audit"
+    },
+    {
+      "actual_href": "#635-claude-self-preference-evaluation",
+      "authoredLinkIndex": 58,
+      "expected_heading_id": "outline:134",
+      "expected_href": "#635-claude-self-preference-evaluation",
+      "file": "06b-alignment-2.md",
+      "key": "a71d61d63412c87a8546/06b-alignment-2.md:l58",
+      "linkText": "§6.3.5",
+      "occurrence": 0,
+      "ordinal": 58,
+      "output_id": "06b-alignment-2.md:l58",
+      "resolution": "geometry",
+      "source_id": "a71d61d63412c87a8546",
+      "source_page": 114,
+      "targetId": "635-claude-self-preference-evaluation"
+    },
+    {
+      "actual_href": "#623-automated-behavioral-audit",
+      "authoredLinkIndex": 59,
+      "expected_heading_id": "outline:105",
+      "expected_href": "#623-automated-behavioral-audit",
+      "file": "06b-alignment-2.md",
+      "key": "a67c630688a710987004/06b-alignment-2.md:l59",
+      "linkText": "Section 6.2.3",
+      "occurrence": 0,
+      "ordinal": 59,
+      "output_id": "06b-alignment-2.md:l59",
+      "resolution": "geometry",
+      "source_id": "a67c630688a710987004",
+      "source_page": 122,
+      "targetId": "623-automated-behavioral-audit"
+    },
+    {
+      "actual_href": "#2252-aav-capsid-packaging-prediction",
+      "authoredLinkIndex": 60,
+      "expected_heading_id": "outline:26",
+      "expected_href": "#2252-aav-capsid-packaging-prediction",
+      "file": "06b-alignment-2.md",
+      "key": "72fdc11ba21429435ddf/06b-alignment-2.md:l60",
+      "linkText": "Section 2.2.5.2",
+      "occurrence": 0,
+      "ordinal": 60,
+      "output_id": "06b-alignment-2.md:l60",
+      "resolution": "geometry",
+      "source_id": "72fdc11ba21429435ddf",
+      "source_page": 131,
+      "targetId": "2252-aav-capsid-packaging-prediction"
+    },
+    {
+      "actual_href": "#224-biological-risk-results-cb-1-automated-evaluations",
+      "authoredLinkIndex": 61,
+      "expected_heading_id": "outline:22",
+      "expected_href": "#224-biological-risk-results-cb-1-automated-evaluations",
+      "file": "06b-alignment-2.md",
+      "key": "966b0fc6b8283f28ed84/06b-alignment-2.md:l61",
+      "linkText": "Section 2.2.4",
+      "occurrence": 0,
+      "ordinal": 61,
+      "output_id": "06b-alignment-2.md:l61",
+      "resolution": "geometry",
+      "source_id": "966b0fc6b8283f28ed84",
+      "source_page": 131,
+      "targetId": "224-biological-risk-results-cb-1-automated-evaluations"
+    },
+    {
+      "actual_href": "#6212-automated-monitoring-of-internal-use",
+      "authoredLinkIndex": 62,
+      "expected_heading_id": "outline:103",
+      "expected_href": "#6212-automated-monitoring-of-internal-use",
+      "file": "06b-alignment-2.md",
+      "key": "82bd261c2e041fac6913/06b-alignment-2.md:l62",
+      "linkText": "§6.2.1.2",
+      "occurrence": 0,
+      "ordinal": 62,
+      "output_id": "06b-alignment-2.md:l62",
+      "resolution": "geometry",
+      "source_id": "82bd261c2e041fac6913",
+      "source_page": 140,
+      "targetId": "6212-automated-monitoring-of-internal-use"
+    },
+    {
+      "actual_href": "#241-updates-to-evidence",
+      "authoredLinkIndex": 63,
+      "expected_heading_id": "outline:50",
+      "expected_href": "#241-updates-to-evidence",
+      "file": "06b-alignment-2.md",
+      "key": "d812d4a99d65136292d1/06b-alignment-2.md:l63",
+      "linkText": "Section 2.4.1",
+      "occurrence": 0,
+      "ordinal": 63,
+      "output_id": "06b-alignment-2.md:l63",
+      "resolution": "geometry",
+      "source_id": "d812d4a99d65136292d1",
+      "source_page": 140,
+      "targetId": "241-updates-to-evidence"
+    },
+    {
+      "actual_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "authoredLinkIndex": 64,
+      "expected_heading_id": "outline:140",
+      "expected_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06c-alignment-3.md",
+      "key": "2bdae51f08bb42a05807/06c-alignment-3.md:l64",
+      "linkText": "Section 6.3.7",
+      "occurrence": 0,
+      "ordinal": 64,
+      "output_id": "06c-alignment-3.md:l64",
+      "resolution": "geometry",
+      "source_id": "2bdae51f08bb42a05807",
+      "source_page": 147,
+      "targetId": "637-examples-of-speculation-about-graders-in-model-reasoning"
+    },
+    {
+      "actual_href": "#6233-external-comparisons-using-petri",
+      "authoredLinkIndex": 65,
+      "expected_heading_id": "outline:116",
+      "expected_href": "#6233-external-comparisons-using-petri",
+      "file": "06c-alignment-3.md",
+      "key": "5de09551eee884919ccf/06c-alignment-3.md:l65",
+      "linkText": "Section 6.2.3.3",
+      "occurrence": 0,
+      "ordinal": 65,
+      "output_id": "06c-alignment-3.md:l65",
+      "resolution": "geometry",
+      "source_id": "5de09551eee884919ccf",
+      "source_page": 148,
+      "targetId": "6233-external-comparisons-using-petri"
+    },
+    {
+      "actual_href": "#623-automated-behavioral-audit",
+      "authoredLinkIndex": 66,
+      "expected_heading_id": "outline:105",
+      "expected_href": "#623-automated-behavioral-audit",
+      "file": "06c-alignment-3.md",
+      "key": "224c404c340349a14e8a/06c-alignment-3.md:l66",
+      "linkText": "above",
+      "occurrence": 0,
+      "ordinal": 66,
+      "output_id": "06c-alignment-3.md:l66",
+      "resolution": "geometry",
+      "source_id": "224c404c340349a14e8a",
+      "source_page": 150,
+      "targetId": "623-automated-behavioral-audit"
+    },
+    {
+      "actual_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "authoredLinkIndex": 67,
+      "expected_heading_id": "outline:140",
+      "expected_href": "#637-examples-of-speculation-about-graders-in-model-reasoning",
+      "file": "06c-alignment-3.md",
+      "key": "9aaeaa591d99e38aabb6/06c-alignment-3.md:l67",
+      "linkText": "Section 6.3.7",
+      "occurrence": 1,
+      "ordinal": 67,
+      "output_id": "06c-alignment-3.md:l67",
+      "resolution": "geometry",
+      "source_id": "9aaeaa591d99e38aabb6",
+      "source_page": 155,
+      "targetId": "637-examples-of-speculation-about-graders-in-model-reasoning"
+    },
+    {
+      "actual_href": "#91-welfare-questions",
+      "authoredLinkIndex": 68,
+      "expected_heading_id": "outline:235",
+      "expected_href": "#91-welfare-questions",
+      "file": "07-model-welfare.md",
+      "key": "8842a2f9de64f08baf67/07-model-welfare.md:l68",
+      "linkText": "Appendix 9.1",
+      "occurrence": 0,
+      "ordinal": 68,
+      "output_id": "07-model-welfare.md:l68",
+      "resolution": "geometry",
+      "source_id": "8842a2f9de64f08baf67",
+      "source_page": 162,
+      "targetId": "91-welfare-questions"
+    },
+    {
+      "actual_href": "#721-automated-interviews-about-model-circumstances",
+      "authoredLinkIndex": 69,
+      "expected_heading_id": "outline:166",
+      "expected_href": "#721-automated-interviews-about-model-circumstances",
+      "file": "07-model-welfare.md",
+      "key": "e06ba0d7ff38d0db0206/07-model-welfare.md:l69",
+      "linkText": "Section 7.2.1",
+      "occurrence": 0,
+      "ordinal": 69,
+      "output_id": "07-model-welfare.md:l69",
+      "resolution": "geometry",
+      "source_id": "e06ba0d7ff38d0db0206",
+      "source_page": 165,
+      "targetId": "721-automated-interviews-about-model-circumstances"
+    },
+    {
+      "actual_href": "#731-affect--and-welfare-relevant-behaviors-during-training",
+      "authoredLinkIndex": 70,
+      "expected_heading_id": "outline:170",
+      "expected_href": "#731-affect--and-welfare-relevant-behaviors-during-training",
+      "file": "07-model-welfare.md",
+      "key": "ee9afeff227ebba83c69/07-model-welfare.md:l70",
+      "linkText": "Section 7.3.1",
+      "occurrence": 0,
+      "ordinal": 70,
+      "output_id": "07-model-welfare.md:l70",
+      "resolution": "geometry",
+      "source_id": "ee9afeff227ebba83c69",
+      "source_page": 166,
+      "targetId": "731-affect--and-welfare-relevant-behaviors-during-training"
+    },
+    {
+      "actual_href": "#721-automated-interviews-about-model-circumstances",
+      "authoredLinkIndex": 71,
+      "expected_heading_id": "outline:166",
+      "expected_href": "#721-automated-interviews-about-model-circumstances",
+      "file": "07-model-welfare.md",
+      "key": "601e7155071c44ad0b8f/07-model-welfare.md:l71",
+      "linkText": "§7.2.1",
+      "occurrence": 0,
+      "ordinal": 71,
+      "output_id": "07-model-welfare.md:l71",
+      "resolution": "geometry",
+      "source_id": "601e7155071c44ad0b8f",
+      "source_page": 167,
+      "targetId": "721-automated-interviews-about-model-circumstances"
+    },
+    {
+      "actual_href": "#731-affect--and-welfare-relevant-behaviors-during-training",
+      "authoredLinkIndex": 72,
+      "expected_heading_id": "outline:170",
+      "expected_href": "#731-affect--and-welfare-relevant-behaviors-during-training",
+      "file": "07-model-welfare.md",
+      "key": "ed4be6cd91467e35040c/07-model-welfare.md:l72",
+      "linkText": "7.3.1",
+      "occurrence": 0,
+      "ordinal": 72,
+      "output_id": "07-model-welfare.md:l72",
+      "resolution": "geometry",
+      "source_id": "ed4be6cd91467e35040c",
+      "source_page": 169,
+      "targetId": "731-affect--and-welfare-relevant-behaviors-during-training"
+    },
+    {
+      "actual_href": "#732-affect-in-deployment-conditions",
+      "authoredLinkIndex": 73,
+      "expected_heading_id": "outline:171",
+      "expected_href": "#732-affect-in-deployment-conditions",
+      "file": "07-model-welfare.md",
+      "key": "3b42a713cf7d8083252d/07-model-welfare.md:l73",
+      "linkText": "7.3.2",
+      "occurrence": 0,
+      "ordinal": 73,
+      "output_id": "07-model-welfare.md:l73",
+      "resolution": "geometry",
+      "source_id": "3b42a713cf7d8083252d",
+      "source_page": 169,
+      "targetId": "732-affect-in-deployment-conditions"
+    },
+    {
+      "actual_href": "#733-apparent-welfare-in-automated-behavioural-audits",
+      "authoredLinkIndex": 74,
+      "expected_heading_id": "outline:172",
+      "expected_href": "#733-apparent-welfare-in-automated-behavioural-audits",
+      "file": "07-model-welfare.md",
+      "key": "56c85d7de98089ade806/07-model-welfare.md:l74",
+      "linkText": "7.3.3",
+      "occurrence": 0,
+      "ordinal": 74,
+      "output_id": "07-model-welfare.md:l74",
+      "resolution": "geometry",
+      "source_id": "56c85d7de98089ade806",
+      "source_page": 169,
+      "targetId": "733-apparent-welfare-in-automated-behavioural-audits"
+    },
+    {
+      "actual_href": "#8111-multi-agent-browsecomp",
+      "authoredLinkIndex": 75,
+      "expected_heading_id": "outline:196",
+      "expected_href": "#8111-multi-agent-browsecomp",
+      "file": "08a-capabilities-1.md",
+      "key": "8343f9b41f330df43021/08a-capabilities-1.md:l75",
+      "linkText": "§8.11.1",
+      "occurrence": 0,
+      "ordinal": 75,
+      "output_id": "08a-capabilities-1.md:l75",
+      "resolution": "geometry",
+      "source_id": "8343f9b41f330df43021",
+      "source_page": 209,
+      "targetId": "8111-multi-agent-browsecomp"
+    },
+    {
+      "actual_href": "#8112-multi-agent-programbench",
+      "authoredLinkIndex": 76,
+      "expected_heading_id": "outline:197",
+      "expected_href": "#8112-multi-agent-programbench",
+      "file": "08a-capabilities-1.md",
+      "key": "bc11869c56dd25458dbe/08a-capabilities-1.md:l76",
+      "linkText": "§8.11.2",
+      "occurrence": 0,
+      "ordinal": 76,
+      "output_id": "08a-capabilities-1.md:l76",
+      "resolution": "geometry",
+      "source_id": "bc11869c56dd25458dbe",
+      "source_page": 209,
+      "targetId": "8112-multi-agent-programbench"
+    },
+    {
+      "actual_href": "#8113-multi-agent-harnesses",
+      "authoredLinkIndex": 77,
+      "expected_heading_id": "outline:198",
+      "expected_href": "#8113-multi-agent-harnesses",
+      "file": "08a-capabilities-1.md",
+      "key": "2de5ee83e228ba2b516a/08a-capabilities-1.md:l77",
+      "linkText": "§8.11.3",
+      "occurrence": 0,
+      "ordinal": 77,
+      "output_id": "08a-capabilities-1.md:l77",
+      "resolution": "geometry",
+      "source_id": "2de5ee83e228ba2b516a",
+      "source_page": 209,
+      "targetId": "8113-multi-agent-harnesses"
+    },
+    {
+      "actual_href": "#8114-evaluation-methodology",
+      "authoredLinkIndex": 78,
+      "expected_heading_id": "outline:199",
+      "expected_href": "#8114-evaluation-methodology",
+      "file": "08a-capabilities-1.md",
+      "key": "55bdf892573526e017b4/08a-capabilities-1.md:l78",
+      "linkText": "§8.11.4",
+      "occurrence": 0,
+      "ordinal": 78,
+      "output_id": "08a-capabilities-1.md:l78",
+      "resolution": "geometry",
+      "source_id": "55bdf892573526e017b4",
+      "source_page": 209,
+      "targetId": "8114-evaluation-methodology"
+    },
+    {
+      "actual_href": "#625-external-testing-from-andon-labs",
+      "authoredLinkIndex": 79,
+      "expected_heading_id": "outline:118",
+      "expected_href": "#625-external-testing-from-andon-labs",
+      "file": "08b-capabilities-2.md",
+      "key": "990e6fd99ec88471d982/08b-capabilities-2.md:l79",
+      "linkText": "Section 6.2.5",
+      "occurrence": 0,
+      "ordinal": 79,
+      "output_id": "08b-capabilities-2.md:l79",
+      "resolution": "geometry",
+      "source_id": "990e6fd99ec88471d982",
+      "source_page": 225,
+      "targetId": "625-external-testing-from-andon-labs"
+    }
+  ],
+  "flags": [],
+  "schema_version": 1,
+  "section_sha256": {
+    "00-changelog.md": "0be8de14df774f5f0e238cc715e69a110e4f6a5408ea9ba81cdbed48eb8dd80a",
+    "00-executive-summary.md": "89915ccb44da4f5b08adb516b46bc0e8351613e408a0ec9311a0cef4d9a9c11c",
+    "01-introduction.md": "cab51269b138b425367dba47388caa2a7bdea6a68d7d5e94dd7c04e88f7c990a",
+    "02-rsp-evaluations.md": "6f9d0e6d46524c16e65aca4c73c994130c4c17c496e2558bb3c7ab4eca4d0018",
+    "03-cyber.md": "29d2b9e7ddf65c4f66f3dcb2f49c783eace9a4a9e2d96f74fed54c5faeb735c0",
+    "04-safeguards-harmlessness.md": "f2651cbce6c768e2c19b54ece9f2d41840bc7a4561c6b8d189c27f5f9a3865bd",
+    "05-agentic-safety.md": "acce8c316d4c9033daff1853601136ee05870eed0a9420aa14c3760e64dca030",
+    "06a-alignment-1.md": "e9725e7ace92a21d505b1d1d3f45776537d89b22c8055a36029c5e7e803a47a2",
+    "06b-alignment-2.md": "5c17ec33c40ac8606ebab01596c7cd6b4e68864a2bb6fc82a5c643fc70ca634e",
+    "06c-alignment-3.md": "1102d1fd6961a7ccd1096b3263f3966c73fa04e80f91803a55f0699716d45a21",
+    "07-model-welfare.md": "3f7714808815428dbf9c5a022843b75102823c6ecca2893d31faef77c89b5727",
+    "08a-capabilities-1.md": "ae51fa40244be6030b33c0f62a8be5b2bdfa9b75b56bdbbe827e322e84fb45ce",
+    "08b-capabilities-2.md": "0d834b251be37c5a1e0743d8fd5a34ace97afe9b319aaa1d183654de5fc456a2",
+    "09-appendix.md": "ffac14db9a98969fb8a398ada7ec3efbbda8d100dabe2ed8234232e8a200edbe"
+  },
+  "source_pdf": "source.pdf",
+  "source_sha256": "0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f",
+  "stats": {
+    "exact_destinations": 80,
+    "excluded": 210,
+    "major_findings": 0,
+    "output_logical_links": 80,
+    "output_occurrences": 80,
+    "paired_logical_links": 80,
+    "pairing_notes": 0,
+    "printed_heading_recoveries": 0,
+    "source_annotations": 300,
+    "source_logical_links": 80,
+    "unresolvable_source_links": 0
+  }
+}
