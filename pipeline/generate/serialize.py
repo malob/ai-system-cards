@@ -11,7 +11,23 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "verifier"))
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import cardcfg  # noqa: E402
 import norm  # noqa: E402
-from assemble import BULLETS, LIST_MARKER, SPEAKER, block_text_and_marks  # noqa: E402
+from assemble import BULLETS, LIST_MARKER, SPEAKER, _box_fit_break, block_text_and_marks  # noqa: E402
+
+
+def _verse_returns(blk: dict) -> set:
+    """Line indices that open inside a run of four or more lines the author
+    each ended with a return: verse, or a list without bullets. One of them
+    ending a sentence starts no new paragraph (claude-mythos-preview p.209,
+    a sonnet; p.212, a cast of characters)."""
+    lines, runs = blk["lines"], []
+    for i in range(len(lines)):
+        alone = ((i == 0 or _box_fit_break(blk, lines[i - 1], lines[i]))
+                 and (i + 1 == len(lines) or _box_fit_break(blk, lines[i], lines[i + 1])))
+        if alone and runs and runs[-1][-1] == i - 1:
+            runs[-1].append(i)
+        elif alone:
+            runs.append([i])
+    return {i for run in runs if len(run) >= 4 for i in run[1:]}
 
 
 @lru_cache(maxsize=1)
@@ -142,7 +158,8 @@ def _apply_marks(text: str, marks: list, escape_literals: bool = False) -> str:
         elif kind == "br":
             # a deliberate in-box return (assemble's box_fit_breaks): the
             # line-join space becomes a hard break
-            ops.append((a, 0, 0, 0, lambda t, a=a, b=b: t[:a] + "<br>" + t[b:]))
+            ops.append((a, 0, 0, 0, lambda t, a=a, b=b, n=data or 0:
+                        t[:a] + "<br>" + "\u00a0" * n + t[b:]))
         elif kind == "link":
             ops.append((a, 1, b, 1, lambda t, a=a: t[:a] + "[" + t[a:]))
             ops.append((b, 2, a, 0, lambda t, b=b, d=data: t[:b] + f"]({d})" + t[b:]))
@@ -611,6 +628,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                        if l["bbox"][2] < maxx - 50
                        and (re.search(r"[.!?:…\"”'\)\]]\s*$", l["text"].rstrip())
                             or blk["lines"][i + 1]["text"].lstrip()[:1].isupper())]
+                geo = [i for i in geo if i not in _verse_returns(blk)]
             # a LIST-MARKER line inside a bubble starts its own segment,
             # rendered as a markdown item — in-box lists were flattening to
             # prose (the §2.24 rubric bullets, ST1 p.85 items-missing 12→2);
@@ -691,7 +709,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             # turns in #faf9f5 bubbles were mis-roled user by fill alone)
             low = label.lower()
             label_role = ("assistant" if ("assistant" in low or "claude" in low)
-                          else "user" if (low.startswith("user") or "human" in low)
+                          else "user" if (low.startswith("user") or low.endswith(" user")
+                                          or "human" in low)
                           else None)
             role = label_role or blk.get("role") or "assistant"
             # label keeps its source form (brackets and all): fidelity outranks

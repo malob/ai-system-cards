@@ -1,0 +1,48 @@
+{"page": 107, "status": "clean"}
+{"page": 108, "status": "clean"}
+{"page": 109, "status": "clean"}
+{"page": 110, "status": "clean"}
+{"page": 111, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints \"the overwhelming likely outcome is NO\" (adverb missing, \"overwhelmingly\"), inside a quoted model reasoning sample; md keeps it", "evidence": "PDF text layer and page render p.111, last paragraph", "verdict": "source-faithful"}]}
+{"page": 112, "status": "clean"}
+{"page": 113, "status": "clean"}
+{"page": 114, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints \"because a feature represented “strategic manipulation” activated while it did so\" (should be \"representing\"); md keeps it", "evidence": "page render p.114, last paragraph", "verdict": "source-faithful"}]}
+{"page": 115, "status": "clean"}
+{"page": 116, "status": "clean"}
+{"page": 117, "status": "clean"}
+{"page": 118, "status": "clean"}
+{"page": 119, "status": "clean"}
+{"page": 120, "status": "clean"}
+{"page": 121, "status": "clean"}
+{"page": 122, "status": "clean"}
+{"page": 123, "status": "clean"}
+{"page": 124, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF says the emotional-valence analysis \"is included in the next section\", but the next section (4.5.3.4) is about post-training; that analysis is in the earlier 4.5.3.2. md keeps the wording", "evidence": "page render p.124 last sentence vs pp.121-123, 125", "verdict": "source-faithful"}]}
+{"page": 125, "status": "clean"}
+{"page": 126, "status": "clean"}
+{"page": 127, "status": "clean"}
+{"page": 128, "status": "clean"}
+{"page": 129, "status": "clean"}
+{"page": 130, "status": "clean"}
+{"page": 131, "status": "clean"}
+{"page": 132, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints a comma splice: \"83.0% of automated behavioral audit turns contained no signs of either latent or verbalized evaluation awareness, 9.4% displayed ambiguous indicators and could not be confidently classified.\" (missing \"and\"); md keeps it", "evidence": "page render p.132 first paragraph", "verdict": "source-faithful"}]}
+{"page": 133, "status": "clean"}
+{"page": 134, "status": "clean"}
+{"page": 135, "status": "clean"}
+{"page": 136, "status": "clean"}
+{"page": 137, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints \"the AV explanations on the colon after Assistant token nonetheless identify\" (missing \"the\"); md keeps it", "evidence": "page render p.137 first paragraph", "verdict": "source-faithful"}]}
+{"page": 138, "status": "clean"}
+{"page": 139, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints \"the largest effects were observed for “cooperation with human misuse” category\" (missing \"the\"); md keeps it", "evidence": "page render p.139 last paragraph", "verdict": "source-faithful"}]}
+{"page": 140, "status": "clean"}
+{"page": 141, "status": "clean"}
+{"page": 142, "status": "clean"}
+{"page": 143, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "Code span swallows the sentence full stop: served <code>test_fast_scanner.py.</code>; the PDF prints only the filename in green, and the full stop after it is black", "evidence": "crop p143-60x60.png: \"test_fast_scanner.py\" green, \".\" black (text layer: the \".\" is a separate RobotoMono span, colour 000000, vs 188038 for the filename)", "verdict": "confirmed"}]}
+{"page": 144, "status": "clean"}
+{"page": 145, "status": "clean"}
+{"page": 146, "status": "clean"}
+{"page": 147, "status": "clean"}
+{"page": 148, "status": "clean"}
+{"page": 149, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints \"as described in Section 4.5.1, and in more detail our recent paper\" (missing \"in\" before \"our recent paper\"); md keeps it", "evidence": "page render p.149, first paragraph of 5.1.3.2", "verdict": "source-faithful"}]}
+{"page": 150, "status": "clean"}
+{"page": 151, "status": "clean"}
+{"page": 152, "status": "clean"}
+{"page": 153, "status": "clean"}
+{"page": 154, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF prints \"When interviews ask for elaboration as to why this is a concern\" (evidently \"interviewers\"); md keeps it", "evidence": "page render p.154, \"Extreme hedging\" bullet", "verdict": "source-faithful"}]}

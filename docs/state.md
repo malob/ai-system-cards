@@ -3,7 +3,7 @@
 Rewritable snapshot of where the project stands. **Read this first.** Rewrite it
 freely before any stopping point — history lives in git and decisions.md, not here.
 
-**Last updated:** 2026-12-24. **20 cards LIVE**, the newest **Claude Opus 4.8** (D89).
+**Last updated:** 2026-12-24. **21 cards LIVE**, the newest **Claude Mythos Preview** (D91).
 **Gemini Helium** follows Google's December 23 edition (D90).
 
 ## Open owner decisions
@@ -47,7 +47,7 @@ Not yet in the archive, in proposed order:
 1. **Google DeepMind**: nothing queued. The owner passed on the shorter Frontier
    Safety Framework reports (2026-12-22): Gemini 3.7 Flash (41pp, Aug 2026) and
    Gemini 3 Pro (26pp, Nov 2025, before the 2026 cut).
-2. **Anthropic 2026 system cards**, in the owner's order (2026-12-22): Mythos Preview (245pp), Sonnet 5 (146pp), Opus 4.7 (232pp), Opus 4.6
+2. **Anthropic 2026 system cards**, in the owner's order (2026-12-22): Sonnet 5 (146pp), Opus 4.7 (232pp), Opus 4.6
    (213pp), Sonnet 4.6 (135pp). Opus 4.6, Opus 4.7, Sonnet
    4.6 and Sonnet 5 are Chrome prints of the Google Doc (producer `Skia/PDF`
    without 'Google Docs Renderer', creator a Chrome UA), the path of Gemini Helium's
@@ -79,10 +79,11 @@ sweeps fanned out to agents.
 | claude-sonnet-5-5 | — | T1 1 | 33/33 | 142/89 | 24/24 |
 | claude-opus-5-6 | — | T1 7 / TB2 1 | 130/130 | 269/175 | 12/12 |
 | claude-opus-4-8 | — | FN1 1 / L1 29 / T1 10 / TB2 1 | 80/80 | 239/111 | 66/65 (p.226 disposition) |
+| claude-mythos-preview | — | L1 3 / T1 13 | 38/38 | 238/108 | 32/32 |
 
-All 20 cards: 0 unsuppressed majors, seams 0 (S4 included). 353 verifier tests,
-69 site tests. Built audit: 7,200 ids, 6,215 fragment links, 3,021 page markers,
-1,369 figures, 1,395 exact assets, 437 links to archived documents, 0 findings.
+All 21 cards: 0 unsuppressed majors, seams 0 (S4 included). 371 verifier tests,
+69 site tests. Built audit: 7,718 ids, 6,582 fragment links, 3,259 page markers,
+1,477 figures, 1,505 exact assets, 486 links to archived documents, 0 findings.
 
 ## Mutation evidence
 
@@ -106,6 +107,7 @@ counts held while hide-prose re-sampled its sites (baseline updated). Opus
 | Sonnet 5.5 | 24 | 192 | 175 | 167 | 172 |
 | Opus 5.6 | 24 | 192 | 182 | 174 | 175 |
 | Opus 4.8 | 25 | 200 | 186 | 178 | 180 |
+| Mythos Preview | 24 | 192 | 182 | 174 | 175 |
 | Gemini 4 Neon | 24 | 192 | 179 | 170 | 173 |
 | Gemini 4 Hydrogen | 24 | 192 | 178 | 170 | 172 |
 | Gemini Helium | 23 | 184 | 175 | 167 | 169 |
