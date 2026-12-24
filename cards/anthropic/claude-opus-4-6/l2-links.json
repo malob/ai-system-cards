@@ -661,7 +661,7 @@
       "text": "welfare assessment"
     }
   ],
-  "canonical_sections_sha256": "ba47acfb9e601c1e5dcef079f484509a9713932104b8c64fab20bb7136c79313",
+  "canonical_sections_sha256": "90b6e9abf1dcc410fd29e387303c73c9eb62f669fe3bf05b9d60a64179f7999f",
   "card_id": "anthropic/claude-opus-4-6",
   "exclusions": [
     {
@@ -2479,7 +2479,7 @@
     "00b-abstract.md": "3dc3e8f3e22aa8666ed3f140916c2581c9eda9e075a693fb2cc6f9b44c0ecfef",
     "01-introduction.md": "372acfeba40d8a4e705093a74f1d9c47d819de006614d10887d45185b30d0499",
     "02-capabilities.md": "141b8d785b0e610a09c4da06dcdd7f483118422022162dfdbaf0bc7a65ba8e65",
-    "03-safeguards-harmlessness.md": "40bbe023e0436fb2171dcd6443e428a3edf8d9b579ccca5587ab0d312321e7e5",
+    "03-safeguards-harmlessness.md": "29f076382c7d3e7343446da47447a6c1b9511b151fafc2a7e0458784681fe18c",
     "04-honesty.md": "7249dec4eda930e9854828fae75864fc245000631605ce54665c4aecd25191cf",
     "05-agentic-safety.md": "09f5acb1f605ada4f049d377428701d7d4c51c0b2603c28bfc44db2e07907dd3",
     "06a-alignment-1.md": "afbe27546fa1fb69a75089ba7b401443ff60a7482a20888ad68f2d0c1e9372fd",
