@@ -67,8 +67,9 @@ class PrintedTextTests(unittest.TestCase):
         self.assertEqual("AV ", _text(_line(("A", 0), ("V", 7))))
 
     def test_a_line_ends_in_a_space_unless_the_wrap_is_inside_a_word(self):
-        self.assertEqual("out-of-", _text(_line((f"{Z}out-of-{Z}", 0))))
-        self.assertEqual("https://x.y/", _text(_line((f"{Z}https://x.y/{Z}", 0))))
+        # the author's own hyphen or slash there is marked (D93)
+        self.assertEqual("out-of-" + Z, _text(_line((f"{Z}out-of-{Z}", 0))))
+        self.assertEqual("https://x.y/" + Z, _text(_line((f"{Z}https://x.y/{Z}", 0))))
 
     def test_a_line_of_brackets_alone_is_nothing(self):
         self.assertIsNone(pdftext.printed_line(_line((Z + Z, 0))))

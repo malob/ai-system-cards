@@ -1126,7 +1126,9 @@ def _table_spans(oracle_page, bbox):
         sb = s["bbox"]
         if (bbox[0] - 3 <= sb[0] and sb[2] <= bbox[2] + 3
                 and bbox[1] - 3 <= sb[1] and sb[3] <= bbox[3] + 3):
-            yield s
+            # a cell's line end needs no mark of whose its hyphen is (pdftext)
+            yield ({**s, "text": s["text"][:-1]}
+                   if s["text"].endswith(("-\u200b", "/\u200b")) and len(s["text"]) > 2 else s)
 
 
 def _split_cells(row: str) -> list[str]:

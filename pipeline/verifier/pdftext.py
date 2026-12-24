@@ -11,7 +11,8 @@ seven, all footnote numerals, measure zero.
 It also leaves off the space the ordinary renderer writes at the end of a
 line, which is how the generator tells a wrap between words from one inside a
 word ('out-of-' / 'model'); a line ending in anything but a hyphen or a slash
-gets it back. A list marker, a run of its own at the start of a line, keeps
+gets it back. A browser never hyphenates, so a letter's hyphen or slash there is
+the author's own, and U+200B after it says so ('evaluation-' / 'awareness'). A list marker, a run of its own at the start of a line, keeps
 the U+200B the ordinary renderer writes after it: that is the signature the
 list builder and the ST gate count items by.
 
@@ -22,6 +23,7 @@ passed through untouched.
 
 import re
 
+import norm
 import pymupdf as fitz
 
 ZWSP = "\u200b"
@@ -89,9 +91,12 @@ def printed_line(line: dict, hanging: bool = False) -> dict | None:
     if not spans:
         return None
     last = spans[-1]["chars"][-1]
-    if not (last["c"].isspace() or last["c"] in "-\u2010/"):
-        x1 = last["bbox"][2]
-        spans[-1]["chars"].append({**last, "c": " ", "bbox": (x1, last["bbox"][1], x1, last["bbox"][3])})
+    x1 = last["bbox"][2]
+    ink = "".join(c["c"] for s in spans for c in s["chars"])
+    end = "" if last["c"].isspace() else ZWSP if norm.OPEN_WORD.search(ink) \
+        else "" if last["c"] in "-\u2010/" else " "
+    if end:
+        spans[-1]["chars"].append({**last, "c": end, "bbox": (x1, last["bbox"][1], x1, last["bbox"][3])})
     for s in spans:
         s["bbox"] = _union([c["bbox"] for c in s["chars"]])
         s["text"] = "".join(c["c"] for c in s["chars"])

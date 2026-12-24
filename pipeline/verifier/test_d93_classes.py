@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE.parent / "generate"))
 sys.path.insert(0, str(HERE.parent))
 
 import assemble  # noqa: E402
+import audit_table_seams  # noqa: E402
 import norm  # noqa: E402
 import oracle  # noqa: E402
 import pdftext  # noqa: E402
@@ -38,10 +39,15 @@ def _raw(text, x, y=100.0, w=5.0):
 
 class LineTests(unittest.TestCase):
     def test_a_compound_keeps_its_hyphen_at_a_line_end(self):
-        self.assertTrue(norm.wrap_joins_tight("the evaluation-", "awareness results"))
-        self.assertTrue(norm.wrap_joins_tight("outside networking/services/", "[project_name]"))
-        for prev, rest in (("the evaluation- ", "awareness"), ("single-", "and multi-turn"),
-                           ("5-", "10 runs"), ("a dash -", "then"), ("the end", "of it")):
+        printed = lambda t: "".join(  # noqa: E731
+            s["text"] for s in pdftext.printed_line(_raw(Z + t + Z, 72))["spans"])
+        self.assertTrue(norm.wrap_joins_tight(printed("the evaluation-"), "awareness results"))
+        self.assertTrue(norm.wrap_joins_tight(printed("in networking/services/"), "[project_name]"))
+        # the ordinary renderer's line end does not say whose the hyphen is
+        self.assertEqual("information", norm.join_wrap_hyphens("informa- tion"))
+        for prev, rest in (("informa-", "tion"), (printed("single-"), "and multi-turn"),
+                           (printed("5-"), "10 runs"), (printed("a dash -"), "then"),
+                           (printed("the end"), "of it")):
             self.assertFalse(norm.wrap_joins_tight(prev, rest), (prev, rest))
 
     def test_a_list_hyphen_hangs_its_text_and_a_typed_one_does_not(self):
@@ -135,6 +141,17 @@ class HeaderTests(unittest.TestCase):
         blobs = tables._header_blobs([_span("Other models", 425, 150), _span("GPT-5.4", 437, 193),
                                       _span("Pro", 437, 209)])
         self.assertIn("GPT-5.4Pro", blobs)
+
+
+class SeamAuditTests(unittest.TestCase):
+    def test_lower_case_labels_are_labels_where_the_table_writes_them_so(self):
+        def rows(*labels):
+            return [f"<tr><th>{a}</th><td>words</td></tr>" for a in ("Term",) + labels]
+        lower = rows("corrigibility", "hard constraints", "honesty", "wellbeing", "novel entity")
+        self.assertTrue(audit_table_seams.own_row(lower, 1, ""))
+        self.assertFalse(audit_table_seams.own_row(lower, 1, "<!-- p.7 -->"))
+        cut = rows("Corrigibility", "Senior-employee", "heuristic", "Honesty", "Wellbeing")
+        self.assertFalse(audit_table_seams.own_row(cut, 2, ""))
 
 
 if __name__ == "__main__":

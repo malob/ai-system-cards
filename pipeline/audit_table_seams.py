@@ -10,7 +10,8 @@ Checks every <table> in sections:
   lowercase/'(' (suspicious mid-sentence break);
 - S3: a cell's last paragraph ending without terminal punctuation while the
   NEXT ROW's same column starts lowercase (unmerged continuation row). On one
-  page a next row that opens with its own label, or under a label spanning
+  page a next row that opens with its own label (in lower case, where the
+  table writes nearly all of its labels so), or under a label spanning
   both rows, is a row of its own (claude-mythos-preview Table 5.7.1.A: every
   cell 'indifferent −0.61 …'); after a page break it is still flagged;
 - S4: a row that does not fill its table's grid (colspans and rowspans
@@ -49,14 +50,23 @@ def row_widths(table: str) -> list[int]:
 
 
 
+def _label(row: str) -> str:
+    first = re.search(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)
+    return re.sub(r"<[^>]+>", "", first.group(1)).strip() if first else ""
+
+
 def own_row(rows: list[str], ri: int, between: str) -> bool:
     """Whether row `ri` + 1 is plainly not row `ri` going on: no page break
     between them, and the row has a label of its own or shares a spanning one."""
     if re.search(r"<!--\s*p\.\d+\s*-->", between):
         return False
-    first = re.search(r"<t[hd][^>]*>(.*?)</t[hd]>", rows[ri + 1], re.S)
-    label = re.sub(r"<[^>]+>", "", first.group(1)).strip() if first else ""
-    if re.match(r"[A-Z0-9]", label):
+    labels = [_label(r) for r in rows]
+    if re.match(r"[A-Z0-9]", labels[ri + 1]):
+        return True
+    # a table that writes its labels in lower case ('corrigibility' | 'hard
+    # constraints', claude-opus-4-7 p.166)
+    written = [x for x in labels[1:] if x]
+    if labels[ri + 1] and sum(x[0].islower() for x in written) > 0.75 * len(written):
         return True
     lead = re.search(r"<t[hd]([^>]*)>", rows[ri])
     return bool(lead and _span(lead.group(1), "rowspan") > 1)

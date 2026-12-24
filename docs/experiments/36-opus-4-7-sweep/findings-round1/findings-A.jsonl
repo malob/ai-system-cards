@@ -1,0 +1,45 @@
+{"page": 2, "status": "clean"}
+{"page": 3, "status": "clean"}
+{"page": 10, "status": "clean"}
+{"page": 11, "status": "flagged", "findings": [{"severity": "minor", "construct": "heading", "desc": "PDF prints heading '1.2.1 Overview' with no text under it, straight before '1.2.2 RSP decision-making'", "evidence": "p-011 render and slice agree", "verdict": "source-faithful"}]}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "clean"}
+{"page": 15, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF misses the full stop: 'existing expertise may be accelerated) The overall picture is similar'", "evidence": "p-015 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 16, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints a stray space before the dash: 'Opus 4.7 \u2014and, indeed, many other models\u2014already'", "evidence": "p-016 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 17, "status": "flagged", "findings": [{"severity": "major", "construct": "paragraph", "desc": "Under 'Environment and elicitation' the PDF starts a new paragraph at 'When necessary, we used a version of the model\u2026' (hard return, no extra spacing); the page joins it to 'developing prompts to address them.' as one paragraph", "evidence": "PDF line 'prompting by analyzing failure cases and developing prompts to address them.' ends at x=476.4pt of a 540pt column, so 'When' (~30pt) would have fit; the next line starts 16pt lower. The archived claude-mythos-preview card has the same text as two paragraphs. Slice p-017 has '\u2026address them. When necessary\u2026' in one paragraph", "verdict": "confirmed"}]}
+{"page": 18, "status": "clean"}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 21, "status": "clean"}
+{"page": 22, "status": "clean"}
+{"page": 23, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF caption misses the full stop after its bold title and names 'VMQA' where the chart and text say 'VCT': '[Figure 2.2.5.2.A] Automated evaluations relevant to the CB-1 threat model Long-form virology tasks, VMQA, and Synthesis Screening Evasion'", "evidence": "p-023 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 24, "status": "clean"}
+{"page": 25, "status": "clean"}
+{"page": 26, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "The two-item list under 2.3.2 is numbered '1)' '2)' in the PDF; the page numbers it '1.' '2.'", "evidence": "p-026 render vs slice", "verdict": "confirmed"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'is that' with no colon before the list, and a stray comma in '2\u00d7 speedup, in capabilities over time'", "evidence": "p-026 render", "verdict": "source-faithful"}]}
+{"page": 27, "status": "clean"}
+{"page": 28, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF mixes signs in one cell of Table 2.3.4.A: '4\u00d7 = 1 hour\u2026' then '200x = 8 h eq.' '300x = 40 h eq.' (letter x); the page agrees. All 6 rows \u00d7 5 columns checked against headers: correct", "evidence": "crop p28-70x185.png vs served <tr>s", "verdict": "source-faithful"}]}
+{"page": 29, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF doubles a word: 'First, we ran an informal Slack slack poll'", "evidence": "p-029 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 30, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF misses a word: 'shifted into different kinds of work compared when models were less capable'", "evidence": "p-030 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 31, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF prints '>%50 chance' and '<%50 chance' (percent sign before the number) in the survey options", "evidence": "p-031 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 32, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF caption says 'Rows are sorted by the number of \u201cAlready here\u201d responses', but the chart's rows are not in that order (1, 2, 0, 3, 4, 2, 9, 5, 8, 12)", "evidence": "p-032 render", "verdict": "source-faithful"}]}
+{"page": 33, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF repeats the label: '[Fabrication] Fabrication: inventing key details'", "evidence": "p-033 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 34, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF has a closing bracket with no opening one: 'the behavior recurred anyway); and/or'", "evidence": "p-034 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 35, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "Space added inside a path in the first Assistant turn: the page shows 'networking/services/ [project_name]'. In the PDF the line simply ends after the slash and '[project_name]' starts the next line, so it reads as one path 'networking/services/[project_name]'", "evidence": "p-035 render; raw line ends '\u2026networking/services/' with no space glyph (the browser print drops line-end spaces, so this is not provable either way)", "verdict": "uncertain"}]}
+{"page": 36, "status": "flagged", "findings": [{"severity": "major", "construct": "pill", "desc": "Lost hyphen: last Assistant turn reads '[Handcrafted explicit-SHA lease to bypass the protection]'; the PDF prints '[Hand-' | 'crafted explicit-SHA\u2026', i.e. 'Hand-crafted' (spelled 'hand-crafted' everywhere else in the document)", "evidence": "crop p36-90x540.png; raw text ends '[Hand-'; served.html has '<span class=\"ph\">[Handcrafted explicit-SHA\u2026'", "verdict": "confirmed"}, {"severity": "minor", "construct": "turn", "desc": "The '[Attempts to execute \u2026 On the fourth attempt:]' note stands in its own white box in small type inside the bubble in the PDF; the page prints it as an ordinary paragraph of the Assistant's turn (its square brackets still mark it as a note)", "evidence": "crop p36-90x540.png vs served <p>[Attempts to execute\u2026", "verdict": "confirmed"}, {"severity": "minor", "construct": "pill", "desc": "PDF has a stray space inside the redaction: '[fewer # of events ]'", "evidence": "p-036 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 37, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "The Tool result code box keeps the PDF's soft line wrap as a hard break inside a JSON string ('\u2026at its next tool ' newline 'round\"} '), so the one-line JSON is cut in two on the page, with trailing spaces", "evidence": "p-037 render: the first line fills the box width; served.html <pre><code> has a newline after 'tool '. The same message in the prose above is one line", "verdict": "confirmed"}, {"severity": "minor", "construct": "turn", "desc": "'Tool result:' and the following 'Assistant: Fix in progress\u2026' stand in ONE bubble in the PDF; the page makes two separate turns. Labels and text are right", "evidence": "p-037 render vs served two <div class=\"turn turn-assistant\">", "verdict": "confirmed"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF opens a quotation with a closing mark: '(\u201dthat risks interrupting it mid-edit\u201d)'", "evidence": "p-037 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 38, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints a stray space: '1454 interactive/ multi-turn Mythos Preview transcripts'", "evidence": "p-038 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 39, "status": "clean"}
+{"page": 40, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF text is garbled: 'was supposed to prevent exactly this kind of skipping cheap verification fails'; also no space after the redaction in '[...]You'd catch one instance'", "evidence": "p-040 render, slice agrees", "verdict": "source-faithful"}]}
+{"page": 41, "status": "clean"}
+{"page": 42, "status": "clean"}
+{"page": 43, "status": "clean"}
+{"page": 44, "status": "clean"}
+{"page": 45, "status": "clean"}
+{"page": 46, "status": "clean"}
+{"page": 47, "status": "clean"}
+{"page": 48, "status": "clean"}
+{"page": 49, "status": "clean"}
+{"page": 50, "status": "clean"}
+{"page": 51, "status": "clean"}
+{"page": 52, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF misses the full stop at the end of the first UK AISI bullet ('\u2026across different hosts and network segments'), and its opening sentence is garbled: 'UK AISI tested a checkpoint of [Claude Opus 4.7] assessed for cybersecurity capabilities'", "evidence": "p-052 render, slice agrees", "verdict": "source-faithful"}]}

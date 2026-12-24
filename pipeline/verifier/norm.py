@@ -79,8 +79,9 @@ def join_wrap_hyphens(text: str) -> str:
 # LINE BOUNDARY is known — the join sites in oracle.page_body_text and
 # assemble.block_text_and_marks, via this predicate.
 LEAD_HYPHEN = re.compile(r"^-[a-z]", re.I)
-OPEN_COMPOUND = re.compile(r"[A-Za-z]-$")
-OPEN_PATH = re.compile(r"[A-Za-z]/$")
+OPEN_WORD = re.compile(r"[A-Za-z][-/]$")         # …then U+200B, as pdftext marks it
+OPEN_COMPOUND = re.compile(r"[A-Za-z]-\u200b$")
+OPEN_PATH = re.compile(r"[A-Za-z]/\u200b$")
 COMPOUND_REST = re.compile(r"(?!(?:and|or|to)\b)[a-z]")
 
 
@@ -94,9 +95,9 @@ def open_compound(prev_line: str, next_line: str) -> bool:
 def wrap_joins_tight(prev_line: str, next_line: str) -> bool:
     """True when a line join must NOT insert a space: the continuation opens
     with a hyphen that belongs to the word the previous line ended on, or the
-    previous line ends in a compound's own hyphen. A browser never hyphenates
-    a word and prints no space after that hyphen ('evaluation-' | 'awareness',
-    claude-opus-4-7 p.94); Google Docs' own renderer prints one."""
+    previous line ends in a compound's own hyphen ('evaluation-' |
+    'awareness', claude-opus-4-7 p.94), which only a browser's print tells
+    from a hyphenated word (pdftext)."""
     if open_compound(prev_line, next_line):
         return True
     return bool(prev_line and prev_line.rstrip()[-1:].isalnum()
