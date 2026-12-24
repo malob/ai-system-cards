@@ -80,7 +80,7 @@ sweeps fanned out to agents.
 | claude-sonnet-5 | — | L1 29 / T1 4 | 24/24 | 141/81 | 36/36 |
 | claude-opus-4-7 | — | FN1 1 / T1 18 / TB2 1 | 42/42 | 225/93 | 67/66 (p.211 disposition) |
 | claude-opus-4-6 | — | T1 3 | 55/55 | 207/89 | 64/61 (notes 14–16 are cited twice) |
-| claude-sonnet-4-6 | — | T1 2 | 36/36 | 131/68 | 38/35 (notes 3 and 15 are cited again) |
+| claude-sonnet-4-6 | — | T1 2 | 36/36 | 131/68 | 38/35 (notes 3, 15 and 18 are cited twice) |
 
 All 25 cards: 0 unsuppressed majors, seams 0 (S4 included). 426 verifier tests,
 70 site tests. Built audit: 9,558 ids, 8,094 fragment links, 3,963 page markers,
