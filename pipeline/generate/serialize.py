@@ -555,9 +555,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 continue
             body = blk.get("lead", "") + body
             if blk.get("in_item") is not None:
-                # a further paragraph of the list item above it
-                out.append(q + ("   " if q else "    ") * (blk["in_item"] + 1)
-                           + inline_marker + body + "\n")
+                # a further paragraph of the list item above it, or a
+                # quotation inside that item
+                if q and not blk.get("item_quote"):
+                    out.append(q + "   " * (blk["in_item"] + 1) + inline_marker + body + "\n")
+                else:
+                    out.append("    " * (blk["in_item"] + 1) + q + inline_marker + body + "\n")
             else:
                 out.append(q + body + "\n")
         elif t == "item":

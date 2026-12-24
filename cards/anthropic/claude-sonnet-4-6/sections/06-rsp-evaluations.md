@@ -58,11 +58,7 @@ The two tables below summarize the automated evaluations we ran for Claude Sonne
 
 ##### 6.2.1.2 ASL-3 evaluation results
 
-Claude Sonnet 4.6 performed above thresholds for ASL-3 rule-in on all three evaluations for ASL-3, and it did not exceed the performance of previous models. This indicates that
-
-<!-- p.105 -->
-
-Claude Sonnet 4.6 is likely to provide a similar degree of uplift for ASL-3 threat actors in the biological domain as previously released models (Sonnet 4.5, Opus 4.5 and Opus 4.6).
+Claude Sonnet 4.6 performed above thresholds for ASL-3 rule-in on all three evaluations for ASL-3, and it did not exceed the performance of previous models. This indicates that<!-- p.105 --> Claude Sonnet 4.6 is likely to provide a similar degree of uplift for ASL-3 threat actors in the biological domain as previously released models (Sonnet 4.5, Opus 4.5 and Opus 4.6).
 
 ##### 6.2.1.3 ASL-4 evaluation results
 

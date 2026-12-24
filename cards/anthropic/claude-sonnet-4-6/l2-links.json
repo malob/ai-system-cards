@@ -433,7 +433,7 @@
       "text": "welfare assessment"
     }
   ],
-  "canonical_sections_sha256": "3da2b33a80cdfc3faf5dd208a7555d18e0ede2b6932f7fd682f475c65dfd2e46",
+  "canonical_sections_sha256": "17a99864b5e7fd745d7dbb4c66079206bb5ae92b711c0b5e6cf3cfd966e02e6d",
   "card_id": "anthropic/claude-sonnet-4-6",
   "exclusions": [
     {
@@ -1773,9 +1773,9 @@
     "01-introduction.md": "7886faa4bd4bb0a08891ed63473a1650fd50a41904e02417ef5d68ea5d2239bb",
     "02-capabilities.md": "1456e740e16ffa7cd366460d2cc37a6262b3fead6ebc338d5ede41262bb3a3ce",
     "03-safeguards-harmlessness.md": "19038a1ba03d05a9ea21a58f24b5569a85a46965ace224762e863f99af754805",
-    "04-alignment-assessment.md": "caf20e378d3112d98c9827c13c77316bcaf7acff5f518a9f8d74947da7f2f8a9",
+    "04-alignment-assessment.md": "59f66865691c787268193f2da952e1cf78a4fbf8cd9dae9b06ea835054532cbb",
     "05-agentic-safety.md": "c25e501ae0207833ff6f22e4afa1433095e2363ecbce8b378d0a4205435d617b",
-    "06-rsp-evaluations.md": "e11622615d9f9622f37cda783ec8da3eccba6af0d3ab8f11e6fdcef681e12bf4",
+    "06-rsp-evaluations.md": "da0ec9dc00d59fa1e91106e6b24003c3fc87d99111c2f20e1671f9dbd6face59",
     "07-appendix.md": "5105549e5b51332201f246bc475c45cdc3dc2860fc4d9726396fdc9f41784b71"
   },
   "source_pdf": "source.pdf",

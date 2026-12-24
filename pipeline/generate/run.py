@@ -488,6 +488,43 @@ def _wrap_fit(prev: dict, nxt_text: str, right: float = 0.0) -> bool:
     return slack < (len(word) + 1) * cw
 
 
+def _printed_wrap(prev: dict, blk: dict) -> bool:
+    """_wrap_fit with the PDF's own word boxes, for a browser's print, which has
+    no tags to say whether a page cut a paragraph. An average character is
+    narrower than 'Claude' (claude-sonnet-4-6 p.104→105). And the page must be
+    full: a paragraph that goes on leaves no line empty above the footer or the
+    notes, or, mid-sentence, one where only two lines are left, which a browser
+    keeps together (claude-opus-4-6 pp.19→20, 66→67, 82→83 leave two: new paragraphs, as the
+    earlier edition's tags say). A blank line opening the next page is a
+    paragraph break too (claude-opus-4-6 pp.29→30)."""
+    import pymupdf as fitz
+    lead = blk["lines"][0]["segs"]
+    if len(prev["lines"]) < 2 or not lead or lead[0][2]["bold"]:   # '**Results**'
+        return False
+    if blk["lines"][0]["bbox"][1] > 74:
+        return False
+    with fitz.open(CARD / "source.pdf") as doc:
+        def words(page, line):
+            y = (line["bbox"][1] + line["bbox"][3]) / 2
+            return sorted((w[0], w[2]) for w in doc[page - 1].get_text("words")
+                          if w[1] < y < w[3] and norm.INVISIBLES.sub("", w[4]).strip()
+                          and line["bbox"][0] - 2 <= w[0] <= line["bbox"][2])
+        last, head = words(prev["page"], prev["lines"][-1]), words(blk["page"], blk["lines"][0])
+        above, end = (l["bbox"] for l in prev["lines"][-2:])
+        pitch, below = end[1] - above[1], doc[prev["page"] - 1].rect.height - 72
+        notes = [w[1] for w in doc[prev["page"] - 1].get_text("words")
+                 if end[3] - 2 < w[1] < below and norm.INVISIBLES.sub("", w[4]).strip()]
+        rows = int((min([below] + [y - 12 for y in notes]) - end[3]) // pitch) if pitch > 0 else 9
+    if len(last) < 2 or not head:
+        return False
+    cut = norm.INVISIBLES.sub("", prev["lines"][-1]["text"]).rstrip()[-1:] not in UNTERMINATED
+    if rows > (cut and len(blk["lines"]) == 2):
+        return False
+    space = min(b[0] - a[1] for a, b in zip(last, last[1:]))
+    right = max(l["bbox"][2] for l in prev["lines"])
+    return last[-1][1] + max(space, 0) + head[0][1] - head[0][0] > right
+
+
 _TAG_LINES: dict[int, list] = {}
 _TAG_BLANKS: dict[int, list] = {}   # tops of the lines holding only a soft return
 _TAG_SEQ: dict[int, list] = {}   # paragraph-level tag paths in structure order, empty ones too
@@ -874,7 +911,8 @@ def stitch(blocks: list[dict], printed: bool = False) -> list[dict]:
                     or (prev.get("quote") == blk.get("quote")
                         and (prev_text[-1] in ",;" or _wrap_fit(prev, nxt)))))
                     or (prev_text and prev.get("quote") == blk.get("quote")
-                        and _tag_continues(prev, blk))):
+                        and (_tag_continues(prev, blk)
+                             or printed and _printed_wrap(prev, blk)))):
                 prev["page_break"] = (blk["page"], len(prev["lines"]))
                 prev["lines"].extend(blk["lines"])
                 continue
