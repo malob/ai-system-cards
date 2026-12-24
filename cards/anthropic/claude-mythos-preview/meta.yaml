@@ -21,6 +21,8 @@ prior_revisions:
     label: April 7, 2026 first print
   - sha1: 08ab9158070959f88f296514c21b7facce6f52bc
     label: April 8, 2026 revision
+  - sha1: 53566bf5440a10affd749724787c8913a2ae0841
+    label: April 14, 2026 revision, first print (same words)
 source_pages: 245
 # docling pin: the table cache (gitignored) was built with docling 2.124.0 on
 # pp.25-26, 36, 39, 111, 168-171, 173, 188-189, 220-223, 225-231, 234-241;

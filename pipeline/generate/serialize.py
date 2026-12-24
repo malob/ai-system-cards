@@ -818,6 +818,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                     # stitch's flow_seams — opus-5-6 p.106→107)
                     sep = (" " if idxs[k] == pb_off or idxs[k] in blk.get("flow_seams", ())
                            else "\n\n")
+                    if (seam_marker and txt.startswith("\\- ")
+                            and "<br>- " in re.split(r"\n", body)[-1]):
+                        # the next line of a list typed with '- '
+                        # (claude-opus-4-6 p.63→64)
+                        body += "<br>" + seam_marker + txt[1:]
+                        continue
                     body += sep + seam_marker + txt
                     in_ordered = last_item = False
             if blk.get("code_lines"):  # displaced code box merged into this turn

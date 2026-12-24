@@ -661,7 +661,7 @@
       "text": "welfare assessment"
     }
   ],
-  "canonical_sections_sha256": "336a1b8f29d0f86d130e07149e4ada5090b5b760e0e9d986294074c970d3d028",
+  "canonical_sections_sha256": "ba47acfb9e601c1e5dcef079f484509a9713932104b8c64fab20bb7136c79313",
   "card_id": "anthropic/claude-opus-4-6",
   "exclusions": [
     {
@@ -2478,14 +2478,14 @@
     "00a-changelog.md": "7e7f5a6e3c65d66c92e5c5eb1f55780d3b57c5eabb26156f89d2c23e162446f9",
     "00b-abstract.md": "3dc3e8f3e22aa8666ed3f140916c2581c9eda9e075a693fb2cc6f9b44c0ecfef",
     "01-introduction.md": "372acfeba40d8a4e705093a74f1d9c47d819de006614d10887d45185b30d0499",
-    "02-capabilities.md": "ee3cefce8fe3e07959ec5e4381ef2bd4d0c2534aa2e097f78f201628c3284bdc",
-    "03-safeguards-harmlessness.md": "e932f9323c99b6052ee2d77a823273f0e69b3ffbe6f46cb6fc8ad694eb21dca4",
+    "02-capabilities.md": "141b8d785b0e610a09c4da06dcdd7f483118422022162dfdbaf0bc7a65ba8e65",
+    "03-safeguards-harmlessness.md": "40bbe023e0436fb2171dcd6443e428a3edf8d9b579ccca5587ab0d312321e7e5",
     "04-honesty.md": "7249dec4eda930e9854828fae75864fc245000631605ce54665c4aecd25191cf",
     "05-agentic-safety.md": "09f5acb1f605ada4f049d377428701d7d4c51c0b2603c28bfc44db2e07907dd3",
     "06a-alignment-1.md": "afbe27546fa1fb69a75089ba7b401443ff60a7482a20888ad68f2d0c1e9372fd",
-    "06b-alignment-2.md": "7c44a488fb0182a3deac9b8f795b36ce1d0f6809e7c6039344c99d9657356982",
+    "06b-alignment-2.md": "900033b93110de8274cee8c89feed7c07298780973bb32f49198b889cec89c38",
     "07-model-welfare.md": "8e4e0e221461cf1ca939eb40a23e20320b369b08e95ae731bf386b84cb261e8c",
-    "08-rsp-evaluations.md": "79e70a6fb390ab92b4c4875bde29f1ffa6bccd1c80c759e8f496b44a19957229",
+    "08-rsp-evaluations.md": "43c822024207ae80eb01ffc3e9cd7dbb5a5381f00801042fc2ce1a12b8eda7b8",
     "09-appendix.md": "2a29adf1671fb655aaed78205c8048f7fdbd79829c56cd8e8bd7542aa5c3ef3a"
   },
   "source_pdf": "source.pdf",

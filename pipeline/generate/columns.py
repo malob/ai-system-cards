@@ -92,8 +92,11 @@ def _cell(parts: list[tuple], chips, first: bool) -> str:
                 text = re.sub(r"^((?:<\w+>)*)\s*[●•◦▪‣○■□-]\s*", r"\1", text)
             height = line["bbox"][3] - line["bbox"][1]
             fits = prev is not None and _word_fits(prev, line, box[2] - inset)
+            # the next line of a list typed with '- ' is a return, even over the
+            # page (claude-opus-4-6 pp.58→59)
+            typed = seam and text.startswith("- ") and "<br>- " in (blocks or [["", ""]])[-1][1]
             new = (prev is None or marker
-                   or (fits if seam else line["bbox"][1] - prev["bbox"][3] > 0.55 * height))
+                   or (fits and not typed if seam else line["bbox"][1] - prev["bbox"][3] > 0.55 * height))
             if new:
                 blocks.append(["li" if marker else "p", mark + text])
             else:
@@ -101,7 +104,7 @@ def _cell(parts: list[tuple], chips, first: bool) -> str:
                 fits = fits or text.startswith("- ") and (
                     "<br>- " in blocks[-1][1]
                     or re.sub(r"<[^>]+>", "", blocks[-1][1]).rstrip().endswith(":"))
-                blocks[-1][1] += (" " + mark if seam or not fits else "<br>") + text
+                blocks[-1][1] += ("<br>" + mark if typed else " " + mark if seam or not fits else "<br>") + text
             mark, seam, prev = "", False, line
     out = []
     for kind, body in blocks:

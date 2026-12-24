@@ -14,11 +14,15 @@ source_url: https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.p
 # (D80). Verified 2026-12-24 to redirect to the archived bytes.
 canonical_urls:
   - https://anthropic.com/claude-opus-4-6-system-card
-# An earlier print that other cards cite by its own address (checked
-# 2026-12-24: same cover and contents; the changelog tells them apart).
+# Earlier prints that other cards cite by their own address (checked
+# 2026-12-24: same cover and contents; the changelogs tell them apart).
 prior_revisions:
   - sha1: 14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5
     label: February 6, 2026 edition
+  - sha1: 0dd865075ad3132672ee0ab40b05a53f14cf5288
+    label: February 5, 2026 first print
+  - sha1: c788cbc0a3da9135112f97cdf6dcd06f2c16cee2
+    label: February 10, 2026 edition
 source_pages: 213
 description: >-
   System card for Claude Opus 4.6. Covers capabilities, safeguards and
