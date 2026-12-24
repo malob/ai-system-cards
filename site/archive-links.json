@@ -111,7 +111,15 @@
       ],
       "priorRevisions": [
         {
+          "sha1": "0dd865075ad3132672ee0ab40b05a53f14cf5288",
+          "pointers": []
+        },
+        {
           "sha1": "14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5",
+          "pointers": []
+        },
+        {
+          "sha1": "c788cbc0a3da9135112f97cdf6dcd06f2c16cee2",
           "pointers": []
         }
       ]
@@ -825,6 +833,14 @@
     },
     {
       "source": "anthropic/claude-mythos-preview",
+      "original": "https://www-cdn.anthropic.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf",
+      "target": "anthropic/claude-opus-4-6",
+      "anchor": null,
+      "match": "prior-revision",
+      "count": 2
+    },
+    {
+      "source": "anthropic/claude-mythos-preview",
       "original": "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf",
       "target": "anthropic/claude-opus-4-6",
       "anchor": null,
@@ -1533,6 +1549,14 @@
       "target": "anthropic/claude-opus-4-6",
       "anchor": null,
       "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/risk-report-2026-02",
+      "original": "https://www-cdn.anthropic.com/c788cbc0a3da9135112f97cdf6dcd06f2c16cee2.pdf",
+      "target": "anthropic/claude-opus-4-6",
+      "anchor": null,
+      "match": "prior-revision",
       "count": 1
     },
     {
