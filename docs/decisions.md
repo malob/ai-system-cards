@@ -2915,3 +2915,47 @@ Two classes, neither moving any other published card:
 Gate: 0 majors, no acceptances, L1 minor 1, L2 39/39, inventory 79 pages / 47
 figures, RF1 7/7, seams 0. Mutation counts are unchanged (175 / 167 / 169 of
 184).
+
+## D91 — Claude Mythos Preview converted; table shapes come from the PDF's tags (2026-12-24)
+
+Claude Mythos Preview (245pp, cover April 7, 2026, changelog to April 14; a tagged Google
+Docs export) is the twenty-first document. Knobs: `merge_cells_by_fill`,
+`cell_page_marks`, `bubble_page_continuation`; two highlight classes for the coloured
+cells of pp.236–241 (`hl-green`, `hl-amber`), drawn as cell tints. Nothing accepted, no
+source disposition. No other card's sections moved.
+
+**Table shapes from the tags (`generate/taggrid.py`).** The PDF tags every table cell with
+its RowSpan and ColSpan. docling reads merged cells from the picture and got four tables
+wrong with every gate passing: header words scrambled over columns (p.168), row labels
+beside the wrong rows (pp.25, 188–189, 235). A table now takes the tags' grid, but only
+when every cell's text is accounted for; otherwise it is left as it was. Two
+exceptions keep the archive's shapes: a label that began on the page before leaves an
+empty lead cell per row, and an empty column that only spaces two boxes (opus-4-8 p.14) is
+not added.
+
+Other classes:
+
+- **Links:** two links sharing one text span are both kept (p.13); L1 ignores
+  emphasis marks inside link text (p.60).
+- **Footnotes:** the note region stops at its separator rule, so a caption above the rule
+  stays in the body (p.195, oracle).
+- **Headings:** a space that is a run of its own stays in the slug (p.141).
+- **Cells:** a label's italic qualifier keeps its line (p.231); an entry ending in a signed
+  score ends its line (pp.168–169); a white-text header with an ampersand is a header
+  (p.230); a filled cell is one highlight, not one per line.
+- **Bubbles:** one box over three pages is one turn (pp.215–217); two boxes meeting at a
+  page cut stay two, read from the tags (pp.211–212); 'Slack user' is a user.
+- **Verse:** four or more lines returned singly keep their lines, without paragraph
+  breaks (pp.209, 212); typed indents survive (pp.217–218); a '[…]' mark alone on its line
+  keeps its line.
+- **Code type:** a lone stop, comma or quote mark set in the code font is not code
+  (pp.96, 143).
+- **Seam audit:** S3 no longer flags same-page rows that carry their own label or stand
+  under a spanning one.
+
+Errors the PDF prints (experiment 34 lists them) are reproduced, as on every card.
+Tests: `test_d91_classes.py`.
+
+Gate: 0 majors, no acceptances, L1 minor 3 (links the PDF leaves broken, pp.86 and 150),
+T1 minor 13, L2 38/38, inventory 238 pages / 108 figures, seams 0. Mutation 182 / 174 /
+175 of 192.

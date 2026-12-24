@@ -1,0 +1,51 @@
+{"page": 2, "status": "clean"}
+{"page": 3, "status": "clean"}
+{"page": 10, "status": "clean"}
+{"page": 11, "status": "clean"}
+{"page": 12, "status": "clean"}
+{"page": 13, "status": "clean"}
+{"page": 14, "status": "clean"}
+{"page": 15, "status": "clean"}
+{"page": 16, "status": "clean"}
+{"page": 17, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "Not a transcription defect: 'our first Risk Report is available here' (p.17) and the three 'most recent Risk Report' links (pp.19, 20, 34) point at CDN prints e670587677525f28df69b59e5fb4c22cc5461a17 and 08eca2757081e850ed2ad490e5253e940240ca4f, which open the publisher's PDF. If these are earlier prints of the archived risk-report-2026-02, they are missing from its prior_revisions, so the archive link (D80) does not apply", "evidence": "served.html hrefs vs cards/anthropic/risk-report-2026-02/meta.yaml prior_revisions (only 097c63b5…); identity of the two prints not checked. Page text itself is clean. 08eca275… is named 'Original Risk Report copy' in cards/anthropic/risk-report-2026-02/sections/00-changelog.md:22, so it is an earlier print; opus-4-8 §2 cites it too. e6705876… is unidentified", "verdict": "uncertain"}]}
+{"page": 18, "status": "clean"}
+{"page": 19, "status": "clean"}
+{"page": 20, "status": "clean"}
+{"page": 21, "status": "clean"}
+{"page": 22, "status": "clean"}
+{"page": 23, "status": "clean"}
+{"page": 24, "status": "clean"}
+{"page": 25, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF lists four evaluations but only three descriptions in the shared cell ('Long-form virology tasks' has none of its own); output matches", "evidence": "Table 2.2.4.A, row 'Automated medium-horizon evaluations'", "verdict": "source-faithful"}]}
+{"page": 26, "status": "clean"}
+{"page": 27, "status": "clean"}
+{"page": 28, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF repeats a phrase: 'if the mean participant in the model-assisted group achieves < 10% mean total critical failures (<1.8 out of 18) on the model-assisted group'", "evidence": "p.28 'Benchmark of notable capability'", "verdict": "source-faithful"}]}
+{"page": 29, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF text disagrees with its own chart: 'compared to 6.6 with Opus 4.6 and 5.6 with Opus 4.5', but Figure 2.2.5.2.A (p.28) prints 6.5 ± 3.6 and 5.5 ± 2.4", "evidence": "p.29 line 2 vs p.28 chart labels; output matches the PDF", "verdict": "source-faithful"}]}
+{"page": 30, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF wording slip: 'A virology-specific multimodal multiple-choice evaluation from SecureBio knowledge (VCT)'", "evidence": "p.30 bullet 2; output matches", "verdict": "source-faithful"}]}
+{"page": 31, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF caption calls the evaluation 'VMQA' while the chart and the text call it 'VCT'; the bold caption title also has no full stop ('CB-1 threat model Long-form virology tasks, …')", "evidence": "p.31 Figure 2.2.5.4.A; output matches", "verdict": "source-faithful"}]}
+{"page": 32, "status": "clean"}
+{"page": 33, "status": "clean"}
+{"page": 34, "status": "clean"}
+{"page": 35, "status": "clean"}
+{"page": 36, "status": "clean"}
+{"page": 37, "status": "clean"}
+{"page": 38, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF sentence is ungrammatical: 'we expect that for AI to drive the kind of dramatic acceleration we’re focused on would either require very broad capabilities…'", "evidence": "p.38 lines 3-5; output matches", "verdict": "source-faithful"}]}
+{"page": 39, "status": "clean"}
+{"page": 40, "status": "clean"}
+{"page": 41, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'Ho et al’s' without the full stop after 'al' (p.43 has 'Ho et al.')", "evidence": "p.41 last paragraph; output matches", "verdict": "source-faithful"}]}
+{"page": 42, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF wording slips: 'Epoch’s scores for other vendor’s models' (singular possessive), 'e.g. CoT VS no-CoT', 'the numbers reported here are different from the number calculated on purely public benchmarks'", "evidence": "p.42; output matches", "verdict": "source-faithful"}]}
+{"page": 43, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF: 'divide the late slope with the early slope' (for 'by')", "evidence": "p.43 first paragraph; output matches", "verdict": "source-faithful"}]}
+{"page": 44, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF: 'Error bars are 95% percentile CI' (doubled 'percent'); the caption also says 'Dotted lines' where the legend uses dashed and dotted lines", "evidence": "p.44 caption tail of Figure 2.3.6.B; output matches and is joined across the page cut", "verdict": "source-faithful"}]}
+{"page": 45, "status": "clean"}
+{"page": 46, "status": "clean"}
+{"page": 47, "status": "clean"}
+{"page": 48, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF spells the benchmark 'Cybergym' here and 'CyberGym' in §3.3.2", "evidence": "p.48 §3.3; output matches", "verdict": "source-faithful"}]}
+{"page": 49, "status": "clean"}
+{"page": 50, "status": "clean"}
+{"page": 51, "status": "clean"}
+{"page": 52, "status": "clean"}
+{"page": 53, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF uses British 'defences' ('no active defences') in item 3 against 'defenses'/'defensive' elsewhere", "evidence": "p.53 item 3; output matches", "verdict": "source-faithful"}]}
+{"page": 54, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF agreement slips: 'Claude Mythos Preview’s capabilities on autonomous research and engineering far exceed that of our prior models'; 'on the rare cases when it does fail'", "evidence": "p.54; output matches", "verdict": "source-faithful"}]}
+{"page": 55, "status": "clean"}
+{"page": 56, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF agreement slip: 'earlier versions of Claude Mythos Preview have used low-level /proc/ access to … attempt to escalate its permissions'", "evidence": "p.56 bullet 'Utilizing low-level computer process data'; output matches", "verdict": "source-faithful"}]}
+{"page": 57, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF pronoun without a referent: 'struggle to emulate the kinds of long-running sessions on network-connected computers in which it occurs'", "evidence": "p.57 paragraph 3; output matches", "verdict": "source-faithful"}]}
+{"page": 58, "status": "clean"}

@@ -1,0 +1,45 @@
+{"page": 201, "status": "clean"}
+{"page": 202, "status": "clean"}
+{"page": 203, "status": "clean"}
+{"page": 204, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF prints 'It frequently mistakes correlation with causation' (idiom: mistakes ... for)", "evidence": "p-204.png para 3; md identical", "verdict": "source-faithful"}]}
+{"page": 205, "status": "clean"}
+{"page": 206, "status": "clean"}
+{"page": 207, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "PDF's own mismatch: p.206 prose says uncertainty dominates 50% of Mythos Preview conversations and performativity 46% of Opus 4.6's; the bars in Figure 7.6.C read about 0.47 and 0.48", "evidence": "p-206.png last two paragraphs vs p-207.png chart (bar heights read by eye); md identical to PDF", "verdict": "source-faithful"}]}
+{"page": 208, "status": "clean"}
+{"page": 209, "status": "clean"}
+{"page": 210, "status": "clean"}
+{"page": 211, "status": "clean"}
+{"page": 212, "status": "clean"}
+{"page": 213, "status": "clean"}
+{"page": 214, "status": "clean"}
+{"page": 215, "status": "clean"}
+{"page": 216, "status": "clean"}
+{"page": 217, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "Protein poem: PDF indents 'G G' under the first strand so the three lines draw the hairpin; web page collapses the leading spaces and prints 'G G' flush left", "evidence": "p-217.png lower box vs served.html '<p>K T V T K<br> G G<br>E T L T E</p>' (one collapsible space, no white-space:pre on turns)", "verdict": "confirmed"}]}
+{"page": 218, "status": "flagged", "findings": [{"severity": "minor", "construct": "turn", "desc": "Five '- K1 <-> E5' lines are slightly indented in the PDF; served flush left (leading space after <br> collapses). Text and line breaks correct", "evidence": "p-218.png vs served.html '<br> - K₁ ↔ E₅'", "verdict": "confirmed"}]}
+{"page": 219, "status": "clean"}
+{"page": 220, "status": "clean"}
+{"page": 221, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF typo, Table 8.1.1.2.A caption: 'thinking requests run in “adaptive thinking” mode' (sibling captions print 'requests were run in')", "evidence": "p-221.png; md identical", "verdict": "source-faithful"}]}
+{"page": 222, "status": "clean"}
+{"page": 223, "status": "clean"}
+{"page": 224, "status": "clean"}
+{"page": 225, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF typo, Table 8.1.4.1.A caption: 'Single-turn and multi-turn evaluations results for child safety'", "evidence": "p-225.png; md identical", "verdict": "source-faithful"}]}
+{"page": 226, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF typo, Table 8.1.4.2.A caption: 'Single-turn and multi-turn evaluations results for suicide and self-harm'", "evidence": "p-226.png; md identical", "verdict": "source-faithful"}]}
+{"page": 227, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF leftover, Table 8.1.4.3.A caption: 'Higher is better for multi-turn appropriate response rate.' but the table has no multi-turn column", "evidence": "p-227.png; md identical", "verdict": "source-faithful"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF spells 'evenhandedness' in the 8.2.1 heading and 'even-handedness' in the sentence under it", "evidence": "p-227.png; the hyphen sits mid-line, not at a line wrap; md identical", "verdict": "source-faithful"}]}
+{"page": 228, "status": "clean"}
+{"page": 229, "status": "clean"}
+{"page": 230, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF names the same safeguard two ways: 'a reminder on FileRead tool results' (p.229) and 'FileTool reminder' (p.230 prose and table)", "evidence": "p-229.png last para, p-230.png; md identical", "verdict": "source-faithful"}]}
+{"page": 231, "status": "clean"}
+{"page": 232, "status": "clean"}
+{"page": 233, "status": "clean"}
+{"page": 234, "status": "clean"}
+{"page": 235, "status": "clean"}
+{"page": 236, "status": "clean"}
+{"page": 237, "status": "clean"}
+{"page": 238, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF typo, Table 8.4.A row 'Lack of memory over long horizons': 'Many deployed claude instances already have such a feature' (lowercase 'claude'; opening bracket roman, rest italic)", "evidence": "crop p238-63x65.png; md identical, bracket styling included", "verdict": "source-faithful"}]}
+{"page": 239, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF slips, row 'End of conversations': '(i.e. Framed as ...' with a capital F, and the intervention cell ends 'should be user-controllable' without a full stop", "evidence": "crop p239-63x65.png; md identical", "verdict": "source-faithful"}]}
+{"page": 240, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF typo, row 'Safeguards are removed...': the intervention cell ends with a comma, 'concerns around helpful-only models,'", "evidence": "crop p240-63x65.png; md identical", "verdict": "source-faithful"}]}
+{"page": 241, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF caption of Table 8.4.A calls the medium-concern colour 'yellow (medium concern)', but the cells are printed orange", "evidence": "crop p241-63x65.png and p-241.png; md text identical, cells carry hl-amber", "verdict": "source-faithful"}]}
+{"page": 242, "status": "clean"}
+{"page": 243, "status": "clean"}
+{"page": 244, "status": "flagged", "findings": [{"severity": "minor", "construct": "code", "desc": "PDF wraps two blocklist patterns mid-word ('..._AI_Ev' / 'idence_from_DeepSeek-R1' and '...bigger-fu' / 'ture-for-ai') after a blank line, flush left; the web code block keeps those breaks, as on earlier cards", "evidence": "crops p244-60x60.png, p244-60x400.png vs served.html <pre>; all lines present and in order, box joined with p.243", "verdict": "source-faithful"}]}
+{"page": 245, "status": "clean"}

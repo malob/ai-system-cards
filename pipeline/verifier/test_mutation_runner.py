@@ -182,6 +182,10 @@ class RunInputTests(unittest.TestCase):
         self.assertEqual(str(error), "changed")
 
 
+NOTICE = ("warning: The `fitz` API is deprecated and will be removed in future. "
+          "Use `import pymupdf` instead.")
+
+
 @unittest.skipUnless(shutil.which("jq"), "the documented command uses jq")
 class DocumentedCommandTests(unittest.TestCase):
     def test_the_all_card_loop_stops_and_fails_at_the_first_failing_card(self):
@@ -218,9 +222,12 @@ class WholeSuiteTests(unittest.TestCase):
                 out = Path(tmp) / f"{index}.json"
                 result = self.suite(out, *options)
                 self.assertEqual(result.returncode, 0, result.stderr[-2000:])
-                # PyMuPDF prints its import notice once per process
-                report = [line for line in result.stdout.splitlines()
-                          if not line.startswith(("warning: ", "wrote "))]
+                # PyMuPDF prints its import notice once per process, the text and
+                # its line end separately: two workers' notices can share a line
+                printed = result.stdout.replace(NOTICE, "").splitlines()
+                report = [line for line in printed
+                          if line and not line.startswith("wrote ")]
+                self.assertTrue(report)
                 written.append((out.read_bytes(), report))
             self.assertEqual(written[0], written[1])
             self.assertEqual(written[0], written[2])

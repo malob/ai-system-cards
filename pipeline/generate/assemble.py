@@ -1324,7 +1324,7 @@ def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     box = block.get("box") or block.get("container")
     if block.get("type") not in ("turn", "commentary") or not box or not line["segs"]:
         return False
-    if any(_mostly_mono(ln) and not CUT_MARK.fullmatch(norm.INVISIBLES.sub("", ln["text"]).strip())
+    if any(_mostly_mono(ln) and not CUT_MARK.fullmatch(norm.INVISIBLES.sub("", ln.get("text", "")).strip())
            for ln in (prev, line)):
         return False  # mono lines keep their own line structure
     inset = min(ln["bbox"][0] for ln in block["lines"]) - box[0]

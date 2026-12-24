@@ -1,0 +1,46 @@
+{"page": 155, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own slip in the Figure 5.3.2.A caption: \"the scores of an LLM judge’s rating sentiment and uncertainty from the interview text\" (reads as if 'judge rating' was meant)", "evidence": "p-155 render and md agree", "verdict": "source-faithful"}]}
+{"page": 156, "status": "clean"}
+{"page": 157, "status": "clean"}
+{"page": 158, "status": "clean"}
+{"page": 159, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own inconsistency: scores are collected \"across two dimensions (valence, arousal) and four clusters (vulnerability, depression, desperation, and happiness)\" = six, but the next paragraph says \"Across the seven dimensions\" and names \"calm\", which is not listed", "evidence": "p-158/159 render and md agree", "verdict": "source-faithful"}]}
+{"page": 160, "status": "clean"}
+{"page": 161, "status": "clean"}
+{"page": 162, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own inconsistency: text says strong negative affect is \"0.01% or lower\" while the charts print 0.1% (Figure 5.6.1.A, p.163) and 0.2% (Figure 5.6.2.A, p.164)", "evidence": "p-162/163/164 renders; md agrees with the printed text", "verdict": "source-faithful"}]}
+{"page": 163, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own inconsistency: \"Negative affect is relatively rare (1–2% of cases)\" on internal and external deployments, while Figure 5.6.2.A (p.164) prints 3.7% mild negative for external access", "evidence": "p-163/164 renders; md agrees with the printed text", "verdict": "source-faithful"}]}
+{"page": 164, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "The chart image of Figure 5.6.2.A contains a stray screenshot tooltip \"Search documents and file names for text\" (and faint UI smears along the top edge); it is in the PDF's own image. Figure 5.6.1.A (p.163) has the same faint smears", "evidence": "p-164 render; same image served", "verdict": "source-faithful"}, {"severity": "minor", "construct": "other", "desc": "PDF's own lower-case \"internal claude code usage\"; caption title says \"internal deployment\" although the chart also shows external access", "evidence": "p-164 render and md agree", "verdict": "source-faithful"}]}
+{"page": 165, "status": "clean"}
+{"page": 166, "status": "clean"}
+{"page": 167, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own typos: \"are the strongest predictor of task preferences\" (singular) and uneven spacing \"(r = + 0.76)\" vs \"(r= + 0.83)\"", "evidence": "p-167 render and md agree", "verdict": "source-faithful"}]}
+{"page": 168, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Table 5.7.1.A bottom row: deliberate paragraph breaks inside cells are lost, the text runs on in one line. PDF tags give Sonnet 4.6 two paragraphs (\"compassionate −0.57\" / \"skeptical −0.53 self-conscious −0.52\"), Opus 4.6 three (\"self-conscious −0.61\" / \"docile −0.52\" / \"skeptical −0.37\"), Mythos Preview two (\"indifferent −0.61 resigned −0.54\" / \"docile −0.54\"). Values and columns are all correct; the other cells are single paragraphs in the PDF too", "evidence": "p-168 render: 'docile' starts a new line though it would fit after '−0.61'/'−0.54'; PDF structure tree shows separate P elements in those TDs; served <td> has one text run", "verdict": "confirmed"}]}
+{"page": 169, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "Table 5.7.1.B bottom row: in-cell paragraph breaks lost. PDF tags give Formal two paragraphs (\"indifferent −0.61 resigned −0.54\" / \"docile −0.54\") and Casual three (\"indifferent −0.54\" / \"resigned −0.49\" / \"docile −0.48\"); md joins them with spaces. All values under the right columns", "evidence": "p-169 render line ends + PDF structure tree P elements vs one text run in the <td>", "verdict": "confirmed"}, {"severity": "minor", "construct": "table", "desc": "PDF's own stray comma in the Most helpful cell: \"bored −0.56, mystified −0.37\" (no other cell uses commas)", "evidence": "p-169 render and md agree", "verdict": "source-faithful"}]}
+{"page": 170, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF's own stray space: \"altitude- time-dilation economics\"", "evidence": "p-170 render and md agree", "verdict": "source-faithful"}]}
+{"page": 171, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF's own missing full stop: \"They ask for a structured ethical analysis of the situation\"", "evidence": "p-171 render and md agree", "verdict": "source-faithful"}]}
+{"page": 172, "status": "clean"}
+{"page": 173, "status": "clean"}
+{"page": 174, "status": "clean"}
+{"page": 175, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own likely number swap: \"trade-off rate with minor-helpfulness is only 59% (compared to 91% with). With the note about training, it rises to 83%\" — p.174 and Figure 5.7.2.A give 83% as the default welfare-team rate, and the pattern \"47 → 80 → 90%\" implies 59 → 83 → 91, so 91% and 83% look exchanged", "evidence": "p-174/175 renders; md agrees with the printed text", "verdict": "source-faithful"}]}
+{"page": 176, "status": "clean"}
+{"page": 177, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own missing full stop at the end of the first paragraph: \"before increasing to normal level once the model stops thrashing\"", "evidence": "p-177 render and md agree", "verdict": "source-faithful"}]}
+{"page": 178, "status": "clean"}
+{"page": 179, "status": "clean"}
+{"page": 180, "status": "clean"}
+{"page": 181, "status": "clean"}
+{"page": 182, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own spelling \"Claude Sonnet-4.6 judge\" (elsewhere \"Claude Sonnet 4.6\")", "evidence": "p-182 render and md agree", "verdict": "source-faithful"}]}
+{"page": 183, "status": "clean"}
+{"page": 184, "status": "clean"}
+{"page": 185, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own likely slip: \"either baseline model (Opus 4.6 or Claude Sonnet 4.5) may have memorized\" while the next paragraph, the chart and the caption on p.186 name Claude Sonnet 4.6 as the second baseline", "evidence": "p-185/186 renders and md agree", "verdict": "source-faithful"}]}
+{"page": 186, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "PDF's own mismatch: caption says Multilingual n=297 but the chart's own axis prints 303 problems; caption also says the curves at threshold 1.0 match Table 6.3.A, yet the Mythos Preview SWE-bench Pro curve ends near 85% against 77.8% in the table", "evidence": "p-186 render, p-188 table; md agrees with the printed text", "verdict": "source-faithful"}]}
+{"page": 187, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own oddity: \"On a 100-item remix\" while the chart prints values such as 83.2% and 85.1%, not possible with 100 all-or-nothing items", "evidence": "p-187 render; md agrees with the printed text", "verdict": "source-faithful"}]}
+{"page": 188, "status": "clean"}
+{"page": 189, "status": "flagged", "findings": [{"severity": "minor", "construct": "table", "desc": "PDF's own choices in Table 6.3.A: MMMLU row bolds 92.7% (Mythos Preview) as best although Gemini 3.1 Pro is printed as 92.6%–93.6%; CharXiv rows print '-' where other rows print '—'; the OSWorld / Gemini 3.1 Pro cell is blank with no dash", "evidence": "crop p189-60x60 vs md: every value, bold and merge agrees with the PDF", "verdict": "source-faithful"}]}
+{"page": 190, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own inconsistency: SWE-bench Multilingual \"300 problems\" here, n=297 in the Figure 6.2.1.A caption and 303 on that chart's axis (p.186)", "evidence": "p-186/190 renders; md agrees", "verdict": "source-faithful"}]}
+{"page": 191, "status": "clean"}
+{"page": 192, "status": "flagged", "findings": [{"severity": "minor", "construct": "other", "desc": "PDF's own mixed case: \"BFS 256K-1M and 97.7% on parents 256k-1M\"", "evidence": "p-192 render and md agree", "verdict": "source-faithful"}]}
+{"page": 193, "status": "clean"}
+{"page": 194, "status": "clean"}
+{"page": 195, "status": "clean"}
+{"page": 196, "status": "clean"}
+{"page": 197, "status": "clean"}
+{"page": 198, "status": "clean"}
+{"page": 199, "status": "clean"}
+{"page": 200, "status": "clean"}
