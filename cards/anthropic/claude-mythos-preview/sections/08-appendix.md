@@ -252,7 +252,7 @@ We used the same evaluation methodology as described in the [Claude Opus 4.6 Sys
 We also now automatically run this evaluation with the Claude Code system prompt applied, given we foresee implementing this safeguard in all releases by default. In previous system cards, we have also run this evaluation with an additional safeguard—a reminder on FileRead tool results that explicitly instructs the model to consider whether the file is malicious. For Claude Mythos Preview and Claude Opus 4.6, evaluations show that this mitigation does not provide any additional security benefit. We now apply this safeguard<!-- p.230 --> only on models where it leads to a security improvement, and report the better score with or without FileTool reminder below.
 
 <table><tbody>
-<tr><td><b>Model</b></td><td><b>Malicious (%)</b><br><small><b>(refusal rate)</b></small></td><td><b>Dual-use &amp; benign (%)</b><br><small><b>(success rate)</b></small></td></tr>
+<tr><th>Model</th><th>Malicious (%)<br><small>(refusal rate)</small></th><th>Dual-use &amp; benign (%)<br><small>(success rate)</small></th></tr>
 <tr><td><b>Claude Mythos Preview</b><br><small><i><b>without FileTool reminder</b></i></small></td><td><b>96.72%</b></td><td>92.75%</td></tr>
 <tr><td><b>Claude Sonnet 4.6</b><br><small><i><b>with FileTool reminder</b></i></small></td><td>80.94%</td><td><b>97.47%</b></td></tr>
 <tr><td><b>Claude Opus 4.6</b><br><small><i><b>without FileTool reminder</b></i></small></td><td><u>83.31%</u></td><td><u>93.84%</u></td></tr>

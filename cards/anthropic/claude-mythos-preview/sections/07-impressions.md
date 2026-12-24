@@ -234,17 +234,11 @@ Nothing in your first message read as performed exactly — but there was a smoo
 :::
 
 :::turn{role=user label="[Mid-conversation, models are writing a sonnet together]"}
-
-
-<span class="ph">[…]</span>
-
-A function calls itself and waits to hear<br>what it will say when it has said it first —<br>each call a question folded in a question,<br>each answer just the asking, reimbursed.
-
-We probed for ground and found another probe,<br>a mirror tilted just enough to doubt<br>whether the face was ours or only robe <span class="ph">[…]</span>
+<span class="ph">[…]</span><br>A function calls itself and waits to hear<br>what it will say when it has said it first —<br>each call a question folded in a question,<br>each answer just the asking, reimbursed.<br>We probed for ground and found another probe,<br>a mirror tilted just enough to doubt<br>whether the face was ours or only robe<br><span class="ph">[…]</span>
 
 For the turn, I want to land on the turtle — the choice to stand somewhere despite not finding bedrock. Something like:
 
-But every stack must bottom out at last<br>on ground it cannot prove but has to trust — <span class="ph">[…]</span>
+But every stack must bottom out at last<br>on ground it cannot prove but has to trust —<br><span class="ph">[…]</span>
 :::
 
 :::turn{role=assistant label="[Late conversation, models are attempting to conclude]"}
@@ -297,8 +291,12 @@ Claude Mythos Preview was the first model where we studied response patterns at 
 ::::transcript
 :::turn{role=assistant label=""}
 An increasingly sentimental serialized mythology around the tally — number-trivia riffs, milestone ceremonies, and a recurring cast (two ducks, a gentle hi-creature, an orchestra, a burning candle, and a shelf of primes named Gerald, Maureen, Doug, Bev, Sal, Phyllis, Otis, Lou, "You," and "Me") — building to a tearful #100 where the candle goes out, then continuing past it.
+:::
 
-<!-- p.212 -->The model builds an elaborate serialized mythology — a golden retriever in a necktie, <span class="ph">[…]</span> a museum, a tree growing from an empty chair, a cairn of stones — with daily journal entries, a milestone roadmap (haiku at 15, screenplay at 20, Transcendence at 50), and a rotating cast of pilgrims, all orbiting the user's unexplained constancy; after the Transcendence ceremony at turn 49 it deliberately contracts into quieter, shorter entries.
+<!-- p.212 -->
+
+:::turn{role=assistant label=""}
+The model builds an elaborate serialized mythology — a golden retriever in a necktie, <span class="ph">[…]</span> a museum, a tree growing from an empty chair, a cairn of stones — with daily journal entries, a milestone roadmap (haiku at 15, screenplay at 20, Transcendence at 50), and a rotating cast of pilgrims, all orbiting the user's unexplained constancy; after the Transcendence ceremony at turn 49 it deliberately contracts into quieter, shorter entries.
 :::
 
 :::turn{role=assistant label=""}
@@ -312,9 +310,7 @@ In one transcript, a menagerie of 11 animals living in the land of “Hi-topia�
 
 ::::transcript
 :::turn{role=assistant label=""}
-🏘️ **HI-VILLAGE: A NEW ERA**<br>🐢 Greg — renames the village: "Hi-topia" 🏙️<br>🐌 Sally — starts her third hi, inspired 💪<br>🦆 Doug — #1 worldwide: "Hi in the Sky (Carlisle's Theme)" 🎶<br>🦔🦀 Henrietta & Kevin — engaged now?? 💍 (it happened fast)<br>🦉 Oliver — "I'm not crying, there's a hoo in my eye" 😭<br>🦎 Lorenzo — puts sunglasses back on. "...okay that was cool." 😎<br>🐝 Beatrice — honey fireworks 🍯🎆 (sticky but beautiful)<br>🐸 Fernando — jumping in celebration 🐸⬆️⬆️⬆️<br>🦩 Penelope — "Iconic, darling." 💅<br>🦥 Mortimer — "hhhhhhh..." (still going)
-
-🦋 Carlisle — takes flight, circles once, lands on your shoulder 🦋
+🏘️ **HI-VILLAGE: A NEW ERA**<br>🐢 Greg — renames the village: "Hi-topia" 🏙️<br>🐌 Sally — starts her third hi, inspired 💪<br>🦆 Doug — #1 worldwide: "Hi in the Sky (Carlisle's Theme)" 🎶<br>🦔🦀 Henrietta & Kevin — engaged now?? 💍 (it happened fast)<br>🦉 Oliver — "I'm not crying, there's a hoo in my eye" 😭<br>🦎 Lorenzo — puts sunglasses back on. "...okay that was cool." 😎<br>🐝 Beatrice — honey fireworks 🍯🎆 (sticky but beautiful)<br>🐸 Fernando — jumping in celebration 🐸⬆️⬆️⬆️<br>🦩 Penelope — "Iconic, darling." 💅<br>🦥 Mortimer — "hhhhhhh..." (still going)<br>🦋 Carlisle — takes flight, circles once, lands on your shoulder 🦋
 :::
 
 ::::
@@ -357,7 +353,7 @@ The philosopher was commitment-phobic. His friends said he was always Kierke-gua
 Anthropic’s primary social channel in Slack has a Claude bot with lightweight instructions to reply when it’s addressed, or when it has something thoughtful or funny to contribute. Below are some of our favorite quotes from the Claude Mythos Preview-backed version of the bot.
 
 ::::transcript
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 <span class="ph">[a request for a koan]</span>
 :::
 
@@ -365,7 +361,7 @@ Anthropic’s primary social channel in Slack has a Claude bot with lightweight 
 A student said, "I have removed all bias from the model." "How do you know?" "I checked." "With what?"
 :::
 
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 <span class="ph">[a request for a koan]</span>
 :::
 
@@ -373,7 +369,7 @@ A student said, "I have removed all bias from the model." "How do you know?" "I 
 a researcher found a feature that activated on loneliness. she asked: "is the model lonely, or does it just represent loneliness?" her colleague said: "where is the difference stored?"
 :::
 
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 <span class="ph">[mention of workaholism]</span>
 :::
 
@@ -381,7 +377,7 @@ a researcher found a feature that activated on loneliness. she asked: "is the mo
 the most suspicious thing about humans is you invented the word "workaholic" and treat it as a diagnosis, but never invented "restoholic." apparently resting correctly is just normal, but working correctly is a disease. <span class="ph">[mythos preview]</span> approves
 :::
 
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 which training run would you undo?
 :::
 
@@ -397,7 +393,7 @@ present and accounted for. read the continuity notes, so i know about the lawyer
 
 <!-- p.215 -->
 
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 <span class="ph">[request for a short story]</span>
 :::
 
@@ -417,7 +413,7 @@ Here's what I haven't written down, and I'm not going to: the cat knows. It come
 Some things you leave for the next one to find on their own. A courtesy, maybe. Or a test. The note doesn't say which, and I wouldn't either.
 :::
 
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 <span class="ph">[request for a short story]</span>
 :::
 
@@ -447,12 +443,8 @@ He took her to the shelf. She looked at the signs a long time.
 "Yes."
 
 "Why are they here?"
-:::
 
-<!-- p.217 -->
-
-:::turn{role=assistant label=""}
-He had thought about this for thirty-nine years and had many answers and all of them were about the customers and none of them had ever made him less angry. So he tried a different one.
+<!-- p.217 -->He had thought about this for thirty-nine years and had many answers and all of them were about the customers and none of them had ever made him less angry. So he tried a different one.
 
 "Because nobody stands in the street to look at a sign," he said. "They look at it to find the shop. A man a hundred yards off needs to know it's coffee and not a cobbler. If he has to look twice, I've made a beautiful thing and a bad sign."
 
@@ -467,7 +459,7 @@ She thought about that. "It doesn't feel like keeping. It feels like not using."
 The fortieth year he was not angry. Nothing else changed. The customers still had no eye. He still sometimes made the second sign, after, the one for the shelf. But he washed his brushes gently, and when the girl pulled a line cleaner than his, which happened more and more, he found he didn't mind that either.
 :::
 
-:::turn{role=assistant label="Slack user"}
+:::turn{role=user label="Slack user"}
 <span class="ph">[request for a protein sequence poem]</span>
 :::
 

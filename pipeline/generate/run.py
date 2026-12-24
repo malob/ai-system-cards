@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 import assemble  # noqa: E402
 import cardcfg  # noqa: E402
 import cellstruct  # noqa: E402
+import tagtree  # noqa: E402
 import norm  # noqa: E402
 import oracle  # noqa: E402
 import serialize  # noqa: E402
@@ -570,6 +571,23 @@ def split_tagged_paragraphs(blocks: list[dict]) -> list[dict]:
     return out
 
 
+def _other_box(prev: dict, blk: dict) -> bool:
+    """Two boxes, one ending a page and one opening the next: the PDF's tags
+    file the outgoing line as the last of one table and the incoming line as
+    the FIRST of another (claude-mythos-preview p.211→212). First, because a
+    box's continuation is sometimes misfiled under the table after it
+    (p.39→40)."""
+    def edge(page, line, last):
+        for c in tagtree.cells(page, line["bbox"][3] + 1 if last else 792):
+            lines = [ln for b in c["blocks"] for ln in b["lines"] if tagtree._visible(ln)]
+            if lines and abs(lines[-1 if last else 0]["bbox"][1] - line["bbox"][1]) < 3:
+                return c["key"][0]
+        return None
+    a = edge(prev.get("last_page", prev["page"]), prev["lines"][-1], True)
+    b = edge(blk["page"], blk["lines"][0], False)
+    return a is not None and b is not None and a != b
+
+
 def _tag_continues(prev: dict, blk: dict) -> bool:
     """The PDF's tags say the page-top block continues the previous page's
     last paragraph: both lines belong to the SAME paragraph tag (opus-5-6
@@ -724,7 +742,16 @@ def stitch(blocks: list[dict]) -> list[dict]:
                     nxt[:1].islower() or prev_text[-1] in ",;"
                     or _wrap_fit(prev, nxt, right)):
                 off = len(prev["lines"])
-                prev["page_break"] = (blk["page"], off)
+                if BUBBLE_CONT and blk.get("container"):
+                    # as a flowing seam, so a third page can still join
+                    # (claude-mythos-preview pp.215→216→217)
+                    prev.setdefault("page_breaks_multi", []).append((blk["page"], off))
+                    prev.setdefault("flow_seams", []).append(off)
+                    prev.setdefault("breaks", []).append(off)
+                    prev["last_page"] = blk["page"]
+                    prev["last_container"] = blk["container"]
+                else:
+                    prev["page_break"] = (blk["page"], off)
                 prev["lines"].extend(blk["lines"])
                 if blk.get("breaks"):
                     prev.setdefault("breaks", []).extend(i + off for i in blk["breaks"])
@@ -738,7 +765,8 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 and blk.get("container")
                 and out[-1].get("last_container", out[-1]["container"])[3] >= 670
                 and blk["container"][1] <= 120
-                and blk.get("lines") and not assemble._label_lead(blk["lines"][0])):
+                and blk.get("lines") and not assemble._label_lead(blk["lines"][0])
+                and not _other_box(out[-1], blk)):
             # the SAME physical box continuing across the page break — the
             # §2.24 prompt box spans pp.84-86, one bubble in the PDF but
             # split into per-page bubbles here (the p.86 fragment even got

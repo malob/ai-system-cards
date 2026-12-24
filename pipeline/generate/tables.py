@@ -4078,7 +4078,7 @@ def _promote_white_text_headers(html: str, bbox: list, oracle_page: dict) -> str
         cells = re.findall(r"<(t[dh])([^>]*)>(.*?)</t[hd]>", r, re.S)
         nonempty = [(tg, a, c) for tg, a, c in cells if re.sub(r"<[^>]+>", "", c).strip()]
         if not nonempty or not all(
-                any(_squash(re.sub(r"<[^>]+>", "", c)) in b for b in white_blobs)
+                any(_cell_sq(c) in b for b in white_blobs)   # entities decoded
                 for _, _, c in nonempty):
             continue
         fixed = r

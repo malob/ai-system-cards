@@ -1306,6 +1306,11 @@ def _mostly_mono(line: dict) -> bool:
     return sum(len(s["text"].strip()) for s in vis if _mono_font(s["font"])) >= 0.5 * n
 
 
+# a cut in a quoted transcript, set in a mono pill: on a line of its own it is
+# prose like the lines around it (claude-mythos-preview p.209)
+CUT_MARK = re.compile(r"\[\s*(?:…|\.\.\.)\s*\]")
+
+
 def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     """A turn/transcript line whose successor's first word would have fit on
     it ends in a deliberate return (the cell_fit_breaks test, measured
@@ -1313,7 +1318,8 @@ def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     box = block.get("box") or block.get("container")
     if block.get("type") not in ("turn", "commentary") or not box or not line["segs"]:
         return False
-    if _mostly_mono(prev) or _mostly_mono(line):
+    if any(_mostly_mono(ln) and not CUT_MARK.fullmatch(norm.INVISIBLES.sub("", ln["text"]).strip())
+           for ln in (prev, line)):
         return False  # mono lines keep their own line structure
     inset = min(ln["bbox"][0] for ln in block["lines"]) - box[0]
     right = box[2] - max(inset, 0)
