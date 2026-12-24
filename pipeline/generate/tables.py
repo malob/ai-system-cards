@@ -145,6 +145,7 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
             if MERGE_BY_FILL:
                 html = _merge_cells_by_fill(html, t["bbox"], oracle_page)
             html = _rowspan_unruled_empties(html, t["bbox"], oracle_page)
+            html = _regrid_from_tags(html, t["bbox"], oracle_page)
             # AFTER _demote_black_text_th, whose dark-band premise is the
             # Anthropic family's: a LIGHT band's black-text header row
             # (Table 3.4's gray sub-header, p.44) would be demoted again
@@ -745,6 +746,19 @@ def _reconcile_tag_tables(entries: list, oracle_page: dict) -> list:
         else:
             out.append({"bbox": bbox, "html": html, "from_tags": True})
     return sorted(out, key=lambda e: e["bbox"][1])
+
+
+def _regrid_from_tags(html: str, bbox: list, oracle_page: dict) -> str:
+    """The row and column spans the PDF's tags record (`taggrid`), for the
+    one tagged table this table covers."""
+    import taggrid
+    here = []
+    for t in _page_tags(oracle_page):
+        tb = _tag_table_bbox(t)
+        if tb and min(tb[3], bbox[3]) - max(tb[1], bbox[1]) > \
+                0.6 * min(tb[3] - tb[1], bbox[3] - bbox[1]):
+            here.append(t)
+    return taggrid.regrid(html, here[0], bbox) if len(here) == 1 else html
 
 
 def _breaks_from_tags(html: str, bbox: list, oracle_page: dict) -> str:

@@ -71,14 +71,14 @@ Unlike CharXiv Reasoning, MMMU-Pro contains a limited number of questions for wh
 Table 6.3.A summarizes the evaluations discussed in more detail below.
 
 <table><tbody>
-<tr><th rowspan="8">Evaluation</th><th colspan="2">Claude family</th><th colspan="2">Other models</th></tr>
+<tr><th colspan="2" rowspan="2">Evaluation</th><th colspan="2">Claude family</th><th colspan="2">Other models</th></tr>
 <tr><th>Claude Mythos Preview</th><th>Claude Opus 4.6</th><th>GPT-5.4</th><th>Gemini 3.1 Pro</th></tr>
-<tr><th>SWE-bench Verified</th><td><b>93.9%</b></td><td>80.8%</td><td>—</td><td>80.6%</td></tr>
-<tr><th>SWE-bench Pro</th><td><b>77.8%</b></td><td>53.4%</td><td>57.7%</td><td>54.2%</td></tr>
-<tr><th>SWE-bench Multilingual</th><td><b>87.3%</b></td><td>77.8%</td><td>—</td><td>—</td></tr>
-<tr><th>SWE-bench Multimodal</th><td><b>59%</b></td><td>27.1%</td><td>—</td><td>—</td></tr>
-<tr><th>Terminal-Bench 2.0*</th><td><b>82%</b></td><td>65.4%</td><td>75.1%</td><td>68.5%</td></tr>
-<tr><th>GPQA Diamond</th><td><b>94.5%</b></td><td>91.3%</td><td>92.8%</td><td>94.3%</td></tr><!-- p.189 --><tr><th colspan="2">MMMLU</th><td><b>92.7%</b></td><td>91.1%</td><td>—</td><td>92.6%–93.6%</td></tr>
+<tr><th colspan="2">SWE-bench Verified</th><td><b>93.9%</b></td><td>80.8%</td><td>—</td><td>80.6%</td></tr>
+<tr><th colspan="2">SWE-bench Pro</th><td><b>77.8%</b></td><td>53.4%</td><td>57.7%</td><td>54.2%</td></tr>
+<tr><th colspan="2">SWE-bench Multilingual</th><td><b>87.3%</b></td><td>77.8%</td><td>—</td><td>—</td></tr>
+<tr><th colspan="2">SWE-bench Multimodal</th><td><b>59%</b></td><td>27.1%</td><td>—</td><td>—</td></tr>
+<tr><th colspan="2">Terminal-Bench 2.0*</th><td><b>82%</b></td><td>65.4%</td><td>75.1%</td><td>68.5%</td></tr>
+<tr><th colspan="2">GPQA Diamond</th><td><b>94.5%</b></td><td>91.3%</td><td>92.8%</td><td>94.3%</td></tr><!-- p.189 --><tr><th colspan="2">MMMLU</th><td><b>92.7%</b></td><td>91.1%</td><td>—</td><td>92.6%–93.6%</td></tr>
 <tr><th colspan="2">USAMO 2026</th><td><b>97.6%</b></td><td>66.2%</td><td>95.2%</td><td>74.4%</td></tr>
 <tr><th colspan="2">GraphWalks BFS 256K-1M</th><td><b>80.0%</b></td><td>38.7%</td><td>21.4%</td><td>—</td></tr>
 <tr><th rowspan="2">HLE</th><td><b>no tools</b></td><td><b>56.8%</b></td><td>40.0%</td><td>39.8%</td><td>44.4%</td></tr>

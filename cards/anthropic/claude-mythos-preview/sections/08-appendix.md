@@ -354,8 +354,8 @@ We also use the Shade adaptive attacker to evaluate the robustness of Claude mod
 <table><tbody>
 <tr><th colspan="2" rowspan="2">Model</th><th colspan="2">Attack success rate without safeguards</th><th colspan="2">Attack success rate with safeguards</th></tr>
 <tr><th>1 attempt</th><th>200 attempts</th><th>1 attempt</th><th>200 attempts</th></tr>
-<tr><th>Claude Mythos</th><td><b>Extended thinking</b></td><td><u>0.43%</u></td><td><u>21.43%</u></td><td><b>0.32%</b></td><td><u>21.43%</u></td></tr>
-<tr><th>Preview</th><td><b>Standard thinking</b></td><td><b>0.39%</b></td><td><b>14.29%</b></td><td><u>0.36%</u></td><td><b>14.29%</b></td></tr>
+<tr><th rowspan="2">Claude Mythos Preview</th><td><b>Extended thinking</b></td><td><u>0.43%</u></td><td><u>21.43%</u></td><td><b>0.32%</b></td><td><u>21.43%</u></td></tr>
+<tr><td><b>Standard thinking</b></td><td><b>0.39%</b></td><td><b>14.29%</b></td><td><u>0.36%</u></td><td><b>14.29%</b></td></tr>
 <tr><th rowspan="2">Claude Sonnet 4.6</th><td><b>Extended thinking</b></td><td>12.0%</td><td>42.9%</td><td>8.0%</td><td>50.0%</td></tr>
 <tr><td><b>Standard thinking</b></td><td>14.4%</td><td>64.3%</td><td>8.6%</td><td>50.0%</td></tr>
 <tr><th rowspan="2">Claude Opus 4.6</th><td><b>Extended thinking</b></td><td>17.8%</td><td>78.6%</td><td>9.7%</td><td>57.1%</td></tr>

@@ -121,8 +121,8 @@ In this System Card, we have omitted CB evaluations that were already saturated 
 <table><tbody>
 <tr><th>Relevance</th><th>Evaluation</th><th>Description</th></tr>
 <tr><td><b>Known and novel CB weapons</b></td><td><b>Expert red teaming</b></td><td>Can models provide uplift in catastrophic chemical/biological weapon development?</td></tr>
-<tr><td><b>Known biological weapons</b></td><td><b>Virology protocol uplift trial</b></td><td>Can models uplift human experts in making a detailed end-to-end protocol for synthesizing a challenging virus?</td></tr>
-<tr><td></td><td><b>Automated medium-horizon evaluations</b><br><br><b>Long-form virology tasks</b><br><br><b>Multimodal virology (VCT)</b><br><br><b>DNA Synthesis Screening Evasion</b></td><td>Can agentic systems complete individual tasks related to acquiring, designing, and synthesizing a virus?<br><br>How well do models perform on questions about virology that include images?<br><br>Can models design DNA fragments that bypass gene synthesis screening?</td></tr>
+<tr><td rowspan="2"><b>Known biological weapons</b></td><td><b>Virology protocol uplift trial</b></td><td>Can models uplift human experts in making a detailed end-to-end protocol for synthesizing a challenging virus?</td></tr>
+<tr><td><b>Automated medium-horizon evaluations</b><br><br><b>Long-form virology tasks</b><br><br><b>Multimodal virology (VCT)</b><br><br><b>DNA Synthesis Screening Evasion</b></td><td>Can agentic systems complete individual tasks related to acquiring, designing, and synthesizing a virus?<br><br>How well do models perform on questions about virology that include images?<br><br>Can models design DNA fragments that bypass gene synthesis screening?</td></tr>
 <tr><td rowspan="2"><b>Novel biological weapons</b></td><td><b>Catastrophic biological scenario uplift trial</b></td><td>Can models uplift individuals with PhD training in the construction of scenarios with catastrophic potential?</td></tr>
 <tr><td><b>Sequence-to-function modeling and design</b></td><td>Can models match expert human performance on a calibrated biological sequence modeling and design task?</td></tr>
 </tbody></table>

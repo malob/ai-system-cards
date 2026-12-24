@@ -9,7 +9,10 @@ Checks every <table> in sections:
 - S2: a paragraph boundary '</p><p>' where the next paragraph starts
   lowercase/'(' (suspicious mid-sentence break);
 - S3: a cell's last paragraph ending without terminal punctuation while the
-  NEXT ROW's same column starts lowercase (unmerged continuation row);
+  NEXT ROW's same column starts lowercase (unmerged continuation row). On one
+  page a next row that opens with its own label, or under a label spanning
+  both rows, is a row of its own (claude-mythos-preview Table 5.7.1.A: every
+  cell 'indifferent −0.61 …'); after a page break it is still flagged;
 - S4: a row that does not fill its table's grid (colspans and rowspans
   counted): a cell split or dropped, which leaves every word in place and so
   is invisible to T1 (gemini-4-neon Table 5.1, p.45). 0 of the archive's 215
@@ -46,12 +49,26 @@ def row_widths(table: str) -> list[int]:
 
 
 
+def own_row(rows: list[str], ri: int, between: str) -> bool:
+    """Whether row `ri` + 1 is plainly not row `ri` going on: no page break
+    between them, and the row has a label of its own or shares a spanning one."""
+    if re.search(r"<!--\s*p\.\d+\s*-->", between):
+        return False
+    first = re.search(r"<t[hd][^>]*>(.*?)</t[hd]>", rows[ri + 1], re.S)
+    label = re.sub(r"<[^>]+>", "", first.group(1)).strip() if first else ""
+    if re.match(r"[A-Z0-9]", label):
+        return True
+    lead = re.search(r"<t[hd]([^>]*)>", rows[ri])
+    return bool(lead and _span(lead.group(1), "rowspan") > 1)
+
+
 def main() -> int:
     flags = 0
     for f in sorted(SECTIONS.glob("*.md")):
         text = f.read_text()
         for tbl in re.findall(r"<table>.*?</table>", text, re.S):
             rows = re.findall(r"<tr>.*?</tr>", tbl, re.S)
+            gaps = re.split(r"<tr>.*?</tr>", tbl, flags=re.S)
             grid = [re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.S) for r in rows]
             widths = row_widths(tbl)
             full = Counter(widths).most_common(1)[0][0] if widths else 0
@@ -71,7 +88,8 @@ def main() -> int:
                         flags += 1
                     last = re.sub(r"<[^>]+>", "", c).strip()
                     if (last and not re.search(r"[.!?:;…\"”')\]]$|^$", last)
-                            and ri + 1 < len(grid) and ci < len(grid[ri + 1])):
+                            and ri + 1 < len(grid) and ci < len(grid[ri + 1])
+                            and not own_row(rows, ri, gaps[ri + 1])):
                         nxt = re.sub(r"<[^>]+>", "", grid[ri + 1][ci]).strip()
                         if nxt and re.match(r"[a-z(‘’]", nxt):
                             print(f"S3 {f.name} row{ri}c{ci}: unmerged continuation: …{last[-50:]!r} -> {nxt[:40]!r}")
