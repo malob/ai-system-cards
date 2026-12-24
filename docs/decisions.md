@@ -2992,3 +2992,7 @@ disposition. No other card's sections moved.
   an unknown print is.
 
 Tests: `test_d92_classes.py`. Experiment 35 has the sweep.
+
+Gate: 0 majors, no acceptances, L1 minor 29 (addresses in the blocklist boxes that the
+PDF links and the code block prints, as on Opus 4.8), T1 minor 4, L2 24/24, inventory 141
+pages / 81 figures, seams 0. Mutation 176 / 168 / 173 of 192.
