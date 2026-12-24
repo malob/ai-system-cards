@@ -126,6 +126,26 @@ class BoxTests(unittest.TestCase):
         self.assertIn("::::transcript", md([para, self._code(), caption]))
 
 
+    def test_a_label_on_top_of_its_own_box_opens_a_message(self):
+        box = "#efefef"
+        page = {"boxes": [{"color": box, "bbox": [77, 114, 534, 200]}]}
+        with mock.patch.object(assemble, "QUOTE_BOXES", {box}):
+            label = lambda t, y, bold=True: _line(_span(t, 78, y, size=13, bold=bold))  # noqa: E731
+            self.assertTrue(assemble._titles_box(label("Oracle explanation:", 100), page))
+            self.assertFalse(assemble._titles_box(label("Oracle explanation:", 60), page))
+            self.assertFalse(assemble._titles_box(label("Oracle explanation:", 120), page))
+            self.assertFalse(assemble._titles_box(label("Oracle explanation:", 100, False), page))
+
+    def test_an_item_cut_after_a_sentence_goes_on_where_the_line_was_full(self):
+        def blocks(end):
+            lines = [{**_line(_span("x" * 88, 108, 640))}, _line(_span("y" * end + ".", 108, 655))]
+            return [{"type": "item", "lines": lines, "page": 1, "marker_x0": 90},
+                    {"type": "paragraph", "lines": [_line(_span("Our graphs", 108, 72))], "page": 2}]
+        self.assertEqual(1, len(run.stitch(blocks(86), printed=True)))
+        self.assertEqual(2, len(run.stitch(blocks(86))))             # tags decide there
+        self.assertEqual(2, len(run.stitch(blocks(40), printed=True)))
+
+
 class ProjectionTests(unittest.TestCase):
     def test_a_fence_holds_no_emphasis(self):
         text = "```\nf1 = 2 * (recall * precision)\n```\n\nand *this* is"

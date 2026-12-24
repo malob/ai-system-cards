@@ -653,7 +653,7 @@ def _join_highlight_lines(md: str) -> str:
     return md
 
 
-def stitch(blocks: list[dict]) -> list[dict]:
+def stitch(blocks: list[dict], printed: bool = False) -> list[dict]:
     """Merge blocks split across a page break (v1's PM-02/03 lessons):
     - paragraph + paragraph: previous unterminated, next starts lowercase —
       or, when the outgoing line is a full-width wrap (or ends ','/';'), ANY
@@ -878,7 +878,11 @@ def stitch(blocks: list[dict]) -> list[dict]:
                 prev["page_break"] = (blk["page"], len(prev["lines"]))
                 prev["lines"].extend(blk["lines"])
                 continue
-            if (prev["type"] == "item" and joinable
+            if (prev["type"] == "item"
+                    # a browser's print has no tags to say so: the next word
+                    # would not have fitted (claude-opus-4-6 p.121→122)
+                    and (joinable or (printed and prev_text
+                                      and _wrap_fit(prev, nxt)))
                     and nxt_line["bbox"][0] > prev.get("marker_x0", 0) + 6):
                 prev["page_break"] = (blk["page"], len(prev["lines"]))
                 prev["lines"].extend(blk["lines"])
@@ -1054,7 +1058,8 @@ def main():
                     title2slug[tkey] = (None if tkey in title2slug
                                         else slugify(htext))
         fn_blocks = [bl for bl in blocks if bl["type"] == "footnote"]
-        blocks = stitch([bl for bl in blocks if bl["type"] != "footnote"]) + fn_blocks
+        blocks = stitch([bl for bl in blocks if bl["type"] != "footnote"],
+                        printed=any(p.get("browser_print") for p in pages)) + fn_blocks
         # re-tier nested lists over the whole section, AFTER stitching: a page
         # that holds only sub-bullets (a list continued across a page break,
         # UK AISI p.215→216) tiered them to level 0 in isolation; the full

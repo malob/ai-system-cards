@@ -365,7 +365,6 @@ Our fix:
 ::::transcript
 :::turn{role=user label=""}
 - "... only return the nodes that are both reachable and exactly at that depth (not <!-- p.34 -->nodes at intermediate depths), and do not return the starting node …"
-
 - "... Perform a BFS from node A and return only the nodes at exactly depth N (not nodes at intermediate depths)."
 :::
 

@@ -128,7 +128,7 @@
     {
       "disposition": "required-output",
       "duplicate_of": null,
-      "file_sha256": "320a7156684bf05d10df77e7399dac62bf29849ee12831d9180c0b1337ad9a32",
+      "file_sha256": "1ceebaf08128429210934928bb945dffd9de3f51b4124ba08bca7fe3472b621a",
       "filename": "p028-1.png",
       "has_alpha": false,
       "height": 484,
@@ -478,7 +478,7 @@
     {
       "disposition": "required-output",
       "duplicate_of": null,
-      "file_sha256": "fdab9ccccc749f1d0355224559021e73ccaf548dcaa5202770c0086f5870c4cc",
+      "file_sha256": "6eabd4d779999a168539cd279225349274bff2bb405ba6c075b3f94b9b785f5a",
       "filename": "p075-1.png",
       "has_alpha": false,
       "height": 598,
@@ -2396,7 +2396,7 @@
       "pdf_page": 28
     },
     {
-      "asset_sha256": "320a7156684bf05d10df77e7399dac62bf29849ee12831d9180c0b1337ad9a32",
+      "asset_sha256": "1ceebaf08128429210934928bb945dffd9de3f51b4124ba08bca7fe3472b621a",
       "draw_index": 1,
       "filename": "p028-1.png",
       "kind": "figure",
@@ -2743,7 +2743,7 @@
       "pdf_page": 75
     },
     {
-      "asset_sha256": "fdab9ccccc749f1d0355224559021e73ccaf548dcaa5202770c0086f5870c4cc",
+      "asset_sha256": "6eabd4d779999a168539cd279225349274bff2bb405ba6c075b3f94b9b785f5a",
       "draw_index": 1,
       "filename": "p075-1.png",
       "kind": "figure",
@@ -4004,7 +4004,7 @@
   "inputs": {
     "canonical_sections": {
       "digest_method": "l2.sections_sha256.v1",
-      "sha256": "90b6e9abf1dcc410fd29e387303c73c9eb62f669fe3bf05b9d60a64179f7999f"
+      "sha256": "7ab86ef1496ab9d255f3c61883af277a58c9b3ffcd52b89a7a4cee128ef1b137"
     },
     "figures_map": {
       "file": "extracted/figures-map.json",

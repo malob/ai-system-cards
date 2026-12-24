@@ -17,12 +17,16 @@ soft-mask (smask) as alpha, and writes extracted/figures-map.json (page → [fil
 The colours are PyMuPDF's: poppler reads a few samples differently (every JPEG,
 gemini-4-argon pp.177/204/217, and an ICC-profiled title strip, claude-sonnet-5
 p.81), and F3 binds each asset to the source authority's PyMuPDF-decoded pixels.
+An image drawn in a colour space of its own keeps those pixels and carries its
+profile, or a browser shows it duller than the PDF does (claude-opus-4-6 p.28).
 """
+import io
 import json
+import re
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageCms, ImageStat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cardcfg  # noqa: E402
@@ -56,6 +60,20 @@ def _mupdf_rgb(xref: int) -> Image.Image:
     return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
 
+def _own_profile(img: Image.Image, xref: int) -> bytes | None:
+    """The image's ICC profile, where it is not sRGB in all but name."""
+    kind, value = _doc.xref_get_key(xref, "ColorSpace")
+    if kind == "xref":
+        value = _doc.xref_object(int(value.split()[0]))
+    ref = re.search(r"ICCBased (\d+)", value)
+    icc = _doc.xref_stream(int(ref[1])) if ref else None
+    if not icc or icc[16:20] != b"RGB ":
+        return None
+    shown = ImageCms.profileToProfile(
+        img, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"))
+    return icc if max(ImageStat.Stat(ImageChops.difference(img, shown)).mean) > 1 else None
+
+
 mapping = {}
 counters = {}
 i = 0
@@ -72,12 +90,13 @@ while i < len(rows):
     if i + 1 < len(rows) and rows[i + 1]["type"] == "smask" and rows[i + 1]["objid"] == r["objid"]:
         smask = figdir / "raw-{:03d}-{:03d}.png".format(rows[i + 1]["page"], rows[i + 1]["num"])
     img = _mupdf_rgb(r["xref"])
+    icc = _own_profile(img, r["xref"])
     if smask and smask.exists():
         alpha = Image.open(smask).convert("L").resize(img.size)
         img = img.convert("RGBA")
         img.putalpha(alpha)
         i += 1
-    img.save(dst)
+    img.save(dst, **({"icc_profile": icc} if icc else {}))
     mapping.setdefault(str(page), []).append(dst.name)
     i += 1
 

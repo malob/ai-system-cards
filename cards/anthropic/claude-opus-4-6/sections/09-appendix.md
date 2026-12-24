@@ -87,7 +87,7 @@ scribd.com/document/866099862
 ://news.ycombinator.com/item?id=44694191 
 ://medium.com/@82deutschmark/o3-quiet-breakthrough-1bf9f0bafc84 
 
-://rahulpowar.medium.com/deepseek-triggers-1-trillion-slump-but-paves-a-bigger-​
+://rahulpowar.medium.com/deepseek-triggers-1-trillion-slump-but-paves-a-bigger-
 future-for-ai 
 ://www.bincial.com/news/tzTechnology/421026 
 ://36kr.com/p/3481854274280581 

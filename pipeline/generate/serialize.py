@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "verifier"))
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import cardcfg  # noqa: E402
 import norm  # noqa: E402
-from assemble import BULLETS, LIST_MARKER, SPEAKER, _box_fit_break, block_text_and_marks  # noqa: E402
+from assemble import (BULLETS, LIST_MARKER, SPEAKER, _box_fit_break,  # noqa: E402
+                      _titles_box, block_text_and_marks)
 
 
 def _verse_returns(blk: dict) -> set:
@@ -317,7 +318,8 @@ def _code_raw(lines) -> str:
             h = prev["bbox"][3] - prev["bbox"][1]
             if l["bbox"][1] - prev["bbox"][3] > 0.6 * h:
                 out.append("")
-        out.append(_code_indent(l, lines) + l["text"])
+        # (less the mark pdftext leaves on a line's own hyphen)
+        out.append(_code_indent(l, lines) + re.sub(r"(?<=[-/])\u200b$", "", l["text"]))
     return "\n".join(out)
 
 
@@ -673,6 +675,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                        and (re.search(r"[.!?:…\"”'\)\]]\s*$", l["text"].rstrip())
                             or blk["lines"][i + 1]["text"].lstrip()[:1].isupper())]
                 geo = [i for i in geo if i not in _verse_returns(blk)]
+                # '[…]' on a line of its own is set with the lines around it
+                # (claude-opus-4-6 p.65)
+                cut = {i for i, l in enumerate(blk["lines"])
+                       if page.get("browser_print")
+                       and norm.INVISIBLES.sub("", l["text"]).strip() in ("[…]", "[...]")}
+                geo = [i for i in geo if i not in cut and i - 1 not in cut]
             # a LIST-MARKER line inside a bubble starts its own segment,
             # rendered as a markdown item — in-box lists were flattening to
             # prose (the §2.24 rubric bullets, ST1 p.85 items-missing 12→2);
@@ -791,6 +799,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 txt = _hyphen_join(_apply_marks(tt, mm, escape_literals=True)).strip()
                 if not txt:
                     continue
+                if re.fullmatch(r"-{3,}|_{3,}|\*{3,}", txt):
+                    txt = "\\" + txt      # printed as such, not a rule (opus-4-6 p.63)
                 seam_marker = ""
                 if seams and seg_pg[k] > emitted_pg:
                     seam_marker = f"<!-- p.{seg_pg[k]} -->"
@@ -825,7 +835,11 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                         body += "<br>" + seam_marker + txt[1:]
                         continue
                     body += sep + seam_marker + txt
-                    in_ordered = last_item = False
+                    # (an item cut by the page is still the list's last item)
+                    if sep != " " or not seam_marker:
+                        in_ordered = last_item = False
+            if label and idxs[1:2] == [1] and _titles_box(blk["lines"][0], page):
+                body = body.lstrip("\n")
             if blk.get("code_lines"):  # displaced code box merged into this turn
                 # one <pre>/fence per physical box: assemble flags the first
                 # line of each further box (fable-5-2 p.104's thinking box and
