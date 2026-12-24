@@ -314,7 +314,8 @@ def s1_bold(md_emphasis, oracle_pages, page_range, toc_pages, table_pages=frozen
             # conversion — the serializer extracts it as the ordered-item
             # marker (risk-report pp.136-138), so the run is keyed on the
             # text after it, like headings and turn labels consume bolds
-            rt = re.sub(r"^\s*\d{1,2}[.)]​\s*", "", run["text"])
+            # (or typed, '1. What type of…', claude-opus-4-7 p.64)
+            rt = re.sub(r"^\s*\d{1,2}[.)](?:​|(?=\s))\s*", "", run["text"])
             t = key(rt.strip(".,;: "))
             if len(t) >= 6:
                 want[t] += 1

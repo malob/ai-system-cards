@@ -39,7 +39,8 @@ def normalize(text: str, calibration: bool = False) -> str:
     return text
 
 
-BULLET_GLYPHS = "●•◦▪‣○■□"  # ■/□: third-level bullets (opus-5 p.83, fable-5.1 p.42) — mirrors assemble.BULLETS
+# ☐: a checkbox the PDF draws as a shape (claude-opus-4-7 p.31)
+BULLET_GLYPHS = "●•◦▪‣○■□☐"  # ■/□: third-level bullets (opus-5 p.83, fable-5.1 p.42) — mirrors assemble.BULLETS
 
 # End-of-line hyphenation join (A1), the OUTPUT-side transform shared by the
 # serializer and the oracle's body-text projection so T1 sees both sides
@@ -78,11 +79,18 @@ def join_wrap_hyphens(text: str) -> str:
 # LINE BOUNDARY is known — the join sites in oracle.page_body_text and
 # assemble.block_text_and_marks, via this predicate.
 LEAD_HYPHEN = re.compile(r"^-[a-z]", re.I)
+OPEN_COMPOUND = re.compile(r"[A-Za-z]-$")
+COMPOUND_REST = re.compile(r"(?!(?:and|or|to)\b)[a-z]")
 
 
 def wrap_joins_tight(prev_line: str, next_line: str) -> bool:
     """True when a line join must NOT insert a space: the continuation opens
-    with a hyphen that belongs to the word the previous line ended on."""
+    with a hyphen that belongs to the word the previous line ended on, or the
+    previous line ends in a compound's own hyphen. A browser never hyphenates
+    a word and prints no space after that hyphen ('evaluation-' | 'awareness',
+    claude-opus-4-7 p.94); Google Docs' own renderer prints one."""
+    if prev_line and OPEN_COMPOUND.search(prev_line) and COMPOUND_REST.match(next_line.lstrip()):
+        return True
     return bool(prev_line and prev_line.rstrip()[-1:].isalnum()
                 and LEAD_HYPHEN.match(next_line.lstrip()))
 

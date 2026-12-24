@@ -46,6 +46,7 @@ RE_CHIP = re.compile(r":chip\[([^\]]+)\]")
 RE_LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 RE_BOLD = re.compile(r"\*\*((?:[^*\n]|\*[^*\n]+\*)+)\*\*"
                      r"|(?<![A-Za-z0-9])__([^_\n]+(?:_[^_\n]+)*?)__(?![A-Za-z0-9])")
+RE_ANY_BOLD = re.compile(RE_BOLD.pattern + r"|<b>((?s:.*?))</b>")
 # an underscore run INSIDE a word is literal in CommonMark (intraword '_'
 # never opens or closes emphasis), and the production renderer keeps it:
 # 'mcp__claude_ai_Google_Calendar__*' (fable-5.1 p.95) projected as
@@ -304,6 +305,7 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
         body_text = RE_LINK.sub(lambda l: l.group(1), body)
         body_text = re.sub(r"<br\s*/?>", " ", body_text, flags=re.I)  # line breaks in a note
         body_text = RE_AUTOLINK.sub(r"\1", body_text)
+        body_text = re.sub(r"</?[bi]>", "", body_text)   # emphasis Markdown cannot set
         body_text = re.sub(r"(?m)^\s*[-*+][ \t]+", " ", body_text)  # list markers in defs
         n = int(m.group(1))
         sec.fn_defs[n] = _strip_sentinels(body_text)
@@ -363,14 +365,16 @@ def _clean_segment(seg: str, sec: Section, start: int) -> str:
         # markdown italics; the document's LITERAL asterisks (Claude's own
         # markdown quoted in a transcript, opus-5 p.86) are \x03 sentinels at
         # this point and survive the strip
+        if m.group(3) is not None:   # styled <pre> boxes carry <b> emphasis (p.182)
+            text = m.group(3)
+            sec.bolds.append((_strip_sentinels(text), pg(m)))
+            return text
         sec.bolds.append((_strip_sentinels(text.replace("*", "")), pg(m)))
         return text
-    seg = RE_BOLD.sub(bold, seg)
-
-    def html_bold(m):   # styled <pre> boxes carry <b> emphasis (p.182)
-        sec.bolds.append((_strip_sentinels(m.group(1)), pg(m)))
-        return m.group(1)
-    seg = re.sub(r"<b>(.*?)</b>", html_bold, seg, flags=re.S)
+    # one pass, so the two spellings stay in reading order: a run set over
+    # '**Assistant:**' and '<b>[...]</b>' is one bold run in the PDF
+    # (claude-opus-4-7 p.40)
+    seg = RE_ANY_BOLD.sub(bold, seg)
     seg = re.sub(r"</?pre>", " ", seg)
 
     seg = RE_SUP.sub(" ", seg)

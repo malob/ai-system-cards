@@ -96,6 +96,10 @@ CODE_BOXES = _hexes(_FILL_ROLES, "code-block-bg", "example-box")
 # the model's thinking as PROSE in such a box, inside its 'Assistant:' turn.
 # See _prose_sub_box.
 SUB_BOXES = _hexes(_FILL_ROLES, "example-box")
+# a tinted box of plain prose, quoted whole: the survey forms Anthropic
+# reproduces in claude-opus-4-7 pp.29-31. Set as a quotation, so its
+# paragraphs, lists and footnotes are read like the page's own.
+QUOTE_BOXES = _hexes(_FILL_ROLES, "quote-box")
 # a code/example box inside one of these is a turn's nested output (stays in
 # the transcript); a box in none of them is a standalone code block (§9.2)
 _TURN_OR_TRANSCRIPT = set(TURN_FILLS) | TRANSCRIPT_BOXES
@@ -117,6 +121,43 @@ def _mono_font(font: str) -> bool:
     return any(k in font for k in ("Mono", "Courier", "Inconsolata", "Consolas"))
 
 
+def side_by_side(page: dict) -> list[list[tuple]]:
+    """Groups of speech or quote boxes standing next to each other at one
+    height: [(color, bbox), …] left to right. Their lines share baselines but
+    are read one box after the other."""
+    boxes = [(b["color"], tuple(b["bbox"])) for b in page.get("boxes", [])
+             if b["color"] in TURN_FILLS or b["color"] in QUOTE_BOXES]
+    groups = []
+    for color, b in sorted(set(boxes), key=lambda x: (x[1][1], x[1][0])):
+        for g in groups:
+            last = g[-1][1]
+            if (abs(last[1] - b[1]) <= 1.5 and abs(last[3] - b[3]) <= 1.5
+                    and b[0] >= last[2] - 1):
+                g.append((color, b))
+                break
+        else:
+            groups.append([(color, b)])
+    return [g for g in groups if len(g) > 1]
+
+
+def _column_of(bbox, groups) -> tuple | None:
+    """(top of the group, position in it) of the box holding `bbox`."""
+    for g in groups:
+        for i, (_, b) in enumerate(g):
+            if _rect_contains(b, bbox):
+                return (g[0][1][1], i)
+    return None
+
+
+def _reading_order(line) -> tuple:
+    """Down the page, then across; side-by-side boxes one after the other."""
+    y, x = round(line["bbox"][1]), line["bbox"][0]
+    if line.get("column"):
+        top, i = line["column"]
+        return (round(top), i + 1, y, x)
+    return (y, 0, y, x)
+
+
 def _lines(page):
     """Group spans into VISUAL ROWS (gap-aware x-ordered join). PyMuPDF line
     ids fragment a row — chip pills, lone bullet glyphs (often with offset y),
@@ -130,10 +171,13 @@ def _lines(page):
         by_line.setdefault(s["line"], []).append(s)
 
     frags = []
+    groups = side_by_side(page)
     for _, spans in sorted(by_line.items()):
         y0 = min(s["bbox"][1] for s in spans)
         y1 = max(s["bbox"][3] for s in spans)
-        frags.append({"spans": spans, "y0": y0, "y1": y1})
+        frags.append({"spans": spans, "y0": y0, "y1": y1,
+                      "column": _column_of((min(s["bbox"][0] for s in spans), y0,
+                                            max(s["bbox"][2] for s in spans), y1), groups)})
 
     rows = []
     for f in sorted(frags, key=lambda f: (f["y0"], f["spans"][0]["bbox"][0])):
@@ -141,7 +185,7 @@ def _lines(page):
         for r in rows[-4:]:
             ov = min(r["y1"], f["y1"]) - max(r["y0"], f["y0"])
             h = min(r["y1"] - r["y0"], f["y1"] - f["y0"])
-            if h > 0 and ov / h > 0.5:
+            if h > 0 and ov / h > 0.5 and r["column"] == f["column"]:
                 r["spans"].extend(f["spans"])
                 r["y0"], r["y1"] = min(r["y0"], f["y0"]), max(r["y1"], f["y1"])
                 placed = True
@@ -170,6 +214,7 @@ def _lines(page):
             "size": max((s["size"] for s in body), default=spans[0]["size"]),
             "fnbody": all(s["zone"] == "fnbody" for s in spans),
             "mono": any(_mono_font(s["font"]) for s in spans),
+            "column": r["column"],
         })
     return lines
 
@@ -368,6 +413,17 @@ def _label_lead(line) -> bool:
     return 0 <= colon <= 40 and cap <= off + colon + 2
 
 
+ROLE_WORD = re.compile(r"\b(?:user|human|assistant|claude|model|system|tool|prompt|thinking)\b", re.I)
+
+
+def _names_speaker(line) -> bool:
+    """A label lead that can open a new message in the SAME bubble: bracketed,
+    or naming who speaks. 'Sample Profile:' and 'What I can honestly say:'
+    are bold lines of the message itself (claude-opus-4-7 pp.65, 163)."""
+    txt = line["text"].lstrip()
+    return txt[:1] == "[" or bool(ROLE_WORD.search(txt.partition(":")[0]))
+
+
 SPEAKER = re.compile(r"\s*(?:User|Human|Assistant|Claude)\b(?:[:,]? turn \d+)?\s*:", re.I)
 
 
@@ -558,11 +614,13 @@ LIST_MARKER = re.compile(r"^([●•◦▪‣○■□-]|\d{1,2}[.)]|[a-z][.)]|(
 WORD_O_MARKER = re.compile(r"^o[\s​]+\S")  # ZWSP after the marker, like ●​
 
 
-def _heading_tier(line) -> dict | None:
+def _heading_tier(line, page, manifest_chips=()) -> dict | None:
     """The declared heading tier every visible body span of the line carries,
-    or None. Invisible-only spans (ZWSP paragraph marks) don't count."""
+    or None. Invisible-only spans (ZWSP paragraph marks) don't count, nor do
+    chip labels ('2.3.6.1.1 Example 1 [Fabrication]', claude-opus-4-7 p.34)."""
     spans = [s for _, _, s in line["segs"] if s["zone"] == "body"
-             and norm.INVISIBLES.sub("", s["text"]).strip()]
+             and norm.INVISIBLES.sub("", s["text"]).strip()
+             and not _in_chip(s, page, manifest_chips)]
     if not spans:
         return None
     for t in HEADING_TIERS:
@@ -622,7 +680,7 @@ def _classify(line, page, in_figure, outline_ids=None, manifest_chips=()):
         if line["id"] in (outline_ids or {}):
             return "heading"
     elif HEADING_TIERS:
-        if _heading_tier(line):
+        if _heading_tier(line, page, manifest_chips):
             return "heading"
     else:
         body_colors = {s["color"] for _, _, s in line["segs"] if s["zone"] == "body"}
@@ -660,6 +718,8 @@ def _classify(line, page, in_figure, outline_ids=None, manifest_chips=()):
     if _caption_lead(line) or (line["size"] <= 9.5 and in_figure):
         return "caption"
     if LIST_MARKER.match(line["text"].lstrip()) or line["text"].lstrip()[:1] in BULLETS:
+        return "item"
+    if _checkbox(line, page):
         return "item"
     if WORD_O_MARKER.match(line["text"].lstrip()) and line["bbox"][0] >= 100:
         return "item"
@@ -709,6 +769,35 @@ def _chip_ends(line, page, manifest_chips) -> bool:
 QUOTE_X0 = 112  # blockquote indent (body=72, item-continuation=108, quote=118+)
 
 
+def _checkbox(line, page) -> list | None:
+    """The drawn checkbox the line stands beside (claude-opus-4-7 p.31)."""
+    x0, y0, _, y1 = line["bbox"]
+    return next((c for c in page.get("checkboxes", [])
+                 if 0 < x0 - c[2] <= 12 and y0 <= (c[1] + c[3]) / 2 <= y1), None)
+
+
+def _line_glyphs(lines, figures, img_rects) -> dict[int, str]:
+    """{line id: image file} for the pictures no taller than a line of text
+    that open one: an emoji, which a browser prints as an image
+    (claude-opus-4-7 p.29, the poll's keycap numbers)."""
+    found = {}
+    if len(figures) != len(img_rects):
+        return found
+    for file, r in zip(figures, img_rects):
+        for l in lines:
+            x0, y0, _, y1 = l["bbox"]
+            if (r[3] - r[1] <= y1 - y0 and 0 <= x0 - r[2] <= 8
+                    and y0 <= (r[1] + r[3]) / 2 <= y1 and l["id"] not in found):
+                found[l["id"]] = file
+                break
+    return found
+
+
+def _in_quote_box(line, page) -> bool:
+    return any(b["color"] in QUOTE_BOXES and _rect_contains(b["bbox"], line["bbox"])
+               for b in page.get("boxes", []))
+
+
 def _is_quote(line, page, list_tiers: frozenset = frozenset()) -> bool:
     """Indented quote region (p.130 UK AISI): x0 >= ~118 outside any box,
     distinct from item hanging-indent (108) and body (72).
@@ -718,6 +807,8 @@ def _is_quote(line, page, list_tiers: frozenset = frozenset()) -> bool:
     examples, D42). Context decides: the band is a quote only when no list
     on the page claims that tier (list_tiers = text-start x0s of the page's
     marker lines)."""
+    if _in_quote_box(line, page):
+        return True
     x0 = line["bbox"][0]
     if x0 < QUOTE_X0 - 6:
         # a SHALLOW indent still marks a quotation when the whole line is
@@ -787,12 +878,16 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
         l["pno"] = pno   # per-line page, for cross-page bubble continuation
     outline_ids = outline_heading_lines(lines, page) if OUTLINE_HEADINGS else {}
     img_rects = page.get("image_rects", [])
+    glyphs = _line_glyphs(lines, figures, img_rects)
+    if glyphs:
+        kept = [(f, r) for f, r in zip(figures, img_rects) if f not in glyphs.values()]
+        figures, img_rects = [f for f, _ in kept], [r for _, r in kept]
     # table blocks slotted by their top y-coordinate
     table_blocks = [{"type": "table_html", "html": t["html"], "page": pno,
                      "bbox": t["bbox"], "parts": [(t["bbox"], pno)],
                      "_y": t["bbox"][1], "tag_rows": t.get("tag_rows"),
                      "browser_print": page.get("browser_print")}
-                    for t in page_tables]
+                    for t in page_tables if t["html"]]
 
     blocks = []
     cur = None
@@ -832,7 +927,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
 
     def _indent_right(x0):
         return max((r for x, r in _edges if abs(x - x0) <= 3), default=0)
-    for line in sorted(lines, key=lambda l: (round(l["bbox"][1]), l["bbox"][0])):
+    for line in sorted(lines, key=_reading_order):
         # emit any table whose top is above this line, in reading order
         while pending_tables and pending_tables[0]["_y"] <= line["bbox"][1]:
             flush()
@@ -897,7 +992,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                 continue
             flush()
             m = HEAD_NUM.match(line["text"])
-            tier = _heading_tier(line) if HEADING_TIERS else None
+            tier = _heading_tier(line, page, manifest_chips) if HEADING_TIERS else None
             level = ((tier and tier["level"])
                      or ((m.group(1).count(".") + 2) if m else 2))
             if OUTLINE_HEADINGS and not tier and not m and line["id"] in outline_ids:
@@ -934,7 +1029,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                     2 if g in "■▪□‣" else None)
             shift_ok = tier is None or line["bbox"][0] - (90 + 36 * tier) >= 12
             q_item = _is_quote(line, page, list_tiers)
-            marker_x0 = line["bbox"][0]
+            marker_x0 = (_checkbox(line, page) or line["bbox"])[0]
             if re.match(r"[ivx]{1,4}[.)]​", line["text"].lstrip()) and len(line["segs"]) > 1:
                 # Google Docs RIGHT-aligns roman numerals (gemini-4-argon p.15:
                 # 'i.' / 'ii.' / 'iii.' start at x 85/83/80), so their x0
@@ -954,9 +1049,12 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             bar = q_item and _bar_quoted(line, page)
             cur = {"type": "item", "lines": [line], "page": pno,
                    "marker_x0": marker_x0,
-                   "quote": q_item and (quote_ctx or bar) and (shift_ok or nested_in_quote or bar)}
+                   "quote": _in_quote_box(line, page)
+                   or q_item and (quote_ctx or bar) and (shift_ok or nested_in_quote or bar)}
             quoted_item_x0 = (min(marker_x0, quoted_item_x0 if quoted_item_x0 is not None else marker_x0)
                               if cur["quote"] else None)
+            if _checkbox(line, page):
+                cur["lead"] = "\u2610 "
             marker_x0s.add(round(marker_x0))
             # an item that is clearly NOT at quote depth closes any quote
             # context: a page-leading hanging-indent continuation of the
@@ -982,7 +1080,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             new_turn = (kind == "turn" and cur and cur.get("type") == "turn"
                         and (cur.get("role") != role
                              or cur.get("box") != line_box
-                             or (_label_lead(line)
+                             or (_label_lead(line) and _names_speaker(line)
                                  and not _wrapped_bold(cur["lines"][-1], line))))
             # adjacent code boxes stay apart: a new physical box opens a new
             # block (fable-5-2 p.104's thinking box and two tool-call panels)
@@ -1127,6 +1225,7 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                             and prev["bbox"][2] < ind_r - 40):
                         bold_pair_break = prev["bbox"][2] + 0.25 * line_h + w <= ind_r - 2
                 same_para = (gap < max(4.0, 0.55 * line_h)
+                             and line["id"] not in glyphs
                              and not starts_bold_lead
                              and not ends_bold_label
                              and not bold_pair_break
@@ -1140,6 +1239,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
                 quote_ctx = q_here
                 cur = {"type": "paragraph", "lines": [line], "page": pno,
                        "quote": q_here}
+                if line["id"] in glyphs:
+                    cur["lead"] = f"![](assets/figures/{glyphs[line['id']]}) "
     flush()
     for tb in pending_tables:  # tables below all prose
         blocks.append(tb)
@@ -1168,7 +1269,8 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
         for b in blocks:
             if (b["type"] == "paragraph" and b.get("quote") is True and b.get("lines")
                     and min(l["bbox"][0] for l in b["lines"]) >= base + 12
-                    and not any(abs(b["lines"][0]["bbox"][0] - t) <= 3 for t in list_tiers)):
+                    and not any(abs(b["lines"][0]["bbox"][0] - t) <= 3 for t in list_tiers)
+                    and not _in_quote_box(b["lines"][0], page)):
                 b["quote"] = 2
 
     assign_list_levels(blocks)
@@ -1348,6 +1450,8 @@ def _box_fit_break(block: dict, prev: dict, line: dict) -> bool:
     line_h = prev["bbox"][3] - prev["bbox"][1]
     s = line["segs"][0][2]
     word = s["text"].strip().split(" ")[0]
+    if re.fullmatch(r"([═─━_=*-])\1{9,}", word):
+        return True   # a rule typed in characters (claude-opus-4-7 p.173)
     w = (s["bbox"][2] - s["bbox"][0]) * len(word) / max(1, len(s["text"].rstrip()))
     return bool(word) and prev["bbox"][2] + 0.25 * line_h + w <= right - 12
 

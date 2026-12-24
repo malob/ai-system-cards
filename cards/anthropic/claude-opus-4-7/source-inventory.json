@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 2,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",
+  "page_exclusions": [
+    {
+      "page": 1,
+      "kind": "cover",
+      "reason": "reviewed PDF title and artwork cover; no archive body content",
+      "observation": {
+        "page": 1,
+        "word_count": 9,
+        "text_chars": 57,
+        "internal_links": 0,
+        "uri_links": 1,
+        "drawing_count": 2,
+        "raster_count": 1
+      }
+    },
+    {
+      "page": 4,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 4,
+        "word_count": 228,
+        "text_chars": 1367,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 5,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 5,
+        "word_count": 212,
+        "text_chars": 1428,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 6,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 6,
+        "word_count": 229,
+        "text_chars": 1445,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 7,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 7,
+        "word_count": 229,
+        "text_chars": 1619,
+        "internal_links": 38,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 8,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 8,
+        "word_count": 162,
+        "text_chars": 1072,
+        "internal_links": 37,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    },
+    {
+      "page": 9,
+      "kind": "toc",
+      "reason": "reviewed PDF table-of-contents page",
+      "observation": {
+        "page": 9,
+        "word_count": 76,
+        "text_chars": 554,
+        "internal_links": 17,
+        "uri_links": 0,
+        "drawing_count": 1,
+        "raster_count": 0
+      }
+    }
+  ],
+  "figure_exclusions": [
+    {
+      "filename": "p230-1.png",
+      "kind": "allow-skip",
+      "reason": "the same chart as p.229, whose lower part the PDF shows here; p229-1 is the whole chart",
+      "observation": {
+        "page": 230,
+        "ordinal": 1,
+        "xref": 1023,
+        "digest": "6846782ff147ed8fd8d9b410d7ddd0cd",
+        "width": 906,
+        "height": 1600,
+        "bbox": [
+          73.5,
+          -562.1334,
+          541.5,
+          263.2854
+        ],
+        "asset_digest": "6846782ff147ed8fd8d9b410d7ddd0cd",
+        "has_smask": false
+      }
+    }
+  ]
+}

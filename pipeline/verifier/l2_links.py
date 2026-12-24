@@ -334,7 +334,20 @@ def _heading_tiers(manifest: Path) -> list[dict]:
     return tiers
 
 
-def _printed_outline(doc, tiers) -> tuple[OutlineItem, ...]:
+def _chip_fills(manifest: Path) -> set[str]:
+    """The pill colours of the card's chips."""
+    block = manifest.exists() and re.search(r"^chips:\n((?:[ \t]+.*\n)+)",
+                                            manifest.read_text(), re.M)
+    return set(re.findall(r'"#([0-9a-f]{6})"', block.group(1))) if block else set()
+
+
+def _chip_rects(page, fills) -> list:
+    return [d["rect"] for d in page.get_drawings() if d.get("fill") is not None
+            and d["rect"].height < 30 and d["rect"].width < 250
+            and "".join(f"{round(v * 255):02x}" for v in d["fill"]) in fills] if fills else []
+
+
+def _printed_outline(doc, tiers, chip_fills=frozenset()) -> tuple[OutlineItem, ...]:
     """The headings a PDF without an outline prints (gemini-helium, a
     browser's print): each line set wholly in one of the card's heading
     styles, a wrapped heading's lines joined. Read from the PDF, never from
@@ -342,14 +355,27 @@ def _printed_outline(doc, tiers) -> tuple[OutlineItem, ...]:
     rows = []       # [level, page, y0, y1, title]
     for pidx in range(1, doc.page_count):       # the cover is not an article page
         prev = style = None
+        chips = _chip_rects(doc[pidx], chip_fills)
+
+        def in_chip(span):
+            x, y = (span["bbox"][0] + span["bbox"][2]) / 2, (span["bbox"][1] + span["bbox"][3]) / 2
+            return any(r.x0 <= x <= r.x1 and r.y0 <= y <= r.y1 for r in chips)
+
         for block in pdftext.page_dict(doc[pidx])["blocks"]:
             for line in block.get("lines", []):
                 spans = [s for s in line["spans"] if s["text"].strip()]
                 styles = {(round(s["size"] * 2) / 2, f"#{s['color']:06x}",
                            bool(s.get("flags", 0) & 2) or "Italic" in s.get("font", ""))
-                          for s in spans}
+                          for s in spans if not in_chip(s)}
                 bold = all(s.get("flags", 0) & 16 or "Bold" in s.get("font", "")
-                           for s in spans)
+                           for s in spans if not in_chip(s))
+                y0, y1 = line["bbox"][1], line["bbox"][3]
+                text = "".join(f" {s['text']} " if in_chip(s) else s["text"]
+                               for s in spans)
+                if not styles:      # chip labels alone, beside their heading or not
+                    if prev and min(y1, prev[3]) - max(y0, prev[2]) > 0.5 * (y1 - y0):
+                        prev[4] = f"{prev[4].rstrip()} {text.strip()}"
+                    continue
                 number = re.match(r"(\d+(?:\.\d+)*)\.?\s+\S",
                                   "".join(s["text"] for s in spans).strip("\u200b "))
                 depth = number.group(1).count(".") + 2 if number else 2
@@ -360,8 +386,6 @@ def _printed_outline(doc, tiers) -> tuple[OutlineItem, ...]:
                 if tier is None:
                     prev = None
                     continue
-                y0, y1 = line["bbox"][1], line["bbox"][3]
-                text = "".join(s["text"] for s in spans)
                 if prev and tier is style and abs(y0 - prev[3]) < 0.5 * (y1 - y0):
                     prev[4] = f"{prev[4].rstrip()} {text}"
                     prev[3] = y1
@@ -385,9 +409,14 @@ def _toc_pages(manifest: Path) -> set[int]:
 def _contents(doc, annotations, toc_pages=()) -> tuple[tuple[int, str], ...]:
     """(destination page, title) of every contents-page entry: an internal
     link over 'Title …… 12', or on a contents page over 'Title 12' where 12
-    is the page it goes to."""
-    entries = []
+    is the page it goes to. An entry wrapped over two lines has a link over
+    each, and the page number on the second alone."""
+    entries, wrapped = [], None
     for a in annotations:
+        if (wrapped and a.page == wrapped.page and a.dest_page == wrapped.dest_page
+                and a.dest_y == wrapped.dest_y):
+            a = replace(a, anchor=f"{wrapped.anchor} {a.anchor}")
+        wrapped = a if a.page in toc_pages and not re.search(r"\s\d+$", a.anchor) else None
         m = re.fullmatch(r"(.+?)[\s.]*\.{4}[\s.]*\d+", a.anchor)
         if m and a.dest_page:
             entries.append((a.dest_page, m.group(1).strip()))
@@ -462,7 +491,7 @@ def _load_source_cached(path_text: str, source_hash: str) -> SourceModel:
         contents = ()
         if not outline:
             manifest = path.parent / "style-manifest.yaml"
-            outline = _printed_outline(doc, _heading_tiers(manifest))
+            outline = _printed_outline(doc, _heading_tiers(manifest), _chip_fills(manifest))
             contents = _contents(doc, annotations, _toc_pages(manifest))
     finally:
         doc.close()

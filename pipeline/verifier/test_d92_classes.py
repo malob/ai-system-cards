@@ -51,7 +51,7 @@ class HeadingTierTests(unittest.TestCase):
 
     def _tier(self, text, **kw):
         with mock.patch.object(assemble, "HEADING_TIERS", self.TIERS):
-            return assemble._heading_tier(_line(_span(text, 72, 100, **kw)))
+            return assemble._heading_tier(_line(_span(text, 72, 100, **kw)), {})
 
     def test_a_body_size_heading_needs_its_weight_and_its_number(self):
         self.assertIs(self.TIERS[1], self._tier("2.3.1.1 How it affects us", bold=True))

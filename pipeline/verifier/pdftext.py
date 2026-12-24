@@ -26,6 +26,7 @@ import pymupdf as fitz
 
 ZWSP = "\u200b"
 GAP_EM = 0.1
+HANG = 12       # pt from a list hyphen's left edge to its text; Google Docs hangs 18
 BULLETS = "●•◦▪‣○■□"
 _MARKER = re.compile(rf"[{BULLETS}-]|\d{{1,2}}[.)]|[a-z][.)]|(?:ii|iii|iv|vi{{1,3}}|ix|xi{{1,3}})[.)]")
 
@@ -43,16 +44,26 @@ def _union(boxes) -> tuple:
             max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
-def printed_line(line: dict) -> dict | None:
+def printed_line(line: dict, hanging: bool = False) -> dict | None:
     """A rawdict line with its run brackets removed and the spaces between
     runs restored; None when nothing visible is on it. A restored space takes
-    the width of its gap."""
+    the width of its gap. `hanging`: the next line on the page is this lone
+    hyphen's item text."""
     raw = [c for span in line["spans"] for c in span["chars"]]
     runs = [r for r in re.split(f"{ZWSP}+", "".join(c["c"] for c in raw)) if r.strip()]
     # a bullet glyph is a marker even on a line of its own; a lone '-' or
-    # number can be a table value, so it needs its item's text beside it
+    # number can be a table value, so it needs its item's text beside it. A
+    # hyphen typed before a bold run is a run of its own too, with no more than
+    # a space after it: a list hangs its text an indent away (claude-opus-4-7
+    # pp.65, 163)
     marker = (len(runs[0]) if runs and _MARKER.fullmatch(runs[0])
               and (len(runs) > 1 or runs[0] in BULLETS) else 0)
+    if marker and runs[0] == "-" and not hanging:
+        ink = [c for c in raw if c["c"] != ZWSP and not c["c"].isspace()]
+        if ink[1]["bbox"][0] - ink[0]["bbox"][0] < HANG:
+            marker = 0
+    elif hanging and runs == ["-"]:
+        marker = 1
     spans, prev = [], None      # prev: (char, its span, a bracket followed it)
     seen = 0
     for span in line["spans"]:
@@ -87,12 +98,20 @@ def printed_line(line: dict) -> dict | None:
     return {**line, "spans": spans, "bbox": _union([s["bbox"] for s in spans])}
 
 
+def _hangs(line: dict, after: dict | None) -> bool:
+    """`after` prints on the same line, a list's 18pt indent further right."""
+    return bool(after and abs(after["bbox"][1] - line["bbox"][1]) < 1
+                and abs(after["bbox"][0] - line["bbox"][0] - 18) < 1.5)
+
+
 def _printed(page) -> dict:
     raw = page.get_text("rawdict")
     blocks = []
     for block in raw["blocks"]:
         if block.get("type") == 0:
-            lines = [ln for ln in map(printed_line, block["lines"]) if ln]
+            rows = block["lines"]
+            lines = [ln for ln in (printed_line(l, _hangs(l, after))
+                                   for l, after in zip(rows, rows[1:] + [None])) if ln]
             if not lines:
                 continue
             block = {**block, "lines": lines, "bbox": _union([ln["bbox"] for ln in lines])}

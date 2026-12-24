@@ -629,6 +629,15 @@ function rehypeArticle(opts = {}) {
       return index + replacement.length; // continue after the figure
     });
 
+    // An image left inside a line of text is a glyph the PDF printed as a
+    // picture (an emoji, claude-opus-4-7 p.29): it keeps its place, at text size.
+    visit(tree, 'element', (node, index, parent) => {
+      if (node.tagName !== 'img' || parent?.tagName !== 'p') return;
+      const page = Number(/\/p(\d+)-\d+\.png$/.exec(String(node.properties.src))?.[1]);
+      node.properties.className = ['line-glyph'];
+      node.properties.alt = `Symbol on page ${page} of the PDF`;
+    });
+
     // Table captions are plain markdown paragraphs (e.g. *__[Table 2.2.1.A] …__*)
     // and otherwise render at body size — tag them so they match figcaptions.
     visit(tree, 'element', (node) => {

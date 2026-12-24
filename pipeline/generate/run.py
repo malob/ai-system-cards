@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 import assemble  # noqa: E402
 import cardcfg  # noqa: E402
 import cellstruct  # noqa: E402
+import columns  # noqa: E402
 import tagtree  # noqa: E402
 import norm  # noqa: E402
 import oracle  # noqa: E402
@@ -650,6 +651,17 @@ def stitch(blocks: list[dict]) -> list[dict]:
     page marker inline at the exact break point."""
     out = []
     for blk in blocks:
+        # the narrator's line at the end of a transcript the page break cut:
+        # its speech bubbles all stand on the page before, so the container
+        # alone looked like a turn of its own (claude-opus-4-7 p.42)
+        if (out and blk["type"] == "turn" and blk["page"] == out[-1]["page"] + 1
+                and out[-1]["type"] in ("turn", "commentary")
+                and blk.get("fill") in assemble.TRANSCRIPT_BOXES
+                and (blk.get("container") or (0, 999))[1] <= 120
+                and (out[-1].get("container") or (0, 0, 0, 0))[3] >= 670
+                and (out[-1]["type"] == "commentary" or out[-1].get("fill") in assemble.TURN_FILLS)
+                and not blk.get("code_lines") and not assemble._label_lead(blk["lines"][0])):
+            blk["type"] = "commentary"
         # adjacent-page table fragments merge into one logical table
         if (out and blk["type"] == "table_html" and out[-1]["type"] == "table_html"
                 and blk["page"] == out[-1].get("last_page", out[-1]["page"]) + 1):
@@ -884,6 +896,11 @@ def main():
     chips = manifest_chips()
     OUT.mkdir(exist_ok=True)
 
+    columned = columns.column_tables(pages, chips)
+
+    def tables_on(pno):
+        return tables.get_tables(pno, pages[pno - 1]) + columned.get(pno, [])
+
     # exclusive page→section assignment: v1 section ranges overlap by one page
     # at each boundary (…-036 / 036-…), so a page goes to the LAST section whose
     # start ≤ it (that's where its content belongs). Prevents duplicate markers.
@@ -944,7 +961,7 @@ def main():
         for pno in sel:
             pg, figs = _dedupe_figures(pages[pno - 1], figures_map.get(str(pno), []))
             pblocks = assemble.assemble_page(pno, pg, figs,
-                                             chips, tables.get_tables(pno, pages[pno - 1]),
+                                             chips, tables_on(pno),
                                              quote_carry=qcarry, quoted_list_x0=qlist,
                                              carry_tiers=ctiers)
             if pno == a and pno in shared:
@@ -959,7 +976,7 @@ def main():
                     start_midpage = True
             pblocks = split_tagged_paragraphs(pblocks)
             blocks += pblocks
-            if not pblocks:
+            if not pblocks and pno not in columned:
                 # a page the publisher left empty but for its number (gemini-4-
                 # hydrogen p.47) is still a page: it keeps its marker
                 blocks.append({"type": "page", "page": pno, "lines": []})
@@ -975,7 +992,7 @@ def main():
                 and owner.get(b) != name:
             pg, figs = _dedupe_figures(pages[b - 1], figures_map.get(str(b), []))
             pblocks = assemble.assemble_page(b, pg, figs,
-                                             chips, tables.get_tables(b, pages[b - 1]),
+                                             chips, tables_on(b),
                                              quote_carry=qcarry)
             pblocks = split_tagged_paragraphs(pblocks)
             i = heading_index(pblocks, firsts.get(ranges[si + 1][0], ""))

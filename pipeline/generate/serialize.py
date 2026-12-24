@@ -509,6 +509,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
             body = _render_body(blk, page, oracle_pages, chips, marker_if_new, emit_marker)
             if not body.strip():  # invisible-only lines: never emit a bare '> '
                 continue
+            body = blk.get("lead", "") + body
             if blk.get("in_item") is not None:
                 # a further paragraph of the list item above it
                 out.append(q + ("   " if q else "    ") * (blk["in_item"] + 1)
@@ -533,6 +534,7 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 last_lettered_indent = None
             else:
                 body = re.sub(r"^(\**)[●•◦▪‣○■□​‌ ]+", r"\1", body.lstrip("●•◦▪‣○■□​‌ "))
+                body = blk.get("lead", "") + body
                 # Word-style lone-'o' marker (p.104): regex, not lstrip — a
                 # char-set strip would eat the 'O' of the following word
                 raw0_o = blk["lines"][0]["text"] if blk.get("lines") else ""
@@ -727,6 +729,8 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                     if mo.group(2) is None and txt.startswith("**"):
                         return lead + "**" + rest, True
                     return lead + rest, True
+                # a list's hyphen marker likewise (claude-opus-4-7 p.163)
+                txt = re.sub(r"^\\?- +", "", txt)
                 return (indent + "- " + re.sub(r"^(\**)[●•◦▪‣○■□‌ ]+", r"\1",
                                                txt.lstrip("●•◦▪‣○■□‌ ")), False)
             body = _hyphen_join(_apply_marks(text, marks, escape_literals=True)).strip()
@@ -833,8 +837,12 @@ def serialize_blocks(blocks: list[dict], page_of_prev_block: int, oracle_pages, 
                 marker_if_new(blk["code_cont"]["page"])
                 emit_marker(False)
         elif t == "commentary":
-            text, marks = block_text_and_marks(blk, page, chips)
-            out.append(_hyphen_join(_apply_marks(text, marks, escape_literals=True)).strip() + "\n")
+            cuts = [0, *blk.get("breaks", []), len(blk["lines"])]
+            paras = []
+            for i0, i1 in zip(cuts, cuts[1:]):
+                text, marks = block_text_and_marks({**blk, "lines": blk["lines"][i0:i1]}, page, chips)
+                paras.append(_hyphen_join(_apply_marks(text, marks, escape_literals=True)).strip())
+            out.append("\n\n".join(p for p in paras if p) + "\n")
         elif t in ("example", "code"):
             text, marks = block_text_and_marks(blk, page, chips)
             if t == "example":
