@@ -314,7 +314,7 @@ def extract_page(page) -> dict:
                 entry["name"] = l.get("nameddest") or l.get("name") or ""
             links["goto"].append(entry)
 
-    pills, boxes, rules, fills, strokes = [], [], [], [], []
+    pills, boxes, rules, fills, strokes, checkboxes = [], [], [], [], [], []
     hrules, vrules = [], []
     for d in page.get_drawings():
         if d.get("fill") is None and d.get("color") is not None:
@@ -348,6 +348,10 @@ def extract_page(page) -> dict:
             # every non-white filled rect, unclassified: table CELL fills
             # (a narrow two-row label cell is neither box nor pill above)
             fills.append({"color": col, "bbox": [round(v, 1) for v in r]})
+        if 8 <= r.width <= 13 and abs(r.width - r.height) < 0.5 and len(d["items"]) == 12:
+            # a drawn checkbox: the outline of a small rounded square, which no
+            # character of the text stands for
+            checkboxes.append([round(v, 1) for v in r])
         is_box = (r.height >= 30 and r.width >= 100) or (r.height >= 12 and r.width >= 250)
         if is_box:
             # wide rect = container/bubble/panel (incl. single-line turn bubbles)
@@ -380,6 +384,8 @@ def extract_page(page) -> dict:
         "image_rects": [[round(v, 1) for v in r] for r in image_rects],
         "n_raster_images": len(set(map(tuple, [tuple(r) for r in image_rects]))),
     }
+    if checkboxes:
+        out["checkboxes"] = checkboxes
     if underlines:
         out["underlines"] = underlines
     tags = _tag_tables(page)
@@ -390,6 +396,28 @@ def extract_page(page) -> dict:
     if vrules:
         out["vrules"] = vrules
     return out
+
+
+def _boxes_in_place(ordered: list[list[dict]], boxes: list[dict]) -> list[list[dict]]:
+    """A browser paints some boxes after the text printed below them (claude-
+    opus-4-7 p.176: the page's first box comes last). The lines of a box as
+    wide as the text, drawn in one run, are read before the first line below
+    it. Nothing else moves: narrower boxes may be table cells."""
+    for b in boxes:
+        x0, y0, x1, y1 = b["bbox"]
+        if x1 - x0 < 300:
+            continue
+        held = [i for i, spans in enumerate(ordered)
+                if all(x0 - 2 <= s["bbox"][0] and s["bbox"][2] <= x1 + 2
+                       and y0 - 2 <= s["bbox"][1] and s["bbox"][3] <= y1 + 2 for s in spans)]
+        if not held or held != list(range(held[0], held[-1] + 1)):
+            continue
+        below = next((i for i in range(held[0])
+                      if min(s["bbox"][1] for s in ordered[i]) >= y1 - 2), None)
+        if below is not None:
+            ordered = (ordered[:below] + ordered[held[0]:held[-1] + 1]
+                       + ordered[below:held[0]] + ordered[held[-1] + 1:])
+    return ordered
 
 
 def page_body_text(p: dict) -> str:
@@ -419,6 +447,8 @@ def page_body_text(p: dict) -> str:
         return any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] for b in pills)
 
     ordered = [spans for _, spans in sorted(lines.items())]
+    if p.get("browser_print"):
+        ordered = _boxes_in_place(ordered, p.get("boxes", []))
     # a smart chip's label is DRAWN after the text it introduces but printed
     # to its left on the same row ('Weak ▾ Elicitation specific…', alignment-
     # risk-update-claude-mythos-preview pp.45-55): a pill-only line that

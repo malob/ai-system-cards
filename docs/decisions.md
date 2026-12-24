@@ -2996,3 +2996,42 @@ Tests: `test_d92_classes.py`. Experiment 35 has the sweep.
 Gate: 0 majors, no acceptances, L1 minor 29 (addresses in the blocklist boxes that the
 PDF links and the code block prints, as on Opus 4.8), T1 minor 4, L2 24/24, inventory 141
 pages / 81 figures, seams 0. Mutation 176 / 168 / 173 of 192.
+
+## D93 — Claude Opus 4.7 converted, the second Anthropic card printed from a browser (2026-12-24)
+
+Claude Opus 4.7 (232pp, cover April 16, 2026) is the twenty-third document, a Chrome print
+like Sonnet 5 (D92), with no other edition online to compare with. Knobs: the D92 ones and
+`cell_fit_breaks`. Nothing accepted; one source disposition (a stray footnote mark 60 on
+p.211, the class of Opus 4.8's p.226). Classes added, all in shared code:
+
+- **Reading order:** a browser paints a wide box after the text printed below it (p.176);
+  its lines are read where the box stands (oracle).
+- **Boxes side by side** (Transcript 4.2.A, pp.59–61: two answers) become one one-row
+  table, a cell per box, read across pages (`generate/columns.py`).
+- **`quote-box` fill role:** a tinted box of plain prose quoted whole (the survey forms,
+  pp.29–31) is a quotation. Drawn check boxes print '☐'; an emoji the browser prints as a
+  picture stays in its line, at text size (site class `line-glyph`; F3 accepts it only
+  inside a paragraph with text of its own, and only up to 96 pixels).
+- **Labels beside headings** (pills, pp.34–46) do not decide the heading's style, here and
+  in L2.
+- **Messages:** in one bubble only a label that names a speaker opens a new turn ('Sample
+  Profile:' does not, p.65); a bold title with no colon is not a speaker (p.94); an
+  unlabelled line carried over a page is narration (p.42).
+- **Hyphens:** a browser never hyphenates, so a hyphen or slash after a letter at a line
+  end is the author's ('evaluation-' | 'awareness', p.94); pdftext marks it. A lone hyphen
+  is a list marker only with its text an indent away (p.163, not p.65).
+- **Returns:** a sentence that ends with room for the next line's first word ends its
+  paragraph (pp.17, 195). Sonnet 5's p.25 gains the return its PDF prints: the only other
+  canon that moved. A quoted word at a page cut does not end one (pp.177–178).
+- **Tables:** a header row under a lead that spans it gets no lead of its own (pp.215,
+  217: 'Accuracy' and 'Gap to English' stood over the wrong columns with every gate
+  passing); a group label centred over a column keeps out of it (p.191); scores, '±' lines
+  and statements end their lines in a cell (pp.28, 184, 200).
+- **Code** takes back the indents the print leaves as offsets (pp.231–232).
+- **RF1** joins a page's opening lines to the previous note only below the separator
+  (p.211). The seam audit knows a table that writes its labels in lower case (p.166).
+
+Tests: `test_d93_classes.py`. Experiment 36 has the sweep, and the PDF's own slips.
+
+Gate: 0 majors, no acceptances, FN1 minor 1, T1 minor 18, TB2 minor 1, L2 42/42, inventory
+225 pages / 93 figures, seams 0. Mutation 186 / 178 / 180 of 200.

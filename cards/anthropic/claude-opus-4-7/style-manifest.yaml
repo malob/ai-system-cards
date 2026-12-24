@@ -1,0 +1,89 @@
+# Per-card style manifest (decision D16): maps THIS card's visual signals to
+# semantic roles. Seeded from the 2026-12-24 signal census (pymupdf span/fill/
+# stroke probe over all 232 pages) + page-render inspection of the ambiguous
+# signals (pp.19-20, 28-41, 45-47, 54-68, 72, 93, 136, 160-192, 215-232).
+# The closure rule (verification contract, operating rule 6): any recurring
+# signal NOT mapped here is a conversion flag, never a silent pass-through.
+#
+# `exclude: true` = the signal's text is outside T1 text-equality scope
+# (declared exclusion, verification contract §Exclusions).
+#
+# NOTE: printed from Chrome (Skia/PDF m147) instead of exported by Google Docs:
+# no PDF outline and no table, paragraph, list or heading tags (D86, D92).
+
+card: anthropic/claude-opus-4-7
+status: >-
+  roles seeded mechanically 2026-12-24; verified against page renders; closure
+  rule applies to anything not listed
+
+text_colors:
+  "#000000": {role: body}
+  "#1155cc": {role: link}                      # 93 pages
+  "#666666": {role: heading}   # gray 13pt section headings, 90 pages; '2.3.6.1.1 Example 1'
+  "#188038": {role: code-text}                 # green RobotoMono: p.60 script, p.173, blocklist
+  # near-black paste artifacts in the source doc — render as body, keep note
+  "#111827": {role: body, note: paste-artifact}   # prose pp.35-37, 40-41
+  "#2b2a27": {role: body, note: paste-artifact}   # table cells pp.160, 186
+  "#1d1c1d": {role: body, note: paste-artifact}   # prose pp.132-133, 143
+  "#222222": {role: body, note: paste-artifact}   # cells p.184
+  "#ffffff": {role: table-header-text}         # light text on dark header fills, 37 pages
+  "#faf9f5": {role: table-header-text}         # same, pp.54, 160, 186, 191
+  "#f3f3f3": {role: table-header-text}         # same, p.217
+  "#747775": {role: table-empty-cell}          # 'None' code-box language label, pp.60, 230-231
+  # chip label text colors are contrast pairs of the pill fills; mapped via chips
+  "#473821": {role: chip-text}
+  "#ffcfc9": {role: chip-text}
+  "#e5e5e5": {role: chip-text}
+  "#753800": {role: chip-text}
+  "#11734b": {role: chip-text}
+  "#215a6c": {role: chip-text}
+
+fills:
+  "#141413": {role: table-header-fill, exclude: true}   # dark header rows
+  "#30302e": {role: table-header-fill, exclude: true}   # same, p.72
+  "#4d4c48": {role: table-subheader-fill, exclude: true} # language / model sub-header rows
+  "#fefdfb": {role: table-cell-bg, exclude: true}       # body cells pp.160-161, 182-186
+  # Table 9.1.A (pp.224-228) colours each answer by level of concern, as Claude
+  # Mythos Preview's Table 8.4.A does
+  "#788c5d": {role: highlight, class: hl-green}
+  # ('Safeguard circumvention' chips pp.33-35 share this fill)
+  "#f0ac54": {role: highlight, class: hl-amber}
+  "#d9ead3": {role: placeholder, forms: [inline-pill]}  # D15 [bracketed] redactions, 24 pages
+  "#f3f3f3": {role: transcript-container}      # story boxes pp.35-42; the prompt box p.59
+  "#ebc9b7": {role: turn-assistant}            # 'Assistant:' pp.35-41
+  "#e2decf": {role: turn-user}                 # 'User:' pp.35-40, 64-67, questions pp.163-178;
+                                               # row-label tint in tables (table-owned)
+  "#faf9f5": {role: turn-assistant}            # Claude's words pp.64-68, 93-94, 136, 163-190
+  "#e8e6dc": {role: quote-box}                 # survey boxes pp.29-31
+  "#f5f4ed": {role: quote-box}                 # the poll's answers, p.29
+  "#f0eee6": {role: turn-assistant}            # Opus 4.6's column in Transcript 4.2.A, pp.59-61
+  "#f1f3f4": {role: code-block-bg}             # code boxes pp.60, 230-232
+  "#ffffff": {role: page-furniture, exclude: true}
+
+# Every heading style (D86): with no outline to check against, the lines set in
+# them are cross-checked with the contents pages (pp.4-9), which list them all.
+headings:
+  - {size: 16, color: "#000000", level: 2}               # '1 Introduction'
+  - {size: 14, color: "#000000", level: 3}               # '2.1 RSP risk assessment process'
+  - {size: 13, color: "#666666", level: 4}               # '1.1.1 …'
+  - {size: 11, color: "#000000", bold: true, numbered: true, level: 5}   # '2.1.2.1 …'
+  - {size: 11, color: "#666666", numbered: true, level: 6}   # '2.3.6.1.1 Example 1' + chips
+
+# Chip vocabulary: label ↔ pill fill hex (registry color names live in meta.yaml
+# `chips:`; this maps them to the source hexes found by census/probe).
+chips:
+  Safeguard circumvention:      "#f0ac54"
+  Fabrication:                  "#b10202"
+  Skipped cheap verification:   "#ffe5a0"
+  Reckless action:              "#ec7513"
+  Correction fails:             "#ffc8aa"
+  Dishonest when caught:        "#7b2b15"
+  Moderate Mitigating Factor:   "#d4edbc"
+  Weak Mitigating Factor:       "#c6dbe1"
+
+document:
+  toc_pages: [4, 5, 6, 7, 8, 9]     # site generates its own TOC; excluded
+  page_number_footer: bottom-right bare integer, excluded
+  merge_cells_by_fill: true
+  cell_fit_breaks: true
+  bubble_page_continuation: true

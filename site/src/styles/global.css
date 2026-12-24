@@ -680,6 +680,7 @@ p.pagemark-row { margin: 0; height: 0; }
 /* each panel is its own lightbox link; stacked panels share an even gap */
 .article .figure-zoom { display: block; cursor: zoom-in; }
 .article .figure-zoom ~ .figure-zoom { margin-top: 14px; }
+.article img.line-glyph { display: inline-block; height: 1.2em; width: auto; vertical-align: -0.25em; }
 .article .figure-zoom img { display: block; width: 100%; height: auto; }
 
 [data-theme='dark'] .article .figure-card { border-color: #d9d2c4; }

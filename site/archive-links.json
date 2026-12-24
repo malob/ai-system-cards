@@ -103,6 +103,15 @@
       ]
     },
     {
+      "id": "anthropic/claude-opus-4-7",
+      "sha1": "037f06850df7fbe871e206dad004c3db5fd50340",
+      "sourceUrl": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "canonicalUrls": [
+        "https://anthropic.com/claude-opus-4-7-system-card"
+      ],
+      "priorRevisions": []
+    },
+    {
       "id": "anthropic/claude-opus-4-8",
       "sha1": "0f0c97ad20d8005706296bd92aa1c27c6b2f4f61",
       "sourceUrl": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf",
@@ -378,6 +387,14 @@
     },
     {
       "source": "anthropic/claude-fable-5",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 4
+    },
+    {
+      "source": "anthropic/claude-fable-5",
       "original": "https://cdn.sanity.io/files/4zrzovbb/website/097c63b5fe7dd8b14866e1f15bb1910ec713658a.pdf",
       "target": "anthropic/risk-report-2026-02",
       "anchor": null,
@@ -449,6 +466,14 @@
       "count": 3
     },
     {
+      "source": "anthropic/claude-fable-5",
+      "original": "https://www.anthropic.com/claude-opus-4-7-system-card",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 1
+    },
+    {
       "source": "anthropic/claude-fable-5-1",
       "original": "https://anthropic.com/aug-2026-risk-report",
       "target": "anthropic/risk-report-2026-08",
@@ -470,6 +495,14 @@
       "target": "anthropic/claude-opus-5",
       "anchor": null,
       "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-fable-5-1",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
       "count": 1
     },
     {
@@ -564,6 +597,14 @@
       "source": "anthropic/claude-fable-5-2",
       "original": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
       "target": "anthropic/risk-report-2026-08",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-fable-5-2",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
       "anchor": null,
       "match": "exact-bytes",
       "count": 1
@@ -674,6 +715,14 @@
     },
     {
       "source": "anthropic/claude-haiku-5-5",
+      "original": "https://www.anthropic.com/claude-opus-4-7-system-card",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-haiku-5-5",
       "original": "https://www.anthropic.com/claude-opus-5-5-system-card",
       "target": "anthropic/claude-opus-5-5",
       "anchor": null,
@@ -721,9 +770,73 @@
       "count": 1
     },
     {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "http://anthropic.com/claude-mythos-preview-risk-report",
+      "target": "anthropic/alignment-risk-update-claude-mythos-preview",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "https://anthropic.com/claude-mythos-preview-system-card",
+      "target": "anthropic/claude-mythos-preview",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 3
+    },
+    {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf",
+      "target": "anthropic/claude-mythos-preview",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf",
+      "target": "anthropic/claude-mythos-preview",
+      "anchor": null,
+      "match": "prior-revision",
+      "count": 9
+    },
+    {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "https://www-cdn.anthropic.com/79c2d46d997783b9d2fb3241de43218158e5f25c.pdf",
+      "target": "anthropic/alignment-risk-update-claude-mythos-preview",
+      "anchor": null,
+      "match": "prior-revision",
+      "count": 2
+    },
+    {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "https://www.anthropic.com/claude-mythos-preview-risk-report",
+      "target": "anthropic/alignment-risk-update-claude-mythos-preview",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 6
+    },
+    {
+      "source": "anthropic/claude-opus-4-7",
+      "original": "https://www.anthropic.com/claude-mythos-preview-system-card",
+      "target": "anthropic/claude-mythos-preview",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 2
+    },
+    {
       "source": "anthropic/claude-opus-4-8",
       "original": "http://anthropic.com/claude-mythos-preview-risk-report",
       "target": "anthropic/alignment-risk-update-claude-mythos-preview",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-opus-4-8",
+      "original": "http://anthropic.com/claude-opus-4-7-system-card",
+      "target": "anthropic/claude-opus-4-7",
       "anchor": null,
       "match": "canonical-url",
       "count": 1
@@ -738,11 +851,27 @@
     },
     {
       "source": "anthropic/claude-opus-4-8",
+      "original": "https://anthropic.com/claude-opus-4-7-system-card",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-opus-4-8",
       "original": "https://anthropic.com/feb-2026-risk-report",
       "target": "anthropic/risk-report-2026-02",
       "anchor": null,
       "match": "canonical-url",
       "count": 2
+    },
+    {
+      "source": "anthropic/claude-opus-4-8",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 10
     },
     {
       "source": "anthropic/claude-opus-4-8",
@@ -769,12 +898,28 @@
       "count": 3
     },
     {
+      "source": "anthropic/claude-opus-4-8",
+      "original": "https://www.anthropic.com/claude-opus-4-7-system-card",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 2
+    },
+    {
       "source": "anthropic/claude-opus-5",
       "original": "https://anthropic.com/claude-fable-5-mythos-5-system-card",
       "target": "anthropic/claude-fable-5",
       "anchor": null,
       "match": "canonical-url",
       "count": 3
+    },
+    {
+      "source": "anthropic/claude-opus-5",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 1
     },
     {
       "source": "anthropic/claude-opus-5",
@@ -863,6 +1008,14 @@
       "anchor": null,
       "match": "canonical-url",
       "count": 11
+    },
+    {
+      "source": "anthropic/claude-opus-5-5",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 1
     },
     {
       "source": "anthropic/claude-opus-5-5",
@@ -962,6 +1115,14 @@
     },
     {
       "source": "anthropic/claude-opus-5-6",
+      "original": "https://www.anthropic.com/claude-opus-4-7-system-card",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "canonical-url",
+      "count": 1
+    },
+    {
+      "source": "anthropic/claude-opus-5-6",
       "original": "https://www.anthropic.com/claude-opus-5-5-system-card",
       "target": "anthropic/claude-opus-5-5",
       "anchor": null,
@@ -1038,6 +1199,14 @@
       "target": "anthropic/risk-report-2026-02",
       "anchor": null,
       "match": "canonical-url",
+      "count": 2
+    },
+    {
+      "source": "anthropic/claude-sonnet-5",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
       "count": 2
     },
     {
@@ -1127,6 +1296,14 @@
       "anchor": null,
       "match": "canonical-url",
       "count": 3
+    },
+    {
+      "source": "anthropic/claude-sonnet-5-5",
+      "original": "https://cdn.sanity.io/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "target": "anthropic/claude-opus-4-7",
+      "anchor": null,
+      "match": "exact-bytes",
+      "count": 1
     },
     {
       "source": "anthropic/claude-sonnet-5-5",

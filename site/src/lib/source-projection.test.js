@@ -318,6 +318,30 @@ test('only canonical final DOM nodes satisfy page and figure expectations', () =
   assert.ok(result.findings.some(({ kind }) => kind === 'noncanonical-rendered-figure'));
 });
 
+test('a glyph image inside a line of text satisfies its figure, and nothing else like it does', () => {
+  const src = `${ASSET_BASE}/figures/p002-1.png`;
+  const glyph = (size = 41, cls = 'line-glyph') => (
+    `<img src="${src}" alt="Symbol on page 2 of the PDF" loading="lazy" decoding="async"`
+    + ` width="${size}" height="${size}" class="${cls}">`);
+  const audit = (body, size = 41) => {
+    const source = authority();
+    source.sourceFigures = source.sourceFigures.map((f) => (
+      f.filename === 'p002-1.png' ? { ...f, width: size, height: size } : f));
+    return auditSourceProjectionPageHtml(
+      cleanHtml().replace(figure('p002-1.png'), body), source, { assetBase: ASSET_BASE });
+  };
+  assert.deepEqual(audit(`<p>${glyph()} — 1x (no uplift)</p>`).findings, []);
+  // a chart keeps its figure, whatever stands beside it
+  assert.notDeepEqual(audit(`<p>${glyph(400)} — a chart</p>`, 400).findings, []);
+  for (const body of [
+    `<p>${glyph()}</p>`,                         // no line of text around it
+    `<p>${glyph(40)} — 1x</p>`,                  // not the source's size
+    `<p>${glyph(41, 'other')} — 1x</p>`,
+    `<div>${glyph()} — 1x</div>`,
+    `<p hidden>${glyph()} — 1x</p>`,
+  ]) assert.notDeepEqual(audit(body).findings, [], body);
+});
+
 test('SVG namespace, hidden ancestors, responsive overrides, and path variants never satisfy', () => {
   const svgMarker = `<svg>${pagemark(2)}</svg>`;
   const svgHtml = cleanHtml().replace(pagemark(2), svgMarker);

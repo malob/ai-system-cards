@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "observer_schema_version": 1,
+  "pymupdf_version": "1.28.2",
+  "source_sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",
+  "excluded_references": [
+    {
+      "source_id": "p211:ref60@334.6,280.1",
+      "reason": "Source text artifact: the PDF prints a plain superscript 60 after the 'GDPval gold database' link, but note 60 is cited and set on the page before, for MCP-Atlas; canonical output preserves it as plain <sup>60</sup>, not a footnote link."
+    }
+  ],
+  "excluded_definitions": []
+}

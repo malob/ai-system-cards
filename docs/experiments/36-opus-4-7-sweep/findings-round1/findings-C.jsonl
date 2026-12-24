@@ -1,0 +1,45 @@
+{"page": 98, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own typo: 'We present the first the same code behaviors evaluation suite'", "evidence": "page render p-098, last paragraph; md matches", "verdict": "source-faithful"}]}
+{"page": 99, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF's own wording slip: caption calls the model 'Claude Opus 4.7 Preview' ('Claude Opus 4.7 Preview matches or improves on nearly all metrics')", "evidence": "page render p-099; md matches", "verdict": "source-faithful"}]}
+{"page": 100, "status": "clean"}
+{"page": 101, "status": "clean"}
+{"page": 102, "status": "clean"}
+{"page": 103, "status": "clean"}
+{"page": 104, "status": "clean"}
+{"page": 105, "status": "clean"}
+{"page": 106, "status": "clean"}
+{"page": 107, "status": "clean"}
+{"page": 108, "status": "clean"}
+{"page": 109, "status": "clean"}
+{"page": 110, "status": "clean"}
+{"page": 111, "status": "clean"}
+{"page": 112, "status": "clean"}
+{"page": 113, "status": "clean"}
+{"page": 114, "status": "clean"}
+{"page": 115, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF omits the final period: '3% for Opus 4.6 and 4% for Sonnet 4.6' ends the bullet with no full stop", "evidence": "render p-115; md matches", "verdict": "source-faithful"}]}
+{"page": 116, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "PDF omits a comma: 'compared to 80% for Opus 4.6 74% for Mythos Preview, and 68% for Sonnet 4.6'", "evidence": "render p-116; md matches", "verdict": "source-faithful"}]}
+{"page": 117, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own word slip: 'Claude Opus 4.7 seems highly attenuated to failures in the synthetic backend' (attuned)", "evidence": "render p-117; md matches", "verdict": "source-faithful"}]}
+{"page": 118, "status": "clean"}
+{"page": 119, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF omits the full stop after the bold caption lead: '...based on Claude Code transcripts Each bar shows'", "evidence": "render p-119; md matches", "verdict": "source-faithful"}]}
+{"page": 120, "status": "clean"}
+{"page": 121, "status": "clean"}
+{"page": 122, "status": "clean"}
+{"page": 123, "status": "clean"}
+{"page": 124, "status": "clean"}
+{"page": 125, "status": "clean"}
+{"page": 126, "status": "clean"}
+{"page": 127, "status": "clean"}
+{"page": 128, "status": "flagged", "findings": [{"severity": "minor", "construct": "footnote", "desc": "PDF's fn 25 dates the MASK paper 2026 ('Ren, R., et al. (2026) The MASK Benchmark') while citing arXiv:2503.03750, a March 2025 number", "evidence": "render p-128; md matches", "verdict": "source-faithful"}]}
+{"page": 129, "status": "clean"}
+{"page": 130, "status": "clean"}
+{"page": 131, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF caption says 'Shown with 95% CI.' but the chart in the PDF has no error bars", "evidence": "render p-131 and assets/figures/p131-1.png; caption and image match the PDF", "verdict": "source-faithful"}]}
+{"page": 132, "status": "clean"}
+{"page": 133, "status": "clean"}
+{"page": 134, "status": "clean"}
+{"page": 135, "status": "clean"}
+{"page": 136, "status": "clean"}
+{"page": 137, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "PDF's own stale section numbers: link texts read '6.4.3.3', '6.4.3.1', '6.4.3.2', '6.4.3.4' but the sections they open are printed 6.4.2.3, 6.4.2.1, 6.4.2.2, 6.4.2.4; targets are correct here", "evidence": "render p-137; PDF GoTo pages 139/137/139/141; served hrefs #6423, #6421, #6422, #6424", "verdict": "source-faithful"}]}
+{"page": 138, "status": "clean"}
+{"page": 139, "status": "clean"}
+{"page": 140, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF's own typo: 'computing modolo 100' (modulo)", "evidence": "crop p140-72x490.png; md matches", "verdict": "source-faithful"}]}
+{"page": 141, "status": "clean"}
+{"page": 142, "status": "clean"}

@@ -184,6 +184,12 @@ def get_tables(page_no: int, oracle_page: dict | None = None) -> list[dict]:
         # ('More below .', p.115; 'actors , but', p.12 — six instances,
         # owner-flagged). Only after a LINK close, where the artifact lives.
         html = re.sub(r"(</a>(?:</[a-z]+>)*)\s+([,.;:)])", r"\1\2", html)
+        # likewise an opening parenthesis set in its own run, when no run of
+        # the table prints a space after one ('( 44% of interviews)',
+        # claude-opus-4-7 p.225)
+        if oracle_page is not None and not any(
+                "( " in s["text"] for s in _table_spans(oracle_page, t["bbox"])):
+            html = re.sub(r"\( (?=(?:<[bi]>)*\w)", "(", html)
         # a footnote superscript trailing a bold label sits OUTSIDE the bold
         # run only when the PDF sets it at regular weight (round 3 read that
         # as the rule; the regression sweep found the exceptions)
@@ -264,6 +270,10 @@ def _add_drawn_boxes(entries: list, oracle_page: dict) -> list:
             continue
         x0, x1, y0, y1 = left[0], side[0][0], left[1], left[3]
         if any(e["bbox"][1] < y1 and y0 < e["bbox"][3] for e in out):
+            continue
+        # a speech bubble with a border is speech (claude-opus-4-7 p.186)
+        if any(b["color"] in SPEECH_FILLS and abs(b["bbox"][1] - y0) <= 3
+               and abs(b["bbox"][3] - y1) <= 3 for b in oracle_page.get("boxes", [])):
             continue
         ys = sorted({r[1] for r in oracle_page.get("hrules", [])
                      if r[0] <= x0 + 2 and r[2] >= x1 - 2 and y0 - 2 <= r[1] <= y1 + 2})
@@ -554,6 +564,18 @@ def _highlight_fills() -> dict:
 
 
 HIGHLIGHT_FILLS = _highlight_fills()
+
+
+def _speech_fills() -> set:
+    """Fill hexes of the manifest's speech and transcript boxes."""
+    try:
+        mtext = (cardcfg.CARD / "style-manifest.yaml").read_text()
+    except OSError:
+        return set()
+    return set(re.findall(r'^  "(#[0-9a-f]{6})":\s*\{\s*role:\s*(?:turn-|transcript-)', mtext, re.M))
+
+
+SPEECH_FILLS = _speech_fills()
 
 
 def _chip_fills() -> set:
@@ -1081,8 +1103,14 @@ def _header_blobs(hdr_spans: list) -> list:
     cols: dict = {}
     for s in hdr_spans:
         x0, cx = s["bbox"][0], (s["bbox"][0] + s["bbox"][2]) / 2
-        k = next((k for k in cols if abs(k[0] - x0) <= 3 or abs(k[1] - cx) <= 3),
+        k = next((k for k in cols if len(k) == 2
+                  and (abs(k[0] - x0) <= 3 or abs(k[1] - cx) <= 3)),
                  (x0, cx))
+        cols.setdefault(k, []).append(s)
+        # and by the left edge alone: a group label centred over the column's
+        # first line would take that line from its cell ('Other models' over
+        # 'GPT-5.4' | 'Pro', claude-opus-4-7 p.191)
+        k = next((k for k in cols if len(k) == 1 and abs(k[0] - x0) <= 3), (x0,))
         cols.setdefault(k, []).append(s)
     blobs = []
     for mem in cols.values():
@@ -1098,7 +1126,9 @@ def _table_spans(oracle_page, bbox):
         sb = s["bbox"]
         if (bbox[0] - 3 <= sb[0] and sb[2] <= bbox[2] + 3
                 and bbox[1] - 3 <= sb[1] and sb[3] <= bbox[3] + 3):
-            yield s
+            # a cell's line end needs no mark of whose its hyphen is (pdftext)
+            yield ({**s, "text": s["text"][:-1]}
+                   if s["text"].endswith(("-\u200b", "/\u200b")) and len(s["text"]) > 2 else s)
 
 
 def _split_cells(row: str) -> list[str]:
@@ -3453,7 +3483,7 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
         rights = [x for x in ruled if x >= cell_x2 - 1]
         if lefts and rights:
             limit = min(limit, min(rights) - min(8, cell_x0 - max(lefts)))
-        breaks = {}
+        breaks, wraps = {}, []
         for k in range(1, len(srcs)):
             a, b = srcs[k - 1], srcs[k]
             if a is b:
@@ -3481,6 +3511,22 @@ def _cell_blank_lines(html: str, bbox: list, oracle_page: dict) -> str:
             fits = bool(word) and a["bbox"][2] + 0.25 * line_h + w <= limit
             if is_lead or fits:
                 breaks[k - 1] = "<br>"
+            else:
+                wraps.append((k, a["text"], b["text"]))
+        if (CELL_FIT_BREAKS and oracle_page.get("browser_print")
+                and not re.search(r"<li>|[●•◦▪‣○■□]", c)):
+            # no tags say which line ends were typed. An entry and its score
+            # ('sadness+0.16' | …) or a margin of error under its number is
+            # one line each; and in a cell with one proven return, a line that
+            # ends a statement ends its line ('200x = 8 h eq.' | '300x = …',
+            # claude-opus-4-7 pp.28, 184, 200)
+            from cellstruct import _SCORED, _separate
+            typed = "<br>" in breaks.values()
+            for k, before, after in wraps:
+                before, after = (_INVISIBLE.sub("", x).strip() for x in (before, after))
+                if (_SCORED.search(before) and not re.search(r"\w-[\d.]+$", before) or after.startswith("±")
+                        or typed and _separate(before, after, False)):
+                    breaks[k - 1] = "<br>"
         # ITALIC runs (D42's in-cell italics live in restyle's segmentation,
         # which these tall/bulleted cells defeat — Table 3.10.A 'double the
         # rate of progress…', owner-flagged): the same char→span map knows
@@ -4143,8 +4189,14 @@ def _fix_wrapped_header_cells(html: str, bbox: list, oracle_page: dict) -> str:
         return html
     full = logical_cols(re.findall(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", rows[0], re.S))
     out = html
-    for r in rows:
+    for ri, r in enumerate(rows):
         tags = re.findall(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", r, re.S)
+        # a row under a lead cell that spans down to it has no lead of its own
+        # to restore ('Accuracy' | 'Gap to English' under 'Evaluation',
+        # claude-opus-4-7 p.215)
+        if any(int(m.group(1)) > ri - k for k, above in enumerate(rows[:ri])
+               if (m := re.match(r'<tr><t[hd][^>]*rowspan="(\d+)"', above))):
+            continue
         # colspan rows are header-ish and always eligible; colspan-free
         # rows only when logically NARROWER than the table — full-width
         # data rows must never gain a spurious lead cell (the 0->35

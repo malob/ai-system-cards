@@ -686,8 +686,33 @@ function figureNameIsSourced(alt, name, ancestors) {
   return words.length >= Math.min(8, caption.length) && caption.startsWith(words);
 }
 
+// A glyph the PDF printed as a picture stands inside its line of text: a small
+// image in a paragraph with words of its own (claude-opus-4-7 p.29).
+const GLYPH_MAX_PIXELS = 96;
+
+function canonicalLineGlyph(node, name, src, ancestors, sourceFigure) {
+  const attrs = attrsOf(node);
+  const line = ancestors.at(-1);
+  const sizes = [attrs.width, attrs.height];
+  return exactAttributeNames(node, ['alt', 'class', 'decoding', 'height', 'loading', 'src', 'width'])
+    && attrs.src === src
+    && attrs.alt === `Symbol on page ${Number(/^p(\d+)-/.exec(name)?.[1])} of the PDF`
+    && attrs.loading === 'lazy'
+    && attrs.decoding === 'async'
+    && sizes.every((size) => /^\d+$/.test(size ?? '') && size >= 1 && size <= GLYPH_MAX_PIXELS)
+    && (sourceFigure?.width === undefined || Number(attrs.width) === sourceFigure.width)
+    && (sourceFigure?.height === undefined || Number(attrs.height) === sourceFigure.height)
+    && isHtmlElement(node)
+    && isHtmlElement(line)
+    && line.tagName === 'p'
+    && hasDirectVisibleText(line);
+}
+
 function canonicalFigureImage(node, name, assetBase, ancestors, sourceFigure) {
   if (!name || !FIGURE_NAME.test(name) || isHidden(node, ancestors)) return false;
+  if (attrsOf(node).class === 'line-glyph') {
+    return canonicalLineGlyph(node, name, `${assetBase}/figures/${name}`, ancestors, sourceFigure);
+  }
   const attrs = attrsOf(node);
   const src = `${assetBase}/figures/${name}`;
   if (

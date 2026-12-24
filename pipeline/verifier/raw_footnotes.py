@@ -239,7 +239,7 @@ def _canonical_plain(text: str) -> str:
     text = _mask_comments(text)
     text = re.sub(r"\[([^\]]+)\]\((?:https?://)?[^)]+\)", r"\1", text)
     text = re.sub(r"<(https?://[^>\s]+)>", r"\1", text)
-    text = re.sub(r"</?(?:pre|code)\b[^>]*>", "", text, flags=re.I)
+    text = re.sub(r"</?(?:pre|code|b|i)\b[^>]*>", "", text, flags=re.I)
     # a line break inside a note (gemini-4-argon fn 11's TAC list) is
     # layout, not a printed glyph
     text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
@@ -779,12 +779,15 @@ def _observe_cached(source_path: str, expected_sha256: str) -> RawObservation:
             open_definition = None
             continue
 
-        # Lines before the first marker are the previous page's continued tail.
+        # Lines before the first marker are the previous page's continued tail,
+        # if the footnote separator, where the page draws one, stands above
+        # them (claude-opus-4-7 p.211: a figure's caption ends just over it).
         first_marker = marker_offsets[0]
-        if first_marker and open_definition and open_definition[1] == page_number - 1:
+        continuation_lines = [line for line in region_lines[:first_marker]
+                              if separator_y is None or line.bbox[1] > separator_y]
+        if continuation_lines and open_definition and open_definition[1] == page_number - 1:
             definition_index, _ = open_definition
             previous = definitions[definition_index]
-            continuation_lines = region_lines[:first_marker]
             definitions[definition_index] = RawDefinition(
                 previous.number,
                 previous.marker_page,
