@@ -2959,3 +2959,36 @@ Tests: `test_d91_classes.py`.
 Gate: 0 majors, no acceptances, L1 minor 3 (links the PDF leaves broken, pp.86 and 150),
 T1 minor 13, L2 38/38, inventory 238 pages / 108 figures, seams 0. Mutation 182 / 174 /
 175 of 192.
+
+## D92 — Claude Sonnet 5 converted, the first Anthropic card printed from a browser; mistakes in a PDF are published as printed (2026-12-24)
+
+**Owner rule:** mistakes the PDF itself prints (typos, wrong numbers) are published as
+printed without asking ("that's not for us to fix"). They are listed in the card's sweep
+README and mentioned when the card goes live. This narrows D88's third rule: only a
+judgment call about our conversion goes to the owner.
+
+Claude Sonnet 5 (146pp, cover June 30, 2026, changelog July 10) is the twenty-second
+document: a Chrome print of the Google Doc, so no outline and no table tags (the D86
+path). Knobs: `headings:` tiers, `merge_cells_by_fill`. Nothing accepted, no source
+disposition. No other card's sections moved.
+
+- **Heading tiers** take `bold: true` and `numbered: true` (a heading in body type,
+  '2.3.1.1 …') and `level: number` (one style at two depths; the printed section number
+  tells which). L2 reads the same tiers from the PDF. Its contents check also accepts
+  entries without dot leaders, on the declared `toc_pages`, when the number is the page
+  the link opens.
+- **Scrambled rows:** where docling read a body row's words into the wrong cells (p.42), the
+  row takes the cells of the drawn grid, if it holds exactly the same characters and
+  empties no cell. The gates had passed the scrambled row.
+- **Score tiers in a cell:** a return to full size after a small-type line starts a new
+  entry ('84.7' '(single agent)' | '86.6', p.115).
+- **Captions:** a line in the size the line above ends in continues the caption (p.121).
+- **Figures** are saved with PyMuPDF's pixels always, not only for JPEGs: poppler reads an
+  ICC-profiled strip differently (p.81).
+- **Earlier prints declared** (D80): Mythos Preview's first print and April 8 revision, Opus
+  4.8's first print and June 3 revision, Sonnet 5's first print. 35 links in ten
+  documents now open the archive's pages. When a card is added, check `inventory.md`'s
+  unresolved prints for earlier editions of it: the live check cannot tell what document
+  an unknown print is.
+
+Tests: `test_d92_classes.py`. Experiment 35 has the sweep.

@@ -1,0 +1,77 @@
+{
+ "1338": {
+  "labels": 141,
+  "labelOverlaps": [],
+  "sidenotes": 0,
+  "snOverlaps": [],
+  "snLabel": [],
+  "snBody": [],
+  "hScroll": false,
+  "docWidth": 1338,
+  "viewport": 1338,
+  "wide": [],
+  "images": 81,
+  "broken": [],
+  "companions": 30,
+  "compProblems": [],
+  "unfocusable": [],
+  "citation": "http://localhost:4399/ai-system-cards/anthropic/claude-opus-4-8/#p-78",
+  "landing": {
+   "href": "http://localhost:4399/ai-system-cards/anthropic/claude-opus-4-8/#p-78",
+   "top": 68,
+   "mastheadBottom": 51,
+   "viewport": 1000,
+   "ok": true
+  }
+ },
+ "1680": {
+  "labels": 141,
+  "labelOverlaps": [],
+  "sidenotes": 36,
+  "snOverlaps": [],
+  "snLabel": [],
+  "snBody": [],
+  "hScroll": false,
+  "docWidth": 1680,
+  "viewport": 1680,
+  "wide": [],
+  "images": 81,
+  "broken": [],
+  "companions": 30,
+  "compProblems": [],
+  "unfocusable": [],
+  "citation": "http://localhost:4399/ai-system-cards/anthropic/claude-opus-4-8/#p-78",
+  "landing": {
+   "href": "http://localhost:4399/ai-system-cards/anthropic/claude-opus-4-8/#p-78",
+   "top": 68,
+   "mastheadBottom": 51,
+   "viewport": 1000,
+   "ok": true
+  }
+ },
+ "375": {
+  "labels": 0,
+  "labelOverlaps": [],
+  "sidenotes": 0,
+  "snOverlaps": [],
+  "snLabel": [],
+  "snBody": [],
+  "hScroll": false,
+  "docWidth": 375,
+  "viewport": 375,
+  "wide": [],
+  "images": 81,
+  "broken": [],
+  "companions": 30,
+  "compProblems": [],
+  "unfocusable": [],
+  "citation": "http://localhost:4399/ai-system-cards/anthropic/claude-opus-4-8/#p-78",
+  "landing": {
+   "href": "http://localhost:4399/ai-system-cards/anthropic/claude-opus-4-8/#p-78",
+   "top": 64,
+   "mastheadBottom": 47,
+   "viewport": 1000,
+   "ok": true
+  }
+ }
+}

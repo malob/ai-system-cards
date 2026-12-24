@@ -1,0 +1,27 @@
+{"page": 120, "status": "flagged", "findings": [{"severity": "minor", "construct": "heading", "desc": "PDF spells the benchmark two ways: heading '8.7 ArxivMath' vs body and footnote 22 'ArXivMath'; carried over exactly", "evidence": "p-120.png vs slice", "verdict": "source-faithful"}]}
+{"page": 121, "status": "flagged", "findings": [{"severity": "major", "construct": "caption", "desc": "Figure 8.7.A caption is cut after its first line: the :::caption block ends at '...Claude Opus 4.8 and Claude Sonnet 5 were' and the rest ('evaluated internally with extended thinking; Claude Fable 5, GPT-5.5, and Gemini 3.5 Flash scores are from the MathArena leaderboard.') becomes a separate body paragraph. In the PDF all three lines are one caption (this caption is set larger than its siblings)", "evidence": "p-121.png vs served.html: <div class=\"caption\"><p class=\"tablecap\">...Claude Sonnet 5 were</p></div> then <p>evaluated internally...</p>", "verdict": "confirmed"}]}
+{"page": 122, "status": "flagged", "findings": [{"severity": "minor", "construct": "figure", "desc": "PDF's own numbers differ between HLE figures: Figure 8.9.1.A (p.122, with tools) shows Claude Mythos 5 64.5% and Claude Opus 4.8 57.9%; Figure 8.9.1.B (p.123, max effort) shows 64.7% and 58.0% (Sonnet 5 57.4% and Sonnet 4.6 46.8% agree). Inside chart images, carried over as is", "evidence": "p-122.png vs p-123.png", "verdict": "source-faithful"}]}
+{"page": 123, "status": "clean"}
+{"page": 124, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "the final full stop of the Figure 8.9.2.A caption is bold in the PDF, regular here; invisible to a reader in practice", "evidence": "p-124.png, PDF span '.' separate bold run", "verdict": "confirmed"}]}
+{"page": 125, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF wording slips kept exactly: 'which scores a 66.9% without tools and a 78.6% with tools'", "evidence": "p-125.png", "verdict": "source-faithful"}]}
+{"page": 126, "status": "clean"}
+{"page": 127, "status": "clean"}
+{"page": 128, "status": "clean"}
+{"page": 129, "status": "clean"}
+{"page": 130, "status": "clean"}
+{"page": 131, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF contradicts itself: body says 'Scores are exact-match (mean of five trials)' while the Figure 8.11.1.A caption says Claude Sonnet 4.6 and Claude Opus 4.8 are 'a single trial'", "evidence": "p-131.png", "verdict": "source-faithful"}]}
+{"page": 132, "status": "flagged", "findings": [{"severity": "minor", "construct": "heading", "desc": "PDF heading '8.11.2 Real-World Finance V2' (capital V) vs 'v2' in body and Figure 8.11.2.A caption; also 'Elo' (p.132) vs 'ELO' (pp.133, 134, 137)", "evidence": "p-132.png, p-133.png", "verdict": "source-faithful"}]}
+{"page": 133, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF caption names 'Mythos' among the anchored models, but Figure 8.11.2.A plots no Mythos model (Sonnet 4.6, Opus 4.7, Opus 4.8, Fable 5, Sonnet 5)", "evidence": "p-133.png", "verdict": "source-faithful"}]}
+{"page": 134, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF drops an 'and': 'preserves LAB’s task content, rubric criteria, all-pass scoring, default judge model (Sonnet 4.6), with a reduced toolset'", "evidence": "p-134.png", "verdict": "source-faithful"}]}
+{"page": 135, "status": "clean"}
+{"page": 136, "status": "clean"}
+{"page": 137, "status": "clean"}
+{"page": 138, "status": "clean"}
+{"page": 139, "status": "clean"}
+{"page": 140, "status": "clean"}
+{"page": 141, "status": "clean"}
+{"page": 142, "status": "clean"}
+{"page": 143, "status": "clean"}
+{"page": 144, "status": "clean"}
+{"page": 145, "status": "clean"}
+{"page": 146, "status": "clean"}

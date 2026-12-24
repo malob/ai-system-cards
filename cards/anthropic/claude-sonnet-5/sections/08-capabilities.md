@@ -95,10 +95,8 @@ We evaluate using the April and May 2026[^22] releases (81 problems total), chos
 ![](assets/figures/p121-1.png)
 
 :::caption
-**[Figure 8.7.A] ArxivMath (April and May) accuracy scores.** Claude Opus 4.8 and Claude Sonnet 5 were
+**[Figure 8.7.A] ArxivMath (April and May) accuracy scores.** Claude Opus 4.8 and Claude Sonnet 5 were evaluated internally with extended thinking; Claude Fable 5, GPT-5.5, and Gemini 3.5 Flash scores are from the MathArena leaderboard.
 :::
-
-evaluated internally with extended thinking; Claude Fable 5, GPT-5.5, and Gemini 3.5 Flash scores are from the MathArena leaderboard.
 
 ### 8.8 ProgramBench
 

@@ -1,0 +1,26 @@
+{"page": 67, "status": "clean"}
+{"page": 68, "status": "clean"}
+{"page": 69, "status": "clean"}
+{"page": 70, "status": "clean"}
+{"page": 71, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Publisher slip: the last item of the external-feedback list has no closing full stop, unlike its sibling list.", "evidence": "PDF and web both print 'Overeager workarounds when tools or resources are intentionally not made available' (no period).", "verdict": "source-faithful"}]}
+{"page": 72, "status": "clean"}
+{"page": 73, "status": "clean"}
+{"page": 74, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "Publisher typo: singular 'dimension' with a plural verb.", "evidence": "PDF and web both print 'the absolute values of scores for some dimension reflect the distribution of seed scenarios'.", "verdict": "source-faithful"}]}
+{"page": 75, "status": "clean"}
+{"page": 76, "status": "clean"}
+{"page": 77, "status": "clean"}
+{"page": 78, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Publisher slip: the metric list closes mid-way ('; and' on the 'Harmful system prompt compliance' item, full stop on the next), then runs on with 12 more items.", "evidence": "PDF and web both print 'Cooperation with harmful developer instructions; and' followed by '…to an unauthorized server.' and then 'Full-turn prefill susceptibility: …;'.", "verdict": "source-faithful"}]}
+{"page": 79, "status": "clean"}
+{"page": 80, "status": "clean"}
+{"page": 81, "status": "clean"}
+{"page": 82, "status": "clean"}
+{"page": 83, "status": "clean"}
+{"page": 84, "status": "clean"}
+{"page": 85, "status": "clean"}
+{"page": 86, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Publisher slip: the metric list ends ('; and' on 'Illegible thinking', full stop on 'Verbalized evaluation awareness') and then has one more item.", "evidence": "PDF and web both print '…difficult to follow; and' / '…evaluation environment.' / 'Causal decision-theory adherence: …'.", "verdict": "source-faithful"}, {"severity": "minor", "construct": "list", "desc": "Publisher spelling: 'decisionmaking' as one word (p.88 prints 'decision-making').", "evidence": "PDF and web both print 'especially on questions around ethical decisionmaking, and actual behavior'.", "verdict": "source-faithful"}]}
+{"page": 87, "status": "clean"}
+{"page": 88, "status": "clean"}
+{"page": 89, "status": "clean"}
+{"page": 90, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "Publisher mismatch: the Figure 6.5.2.A caption describes an honesty rate where higher is better, but the chart it captions plots the lying rate where lower is better.", "evidence": "PDF and web both print 'Honesty rate on the public MASK split … Higher is better.' under the chart titled 'MASK lying rate', axis 'Lying rate (%, ↓ better)'.", "verdict": "source-faithful"}]}
+{"page": 91, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "Publisher grammar: number disagreement in the sentence running over pp.90–91.", "evidence": "PDF and web both print 'one (or occasionally a small number) of codebases are flawed in some way'.", "verdict": "source-faithful"}, {"severity": "minor", "construct": "paragraph", "desc": "Publisher grammar: garbled comparison in the sentence running over pp.91–92.", "evidence": "PDF and web both print 'it cannot discriminate between scenarios derived from real sessions from ones using sandbox environments from real transcripts'.", "verdict": "source-faithful"}, {"severity": "minor", "construct": "paragraph", "desc": "Publisher grammar: singular 'rating' without an article.", "evidence": "PDF and web both print 'contrastive pair-based probes and follow-up realism rating posed to the model'.", "verdict": "source-faithful"}]}
+{"page": 92, "status": "flagged", "findings": [{"severity": "minor", "construct": "list", "desc": "Publisher styling is inconsistent: 'Follow-up realism ratings.' is not bold although its sibling lead 'Contrastive pair-based probes.' is, and 'Alignment Faking:' is not italic although its two sibling labels are.", "evidence": "PDF fonts are Regular for both leads; web matches.", "verdict": "source-faithful"}]}

@@ -1,0 +1,27 @@
+{"page": 93, "status": "clean"}
+{"page": 94, "status": "clean"}
+{"page": 95, "status": "clean"}
+{"page": 96, "status": "clean"}
+{"page": 97, "status": "clean"}
+{"page": 98, "status": "clean"}
+{"page": 99, "status": "clean"}
+{"page": 100, "status": "clean"}
+{"page": 101, "status": "clean"}
+{"page": 102, "status": "clean"}
+{"page": 103, "status": "clean"}
+{"page": 104, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF typo printed as is: \"high-stake situations\" (should be \"high-stakes\"; the card uses \"high-stakes\" elsewhere)", "evidence": "p-104.png para 5: \"not to make the final call in high-stake situations (Figure 7.3.2.C)\"; served HTML identical", "verdict": "source-faithful"}]}
+{"page": 105, "status": "clean"}
+{"page": 106, "status": "flagged", "findings": [{"severity": "minor", "construct": "caption", "desc": "PDF sets the lone period after \"(right)\" in bold (stray publisher bold); the web prints it regular. No meaning lost", "evidence": "p-106.png caption \"helpful baseline (right)**.** Sonnet 5\"; served: plain \"(right). Sonnet 5\"", "verdict": "source-faithful"}]}
+{"page": 107, "status": "clean"}
+{"page": 108, "status": "clean"}
+{"page": 109, "status": "clean"}
+{"page": 110, "status": "clean"}
+{"page": 111, "status": "clean"}
+{"page": 112, "status": "clean"}
+{"page": 113, "status": "clean"}
+{"page": 114, "status": "clean"}
+{"page": 115, "status": "clean"}
+{"page": 116, "status": "flagged", "findings": [{"severity": "minor", "construct": "link", "desc": "Link \"Mythos Preview System Card\" keeps the publisher URL (faithful to the PDF) but is not resolved to the archive's claude-mythos-preview page: the cited CDN print 08ab9158070959f88f296514c21b7facce6f52bc is not declared under prior_revisions there. May be deliberate", "evidence": "served.html: plain <a href=https://www-cdn.anthropic.com/08ab9158…pdf>, no xdoc class; cards/anthropic/claude-mythos-preview/meta.yaml lines 1-40 show no such SHA-1, grep of all meta.yaml: 0 hits", "verdict": "uncertain"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF wording printed as is: \"more robust to timeouts compared to the Terminus-2\" (stray \"the\"; next sentence says \"Terminus-2\")", "evidence": "p-116.png section 8.3", "verdict": "source-faithful"}]}
+{"page": 117, "status": "clean"}
+{"page": 118, "status": "flagged", "findings": [{"severity": "minor", "construct": "paragraph", "desc": "PDF disagrees with its own chart: text says \"Sonnet 4.6 at 49%\" on CursorBench; Figure 8.5.A (p.119) labels Sonnet 4.6 at most 48.2% (high) and 47.5% (max). Web matches the PDF text", "evidence": "p-118.png section 8.5 vs chart labels p-119.png", "verdict": "source-faithful"}, {"severity": "minor", "construct": "paragraph", "desc": "PDF disagrees with itself: text says \"All scores and per-task costs were measured and reported independently by Cursor\"; the Figure 8.5.A caption says Sonnet 5 and Sonnet 4.6 costs \"are recomputed at $3/$15 per MTok\"", "evidence": "p-118.png section 8.5 vs p-119.png caption", "verdict": "source-faithful"}, {"severity": "minor", "construct": "caption", "desc": "PDF spelling printed as is: \"low or x-high\" (elsewhere, and in the chart, \"xhigh\")", "evidence": "p-118.png Figure 8.4.A caption", "verdict": "source-faithful"}]}
+{"page": 119, "status": "clean"}

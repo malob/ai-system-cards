@@ -14,6 +14,13 @@ source_url: https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.p
 # (D80). Verified 2026-12-24 to redirect to the archived bytes.
 canonical_urls:
   - https://anthropic.com/claude-mythos-preview-system-card
+# Earlier prints that other cards cite by their own address (checked 2026-12-24:
+# same document by cover and contents; the changelog tells them apart).
+prior_revisions:
+  - sha1: 8b8380204f74670be75e81c820ca8dda846ab289
+    label: April 7, 2026 first print
+  - sha1: 08ab9158070959f88f296514c21b7facce6f52bc
+    label: April 8, 2026 revision
 source_pages: 245
 # docling pin: the table cache (gitignored) was built with docling 2.124.0 on
 # pp.25-26, 36, 39, 111, 168-171, 173, 188-189, 220-223, 225-231, 234-241;

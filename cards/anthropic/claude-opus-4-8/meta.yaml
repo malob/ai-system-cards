@@ -13,6 +13,13 @@ source_url: https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.p
 # (D80). Verified 2026-12-23 to redirect to the archived bytes.
 canonical_urls:
   - https://anthropic.com/claude-opus-4-8-system-card
+# Earlier prints that other cards cite by their own address (checked 2026-12-24:
+# same document by cover and contents; the changelog tells them apart).
+prior_revisions:
+  - sha1: c886650a2e96fc0925c805a1a7ca77314ccbf4a6
+    label: May 28, 2026 first print
+  - sha1: 0b4915911bb0d19eca5b5ee635c80fef830a37ea
+    label: June 3, 2026 revision
 source_pages: 246
 # docling pin: the table cache (gitignored) was built with docling 2.124.0 on
 # pp.18-19, 56-57, 61-62, 64, 66, 69-70, 73, 75, 80-82, 138, 167, 180-182,

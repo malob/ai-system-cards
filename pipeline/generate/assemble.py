@@ -1028,7 +1028,11 @@ def assemble_page(pno: int, page: dict, figures: list[str], manifest_chips: dict
             if (cur and cur["type"] == "caption"
                     and (_dominant_size(line) <= 9.5
                          or abs(_dominant_size(line)
-                                - _dominant_size(cur["lines"][0])) < 0.6)
+                                - _dominant_size(cur["lines"][0])) < 0.6
+                         # or the size the line above ends in: a 9pt bold lead
+                         # with a 10pt body (claude-sonnet-5 p.121)
+                         or abs(_dominant_size(line)
+                                - cur["lines"][-1]["segs"][-1][2]["size"]) < 0.1)
                     and line["bbox"][1] - cur["lines"][-1]["bbox"][3] < 8):
                 cur["lines"].append(line)
                 continue
